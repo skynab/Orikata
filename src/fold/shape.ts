@@ -812,6 +812,11 @@ export function radial(frame: FoldFrame, apex: Vec2, rays: Ray[], only?: (paper:
     const len = Math.hypot(...c);
     return len < 1e-9 ? null : [c[0] / len, c[1] / len, c[2] / len];
   });
+  // Stacked layers stand straight above each other, but a layer's height apart is less than that through paper on a
+  // slope (half of it at 60°, the fortune teller's points): there the inside layers showed through each other. So the
+  // layers rise further, by the steepest sector's slope, to lie at least a layer apart through the paper everywhere
+  // (up to four times as far, past which a sector is as good as upright).
+  const spacing = 1 / Math.max(0.25, Math.min(1, ...normals.map((m) => (m ? Math.abs(m[1]) : 1))));
   const apart: Vec3[] = rays.map(() => [0, 0, 0]);
   for (let k = 0; k < n; k++) {
     const [j, a, b] = [(k + 1) % n, normals[k], normals[(k + 1) % n]];
@@ -831,7 +836,7 @@ export function radial(frame: FoldFrame, apex: Vec2, rays: Ray[], only?: (paper:
     const [da, db] = [dir(ra), dir(rb)];
     const up: Vec3 = [0, 1, 0];
     const det = ua[0] * ub[1] - ua[1] * ub[0];
-    const rise = p.layer * LAYER_GAP;
+    const rise = p.layer * LAYER_GAP * spacing;
     // Each piece has its own corners, as stacked layers sit at different heights.
     return p.world.map((w, j) => {
       const [x, z] = [w[0] - apex[0], w[1] - apex[1]];
