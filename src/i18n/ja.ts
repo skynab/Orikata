@@ -123,7 +123,7 @@ export const ja: Messages = {
     previews: 'カードで折り方を再生する',
     paper: '紙',
     experimental: '試験中',
-    patterns: { plain: '無地', asanoha: '麻の葉', seigaiha: '青海波', shippo: '七宝', ichimatsu: '市松', kikko: '亀甲', same: '鮫小紋', sakura: '桜', washi: '和紙' },
+    patterns: { plain: '無地', asanoha: '麻の葉', seigaiha: '青海波', shippo: '七宝', ichimatsu: '市松', kikko: '亀甲', same: '鮫小紋', sakura: '桜', washi: '和紙', 'asanoha-gold': '金の麻の葉', 'seigaiha-duo': '二色の青海波', 'ichimatsu-duo': '二色の市松', 'sakura-duo': '二色の桜' },
   },
   card: {
     favorite: 'お気に入り：{{name}}',

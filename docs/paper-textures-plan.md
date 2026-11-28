@@ -11,6 +11,11 @@ each sheet's coloured side wherever the viewer folds a model (`src/viewer/patter
 pictures stay plain (step 5), and the seam test (step 6) isn't written: canvas drawing doesn't run in the unit
 tests, so the tiles were checked by eye, tiled 2×2 in three colours. The questions under "To decide" are still open.
 
+**Two-colour papers (28 November 2026):** four more swatches print a second colour besides the model's own, as much
+chiyogami does: *hemp leaf in gold*, and *waves*, *checks* and *cherry blossom in two colours*, in the hue opposite the
+model's (light on dark paper, dark on light; gold for greys), the blossoms with gold middles (`SECOND` in
+`src/viewer/patterns.ts`).
+
 ## What's there to build on
 
 - **The viewer's paper already has texture coordinates, and they're the sheet's own.** `FoldedPaper.tsx` sets each

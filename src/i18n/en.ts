@@ -64,7 +64,7 @@ export const en = {
     previews: 'Play the cards’ folds',
     paper: 'Paper',
     experimental: 'experimental',
-    patterns: { plain: 'Plain', asanoha: 'Hemp leaf (asanoha)', seigaiha: 'Waves (seigaiha)', shippo: 'Linked circles (shippō)', ichimatsu: 'Checks (ichimatsu)', kikko: 'Tortoiseshell (kikkō)', same: 'Shark skin dots (same komon)', sakura: 'Cherry blossom (sakura)', washi: 'Washi fibres' },
+    patterns: { plain: 'Plain', asanoha: 'Hemp leaf (asanoha)', seigaiha: 'Waves (seigaiha)', shippo: 'Linked circles (shippō)', ichimatsu: 'Checks (ichimatsu)', kikko: 'Tortoiseshell (kikkō)', same: 'Shark skin dots (same komon)', sakura: 'Cherry blossom (sakura)', washi: 'Washi fibres', 'asanoha-gold': 'Hemp leaf in gold', 'seigaiha-duo': 'Waves in two colours', 'ichimatsu-duo': 'Checks in two colours', 'sakura-duo': 'Cherry blossom in two colours' },
   },
   card: {
     favorite: 'Favourite: {{name}}',

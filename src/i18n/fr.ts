@@ -123,7 +123,7 @@ export const fr: Messages = {
     previews: 'Montrer les plis sur les cartes',
     paper: 'Papier',
     experimental: 'expérimental',
-    patterns: { plain: 'Uni', asanoha: 'Feuille de chanvre (asanoha)', seigaiha: 'Vagues (seigaiha)', shippo: 'Cercles entrelacés (shippō)', ichimatsu: 'Damier (ichimatsu)', kikko: 'Écaille de tortue (kikkō)', same: 'Points peau de requin (same komon)', sakura: 'Fleur de cerisier (sakura)', washi: 'Fibres de washi' },
+    patterns: { plain: 'Uni', asanoha: 'Feuille de chanvre (asanoha)', seigaiha: 'Vagues (seigaiha)', shippo: 'Cercles entrelacés (shippō)', ichimatsu: 'Damier (ichimatsu)', kikko: 'Écaille de tortue (kikkō)', same: 'Points peau de requin (same komon)', sakura: 'Fleur de cerisier (sakura)', washi: 'Fibres de washi', 'asanoha-gold': 'Feuille de chanvre dorée', 'seigaiha-duo': 'Vagues en deux couleurs', 'ichimatsu-duo': 'Damier en deux couleurs', 'sakura-duo': 'Fleur de cerisier en deux couleurs' },
   },
   card: {
     favorite: 'Favori : {{name}}',

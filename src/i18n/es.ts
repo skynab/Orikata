@@ -123,7 +123,7 @@ export const es: Messages = {
     previews: 'Mostrar los pliegues en las tarjetas',
     paper: 'Papel',
     experimental: 'experimental',
-    patterns: { plain: 'Liso', asanoha: 'Hoja de cáñamo (asanoha)', seigaiha: 'Olas (seigaiha)', shippo: 'Círculos enlazados (shippō)', ichimatsu: 'Cuadros (ichimatsu)', kikko: 'Caparazón de tortuga (kikkō)', same: 'Puntos de piel de tiburón (same komon)', sakura: 'Flor de cerezo (sakura)', washi: 'Fibras de washi' },
+    patterns: { plain: 'Liso', asanoha: 'Hoja de cáñamo (asanoha)', seigaiha: 'Olas (seigaiha)', shippo: 'Círculos enlazados (shippō)', ichimatsu: 'Cuadros (ichimatsu)', kikko: 'Caparazón de tortuga (kikkō)', same: 'Puntos de piel de tiburón (same komon)', sakura: 'Flor de cerezo (sakura)', washi: 'Fibras de washi', 'asanoha-gold': 'Hoja de cáñamo en oro', 'seigaiha-duo': 'Olas en dos colores', 'ichimatsu-duo': 'Cuadros en dos colores', 'sakura-duo': 'Flor de cerezo en dos colores' },
   },
   card: {
     favorite: 'Favorito: {{name}}',
