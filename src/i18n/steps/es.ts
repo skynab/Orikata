@@ -2887,18 +2887,18 @@ export const es: Record<string, string> = {
     "Dobla cada hoja por la mitad a lo largo, con la mitad izquierda hacia atrás.",
   "Put the neck on":
     "Pon el cuello",
-  "Stand the neck on the front of the body, leaning forwards, its fold at the back and the head looking ahead.":
-    "Pon el cuello de pie en la parte delantera del cuerpo, inclinado hacia delante, con el doblez detrás y la cabeza mirando al frente.",
+  "Slide the bottom of the neck in between the front of the body’s two sides, leaning forwards, its fold at the back and the head looking ahead.":
+    "Mete la base del cuello entre los dos lados del cuerpo por delante, inclinado hacia delante, con el doblez detrás y la cabeza mirando al frente.",
   "Put the horn on":
     "Pon el cuerno",
   "Set the horn on the forehead, pointing up and forwards.":
     "Pon el cuerno en la frente, apuntando hacia arriba y hacia delante.",
   "Put the mane on":
     "Pon la crin",
-  "Ripple the mane back and forth across its length and stand it along the back of the neck, its fold against the neck.":
-    "Ondula la crin de un lado a otro a lo largo y ponla de pie a lo largo de la parte de atrás del cuello, con el doblez contra el cuello.",
-  "Ripple the tail the same way and hang it from the top of the back, its fold on top. Your unicorn is ready!":
-    "Ondula la cola del mismo modo y cuélgala de la parte de arriba del lomo, con el doblez arriba. ¡Tu unicornio está listo!",
+  "Ripple the mane back and forth across its length and stand it along the back of the neck, from the body up, its fold against the neck.":
+    "Ondula la crin de un lado a otro a lo largo y ponla de pie a lo largo de la parte de atrás del cuello, desde el cuerpo hacia arriba, con el doblez contra el cuello.",
+  "Ripple the tail the same way and slide its top in between the back of the body’s two sides, hanging out behind, its fold on top. Your unicorn is ready!":
+    "Ondula la cola del mismo modo y mete su parte de arriba entre los dos lados del cuerpo por detrás, colgando hacia atrás, con el doblez arriba. ¡Tu unicornio está listo!",
   "Take the big square, light side up, the middle-sized one and the little dark one, and turn each so a corner points towards you.":
     "Toma el cuadrado grande, con el lado claro hacia arriba, el mediano y el pequeño oscuro, y gira cada uno para que una esquina apunte hacia ti.",
   "Fold the body’s top behind":

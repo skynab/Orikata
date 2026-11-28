@@ -2887,18 +2887,18 @@ export const fr: Record<string, string> = {
     "Pliez chaque feuille en deux dans la longueur, la moitié gauche derrière.",
   "Put the neck on":
     "Poser le cou",
-  "Stand the neck on the front of the body, leaning forwards, its fold at the back and the head looking ahead.":
-    "Dressez le cou à l’avant du corps, penché vers l’avant, le pli derrière et la tête tournée vers l’avant.",
+  "Slide the bottom of the neck in between the front of the body’s two sides, leaning forwards, its fold at the back and the head looking ahead.":
+    "Glissez le bas du cou entre les deux côtés du corps, à l’avant, penché vers l’avant, le pli derrière et la tête tournée vers l’avant.",
   "Put the horn on":
     "Poser la corne",
   "Set the horn on the forehead, pointing up and forwards.":
     "Posez la corne sur le front, pointée vers le haut et l’avant.",
   "Put the mane on":
     "Poser la crinière",
-  "Ripple the mane back and forth across its length and stand it along the back of the neck, its fold against the neck.":
-    "Ondulez la crinière d’un côté puis de l’autre sur toute sa longueur et dressez-la le long de l’arrière du cou, le pli contre le cou.",
-  "Ripple the tail the same way and hang it from the top of the back, its fold on top. Your unicorn is ready!":
-    "Ondulez la queue de la même façon et suspendez-la au haut du dos, le pli au-dessus. Votre licorne est prête !",
+  "Ripple the mane back and forth across its length and stand it along the back of the neck, from the body up, its fold against the neck.":
+    "Ondulez la crinière d’un côté puis de l’autre sur toute sa longueur et dressez-la le long de l’arrière du cou, à partir du corps, le pli contre le cou.",
+  "Ripple the tail the same way and slide its top in between the back of the body’s two sides, hanging out behind, its fold on top. Your unicorn is ready!":
+    "Ondulez la queue de la même façon et glissez son haut entre les deux côtés du corps, à l’arrière, pendant derrière, le pli au-dessus. Votre licorne est prête !",
   "Take the big square, light side up, the middle-sized one and the little dark one, and turn each so a corner points towards you.":
     "Prenez le grand carré, face claire vers le haut, le moyen et le petit foncé, et tournez-les pour qu’un coin pointe vers vous.",
   "Fold the body’s top behind":

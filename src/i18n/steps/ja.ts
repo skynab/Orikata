@@ -2887,18 +2887,18 @@ export const ja: Record<string, string> = {
     "それぞれの葉を縦に半分に、左半分を後ろに折ります。",
   "Put the neck on":
     "首をつける",
-  "Stand the neck on the front of the body, leaning forwards, its fold at the back and the head looking ahead.":
-    "首を胴の前に立て、前に傾けます。折り目が後ろ、頭は前を向くようにします。",
+  "Slide the bottom of the neck in between the front of the body’s two sides, leaning forwards, its fold at the back and the head looking ahead.":
+    "首の下を胴の前の両側のあいだに差しこみ、前に傾けます。折り目が後ろ、頭は前を向くようにします。",
   "Put the horn on":
     "角をつける",
   "Set the horn on the forehead, pointing up and forwards.":
     "角をおでこにつけ、上の少し前を向くようにします。",
   "Put the mane on":
     "たてがみをつける",
-  "Ripple the mane back and forth across its length and stand it along the back of the neck, its fold against the neck.":
-    "たてがみを長さにそって交互に波打たせ、折り目を首に沿わせて首の後ろに立てます。",
-  "Ripple the tail the same way and hang it from the top of the back, its fold on top. Your unicorn is ready!":
-    "しっぽも同じように波打たせ、折り目を上にして背中の後ろの端から垂らします。ユニコーンのできあがり！",
+  "Ripple the mane back and forth across its length and stand it along the back of the neck, from the body up, its fold against the neck.":
+    "たてがみを長さにそって交互に波打たせ、折り目を首に沿わせて、胴から上の首の後ろに立てます。",
+  "Ripple the tail the same way and slide its top in between the back of the body’s two sides, hanging out behind, its fold on top. Your unicorn is ready!":
+    "しっぽも同じように波打たせ、上の端を胴の後ろの両側のあいだに差しこんで後ろに垂らし、折り目を上にします。ユニコーンのできあがり！",
   "Take the big square, light side up, the middle-sized one and the little dark one, and turn each so a corner points towards you.":
     "大きい正方形を明るい面を上にして、中くらいの一枚と小さい濃い色の一枚も用意し、それぞれ角が手前を向くように回します。",
   "Fold the body’s top behind":
