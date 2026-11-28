@@ -342,8 +342,10 @@ export const fr: Record<string, string> = {
     "En rabattre la moitié",
   "Fold the top part back down again, making a zig-zag pleat. This is the spring.":
     "Rabattez de nouveau la partie du haut vers le bas, en faisant un pli en zigzag. C’est le ressort.",
-  "Turn the frog over. Press down on its back, slide your finger off, and it jumps!":
-    "Retournez la grenouille. Appuyez sur son dos, faites glisser le doigt, et elle saute !",
+  "Turn the frog over.":
+    "Retournez la grenouille.",
+  "Draw two eyes on the head. Press down on its back, slide your finger off, and it jumps!":
+    "Dessinez deux yeux sur la tête. Appuyez sur son dos, faites glisser le doigt, et elle saute !",
   "Fold both in half":
     "Plier les deux en deux",
   "Start white side up. Fold each square in half side to side.":
@@ -1665,8 +1667,10 @@ export const fr: Record<string, string> = {
     "Retournez le poisson de gauche à droite.",
   "Fold the head down":
     "Pliez la tête vers le bas",
-  "Fold the top left corner down onto the bottom corner. That’s the head, and your fish is done!":
-    "Rabattez le coin supérieur gauche sur le coin du bas. C’est la tête, et votre poisson est fini !",
+  "Fold the top left corner down onto the bottom corner. That’s the head.":
+    "Rabattez le coin supérieur gauche sur le coin du bas. C’est la tête.",
+  "Draw an eye on the head. Your fish is done!":
+    "Dessinez un œil sur la tête. Votre poisson est fini !",
   "Fold the bottom left corner towards the middle, stopping a little short of it.":
     "Pliez le coin inférieur gauche vers le centre, en vous arrêtant un peu avant.",
   "And the bottom right corner, leaving the same small gap.":

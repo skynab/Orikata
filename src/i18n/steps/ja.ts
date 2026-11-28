@@ -342,8 +342,10 @@ export const ja: Record<string, string> = {
     "その半分を折り返す",
   "Fold the top part back down again, making a zig-zag pleat. This is the spring.":
     "上の部分をもう一度折り返して、段折りにします。これがばねです。",
-  "Turn the frog over. Press down on its back, slide your finger off, and it jumps!":
-    "カエルを裏返します。背中を押して指をすべらせると、跳びます！",
+  "Turn the frog over.":
+    "カエルを裏返します。",
+  "Draw two eyes on the head. Press down on its back, slide your finger off, and it jumps!":
+    "頭に目を二つかきます。背中を押して指をすべらせると、跳びます！",
   "Fold both in half":
     "両方を半分に折る",
   "Start white side up. Fold each square in half side to side.":
@@ -1665,8 +1667,10 @@ export const ja: Record<string, string> = {
     "魚を左から右へ裏返します。",
   "Fold the head down":
     "頭を折り下ろす",
-  "Fold the top left corner down onto the bottom corner. That’s the head, and your fish is done!":
-    "左上の角を下の角に合わせて折り下ろします。これが頭です。魚の完成です!",
+  "Fold the top left corner down onto the bottom corner. That’s the head.":
+    "左上の角を下の角に合わせて折り下ろします。これが頭です。",
+  "Draw an eye on the head. Your fish is done!":
+    "頭に目をかきます。魚の完成です!",
   "Fold the bottom left corner towards the middle, stopping a little short of it.":
     "左下の角を中心に向かって折りますが、中心の少し手前で止めます。",
   "And the bottom right corner, leaving the same small gap.":

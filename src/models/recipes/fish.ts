@@ -2,6 +2,9 @@ import { sideOf, lineThrough } from '../../fold/geometry2d';
 import { Recipe, table } from '../../fold/recipe';
 import type { Vec2 } from '../../fold/types';
 
+/** A round mark: a dozen points on a circle. */
+const round = (c: Vec2, radius: number): Vec2[] => Array.from({ length: 12 }, (_, k) => [c[0] + radius * Math.cos((k * Math.PI) / 6), c[1] + radius * Math.sin((k * Math.PI) / 6)]);
+
 /**
  * The traditional very easy fish, following the order of folds at origami.me/fish: a square folded in half
  * into a triangle, the top layer's point folded up past the long edge (the back fin), the lower point folded
@@ -77,7 +80,12 @@ export function fish() {
   return r
     .onto(table(-h, 0), table(...lowest), {
       title: 'Fold the head down',
-      text: 'Fold the top left corner down onto the bottom corner. That’s the head, and your fish is done!',
+      text: 'Fold the top left corner down onto the bottom corner. That’s the head.',
     })
+    // The head now lies on top at the front (−x), a triangle from about (−0.34, 0.27) to (−0.02, 0.49) and (−0.11, 0).
+    .draw({ title: 'Draw an eye', text: 'Draw an eye on the head. Your fish is done!' }, [
+      { fill: round([-0.22, 0.24], 0.03), colour: '#ffffff' },
+      { fill: round([-0.228, 0.24], 0.015) },
+    ])
     .build();
 }
