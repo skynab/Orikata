@@ -110,10 +110,11 @@ export { BREAK };
  */
 export const BREAKS: Record<string, number> = {
   // Opening the wings: the body stands on its wings, as thick as the thicker, its layers either side of the hinge,
-  // but the wings are many layers thick there (20 to 37), and their bottom layers are joined to the body's foot.
-  'fast-glider': 0.0275,
+  // but the wings are many layers thick there, and their bottom layers are joined to the body's foot. (The wing
+  // turned over once counted the body's own layers too, which it wrapped round flat: the fast glider 4.1 mm apart,
+  // and the kestrel 1.6 mm, off the list since, both on 28 November 2026.)
+  'fast-glider': 0.0105,
   'navy-plane': 0.015,
-  kestrel: 0.011,
   // Opening the flippers: the upper one turns up with its foot as high as the paper over it, the head and neck
   // folded down onto the body, above the paper it's joined to. (The lower one, and the dolphin's and whale's lower
   // fins, turned up through the body until 28 November 2026, standing on top of it: now they turn down.)

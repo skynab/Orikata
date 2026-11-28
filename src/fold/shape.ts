@@ -149,7 +149,13 @@ export function shape(
   // would undo standing it off downwards. It's lifted instead so its layers, now upside down, end up stacked
   // the other way round, on the table.
   const over = (i: number) => ups[i] !== null && ups[i]![1] < -0.999;
-  const overTop = Math.max(0, ...pieces.filter((_, i) => over(i)).map((p) => p.layer));
+  // How many layers up a layer of paper turned right over ends up, upside down: counting only the layers paper turned
+  // over is in, in their order. Layers left empty by paper that stood up out of the stack (a plane's body, between
+  // its wings) close up: counted by its layer in the flat paper, the outer layer of the fast glider's wing, wrapped
+  // round the body's 24 layers there, lay 36 layers up, the body stood that high to clear it, and the paper the body
+  // is joined to at the bottom, 4 mm under it (November 2026).
+  const overLayers = [...new Set(pieces.filter((_, i) => over(i)).map((p) => p.layer))].sort((a, b) => a - b);
+  const upside = (layer: number) => overLayers.length - 1 - overLayers.filter((l) => l < layer).length;
   // Paper turned further, at a slant, on paper turned right over (an aileron, as the king bee once had, on a wing turned
   // over by the body's bend and the wing's) is lifted as that paper is, so it stays hinged to it. Lifted along its own way
   // up, which points down and to the side, it sat as many layers below and beside it (49 layers: 3 cm off).
@@ -212,7 +218,7 @@ export function shape(
     // through the table at the line until the plane turns over: the paper turned over lies beyond the stack, out
     // of its way, as before (the sprinter's).
     const flipped = pieces.filter((_, j) => over(j) && nearest(j) === k).map((p) => p.layer);
-    const between = flipped.length && lifted ? Math.max(rest, 1 + overTop - Math.min(...flipped)) : null;
+    const between = flipped.length && lifted ? Math.max(rest, 1 + upside(Math.min(...flipped))) : null;
     // Standing, its layers no longer have the paper either side between them: stacked again by themselves, as thin
     // as their own overlaps allow (the navy plane's body, 45 layers in the whole stack, came half a millimetre nearer
     // its wings).
@@ -239,13 +245,13 @@ export function shape(
     const shift = b?.beyond && !stack && b.between === null ? b.beyond : [0, 0, 0];
     const offset = (
       over(i)
-        ? [0, (overTop - 2 * p.layer) * LAYER_GAP, 0]
+        ? [0, (upside(p.layer) - p.layer) * LAYER_GAP, 0]
         : onOver(i)
           ? // As the paper it's on ends up, which is also lifted by its layer when drawn, flat; this isn't. And standing
             // off its layer on the fold's inside (the top, turned up; the bottom, turned down) along its way up, as a
             // stack turned about that layer: lifted only as if lying flat, standing upright, its layers stood back to
             // back (the king bee's second wingtip, November 2026).
-            up.map((c, n) => c * (p.layer - overInside.get(ownLine(i))!) * LAYER_GAP + (n === 1 ? (overTop - p.layer) * LAYER_GAP : 0))
+            up.map((c, n) => c * (p.layer - overInside.get(ownLine(i))!) * LAYER_GAP + (n === 1 ? upside(p.layer) * LAYER_GAP : 0))
         : stack && b.between !== null
           ? up.map((c, n) => c * (b.level.get(i)! - b.depth / 2) * LAYER_GAP + (n === 1 ? b.between! * LAYER_GAP : 0))
         : stack && b.lifted
