@@ -56,6 +56,9 @@ export function unicorn() {
   const r = new Recipe({
     id: 'unicorn',
     title: 'Unicorn',
+    // Its card shows it finished, standing, as a sheet's flat state is only its pieces laid out.
+    card: 'finished',
+    cardTurn: 30,
     sheets: [
       { size: [2 * bw, 2 * bh], ...white, origin: [0, 0], at: [0, 0] },
       { size: [2 * k, 2 * k], ...neckColours, origin: [10, 0], at: [1.05, -0.1] },

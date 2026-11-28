@@ -19,6 +19,9 @@ export function fox3d() {
   const r = new Recipe({
     id: 'fox-3d',
     title: 'Standing fox',
+    // Its card shows it finished, standing, as a sheet's flat state is only its pieces laid out.
+    card: 'finished',
+    cardTurn: 30,
     sheets: [
       { size: [2 * b, 2 * b], ...orange, origin: [0, 0], at: [-0.4, 0] },
       { size: [2 * k, 2 * k], ...white, origin: [10, 0], at: [0.8, -0.35] },

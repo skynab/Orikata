@@ -43,6 +43,8 @@ export function kaiju() {
   const r = new Recipe({
     id: 'kaiju',
     title: 'Kaiju',
+    // Its card shows it finished, standing, as a sheet's flat state is only its pieces laid out.
+    card: 'finished',
     sheets: [
       { size: [1, 1], ...hide, origin: [0, 0], at: [0, 0] },
       { size: [t * Math.SQRT2, t * Math.SQRT2], ...tailColours, origin: [10, 0], at: [1.05, -0.2] },

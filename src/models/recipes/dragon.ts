@@ -71,6 +71,9 @@ export function dragon() {
   const r = new Recipe({
     id: 'dragon',
     title: 'Dragon',
+    // Its card shows it finished, standing, as a sheet's flat state is only its pieces laid out.
+    card: 'finished',
+    cardTurn: -30,
     sheets: [
       { size: [1, 1], front: '#2f8f5b', back: '#d8ecb8', origin: [0, 0], at: [0, 0] },
       { size: [HORN * Math.SQRT2, HORN * Math.SQRT2], front: '#ece4ca', back: '#d4c8a2', origin: [10, 0], at: [1.0, -0.3] },
