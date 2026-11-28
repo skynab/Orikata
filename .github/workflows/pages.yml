@@ -20,6 +20,8 @@ concurrency:
 
 jobs:
   build:
+    # Only main is built and published, a run started by hand from another branch too.
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
