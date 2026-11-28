@@ -33,14 +33,16 @@ export const GRAZES: Record<string, Record<number, number>> = {
   // Opening the fins out in 3D, deepest as they start: the lower fin turns up from inside the body.
   dolphin: { 24: 0.01 },
   // Lifting the front legs against the other front quarter, turning out the back legs, and bending the legs
-  // (docs/origami-me-plan.md).
-  frog: { 44: 0.01, 45: 0.011, 46: 0.0095, 47: 0.01, 48: 0.01, 49: 0.0075, 50: 0.0055 },
+  // (docs/origami-me-plan.md). The last back leg, joined up where it once came a little apart instead (from 0.0055,
+  // 28 November 2026: see `joinFixes` in fold/animate.ts).
+  frog: { 44: 0.01, 45: 0.011, 46: 0.0095, 47: 0.01, 48: 0.01, 49: 0.0075, 50: 0.006 },
   // Raising the walls: riding layers sit a little off the faces they ride on. Halfway up, the end flaps' corners
   // pass through the corners' ears below them, eight layers thick since they were stacked apart (27 November 2026,
   // from 0.008, when they lay on one another, no thickness at all, and showed through each other at rest).
   'masu-shallow-lid': { 30: 0.011 },
-  // Pressing it flat and joining the ends: rigid links set on a ring dip into each other where they cross.
-  'rainbow-chain': { 13: 0.0285, 14: 0.024, 15: 0.0505 },
+  // Pressing it flat and joining the ends: rigid links set on a ring dip into each other where they cross. (Adding the
+  // last links, step 13, came off on 28 November 2026, joined up as it plays now that `joinFixes` can.)
+  'rainbow-chain': { 14: 0.024, 15: 0.0505 },
   // The first squash, tucking one end of the strip under the other: the back end reaches past the diagonal the
   // back triangle turns about, which runs through where the ends overlap (docs/clipping-plan.md, Progress). The
   // second squash, its twelve layers grazing as they turn (docs/bending-plan.md, step 7), and pulling it out into

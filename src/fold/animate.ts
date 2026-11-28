@@ -2261,11 +2261,15 @@ function joinFixes(t: Transition): JoinFix[][] | null {
         const fitted = joinUp(t.faces, start.map((face) => face.map((p) => [...p] as Vec3)), groups, raw);
         const again = fitted.map((face, f) => fixFor(t.faces[f].paper, raw[f], face));
         const now = raw.map((face, f) => applyFix(fixes[i][f], face));
-        const torn = apart(now, groups);
-        const limit = Math.max(left(now) > JOIN_FROM ? stretched[i] : allowed[i], grazes + LAYER_GAP);
+        // Less torn: by how much further apart the paper is than at either end of the step, not how far apart it
+        // is, which paper lying apart anyway (a stack's layers at a fold) can set for every join alike, so none
+        // would do. The frog's front leg, bending, hung 2 mm off its body for a moment as the site played it (from
+        // its file, rounded to a billionth), where joined up whole it grazed a hair over what was let by at first.
+        const torn = left(now);
+        const limit = Math.max(torn > JOIN_FROM ? stretched[i] : allowed[i], grazes + LAYER_GAP);
         const fits = (x: JoinFix[]) => {
           const pose = raw.map((face, f) => applyFix(x[f], face));
-          return deepest(t, pose) <= limit && apart(pose, groups) < torn;
+          return deepest(t, pose) <= limit && left(pose) < torn;
         };
         const fix = [again, blend, full[i]].find(fits) ?? (fits(fromRaw(i)) ? fromRaw(i) : undefined);
         if (fix) {
