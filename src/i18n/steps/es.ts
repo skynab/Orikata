@@ -964,8 +964,8 @@ export const es: Record<string, string> = {
     "Abre un poco el extremo fino y súbelo por fuera, para hacer la cola.",
   "Open the fins":
     "Abre las aletas",
-  "Lift the two flaps out from the sides, for the fins. Your whale is done!":
-    "Separa las dos solapas de los lados, para hacer las aletas. ¡Tu ballena está lista!",
+  "Open the two flaps out from the sides, one up and one down, for the fins. Your whale is done!":
+    "Separa las dos solapas de los lados, una hacia arriba y otra hacia abajo, para hacer las aletas. ¡Tu ballena está lista!",
   "Make the feet":
     "Haz las patas",
   "Push the point of each leg up between its layers so one sticks out to the left and one to the right, for the feet.":
@@ -1118,8 +1118,8 @@ export const es: Record<string, string> = {
     "Baja la otra aleta de la cola",
   "Fold the other half of the tail down on a slant, inside the cut.":
     "Dobla hacia abajo en diagonal la otra mitad de la cola, dentro del corte.",
-  "Lift the two flaps out from the sides, for the fins. Your dolphin is done!":
-    "Separa las dos solapas de los lados, para hacer las aletas. ¡Tu delfín está listo!",
+  "Open the two flaps out from the sides, one up and one down, for the fins. Your dolphin is done!":
+    "Separa las dos solapas de los lados, una hacia arriba y otra hacia abajo, para hacer las aletas. ¡Tu delfín está listo!",
   "Turn it a quarter turn, so the flaps point to the left.":
     "Gíralo un cuarto de vuelta, para que las solapas apunten a la izquierda.",
   "Raise the neck":
@@ -1132,8 +1132,8 @@ export const es: Record<string, string> = {
     "Empuja la punta del cuello hacia delante entre sus capas, para hacer la cabeza.",
   "Open the flippers":
     "Abre las aletas",
-  "Lift the two flaps out from the sides, for the flippers. Your seal is done!":
-    "Separa las dos solapas de los lados, para hacer las aletas. ¡Tu foca está lista!",
+  "Open the two flaps out from the sides, one up and one down, for the flippers. Your seal is done!":
+    "Separa las dos solapas de los lados, una hacia arriba y otra hacia abajo, para hacer las aletas. ¡Tu foca está lista!",
   "With the paper sideways, bring the left edge over to the right edge and crease down the middle.":
     "Con el papel en horizontal, lleva el borde izquierdo hasta el derecho y marca un pliegue por el centro.",
   "The corners meet on the centre crease in a wide point.":

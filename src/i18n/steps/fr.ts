@@ -964,8 +964,8 @@ export const fr: Record<string, string> = {
     "Ouvre un peu le bout fin et relève-le par-dessus l’extérieur, pour la queue.",
   "Open the fins":
     "Ouvre les nageoires",
-  "Lift the two flaps out from the sides, for the fins. Your whale is done!":
-    "Écarte les deux rabats des côtés, pour les nageoires. Ta baleine est finie !",
+  "Open the two flaps out from the sides, one up and one down, for the fins. Your whale is done!":
+    "Écarte les deux rabats des côtés, l’un vers le haut et l’autre vers le bas, pour les nageoires. Ta baleine est finie !",
   "Make the feet":
     "Fais les pattes",
   "Push the point of each leg up between its layers so one sticks out to the left and one to the right, for the feet.":
@@ -1118,8 +1118,8 @@ export const fr: Record<string, string> = {
     "Abaisse l’autre lobe de la queue",
   "Fold the other half of the tail down on a slant, inside the cut.":
     "Abaisse en biais l’autre moitié de la queue, à l’intérieur de la coupe.",
-  "Lift the two flaps out from the sides, for the fins. Your dolphin is done!":
-    "Écarte les deux rabats des côtés, pour les nageoires. Ton dauphin est fini !",
+  "Open the two flaps out from the sides, one up and one down, for the fins. Your dolphin is done!":
+    "Écarte les deux rabats des côtés, l’un vers le haut et l’autre vers le bas, pour les nageoires. Ton dauphin est fini !",
   "Turn it a quarter turn, so the flaps point to the left.":
     "Tourne-le d’un quart de tour, les rabats vers la gauche.",
   "Raise the neck":
@@ -1132,8 +1132,8 @@ export const fr: Record<string, string> = {
     "Pousse le bout du cou vers l’avant entre ses couches, pour la tête.",
   "Open the flippers":
     "Ouvre les nageoires",
-  "Lift the two flaps out from the sides, for the flippers. Your seal is done!":
-    "Écarte les deux rabats des côtés, pour les nageoires. Ton phoque est fini !",
+  "Open the two flaps out from the sides, one up and one down, for the flippers. Your seal is done!":
+    "Écarte les deux rabats des côtés, l’un vers le haut et l’autre vers le bas, pour les nageoires. Ton phoque est fini !",
   "With the paper sideways, bring the left edge over to the right edge and crease down the middle.":
     "Papier à l’horizontale, amenez le bord gauche sur le bord droit et marquez un pli au milieu.",
   "The corners meet on the centre crease in a wide point.":

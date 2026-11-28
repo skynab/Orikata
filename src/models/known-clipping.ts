@@ -115,11 +115,10 @@ export const BREAKS: Record<string, number> = {
   'fast-glider': 0.0275,
   'navy-plane': 0.015,
   kestrel: 0.011,
-  // Opening the fins and flippers: each turns up 60° with its foot as high as its flat stack's top was, above the
-  // paper it's joined to (as the planes' bodies were, before 27 November 2026).
-  dolphin: 0.018,
-  seal: 0.0175,
-  whale: 0.0142,
+  // Opening the flippers: the upper one turns up with its foot as high as the paper over it, the head and neck
+  // folded down onto the body, above the paper it's joined to. (The lower one, and the dolphin's and whale's lower
+  // fins, turned up through the body until 28 November 2026, standing on top of it: now they turn down.)
+  seal: 0.012,
   // Curling the petals out and spreading the wings, each in rows turned by bends of their own: the rows stand off
   // their neighbours by different numbers of layers.
   dragon: 0.0202,

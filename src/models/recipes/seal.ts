@@ -46,13 +46,15 @@ export function seal() {
   );
   // The flippers: the fish base's flaps lie one on each side, joined to the body along their crease from P
   // (where the kite creases meet) to the sheet's edge. No flat fold swings them below the chest without
-  // tearing rigid paper, so they're bent out from the sides, as the whale's fins are.
+  // tearing rigid paper, so they're bent out from the sides, as the whale's fins are: the upper one up and the
+  // lower one down, splayed either side of the body (both turned up, the lower one stood on top of the body,
+  // 2.6 mm off the paper it's joined to: November 2026).
   const d = (h - k) / 2;
-  r.shape({ title: 'Open the flippers', text: 'Lift the two flaps out from the sides, for the flippers. Your seal is done!' },
+  r.shape({ title: 'Open the flippers', text: 'Open the two flaps out from the sides, one up and one down, for the flippers. Your seal is done!' },
     [-1, 1].map((s) => ({
       through: [paper(...sheet(s * k, 0)), paper(...sheet(s * (k + d), -d))] as [At, At],
       moving: paper(...sheet(s * h, 0)),
-      degrees: 60,
+      degrees: s > 0 ? -60 : 60,
       only: (c: Vec2) => {
         const [x0, z] = onDiamond(c);
         const x = s * x0;

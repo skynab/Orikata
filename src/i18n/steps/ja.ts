@@ -964,8 +964,8 @@ export const ja: Record<string, string> = {
     "細い方のはしを少し開いて、外側にかぶせるように折り上げ、しっぽにします。",
   "Open the fins":
     "ひれを開く",
-  "Lift the two flaps out from the sides, for the fins. Your whale is done!":
-    "両側の二つのひだを外に起こして、ひれにします。くじらのできあがり！",
+  "Open the two flaps out from the sides, one up and one down, for the fins. Your whale is done!":
+    "両側の二つのひだを、一つは上に、もう一つは下に開いて、ひれにします。くじらのできあがり！",
   "Make the feet":
     "足を作る",
   "Push the point of each leg up between its layers so one sticks out to the left and one to the right, for the feet.":
@@ -1118,8 +1118,8 @@ export const ja: Record<string, string> = {
     "もう一つの尾びれを折り下げる",
   "Fold the other half of the tail down on a slant, inside the cut.":
     "しっぽのもう半分を、切れ目の中でななめに折り下げます。",
-  "Lift the two flaps out from the sides, for the fins. Your dolphin is done!":
-    "両側の二つのひだを外に起こして、ひれにします。イルカのできあがり！",
+  "Open the two flaps out from the sides, one up and one down, for the fins. Your dolphin is done!":
+    "両側の二つのひだを、一つは上に、もう一つは下に開いて、ひれにします。イルカのできあがり！",
   "Turn it a quarter turn, so the flaps point to the left.":
     "直角に回して、ひだを左に向けます。",
   "Raise the neck":
@@ -1132,8 +1132,8 @@ export const ja: Record<string, string> = {
     "首の先を重なりのあいだに押しこんで前に向け、頭にします。",
   "Open the flippers":
     "ひれを開く",
-  "Lift the two flaps out from the sides, for the flippers. Your seal is done!":
-    "両側の二つのひだを外に起こして、ひれにします。アザラシのできあがり！",
+  "Open the two flaps out from the sides, one up and one down, for the flippers. Your seal is done!":
+    "両側の二つのひだを、一つは上に、もう一つは下に開いて、ひれにします。アザラシのできあがり！",
   "With the paper sideways, bring the left edge over to the right edge and crease down the middle.":
     "紙を横向きに置き、左の辺を右の辺に合わせて、真ん中に折り筋をつけます。",
   "The corners meet on the centre crease in a wide point.":

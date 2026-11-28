@@ -188,10 +188,19 @@ export function shape(
     const under = pieces.filter((p, j) => !ups[j] && stack.some((q) => overlapArea(p.world, pieces[q].world) > 1e-6));
     const [ux, uy, uz] = ups[i]!;
     const width = (Math.max(...layers) - bottom + 1) * LAYER_GAP;
-    const rest = Math.max(bottom, 1 + Math.max(-1, ...under.map((p) => p.layer)));
     // Lifted only if all of it is: a stack can carry on past its line the other way, turned down by the same turn
     // (a plane's fin, past its body), and that part's fold has its inside at the bottom.
     const lifted = stack.every((j) => bends[order.findLast((b) => moves[b][j])!].angle > 0);
+    const downward = stack.every((j) => bends[order.findLast((b) => moves[b][j])!].angle < 0);
+    // Turned down (a fish's lower fin, splayed out below its body), it hangs below the paper lying still under it
+    // instead, its top a layer under the lowest of that, clear of it, and of the paper over it, which it turns away
+    // from. Stood on top of all of it, as a stack turned up is, it lay a stack's thickness off the paper it's joined
+    // to (the dolphin's lower fin, turned up through its body: 2.6 mm on a 15 cm sheet, November 2026).
+    const top = Math.max(...layers);
+    const beneath = under.filter((p) => p.layer < bottom).map((p) => p.layer);
+    const rest = downward
+      ? Math.min(bottom, beneath.length ? Math.min(...beneath) - 1 - (top - bottom) : bottom)
+      : Math.max(bottom, 1 + Math.max(-1, ...under.map((p) => p.layer)));
     // A stack standing between paper lying still on one side and paper turned right over about the same line onto
     // the other (a plane's body between its wings, opened out flat): it stands on both, as thick as the thicker,
     // its layers either side of the line, those joined to each side's paper on that side. Turned about its top or
