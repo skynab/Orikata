@@ -1,10 +1,11 @@
 import { GizmoHelper } from '@react-three/drei';
 import { useFrame, useThree, type ThreeEvent } from '@react-three/fiber';
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { CanvasTexture, SRGBColorSpace, Vector3 } from 'three';
 import type { ThemeColors } from '../app/useThemeColors';
 import { useViewer } from '../state/viewer';
+import { useHold } from './useHold';
 
 /** In three.js box material order: +X, −X, +Y, −Y, +Z, −Z. */
 const FACES = ['right', 'left', 'top', 'bottom', 'front', 'back'] as const;
@@ -79,37 +80,19 @@ function ViewCube({ colors, scale }: { colors: ThemeColors; scale: number }) {
   const [hover, setHover] = useState<number | null>(null);
   const { t, i18n } = useTranslation();
   const textures = useMemo(() => FACES.map((face) => faceTexture(t(`cube.${face}`), colors)), [colors, t, i18n.language]);
-  // Set when a hold grew the cube, so the click that ends the hold doesn't also pick a view.
-  const held = useRef(false);
+  // Held down, the cube grows; moved too far meanwhile, it's a drag turning the camera, not a hold.
+  const hold = useHold(HOLD_MS, () => useViewer.getState().setCubeZoomed(true), { slop: HOLD_SLOP });
   const lookFrom = (e: ThreeEvent<MouseEvent>, d: Vector3) => {
     e.stopPropagation();
-    if (held.current) return;
+    // The click that ends a hold doesn't also pick a view.
+    if (hold.wasHeld()) return;
     const viewer = useViewer.getState();
     viewer.lookFrom([d.x, d.y, d.z]);
     viewer.setCubeZoomed(false);
   };
   const startHold = (e: ThreeEvent<PointerEvent>) => {
     e.stopPropagation();
-    if (e.button !== 0 || useViewer.getState().cubeZoomed) return;
-    const [x, y] = [e.nativeEvent.clientX, e.nativeEvent.clientY];
-    held.current = false;
-    const timer = window.setTimeout(() => {
-      held.current = true;
-      useViewer.getState().setCubeZoomed(true);
-    }, HOLD_MS);
-    // Moved too far, it's a drag turning the camera; let go, a click. Either way, no hold.
-    const end = () => {
-      clearTimeout(timer);
-      window.removeEventListener('pointermove', move);
-      window.removeEventListener('pointerup', end);
-      window.removeEventListener('pointercancel', end);
-      // Forget the hold once the click it makes (if any) has been and gone.
-      if (held.current) setTimeout(() => (held.current = false));
-    };
-    const move = (m: PointerEvent) => Math.hypot(m.clientX - x, m.clientY - y) > HOLD_SLOP && end();
-    window.addEventListener('pointermove', move);
-    window.addEventListener('pointerup', end);
-    window.addEventListener('pointercancel', end);
+    hold.press(e.nativeEvent, !useViewer.getState().cubeZoomed);
   };
 
   return (
