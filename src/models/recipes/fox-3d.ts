@@ -97,11 +97,13 @@ export function fox3d() {
   r.assemble({ title: 'Stand the body up', text: 'Open the body’s two sides a little and stand it on its four legs.' }, [
     { only: body, bends: bodyBends, pose: { from: table(bx, bz), to: [0, high, 0], x: [1, 0, 0], up: [0, 0, 1] } },
   ]);
-  // The head at the front, facing forwards: its face's up towards +x, its ears up.
+  // The head at the front, facing forwards: its face's up towards +x, its ears up, its back against the front edges of
+  // the body's sides, a couple of layers clear of them. (It stood 0.02 in front of them until 28 November 2026, and
+  // looked like a piece set beside the body.)
   const front = bb.right - bx;
   const [hcx, hcz] = [(hb.left + hb.right) / 2, (hb.top + hb.bottom) / 2];
   r.assemble({ title: 'Put the head on', text: 'Slip the head over the front of the body, facing forwards.' }, [
-    { only: head, pose: { from: table(hcx, hcz), to: [front + 0.02, high + 0.06, 0], x: [0, 0, -1], up: [1, 0, 0] } },
+    { only: head, pose: { from: table(hcx, hcz), to: [front + 0.0015, high + 0.06, 0], x: [0, 0, -1], up: [1, 0, 0] } },
   ]);
   // The tail out behind and a little up, its wide end tucked between the body's sides: low enough that it rises past
   // the back only behind the body, as up at the back, where the sides meet, there's no room between them for it.

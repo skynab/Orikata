@@ -122,12 +122,17 @@ export function squirrel() {
     return [x * Math.cos(a) + (z - back) * Math.sin(a), y, back - x * Math.sin(a) + (z - back) * Math.cos(a)];
   };
   const root = r.where(paper(10 - t, t));
+  // The tail, turned 35° out behind, meets the back's fold (x = 0) a few layers to the side of it: in front of the
+  // fold it lies outside the body's side (which opens only 12°), behind it, behind the body. It stood 0.26 out to the
+  // side there until 28 November 2026, and looked like a piece set beside the body.
+  const tailTurn = -35;
+  const tailForward = Math.tan((-tailTurn * Math.PI) / 180) * (root[0] - bx) - 0.004;
   const hc = box(head);
   const headMiddle: Vec2 = [(hc.left + hc.right) / 2, (hc.top + hc.bottom) / 2];
   return r
     .assemble({ title: 'Stand it up', text: 'Open the body’s two sides a little and stand it on its feet. Turn the tail out behind it, and the head to look out. Your squirrel is keeping watch!' }, [
       { only: body, bends: sides, pose: { from: table(bx, feet), to: at([bx, feet]), x: [1, 0, 0], up: [0, 0, 1] } },
-      { only: tail, pose: { from: table(...root), to: at(root, -0.04), ...turned(-35) } },
+      { only: tail, pose: { from: table(...root), to: at(root, tailForward), ...turned(tailTurn) } },
       { only: head, pose: { from: table(...headMiddle), to: aroundBack(at([headMiddle[0] - headForward, headMiddle[1]], back - 0.004), headTurn), ...turned(headTurn) } },
     ])
     .build();

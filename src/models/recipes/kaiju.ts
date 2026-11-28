@@ -13,6 +13,12 @@ const PLATE_GAP = 0.006;
 const ARM = 0.09;
 const ARM_UP = 0.5;
 const ARM_DOWN = 35;
+/**
+ * How far in front of the chest the arms' wide end sits: nearly against it, 2 mm on a 15 cm sheet (0.03 until
+ * 28 November 2026, when it looked like a piece set beside the body). Closer, its corner behind the chest's slope
+ * lies right on the body's middle layers, and shows through them.
+ */
+const ARM_OFF = 0.015;
 
 /**
  * A kaiju, Orikata's own generic monster, standing upright in 3D. The body is a big kite with its top corner folded
@@ -158,7 +164,7 @@ export function kaiju() {
       { only: tail, pose: { from: table(tx, tz - t), to: [-0.004, tHigh, 0], x: [Math.sin(rise), -Math.cos(rise), 0], up: [0, 0, 1] } },
     ])
     .assemble({ title: 'Put the arms on', text: 'Set the arms on the chest, halfway up, pointing forwards and down.' }, [
-      { only: arms, pose: { from: table(ax, az - ARM), to: [chestX + 0.03, ARM_UP, 0], x: [-Math.sin(armA), -Math.cos(armA), 0], up: [0, 0, -1] } },
+      { only: arms, pose: { from: table(ax, az - ARM), to: [chestX + ARM_OFF, ARM_UP, 0], x: [-Math.sin(armA), -Math.cos(armA), 0], up: [0, 0, -1] } },
     ])
     .assemble({ title: 'Put the plates on', text: 'Stand the plates up the back, their folds against it and their points out behind, the biggest in the middle. Roar!' }, [
       ...PLATES.map((size, i) => {
