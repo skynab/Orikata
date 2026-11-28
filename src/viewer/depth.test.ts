@@ -82,6 +82,20 @@ describe('crease lines under paper on top', () => {
     expect(lines.filter((s) => nearest(s) < coverNeeded(pixelAt(0.5, 650), 0, 0.5, nearFor(0.5)))).toEqual([]);
   });
 
+  it('leaves out creases under paper seen nearly edge on, at any zoom, as the kestrel’s upturned wingtips are', () => {
+    // Paper is pushed back by a pixel's worth of its slope, the tangent of its turn from the eye: at 80°, nearly six
+    // pixels' worth. By the sine, about one, the tip's inner creases a layer under its outer paper were drawn,
+    // zoomed in partway, and came out through it (28 November 2026).
+    const steep = Math.sin((80 * Math.PI) / 180);
+    const tan = Math.tan((80 * Math.PI) / 180);
+    for (const z of [0.6, 1, 2]) {
+      const pushed = pixelAt(z, 650) * tan;
+      const through = lines.filter((s) => nearest(s) < pushed);
+      expect(through.length, `${z} away`).toBeGreaterThan(0);
+      expect(through.every((s) => nearest(s) < coverNeeded(pixelAt(z, 650), steep, z, nearFor(z))), `${z} away`).toBe(true);
+    }
+  });
+
   it('keeps the lines along the edges of the paper on top, where a fold joins it', () => {
     // Two squares folded one onto the other along u = 0: the fold's line, the edges round them, and none under
     // the other square, which lies right over the one beneath.

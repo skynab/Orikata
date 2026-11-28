@@ -17,7 +17,7 @@ import { affine, playedTo, poseAt, stepTransition, transition, type Transition }
 import { stackLifts, type StackLifts } from '../fold/bend/stack';
 import { FoldError } from '../fold/fold';
 import { framesOf, LAYER_GAP, normal } from '../fold/frames';
-import { DEPTH_BITS, lineCovers, SLACK, SURFACE_OFFSET } from './depth';
+import { COVER_RANGE, DEPTH_BITS, lineCovers, SLACK, STEEPEST, SURFACE_OFFSET } from './depth';
 import { joinedSegment } from '../fold/geometry2d';
 import { MARK_WIDTH, markColour, marksUpTo, onFace } from '../fold/marks';
 import { drawnParts } from '../fold/pinch';
@@ -773,7 +773,8 @@ float towards = dot(normalize(normalMatrix * faceNormal), normalize(-mvPosition.
 float eyeDistance = length(mvPosition.xyz);
 float pixel = 2.0 * eyeDistance / (projectionMatrix[1][1] * viewHeight);
 float near = projectionMatrix[3][2] / (projectionMatrix[2][2] - 1.0);
-float needed = 1.25 * pixel * sqrt(max(0.0, 1.0 - towards * towards)) + ${(SURFACE_OFFSET + SLACK).toFixed(1)} * eyeDistance * eyeDistance / (near * ${(2 ** DEPTH_BITS - 1).toFixed(1)});
+float slope = min(${STEEPEST.toFixed(1)}, sqrt(max(0.0, 1.0 - towards * towards)) / max(abs(towards), 1e-6));
+float needed = min(${(0.99 * COVER_RANGE).toFixed(6)}, 1.25 * pixel * slope + ${(SURFACE_OFFSET + SLACK).toFixed(1)} * eyeDistance * eyeDistance / (near * ${(2 ** DEPTH_BITS - 1).toFixed(1)}));
 vCovered = (towards >= 0.0 ? coverFront : coverBack) < needed ? 1.0 : 0.0;
 float lifted = towards >= 0.0 ? rank : rankBack;
 mvPosition.xyz *= 1.0 - lifted * ${LIFT.toFixed(6)} / max(eyeDistance, 1e-6);

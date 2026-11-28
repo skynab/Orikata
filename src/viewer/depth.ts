@@ -223,11 +223,19 @@ function within(poly: Vec2[], turn: number, p0: Vec2, p1: Vec2, from: number, to
  * How far above a crease line paper has to lie for the depth buffer to hide the line behind it, with the line's face
  * at `sin` of a right angle to the line of sight (0 straight on), `z` from the camera, where a pixel spans `pixel`:
  * further than the paper is pushed back (a pixel's worth of its slope, and `SURFACE_OFFSET` steps), with room for
- * the depth buffer's slack. The viewer works this out for each line as it draws it.
+ * the depth buffer's slack, but no further than `lineCovers` looks. The viewer works this out for each line as it
+ * draws it. Its slope is the tangent of its turn from the eye, not the sine (until 28 November 2026): seen nearly
+ * edge on, as the kestrel's upturned wingtips are from the free view, the paper is pushed back several times
+ * further than the sine says, and zoomed in partway, the creases of the tip's inner layer came out through its
+ * outer one. Edge on it's capped (`STEEPEST`): such paper shows as little more than a line itself.
  */
 export function coverNeeded(pixel: number, sin: number, z: number, near: number): number {
-  return 1.25 * pixel * sin + ((SURFACE_OFFSET + SLACK) * z * z) / (near * (2 ** DEPTH_BITS - 1));
+  const slope = Math.min(STEEPEST, sin / Math.sqrt(Math.max(0, 1 - sin * sin)));
+  return Math.min(0.99 * COVER_RANGE, 1.25 * pixel * slope + ((SURFACE_OFFSET + SLACK) * z * z) / (near * (2 ** DEPTH_BITS - 1)));
 }
+
+/** The steepest slope `coverNeeded` allows for: about 83° from straight on. */
+export const STEEPEST = 8;
 
 /** Two directions across a face with normal `n`, at right angles to each other. */
 function across(n: Vec3): [Vec3, Vec3] {
