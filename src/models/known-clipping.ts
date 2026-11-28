@@ -35,8 +35,10 @@ export const GRAZES: Record<string, Record<number, number>> = {
   // Lifting the front legs against the other front quarter, turning out the back legs, and bending the legs
   // (docs/origami-me-plan.md).
   frog: { 44: 0.01, 45: 0.011, 46: 0.0095, 47: 0.01, 48: 0.01, 49: 0.0075, 50: 0.0055 },
-  // Raising the walls: riding layers sit a little off the faces they ride on.
-  'masu-shallow-lid': { 30: 0.008 },
+  // Raising the walls: riding layers sit a little off the faces they ride on. Halfway up, the end flaps' corners
+  // pass through the corners' ears below them, eight layers thick since they were stacked apart (27 November 2026,
+  // from 0.008, when they lay on one another, no thickness at all, and showed through each other at rest).
+  'masu-shallow-lid': { 30: 0.011 },
   // Pressing it flat and joining the ends: rigid links set on a ring dip into each other where they cross.
   'rainbow-chain': { 13: 0.0285, 14: 0.024, 15: 0.0505 },
   // The first squash, tucking one end of the strip under the other: the back end reaches past the diagonal the
@@ -127,22 +129,10 @@ export const BREAKS: Record<string, number> = {
 /**
  * The steps (1-based) known to have paper lying right on other paper, no gap between, as each comes to rest: the
  * paper underneath shows through the paper on top, its crease lines or its other side, from close up as from far
- * off (see viewer/depth.ts). Found 27 November 2026, when the check first looked; to be fixed, not added to. Paper
- * a layer's gap apart stays hidden from as far off as the camera goes.
+ * off (see viewer/depth.ts). Found 27 November 2026, when the check first looked, in ten models; to be fixed, not
+ * added to. Paper a layer's gap apart stays hidden from as far off as the camera goes. The same day all ten were
+ * fixed: the pop-ups' pleats pressed back to back now stand half a layer off each other (`radial`), the masu boxes'
+ * corner ears lie in order on their walls (`restack` in fold/shape.ts), the king bee's second wingtip stands its
+ * layers apart along their way up, and the rainbow chain's links, pressed flat, lie a layer apart (fold/settle.ts).
  */
-export const SHOWING: Record<string, number[]> = {
-  // Popping up: the pleats pressed back to back, each a face's two halves.
-  diamond: [7],
-  strawberry: [12, 13],
-  pyramid: [6],
-  // Raising the walls: the corners, pinched into ears, lie on the walls.
-  'masu-box': [20, 21, 22],
-  'masu-lid': [20, 21, 22],
-  'masu-shallow-lid': [30, 31, 32],
-  'pot-plant': [28, 29, 30, 31, 32],
-  'cute-whale': [24, 25, 26],
-  // The wingtips turned up: the second wing's two layers at the tip stand back to back, lifted as if lying flat.
-  'king-bee': [19, 20],
-  // Pressing it flat: two links lying on one another.
-  'rainbow-chain': [14],
-};
+export const SHOWING: Record<string, number[]> = {};

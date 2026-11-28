@@ -1,6 +1,6 @@
 import { checkNoTear, compact, FoldError, placeLike, toFlat, type FlatFace } from './fold';
 import { joinedSegment, overlapArea, sideOf, split, type Cut, type Line } from './geometry2d';
-import { LAYER_GAP } from './frames';
+import { facePositions, LAYER_GAP, normal } from './frames';
 import { centre } from './select';
 import type { FoldFrame, Vec2, Vec3 } from './types';
 
@@ -210,6 +210,17 @@ export function shape(
     const level = new Map(stack.map((j, n) => [j, packed[n] ?? 0]));
     base.set(k, { bottom, top: Math.max(...layers), lifted, rest, beyond: Math.abs(uy) < 0.5 ? [ux * width, 0, uz * width] : null, between, level, depth: Math.max(0, ...packed) });
   });
+  // For paper turned on paper turned right over, by the bend its own (the furthest out), the layer on the fold's
+  // inside: the top of its stack where that turns it up, the bottom where down.
+  const ownLine = (i: number) => lineOf(order.find((k) => moves[k][i]) ?? -1);
+  const overInside = new Map<string, number>();
+  pieces.forEach((p, i) => {
+    if (!onOver(i)) return;
+    const k = ownLine(i);
+    const upward = bends[order.find((b) => moves[b][i])!].angle > 0;
+    const known = overInside.get(k);
+    overInside.set(k, known === undefined ? p.layer : upward ? Math.max(known, p.layer) : Math.min(known, p.layer));
+  });
   pieces.forEach((p, i) => {
     const up = ups[i];
     const b = base.get(nearest(i));
@@ -220,8 +231,11 @@ export function shape(
       over(i)
         ? [0, (overTop - 2 * p.layer) * LAYER_GAP, 0]
         : onOver(i)
-          ? // As the paper it's on ends up, which is also lifted by its layer when drawn, flat; this isn't.
-            [0, (overTop - p.layer) * LAYER_GAP, 0]
+          ? // As the paper it's on ends up, which is also lifted by its layer when drawn, flat; this isn't. And standing
+            // off its layer on the fold's inside (the top, turned up; the bottom, turned down) along its way up, as a
+            // stack turned about that layer: lifted only as if lying flat, standing upright, its layers stood back to
+            // back (the king bee's second wingtip, November 2026).
+            up.map((c, n) => c * (p.layer - overInside.get(ownLine(i))!) * LAYER_GAP + (n === 1 ? (overTop - p.layer) * LAYER_GAP : 0))
         : stack && b.between !== null
           ? up.map((c, n) => c * (b.level.get(i)! - b.depth / 2) * LAYER_GAP + (n === 1 ? b.between! * LAYER_GAP : 0))
         : stack && b.lifted
@@ -414,6 +428,14 @@ function opened(frame: FoldFrame, bends: Bend[], anchor: Vec2, ride?: (paper: Ve
   };
   const moved: (M | null)[] = faces.map(() => null);
   moved[start] = identity;
+  // The order faces are reached in, and the latest bend (by its place in the list: the order they're folded in) on
+  // the way to each, for stacking faces that end up on one another (see below).
+  const reached: number[] = faces.map(() => Infinity);
+  const folded: number[] = faces.map(() => -1);
+  // The face each was reached from (or rides on).
+  const from: number[] = faces.map(() => -1);
+  let next = 0;
+  reached[start] = next++;
   const queue = [start];
   while (queue.length) {
     const u = queue.shift()!;
@@ -421,6 +443,9 @@ function opened(frame: FoldFrame, bends: Bend[], anchor: Vec2, ride?: (paper: Ve
       if (moved[w] || riding[w]) continue;
       const [a, b] = shared.map((q) => placeLike(faces[u])(q));
       const bend = onBend(a, b, u, w);
+      reached[w] = next++;
+      from[w] = u;
+      folded[w] = Math.max(folded[u], bend && bend.angle ? bends.indexOf(bend) : -1);
       if (!bend || !bend.angle) {
         moved[w] = moved[u];
         queue.push(w);
@@ -470,6 +495,7 @@ function opened(frame: FoldFrame, bends: Bend[], anchor: Vec2, ride?: (paper: Ve
     }
     if (under < 0) throw new FoldError('ridingOnNothing');
     moved[i] = moved[under];
+    [reached[i], folded[i], from[i]] = [reached[under], folded[under], under];
   }
   const index = new Map<string, number>();
   const vertices_paper: Vec2[] = [];
@@ -500,57 +526,176 @@ function opened(frame: FoldFrame, bends: Bend[], anchor: Vec2, ride?: (paper: Ve
       }
     }
   }
-  // Faces that end up lying exactly on each other (a box's corner folded flat against its wall, by a way round
-  // that loses their layers) would be drawn flickering through each other: the upper one in the flat paper is
-  // moved onto the side of the lower that its layers above went, by their layers' difference.
+  // Faces that end up lying exactly on each other (a box's corner folded flat against its wall, by a way round that
+  // loses their layers) would be drawn showing through each other: each such group, with the paper a layer or so
+  // off it, is stacked again (see `restack`), where they're drawn (paper lying level lifted by its layer).
   const placed = faces_vertices.map((face) => face.map((v) => vertices_coords[v]));
+  const drawn = facePositions({ vertices_paper, vertices_coords, faces_vertices, faces_layer: faces.map((f) => f.layer) });
   const upOf = (i: number): Vec3 => {
     const m = moved[i] ?? identity;
     const [o, u] = [apply(m, [0, 0, 0]), apply(m, [0, 1, 0])];
     return [u[0] - o[0], u[1] - o[1], u[2] - o[2]];
   };
-  const above = (i: number, j: number) => faces[j].layer > faces[i].layer || (faces[j].layer === faces[i].layer && j > i);
-  const shifted = new Set<number>();
-  for (let round = 0, more = true; more && round < SETTLE_ROUNDS; round++) {
-    more = false;
-    for (let i = 0; i < n; i++) {
-      for (let j = 0; j < n; j++) {
-        if (i === j || !above(i, j) || !together(placed[i], placed[j])) continue;
-        const up = upOf(i);
-        const gap = Math.max(1, faces[j].layer - faces[i].layer) * LAYER_GAP;
-        placed[j] = placed[j].map((q) => [q[0] + up[0] * gap, q[1] + up[1] * gap, q[2] + up[2] * gap] as Vec3);
-        shifted.add(j);
-        more = true;
-      }
+  // Faces joined along a crease folded right over, and whether it's a valley (their tops face each other) or not.
+  const flatFolds: { a: number; b: number; valley: boolean }[] = [];
+  for (let i = 0; i < n; i++) {
+    for (const { other: j, shared } of joins[i]) {
+      if (j < i) continue;
+      const [a, b] = shared.map((q) => placeLike(faces[i])(q));
+      const bend = onBend(a, b, i, j);
+      if (bend && Math.abs(Math.abs(bend.angle) - Math.PI) < 1e-6) flatFolds.push({ a: i, b: j, valley: bend.angle > 0 });
     }
   }
-  for (const j of shifted) {
-    faces_vertices[j] = placed[j].map((q, c) => {
-      vertices_paper.push(vertices_paper[faces_vertices[j][c]]);
-      return vertices_coords.push(q) - 1;
+  // Again with the faces where they've moved to, while that brings other faces onto them.
+  const info = { ups: faces.map((_, i) => upOf(i)), layers: faces.map((f) => f.layer), flat: faces.map((f) => f.world), reached, folded, flatFolds };
+  const shifts = new Map<number, Vec3>();
+  for (let round = 0; round < RESTACK_ROUNDS; round++) {
+    const more = restack(drawn, info);
+    if (!more.size) break;
+    more.forEach((by, j) => {
+      drawn[j] = drawn[j].map((q) => [q[0] + by[0], q[1] + by[1], q[2] + by[2]]);
+      const was = shifts.get(j) ?? [0, 0, 0];
+      shifts.set(j, [was[0] + by[0], was[1] + by[1], was[2] + by[2]]);
     });
   }
+  // The paper beyond a face that moves goes with it as far as it can without leaving its own plane, so it stays
+  // joined to it (a flap's foot on the floor, beyond its part on the wall, which moved out over the paper there),
+  // and its stacking is as it was.
+  const moving = new Map<number, Vec3>();
+  const total = (i: number): Vec3 => {
+    const known = moving.get(i);
+    if (known) return known;
+    moving.set(i, [0, 0, 0]);
+    const own = shifts.get(i) ?? [0, 0, 0];
+    const by = from[i] < 0 ? ([0, 0, 0] as Vec3) : total(from[i]);
+    const m = normal(placed[i]);
+    const off = by[0] * m[0] + by[1] * m[1] + by[2] * m[2];
+    const sum: Vec3 = [0, 1, 2].map((c) => own[c] + by[c] - off * m[c]) as Vec3;
+    moving.set(i, sum);
+    return sum;
+  };
+  for (let i = 0; i < n; i++) if (Math.hypot(...total(i)) > 1e-12) shifts.set(i, total(i));
+  shifts.forEach((by, j) => {
+    faces_vertices[j] = placed[j].map((q, c) => {
+      vertices_paper.push(vertices_paper[faces_vertices[j][c]]);
+      return vertices_coords.push([q[0] + by[0], q[1] + by[1], q[2] + by[2]]) - 1;
+    });
+  });
   return { vertices_paper, vertices_coords, faces_vertices, faces_parent: faces.map((f) => f.parent), faces_layer: faces.map((f) => f.layer) };
 }
 
-/** How many times over faces lying on each other are moved apart, a layer at a time. */
-const SETTLE_ROUNDS = 8;
+/** How many times over faces lying on one another are stacked again, as moving some brings others onto them. */
+const RESTACK_ROUNDS = 8;
 
-/** Whether two flat polygons lie in one plane, overlapping. */
-function together(a: Vec3[], b: Vec3[]): boolean {
+/**
+ * Stacks again the faces of a posed frame that lie right on one another (a box's corner folded flat against its wall,
+ * reached along two ways round the paper, neither knowing of the other), with the paper lying a layer or so off them:
+ * each group of them, in one plane, is put in order along its normal, and each face set a layer off the nearest paper
+ * it lies on in that order. The order, from the face reached first (which stays put), out along its way up:
+ * - faces stacked on the flat paper, still facing the same way, keep their order (by layer, along their way up);
+ * - faces joined by a crease folded right over lie on each other's top (a valley) or back (a mountain), beyond the
+ *   paper stacked with each on that side, as a flap folded over lands on the whole stack;
+ * - otherwise, paper folded later (by its last bend's place in the list) lies further out than paper folded earlier.
+ * Returns how far to move each face that moves, by its index.
+ */
+function restack(
+  placed: Vec3[][],
+  { ups, layers, flat, reached, folded, flatFolds }: { ups: Vec3[]; layers: number[]; flat: Vec2[][]; reached: number[]; folded: number[]; flatFolds: { a: number; b: number; valley: boolean }[] },
+): Map<number, Vec3> {
   const sub = (p: Vec3, q: Vec3): Vec3 => [p[0] - q[0], p[1] - q[1], p[2] - q[2]];
-  const cross = (p: Vec3, q: Vec3): Vec3 => [p[1] * q[2] - p[2] * q[1], p[2] * q[0] - p[0] * q[2], p[0] * q[1] - p[1] * q[0]];
   const dot = (p: Vec3, q: Vec3) => p[0] * q[0] + p[1] * q[1] + p[2] * q[2];
+  const cross = (p: Vec3, q: Vec3): Vec3 => [p[1] * q[2] - p[2] * q[1], p[2] * q[0] - p[0] * q[2], p[0] * q[1] - p[1] * q[0]];
   const unit = (p: Vec3): Vec3 => {
     const l = Math.hypot(...p) || 1;
     return [p[0] / l, p[1] / l, p[2] / l];
   };
-  const n = unit(cross(sub(a[1], a[0]), sub(a[2], a[0])));
-  if (b.some((q) => Math.abs(dot(n, sub(q, a[0]))) > 1e-6)) return false;
-  const e1 = unit(sub(a[1], a[0]));
-  const e2 = cross(n, e1);
-  const flat = (pts: Vec3[]): Vec2[] => pts.map((q) => [dot(sub(q, a[0]), e1), dot(sub(q, a[0]), e2)]);
-  return overlapArea(flat(a), flat(b)) > 1e-6;
+  const n = placed.length;
+  const normals = placed.map(normal);
+  const boxes = placed.map((face) => [0, 1, 2].map((c) => [Math.min(...face.map((p) => p[c])), Math.max(...face.map((p) => p[c]))]));
+  const onPlane = (face: Vec3[], m: Vec3): Vec2[] => {
+    const e1 = unit(cross(m, Math.abs(m[1]) < 0.9 ? [0, 1, 0] : [1, 0, 0]));
+    const e2 = cross(m, e1);
+    return face.map((p): Vec2 => [dot(p, e1), dot(p, e2)]);
+  };
+  const covers = (i: number, j: number) => overlapArea(onPlane(placed[i], normals[i]), onPlane(placed[j], normals[i])) > 1e-6;
+  // Faces in one plane, or a layer or so apart, overlapping: those right on one another, and the paper near them.
+  const near = (i: number, j: number) => {
+    if (boxes[i].some(([lo, hi], c) => lo > boxes[j][c][1] + 2 * LAYER_GAP || boxes[j][c][0] > hi + 2 * LAYER_GAP)) return null;
+    if (Math.abs(dot(normals[i], normals[j])) < 0.9999) return null;
+    const gap = Math.abs(dot(normals[i], sub(placed[j][0], placed[i][0])));
+    return gap < 1.5 * LAYER_GAP && covers(i, j) ? gap : null;
+  };
+  const group = Array.from({ length: n }, (_, i) => i);
+  const find = (i: number): number => (group[i] === i ? i : (group[i] = find(group[i])));
+  const touching = new Set<number>();
+  for (let i = 0; i < n; i++) {
+    for (let j = i + 1; j < n; j++) {
+      const gap = near(i, j);
+      if (gap === null) continue;
+      group[find(i)] = find(j);
+      if (gap < LAYER_GAP / 4) touching.add(i).add(j);
+    }
+  }
+  const groups = new Map<number, number[]>();
+  for (let i = 0; i < n; i++) groups.set(find(i), [...(groups.get(find(i)) ?? []), i]);
+  const shifts = new Map<number, Vec3>();
+  for (const members of groups.values()) {
+    if (!members.some((i) => touching.has(i))) continue;
+    // The face reached first (of those, the one beneath: paper riding on it is reached with it).
+    const base = members.reduce((a, b) => (reached[b] < reached[a] || (reached[b] === reached[a] && layers[b] < layers[a]) ? b : a));
+    const up = ups[base];
+    const side = (i: number) => Math.sign(dot(ups[i], up));
+    const at = new Map(members.map((i) => [i, dot(up, sub(placed[i][0], placed[base][0]))]));
+    const inGroup = new Set(members);
+    // `below[b]` holds the faces lying beneath face b, along `up`.
+    const below = new Map(members.map((i) => [i, new Set<number>()]));
+    const order = (lower: number, upper: number) => lower !== upper && below.get(upper)!.add(lower);
+    const stacked = (i: number, j: number) => side(i) === side(j) && layers[i] !== layers[j] && overlapArea(flat[i], flat[j]) > 1e-6;
+    for (const i of members) for (const j of members) if (layers[j] > layers[i] && stacked(i, j)) side(i) > 0 ? order(i, j) : order(j, i);
+    for (const { a, b, valley } of flatFolds) {
+      // Only where the crease was turned over between them (not paper riding on paper either side of it).
+      if (!inGroup.has(a) || !inGroup.has(b) || side(a) === side(b)) continue;
+      // Each lies on the other's top (a valley) or back, beyond the paper stacked with the other on that side.
+      for (const [p, q] of [[a, b], [b, a]]) {
+        const way = (valley ? 1 : -1) * side(p);
+        for (const r of members) {
+          if (r !== p && !(stacked(p, r) && Math.sign(layers[r] - layers[p]) * (valley ? 1 : -1) > 0)) continue;
+          way > 0 ? order(r, q) : order(q, r);
+        }
+      }
+    }
+    // In order from the bottom: of the faces with nothing left beneath them, the one reached first (only paper that
+    // has to lie beneath it goes there), then the one folded earliest.
+    const sequence: number[] = [];
+    const left = new Set(members);
+    const key = (i: number) => (i === base ? [-Infinity, -Infinity] : [folded[i], reached[i]]);
+    const earlier = (i: number, j: number) => key(i)[0] - key(j)[0] || key(i)[1] - key(j)[1];
+    while (left.size) {
+      const free = [...left].filter((i) => ![...below.get(i)!].some((j) => left.has(j)));
+      const [pick] = (free.length ? free : [...left]).sort(earlier);
+      sequence.push(pick);
+      left.delete(pick);
+    }
+    // Spread out from the face reached first, which stays put: those after it up, those before it down, each a layer
+    // off the nearest paper it lies on (where it lies on none, where it is).
+    const k0 = sequence.indexOf(base);
+    const pos = new Map([[base, 0]]);
+    for (let k = k0 + 1; k < sequence.length; k++) {
+      const f = sequence[k];
+      const on = sequence.slice(0, k).filter((m) => pos.has(m) && covers(m, f));
+      pos.set(f, on.length ? Math.max(...on.map((m) => pos.get(m)! + LAYER_GAP)) : at.get(f)!);
+    }
+    for (let k = k0 - 1; k >= 0; k--) {
+      const f = sequence[k];
+      const on = sequence.slice(k + 1).filter((m) => pos.has(m) && covers(m, f));
+      pos.set(f, on.length ? Math.min(...on.map((m) => pos.get(m)! - LAYER_GAP)) : at.get(f)!);
+    }
+    for (const f of members) {
+      const by = pos.get(f)! - at.get(f)!;
+      if (Math.abs(by) > 1e-12) shifts.set(f, [up[0] * by, up[1] * by, up[2] * by]);
+    }
+  }
+  return shifts;
 }
 
 /**
@@ -655,6 +800,26 @@ export function radial(frame: FoldFrame, apex: Vec2, rays: Ray[], only?: (paper:
     }
     return 0;
   };
+  // A pleat pressed flat (a flap tucked in, its two halves back to back, as the pyramid's): two neighbouring sectors
+  // lying on one another, which the viewer would draw showing through each other. Each half stands off the other by
+  // half a layer's gap, towards the paper on its far side: the half next to a side lies against that side's end.
+  const cross = (p: Vec3, q: Vec3): Vec3 => [p[1] * q[2] - p[2] * q[1], p[2] * q[0] - p[0] * q[2], p[0] * q[1] - p[1] * q[0]];
+  const dot = (p: Vec3, q: Vec3) => p[0] * q[0] + p[1] * q[1] + p[2] * q[2];
+  const normals = rays.map((r, k): Vec3 | null => {
+    const c = cross(dir(rays[(k + 1) % n]), dir(r));
+    const len = Math.hypot(...c);
+    return len < 1e-9 ? null : [c[0] / len, c[1] / len, c[2] / len];
+  });
+  const apart: Vec3[] = rays.map(() => [0, 0, 0]);
+  for (let k = 0; k < n; k++) {
+    const [j, a, b] = [(k + 1) % n, normals[k], normals[(k + 1) % n]];
+    if (!a || !b || dot(a, b) > -PRESSED) continue;
+    // Away from each other: k towards the ray before it, j towards the ray after.
+    for (const [s, m, far] of [[k, a, rays[(k + n - 1) % n]], [j, b, rays[(k + 3) % n]]] as const) {
+      const side = Math.sign(dot(m, dir(far)));
+      for (let c = 0; c < 3; c++) apart[s][c] += (side * m[c] * LAYER_GAP) / 2;
+    }
+  }
   const vertices_paper: Vec2[] = [];
   const vertices_coords: Vec3[] = [];
   const faces_vertices = pieces.map((p) => {
@@ -671,7 +836,7 @@ export function radial(frame: FoldFrame, apex: Vec2, rays: Ray[], only?: (paper:
       const a = (x * ub[1] - z * ub[0]) / det;
       const b = (ua[0] * z - ua[1] * x) / det;
       vertices_paper.push(p.paper[j]);
-      return vertices_coords.push([0, 1, 2].map((c) => (c === 0 ? apex[0] : c === 2 ? apex[1] : 0) + a * da[c] + b * db[c] + rise * up[c]) as Vec3) - 1;
+      return vertices_coords.push([0, 1, 2].map((c) => (c === 0 ? apex[0] : c === 2 ? apex[1] : 0) + a * da[c] + b * db[c] + rise * up[c] + apart[k][c]) as Vec3) - 1;
     });
   });
   for (const p of still) {
@@ -684,6 +849,9 @@ export function radial(frame: FoldFrame, apex: Vec2, rays: Ray[], only?: (paper:
   }
   return { vertices_paper, vertices_coords, faces_vertices, faces_parent: [...pieces, ...still].map((p) => p.parent) };
 }
+
+/** How nearly opposite two sectors of a pop-up have to face to be a pleat pressed flat. */
+const PRESSED = 0.999;
 
 
 /** Whether a point on the sheet lies on one of its scissor cuts. */
