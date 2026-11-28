@@ -150,11 +150,15 @@ const SLANT = (55 * Math.PI) / 180;
 const ANGLED_SLANT = (45 * Math.PI) / 180;
 const ANGLED_TURN = (240 * Math.PI) / 180;
 
-/** Where the slanted view looks from, as a direction towards the viewer (+y up): `finished` from above and in front. */
-function viewFrom(card: OrigamiModel['card']): Vec3 {
-  if (card !== 'angled') return [0, Math.sin(SLANT), Math.cos(SLANT)];
-  const level = Math.cos(ANGLED_SLANT);
-  return [-level * Math.sin(ANGLED_TURN), Math.sin(ANGLED_SLANT), level * Math.cos(ANGLED_TURN)];
+/**
+ * Where the slanted view looks from, as a direction towards the viewer (+y up): `finished` from above and in front.
+ * A model turned `turn` degrees anticlockwise (seen from above) is seen as if the view went round it the other way.
+ */
+function viewFrom(card: OrigamiModel['card'], turn = 0): Vec3 {
+  const [slant, around] = card === 'angled' ? [ANGLED_SLANT, ANGLED_TURN] : [SLANT, 0];
+  const a = around + (turn * Math.PI) / 180;
+  const level = Math.cos(slant);
+  return [-level * Math.sin(a), Math.sin(slant), level * Math.cos(a)];
 }
 
 function slanted(model: OrigamiModel, frame: FoldFrame, size: number, marks: Mark[] = []): string {
@@ -162,7 +166,7 @@ function slanted(model: OrigamiModel, frame: FoldFrame, size: number, marks: Mar
   const dot = (a: Vec3, b: Vec3) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
   const cross = (a: Vec3, b: Vec3): Vec3 => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
   // Screen up is straight up, tilted back with the view; screen right is square to both.
-  const toViewer = viewFrom(model.card);
+  const toViewer = viewFrom(model.card, model.cardTurn);
   const level = Math.hypot(toViewer[0], toViewer[2]);
   const up: Vec3 = [(-toViewer[0] * toViewer[1]) / level, level, (-toViewer[2] * toViewer[1]) / level];
   const right = cross(up, toViewer);

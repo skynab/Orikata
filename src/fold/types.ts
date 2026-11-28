@@ -114,6 +114,8 @@ export interface OrigamiModel {
    * seen at a slant: from in front, or (`angled`, for a paper plane) from above, behind and to one side.
    */
   card?: 'flat' | 'finished' | 'angled';
+  /** How far the model is turned about the vertical for its card's slanted view, in degrees, anticlockwise seen from above. */
+  cardTurn?: number;
   /** How the gallery describes it, kept in its file so a shared model carries it along. */
   about?: About;
 }

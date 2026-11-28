@@ -23,6 +23,7 @@ export function flyingSaucer() {
     id: 'flying-saucer',
     title: 'Flying saucer',
     card: 'angled',
+    cardTurn: 180,
     sheet: { size: [w, h], front: '#f6f3ec', back: '#4d908e' },
   })
     .crease(paper(l, 0), paper(r, 0), {

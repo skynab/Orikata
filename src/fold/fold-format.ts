@@ -67,7 +67,7 @@ export interface FoldFile extends FoldFileFrame {
   'gami:sheets': OrigamiModel['sheets'];
   /** Files from before multi-sheet models had a single sheet. */
   'gami:sheet'?: OrigamiModel['sheets'][number];
-  'gami:about'?: About & { card?: OrigamiModel['card'] };
+  'gami:about'?: About & { card?: OrigamiModel['card']; cardTurn?: number };
   /** The version of the operations in `gami:op`, when any step has one. */
   'gami:ops'?: number;
   file_frames: FoldFileFrame[];
@@ -81,7 +81,7 @@ export function toFoldFile(model: OrigamiModel): FoldFile {
     file_classes: ['diagrams'],
     'gami:id': model.id,
     'gami:sheets': model.sheets,
-    ...((model.about || model.card) && { 'gami:about': { ...model.about, ...(model.card && { card: model.card }) } }),
+    ...((model.about || model.card) && { 'gami:about': { ...model.about, ...(model.card && { card: model.card }), ...(model.cardTurn && { cardTurn: model.cardTurn }) } }),
     ...(model.steps.some((s) => s.op) && { 'gami:ops': OPS_VERSION }),
     // The start is kept exactly, as everything replayed from the file starts from it: a sheet's corners can be
     // irrational (an A4 sheet's are at ±√2/2), and rounded they'd put every later step a hair out.
@@ -151,7 +151,7 @@ export function fromFoldFile(file: FoldFile, warnings: string[] = []): OrigamiMo
 }
 
 /** The gallery details in a file, keeping only what's well formed. */
-function aboutOf(x: unknown): Pick<OrigamiModel, 'about' | 'card'> {
+function aboutOf(x: unknown): Pick<OrigamiModel, 'about' | 'card' | 'cardTurn'> {
   if (typeof x !== 'object' || x === null) return {};
   const o = x as Record<string, unknown>;
   const about: About = {
@@ -163,6 +163,7 @@ function aboutOf(x: unknown): Pick<OrigamiModel, 'about' | 'card'> {
   return {
     ...(Object.keys(about).length && { about }),
     ...((o.card === 'flat' || o.card === 'finished' || o.card === 'angled') && { card: o.card }),
+    ...(typeof o.cardTurn === 'number' && Number.isFinite(o.cardTurn) && o.cardTurn !== 0 && { cardTurn: ((o.cardTurn % 360) + 360) % 360 }),
   };
 }
 

@@ -69,15 +69,15 @@ export class Recipe {
   /** The section the next step starts, from `section()`. */
   private sectionName?: string;
 
-  private info: { id: string; title: string; sheets: Sheet[]; card?: OrigamiModel['card'] };
+  private info: { id: string; title: string; sheets: Sheet[]; card?: OrigamiModel['card']; cardTurn?: number };
 
   /**
    * One `sheet`, or several `sheets`. Each sheet starts flat on the table, front up, with its centre at `at`
    * (by default, at its own `origin`).
    */
-  constructor(info: { id: string; title: string; card?: OrigamiModel['card'] } & ({ sheet: Sheet } | { sheets: (Sheet & { at?: Vec2 })[] })) {
+  constructor(info: { id: string; title: string; card?: OrigamiModel['card']; cardTurn?: number } & ({ sheet: Sheet } | { sheets: (Sheet & { at?: Vec2 })[] })) {
     const sheets: (Sheet & { at?: Vec2 })[] = 'sheet' in info ? [info.sheet] : info.sheets;
-    this.info = { id: info.id, title: info.title, sheets: sheets.map(({ at: _, ...s }) => s as Sheet), ...(info.card && { card: info.card }) };
+    this.info = { id: info.id, title: info.title, sheets: sheets.map(({ at: _, ...s }) => s as Sheet), ...(info.card && { card: info.card }), ...(info.cardTurn && { cardTurn: info.cardTurn }) };
     this.start = startFrame(sheets);
   }
 
