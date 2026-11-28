@@ -2,6 +2,7 @@ import { placeLike, toFlat } from '../fold';
 import { LAYER_GAP } from '../frames';
 import { frontUp, signedArea } from '../geometry2d';
 import type { FoldFrame, Vec2, Vec3 } from '../types';
+import { cross, dot, sub } from '../geometry3d';
 
 /**
  * Which of bent paper's layers to draw in front, where they lie on one another (see `LIFT` in the viewer): layers
@@ -39,9 +40,6 @@ const INSET = 0.1;
 const MOST = 3;
 
 type V = Vec3;
-const sub = (a: V, b: V): V => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
-const cross = (a: V, b: V): V => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
-const dot = (a: V, b: V) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
 
 /**
  * `before` is the flat frame the paper was bent from, `bent` a frame of its triangles, and `parent` the face of

@@ -1,6 +1,7 @@
 import { checkNoTear, compact, FoldError, placeLike, toFlat, type FlatFace } from './fold';
 import { joinedSegment, overlapArea, sideOf, split, type Cut, type Line } from './geometry2d';
-import { facePositions, LAYER_GAP, normal } from './frames';
+import { facePositions, LAYER_GAP } from './frames';
+import { cross, dot, normal, normalize, scale, sub } from './geometry3d';
 import { centre } from './select';
 import type { FoldFrame, Vec2, Vec3 } from './types';
 
@@ -315,14 +316,9 @@ function cornerPlacer(a: Bend, b: Bend): { diagonal: Line; place(at: Vec2): (p: 
   const diagonal: Line = { p: O, d: ed };
   const O3: Vec3 = [O[0], 0, O[1]];
   const at = (p: Vec2, bend: Bend): Vec3 => turn([p[0], 0, p[1]], bend);
-  const minus = (p: Vec3, q: Vec3): Vec3 => [p[0] - q[0], p[1] - q[1], p[2] - q[2]];
-  const times = (p: Vec3, k: number): Vec3 => [p[0] * k, p[1] * k, p[2] * k];
-  const dot = (p: Vec3, q: Vec3) => p[0] * q[0] + p[1] * q[1] + p[2] * q[2];
-  const cross = (p: Vec3, q: Vec3): Vec3 => [p[1] * q[2] - p[2] * q[1], p[2] * q[0] - p[0] * q[2], p[0] * q[1] - p[1] * q[0]];
-  const norm = (p: Vec3): Vec3 => times(p, 1 / Math.hypot(...p));
   // Each half's hinge, where its wall has taken it: along b's line on a's wall, and along a's line on b's.
-  const ua = norm(minus(at([O[0] + eb[0], O[1] + eb[1]], a), at(O, a)));
-  const ub = norm(minus(at([O[0] + ea[0], O[1] + ea[1]], b), at(O, b)));
+  const ua = normalize(sub(at([O[0] + eb[0], O[1] + eb[1]], a), at(O, a)));
+  const ub = normalize(sub(at([O[0] + ea[0], O[1] + ea[1]], b), at(O, b)));
   // The diagonal makes the same angle with each hinge as on the sheet. Two directions do: the one pointing out
   // from the corner is the one that rises smoothly from flat to standing straight up (the other turns in over
   // the box partway), so the ear points out.
@@ -333,7 +329,7 @@ function cornerPlacer(a: Bend, b: Bend): { diagonal: Line; place(at: Vec2): (p: 
   let q: Vec3;
   if (dot(n, n) < 1e-12) {
     // The hinges lie along one line (walls stood straight up): any direction round it at that angle fits.
-    const w = norm(minus(out, times(ua, dot(out, ua))));
+    const w = normalize(sub(out, scale(ua, dot(out, ua))));
     const sing = Math.sqrt(Math.max(0, 1 - cosg * cosg));
     q = [0, 1, 2].map((c) => ua[c] * cosg + w[c] * sing) as Vec3;
   } else {
@@ -346,9 +342,9 @@ function cornerPlacer(a: Bend, b: Bend): { diagonal: Line; place(at: Vec2): (p: 
   const half = (eh: Vec2, uh: Vec3) => {
     // Across the hinge towards the diagonal, on the sheet and now.
     const ep: Vec2 = eh[0] * ed[1] - eh[1] * ed[0] > 0 ? [-eh[1], eh[0]] : [eh[1], -eh[0]];
-    const up = norm(minus(q, times(uh, dot(q, uh))));
+    const up = normalize(sub(q, scale(uh, dot(q, uh))));
     // The sheet's up, carried along: (eh, ep) turned the same way round as (uh, up).
-    const normal = times(norm(cross(uh, up)), Math.sign(eh[1] * ep[0] - eh[0] * ep[1]));
+    const normal = scale(normalize(cross(uh, up)), Math.sign(eh[1] * ep[0] - eh[0] * ep[1]));
     return (p: Vec2, y: number): Vec3 => {
       const [x, z] = [p[0] - O[0], p[1] - O[1]];
       const al = x * eh[0] + z * eh[1];
@@ -611,18 +607,11 @@ function restack(
   placed: Vec3[][],
   { ups, layers, flat, reached, folded, flatFolds }: { ups: Vec3[]; layers: number[]; flat: Vec2[][]; reached: number[]; folded: number[]; flatFolds: { a: number; b: number; valley: boolean }[] },
 ): Map<number, Vec3> {
-  const sub = (p: Vec3, q: Vec3): Vec3 => [p[0] - q[0], p[1] - q[1], p[2] - q[2]];
-  const dot = (p: Vec3, q: Vec3) => p[0] * q[0] + p[1] * q[1] + p[2] * q[2];
-  const cross = (p: Vec3, q: Vec3): Vec3 => [p[1] * q[2] - p[2] * q[1], p[2] * q[0] - p[0] * q[2], p[0] * q[1] - p[1] * q[0]];
-  const unit = (p: Vec3): Vec3 => {
-    const l = Math.hypot(...p) || 1;
-    return [p[0] / l, p[1] / l, p[2] / l];
-  };
   const n = placed.length;
   const normals = placed.map(normal);
   const boxes = placed.map((face) => [0, 1, 2].map((c) => [Math.min(...face.map((p) => p[c])), Math.max(...face.map((p) => p[c]))]));
   const onPlane = (face: Vec3[], m: Vec3): Vec2[] => {
-    const e1 = unit(cross(m, Math.abs(m[1]) < 0.9 ? [0, 1, 0] : [1, 0, 0]));
+    const e1 = normalize(cross(m, Math.abs(m[1]) < 0.9 ? [0, 1, 0] : [1, 0, 0]));
     const e2 = cross(m, e1);
     return face.map((p): Vec2 => [dot(p, e1), dot(p, e2)]);
   };
@@ -812,8 +801,6 @@ export function radial(frame: FoldFrame, apex: Vec2, rays: Ray[], only?: (paper:
   // A pleat pressed flat (a flap tucked in, its two halves back to back, as the pyramid's): two neighbouring sectors
   // lying on one another, which the viewer would draw showing through each other. Each half stands off the other by
   // half a layer's gap, towards the paper on its far side: the half next to a side lies against that side's end.
-  const cross = (p: Vec3, q: Vec3): Vec3 => [p[1] * q[2] - p[2] * q[1], p[2] * q[0] - p[0] * q[2], p[0] * q[1] - p[1] * q[0]];
-  const dot = (p: Vec3, q: Vec3) => p[0] * q[0] + p[1] * q[1] + p[2] * q[2];
   const normals = rays.map((r, k): Vec3 | null => {
     const c = cross(dir(rays[(k + 1) % n]), dir(r));
     const len = Math.hypot(...c);

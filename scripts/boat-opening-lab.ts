@@ -6,24 +6,19 @@ import { signedArea } from '../src/fold/geometry2d';
 import type { BendGoal } from '../src/fold/ops';
 import { paper, type Recipe } from '../src/fold/recipe';
 import type { Vec2, Vec3 } from '../src/fold/types';
+import { add, cross, dot, normalize, scale, sub } from '../src/fold/geometry3d';
 
 export const STAGES = +(process.env.STAGES ?? 12);
 const PHI = (+(process.env.PHI ?? 30) * Math.PI) / 180;
 const SPACING = +(process.env.SPACING ?? 0.05);
 const MARGIN = 0.008;
 
-const add = (a: Vec3, b: Vec3): Vec3 => [a[0] + b[0], a[1] + b[1], a[2] + b[2]];
-const sub = (a: Vec3, b: Vec3): Vec3 => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
-const mul = (a: Vec3, k: number): Vec3 => [a[0] * k, a[1] * k, a[2] * k];
-const dot = (a: Vec3, b: Vec3) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
-const cross = (a: Vec3, b: Vec3): Vec3 => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
-const unit = (a: Vec3) => mul(a, 1 / Math.hypot(...a));
 /** `p` turned by `angle` about the line from `a` through `b` (right-handed about a → b). */
 function rotate(p: Vec3, a: Vec3, b: Vec3, angle: number): Vec3 {
-  const k = unit(sub(b, a));
+  const k = normalize(sub(b, a));
   const v = sub(p, a);
   const [c, s] = [Math.cos(angle), Math.sin(angle)];
-  return add(a, add(add(mul(v, c), mul(cross(k, v), s)), mul(k, dot(k, v) * (1 - c))));
+  return add(a, add(add(scale(v, c), scale(cross(k, v), s)), scale(k, dot(k, v) * (1 - c))));
 }
 const clamp = (x: number) => Math.min(1, Math.max(0, x));
 const smooth = (x: number) => x * x * (3 - 2 * x);
@@ -50,9 +45,9 @@ export function openingGuides(r: Recipe): BendGoal[] {
   };
   // The keel, from the bow end to the stern end, and which way is "up" turning about it.
   const [C3, C4, C1] = [table([-0.25, -0.25]), table([0.25, -0.25]), table([0, -0.5])];
-  const O = mul(add(C3, C4), 0.5);
-  const e = unit(sub(C4, C3));
-  const d1 = unit(sub(C1, O));
+  const O = scale(add(C3, C4), 0.5);
+  const e = normalize(sub(C4, C3));
+  const d1 = normalize(sub(C1, O));
   const sign = Math.sign(dot(cross(e, d1), [0, 1, 0]));
   const keel = (beta: number): ((p: Vec3) => Vec3) => (p) => rotate(p, O, add(O, e), sign * beta);
   const across = (p: Vec3) => dot(sub(p, O), d1);

@@ -1,6 +1,7 @@
 import { Matrix4, Quaternion, Vector3 } from 'three';
 import { box, clearanceAt, clearanceDepth, cornerKeys, crossDepth, overlapping } from './cross3d';
-import { facePositions, framesOf, LAYER_GAP, normal, sphereAround } from './frames';
+import { facePositions, framesOf, LAYER_GAP, sphereAround } from './frames';
+import { areaNormal, centroid, cross, dot, normal, normalize, scale, sub } from './geometry3d';
 import { joinedSegment, overlapArea, signedArea, type Cut } from './geometry2d';
 import { applyOp, lastFold, reopened, select, type Op } from './ops';
 import { inside } from './select';
@@ -1527,14 +1528,10 @@ function sideHalfway(faces: FaceTrack[], u: number, w: number, a: Vec3, edge: Ve
   return nu.dot(p);
 }
 
+/** A face's unit normal, from its first three corners, for three.js. */
 function planeNormal(points: Vec3[]): Vector3 {
   const [a, b, c] = points.map((p) => new Vector3(...p));
   return b.clone().sub(a).cross(c.clone().sub(a)).normalize();
-}
-
-function centroid(points: Vec3[]): Vec3 {
-  const n = points.length;
-  return [points.reduce((s, p) => s + p[0], 0) / n, points.reduce((s, p) => s + p[1], 0) / n, points.reduce((s, p) => s + p[2], 0) / n];
 }
 
 /** How far through its own move face `i` is, `s` of the way through the step (see `Transition.landing`). */
@@ -1762,12 +1759,7 @@ function vertexFold(t: Transition): Transition | null {
   if (kinds.length !== 4 || stillGroups.size !== 1 || h.parent.some((p) => p === -2)) return null;
   const g1 = [...stillGroups][0];
   type V = [number, number, number];
-  const sub = (a: V, b: V): V => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
-  const dot = (a: V, b: V) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
-  const cross = (a: V, b: V): V => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
-  const scale = (a: V, k: number): V => [a[0] * k, a[1] * k, a[2] * k];
-  const unit = (a: V): V => scale(a, 1 / (Math.hypot(...a) || 1));
-  const flatten = (a: V): V => unit([a[0], 0, a[2]]);
+  const flatten = (a: V): V => normalize([a[0], 0, a[2]]);
   // Rodrigues: v turned by `angle` about the unit axis k.
   const turned = (v: V, k: V, angle: number): V => {
     const [c, s] = [Math.cos(angle), Math.sin(angle)];
@@ -1787,7 +1779,7 @@ function vertexFold(t: Transition): Transition | null {
     const [a, b] = [group[i], group[j]];
     if (a === b || creases.has(key(a, b))) continue;
     const [p, q] = shared.map(affine(t.faces[i].paper, t.faces[i].before)) as [V, V];
-    creases.set(key(a, b), { a, b, at: p, dir: unit(sub(q, p)) });
+    creases.set(key(a, b), { a, b, at: p, dir: normalize(sub(q, p)) });
   }
   if (creases.size !== 4) return null;
   // The panels in turn round the point: the still one, the two hanging from it, and the one hinged to those two.
@@ -1831,17 +1823,17 @@ function vertexFold(t: Transition): Transition | null {
     const inPlane = [0, 1, 2].map((n) => x * r13[n] + y * c[n]) as V;
     const rest = 1 - dot(inPlane, inPlane);
     if (rest < -1e-9) return null;
-    const out = unit(cross(r13, c));
+    const out = normalize(cross(r13, c));
     const dd = [0, 1, 2].map((n) => inPlane[n] + side * Math.sqrt(Math.max(0, rest)) * out[n]) as V;
     // Panel 3's turn about its crease taking r34 to dd.
     const k13 = c13.dir;
-    const perp = (v: V) => unit(sub(v, scale(k13, dot(v, k13))));
+    const perp = (v: V) => normalize(sub(v, scale(k13, dot(v, k13))));
     const [u0, u1] = [perp(r34), perp(dd)];
     const a3 = Math.atan2(dot(k13, cross(u0, u1)), dot(u0, u1));
     // Panel 4: the rotation taking (r24, r34) to (c, dd).
     const frame = (a: V, b: V): V[] => {
-      const n = unit(cross(a, b));
-      return [a, unit(cross(n, a)), n];
+      const n = normalize(cross(a, b));
+      return [a, normalize(cross(n, a)), n];
     };
     const [from, to] = [frame(r24, r34), frame(c, dd)];
     const r4 = (v: V): V => {
@@ -1856,7 +1848,7 @@ function vertexFold(t: Transition): Transition | null {
     const [pp, pf] = [panelOf.get(group[h.parent[f]])!, panelOf.get(group[f])!];
     if (pp === pf) return 0;
     const k = h.dir[f] as V;
-    const w = unit(cross(k, Math.abs(k[1]) < 0.9 ? [0, 1, 0] : [1, 0, 0]));
+    const w = normalize(cross(k, Math.abs(k[1]) < 0.9 ? [0, 1, 0] : [1, 0, 0]));
     // Relative turn: undo the parent's turn on the child's turned vector. Rotations about the point keep angles,
     // so the parent's inverse is found by turning back the frame it carries.
     const [ax, ay, az] = [rot[pp]([1, 0, 0]), rot[pp]([0, 1, 0]), rot[pp]([0, 0, 1])];
@@ -2423,8 +2415,8 @@ function drawTogether(pose: Vec3[][], groups: [number, number][][], still: boole
 function fitFace(paper: Vec2[], to: Vec3[]): Vec3[] {
   const flat = paper.map(([u, v]) => new Vector3(u, 0, v));
   const target = to.map((p) => new Vector3(...p));
-  const nFrom = newell(flat);
-  const nTo = newell(target);
+  const nFrom = new Vector3(...areaNormal(paper.map(([u, v]): Vec3 => [u, 0, v])));
+  const nTo = new Vector3(...areaNormal(to));
   if (nTo.lengthSq() < 1e-12) return to;
   nFrom.normalize();
   nTo.normalize();
@@ -2443,17 +2435,6 @@ function fitFace(paper: Vec2[], to: Vec3[]): Vec3[] {
   return a.map((p) => p.applyQuaternion(turn).add(to0).toArray() as Vec3);
 }
 
-/** A polygon's normal, scaled by its area (Newell's method), which way round its corners go. */
-function newell(pts: Vector3[]): Vector3 {
-  const n = new Vector3();
-  pts.forEach((p, i) => {
-    const q = pts[(i + 1) % pts.length];
-    n.x += (p.y - q.y) * (p.z + q.z);
-    n.y += (p.z - q.z) * (p.x + q.x);
-    n.z += (p.x - q.x) * (p.y + q.y);
-  });
-  return n;
-}
 
 
 // ——— Keeping layers apart ———
@@ -2507,7 +2488,7 @@ function apartShifts(t: Transition, poses: Vec3[][][]): Vector3[][] | null {
     // Paper meeting where the step ends is held apart too (walls stood up onto paper that shared their layer
     // lying flat), in the order it came in.
     if (i === 0) return shifts;
-    const normals = start.map((face) => newell(face.map((p) => new Vector3(...p))).normalize());
+    const normals = start.map((face) => new Vector3(...areaNormal(face)).normalize());
     // A few rounds, as holding two layers apart can push one onto a third.
     for (let round = 0; round < APART_ROUNDS; round++) {
       const pose = start.map((face, f) => face.map((p) => new Vector3(...p).add(shifts[f]).toArray() as Vec3));

@@ -1,4 +1,4 @@
-import { joinedAlong } from './geometry2d';
+import { cross, dot, joinedAlong, lerp, sub } from './geometry2d';
 import type { FoldFrame, Vec2, Vec3 } from './types';
 
 /**
@@ -11,10 +11,6 @@ import type { FoldFrame, Vec2, Vec3 } from './types';
 
 const TOL = 1e-7;
 
-const sub = (a: Vec2, b: Vec2): Vec2 => [a[0] - b[0], a[1] - b[1]];
-const dot = (a: Vec2, b: Vec2) => a[0] * b[0] + a[1] * b[1];
-const cross = (a: Vec2, b: Vec2) => a[0] * b[1] - a[1] * b[0];
-const lerp = (a: Vec2, b: Vec2, t: number): Vec2 => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
 const flat = (p: Vec3): Vec2 => [p[0], p[2]];
 
 /** Where along a–b (0 at a, 1 at b) the segment c–d lies, if it lies on the same line: else null. */

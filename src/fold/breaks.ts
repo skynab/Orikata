@@ -1,8 +1,9 @@
 import { affine } from './animate';
-import { facePositions, framesOf, normal } from './frames';
+import { facePositions, framesOf } from './frames';
 import { joinedSegment } from './geometry2d';
 import { sheetOf } from './sheets';
-import type { FoldFrame, OrigamiModel, Vec2, Vec3 } from './types';
+import type { FoldFrame, OrigamiModel, Vec2 } from './types';
+import { dot, normal, sub } from './geometry3d';
 
 /**
  * Paper come apart where a step comes to rest: two faces joined along a crease (not across a scissor cut) whose
@@ -83,5 +84,3 @@ export function breaksIn(frame: FoldFrame, limit = BREAK): Omit<RestingBreak, 's
   return out;
 }
 
-const sub = (p: Vec3, q: Vec3): Vec3 => [p[0] - q[0], p[1] - q[1], p[2] - q[2]];
-const dot = (p: Vec3, q: Vec3) => p[0] * q[0] + p[1] * q[1] + p[2] * q[2];

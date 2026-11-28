@@ -1,9 +1,10 @@
 import { describe, expect, it } from 'vitest';
-import { facePositions, LAYER_GAP, normal } from '../fold/frames';
+import { facePositions, LAYER_GAP } from '../fold/frames';
 import type { FoldFrame, OrigamiModel, Vec3 } from '../fold/types';
 import { kestrel } from '../models/recipes/kestrel';
 import { COVER_RANGE, coverNeeded, depthSteps, lineCovers, showingThrough, SLACK, stepsShowingThrough, SURFACE_OFFSET } from './depth';
 import { CAMERA, nearFor } from './views';
+import { normal } from '../fold/geometry3d';
 
 const kestrelModel = kestrel();
 const last = kestrelModel.steps.length;

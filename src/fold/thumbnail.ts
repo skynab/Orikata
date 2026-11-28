@@ -1,12 +1,13 @@
 import { stackLifts, type StackLifts } from './bend/stack';
 import { FoldError, placeLike, toFlat } from './fold';
-import { facePositions, framesOf, LAYER_GAP, normal } from './frames';
+import { facePositions, framesOf, LAYER_GAP } from './frames';
 import { frontUp } from './geometry2d';
 import { MARK_WIDTH, markColour, marksUpTo, onFace, type Mark } from './marks';
 import { drawnParts } from './pinch';
 import { faceColour } from './sheets';
 import { TAPE_COLOUR, TAPE_OPACITY } from './tape';
 import type { FoldFrame, OrigamiModel, Vec2, Vec3 } from './types';
+import { normal } from './geometry3d';
 
 /**
  * The finished model as a small SVG for the gallery: seen from above, as it was before any 3D shaping, or

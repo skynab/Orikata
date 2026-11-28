@@ -1,8 +1,9 @@
 import { FoldError, toFlat } from './fold';
-import { LAYER_GAP, normal } from './frames';
+import { LAYER_GAP } from './frames';
 import { overlap, signedArea } from './geometry2d';
 import { inside } from './select';
 import type { FoldFrame, Vec2, Vec3 } from './types';
+import { normal } from './geometry3d';
 
 /**
  * Pressing flat paper down, so each part of it is only as thick as the paper there. Flat paper's layers are one

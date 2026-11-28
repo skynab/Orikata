@@ -1,7 +1,8 @@
-import { facePositions, framesOf, normal, sphereAround } from '../fold/frames';
+import { facePositions, framesOf, sphereAround } from '../fold/frames';
 import { overlapArea, signedArea } from '../fold/geometry2d';
 import type { FoldFrame, OrigamiModel, Vec2, Vec3 } from '../fold/types';
 import { CAMERA, nearFor } from './views';
+import { cross, dot, normal, normalize, sub } from '../fold/geometry3d';
 
 /**
  * Whether paper underneath stays hidden behind the paper on top of it, as the viewer draws it: the GPU's depth buffer
@@ -240,14 +241,7 @@ export const STEEPEST = 8;
 /** Two directions across a face with normal `n`, at right angles to each other. */
 function across(n: Vec3): [Vec3, Vec3] {
   const u: Vec3 = Math.abs(n[1]) < 0.9 ? [0, 1, 0] : [1, 0, 0];
-  const e1 = unit(cross(n, u));
+  const e1 = normalize(cross(n, u));
   return [e1, cross(n, e1)];
 }
 
-const sub = (p: Vec3, q: Vec3): Vec3 => [p[0] - q[0], p[1] - q[1], p[2] - q[2]];
-const dot = (p: Vec3, q: Vec3) => p[0] * q[0] + p[1] * q[1] + p[2] * q[2];
-const cross = (p: Vec3, q: Vec3): Vec3 => [p[1] * q[2] - p[2] * q[1], p[2] * q[0] - p[0] * q[2], p[0] * q[1] - p[1] * q[0]];
-const unit = (p: Vec3): Vec3 => {
-  const l = Math.hypot(...p);
-  return [p[0] / l, p[1] / l, p[2] / l];
-};

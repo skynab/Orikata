@@ -3,6 +3,7 @@ import { LAYER_GAP } from '../../fold/frames';
 import { signedArea } from '../../fold/geometry2d';
 import type { BendGoal } from '../../fold/ops';
 import type { FoldFrame, Vec2, Vec3 } from '../../fold/types';
+import { add, cross, dot, normalize, scale, sub } from '../../fold/geometry3d';
 
 /**
  * The water bomb blown up into a cube, worked out face by face, as guides for the balloon's bend (see
@@ -33,12 +34,6 @@ export const E = 0.125;
 const MARGIN = 0.006;
 
 type V = Vec3;
-const add = (a: V, b: V): V => [a[0] + b[0], a[1] + b[1], a[2] + b[2]];
-const sub = (a: V, b: V): V => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
-const mul = (a: V, k: number): V => [a[0] * k, a[1] * k, a[2] * k];
-const cross = (a: V, b: V): V => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
-const unit = (a: V): V => mul(a, 1 / (Math.hypot(...a) || 1));
-const dot = (a: V, b: V) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
 
 /** Barycentric weights of q in the triangle (a, b, c), on the sheet. */
 export function bary(q: Vec2, a: Vec2, b: Vec2, c: Vec2): [number, number, number] {
@@ -82,14 +77,14 @@ export type EndShape = (half: EndHalf) => { at: V; out: V };
  */
 export const bulge: EndShape = ({ q, e, tip, corner, middle, other, pt, pc, pm, front, outward }) => {
   const [wt, wc, wm] = bary(q, pt, pc, pm);
-  const flat = add(add(mul(tip, wt), mul(corner, wc)), mul(middle, wm));
-  const n = outward(unit(cross(sub(corner, tip), sub(middle, tip))));
-  const m = outward(unit(cross(sub(other, tip), sub(middle, tip))), !front);
-  const along = unit(sub(mul(add(tip, middle), 0.5), mul(add(corner, other), 0.5)));
-  const towards = unit(add(add(n, m), mul(along, 0.5)));
+  const flat = add(add(scale(tip, wt), scale(corner, wc)), scale(middle, wm));
+  const n = outward(normalize(cross(sub(corner, tip), sub(middle, tip))));
+  const m = outward(normalize(cross(sub(other, tip), sub(middle, tip))), !front);
+  const along = normalize(sub(scale(add(tip, middle), 0.5), scale(add(corner, other), 0.5)));
+  const towards = normalize(add(add(n, m), scale(along, 0.5)));
   const chord = Math.hypot(...sub(middle, tip));
   const sag = Math.sqrt(Math.max(0, (3 * chord * (e - chord)) / 8));
-  return { at: add(flat, mul(towards, 4 * wt * wm * sag)), out: n };
+  return { at: add(flat, scale(towards, 4 * wt * wm * sag)), out: n };
 };
 
 /**
@@ -160,7 +155,7 @@ function side(q: Vec2, theta: number, end: EndShape, e: number): { at: V; out: V
     pt,
     pc,
     pm,
-    outward: (a, f = front) => (dot(a, [0, f ? 1 : -1, top ? -1 : 1]) < 0 ? mul(a, -1) : a),
+    outward: (a, f = front) => (dot(a, [0, f ? 1 : -1, top ? -1 : 1]) < 0 ? scale(a, -1) : a),
   });
 }
 
@@ -248,7 +243,7 @@ export function onCube(frame: FoldFrame, end: EndShape = bulge, e = E): (face: n
   return (face, q, theta) => {
     const { place, back, gap } = all[face];
     const p = plus(back(place(q)), theta, end, e);
-    return add(p.at, mul(p.out, gap));
+    return add(p.at, scale(p.out, gap));
   };
 }
 
@@ -307,13 +302,13 @@ export function cubeGuides(frame: FoldFrame, { stages, spacing = 0.04, end = bul
       if (skip?.(onPlus, core)) return [];
       const at = (theta: number) => {
         const p = plus(onPlus, theta, end, e);
-        return add(p.at, mul(p.out, gap));
+        return add(p.at, scale(p.out, gap));
       };
       const start = at(0);
       const lying: V = [xz[0], layer * LAYER_GAP, xz[1]];
       const path = Array.from({ length: stages }, (_, k): Vec3 => {
         const s = (k + 1) / stages;
-        const opening = add(at((s * Math.PI) / 2), mul(sub(lying, start), 1 - s));
+        const opening = add(at((s * Math.PI) / 2), scale(sub(lying, start), 1 - s));
         return (stand ? upright(opening, s) : opening).map(round) as Vec3;
       });
       return [{ guide: { paper: q.map(round) as Vec2 }, path }];

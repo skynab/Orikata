@@ -16,7 +16,7 @@ import {
 import { affine, playedTo, poseAt, stepTransition, transition, type Transition } from '../fold/animate';
 import { stackLifts, type StackLifts } from '../fold/bend/stack';
 import { FoldError } from '../fold/fold';
-import { framesOf, LAYER_GAP, normal } from '../fold/frames';
+import { framesOf, LAYER_GAP } from '../fold/frames';
 import { COVER_RANGE, DEPTH_BITS, lineCovers, SLACK, STEEPEST, SURFACE_OFFSET } from './depth';
 import { joinedSegment } from '../fold/geometry2d';
 import { MARK_WIDTH, markColour, marksUpTo, onFace } from '../fold/marks';
@@ -28,6 +28,7 @@ import { usePlayback } from '../state/playback';
 import { useSettings } from '../state/settings';
 import { patternTexture } from './pattern-texture';
 import { printedSide } from './patterns';
+import { add, cross, dot, lerp, normal, normalize, scale, sub } from '../fold/geometry3d';
 
 /**
  * The paper, posed wherever playback is. Each sheet has two meshes sharing one geometry, one per side, so each
@@ -351,7 +352,7 @@ function onFaces(t: Transition, parts: Drawn[], turn: number, width: number, lif
         }
         pts.forEach((p, j) => {
           const along = sub(pts[Math.min(pts.length - 1, j + 1)], pts[Math.max(0, j - 1)]);
-          const across = Math.hypot(...along) > 1e-9 ? scale(unit(cross(up, along)), width / 2) : ([0, 0, 0] as Vec3);
+          const across = Math.hypot(...along) > 1e-9 ? scale(normalize(cross(up, along)), width / 2) : ([0, 0, 0] as Vec3);
           positions.set(add(p, across), (first + 2 * j) * 3);
           positions.set(sub(p, across), (first + 2 * j + 1) * 3);
           normals.set(up, (first + 2 * j) * 3);
@@ -484,8 +485,8 @@ function buildPart(
         return;
       }
       // Out from the edge, away from both faces. The bend's outside is the side of face a facing away from b.
-      const along = unit(sub(onA[1], onA[0]));
-      const out = unit(add(awayFrom(along, onA, pa), awayFrom(along, onB, pb)));
+      const along = normalize(sub(onA[1], onA[0]));
+      const out = normalize(add(awayFrom(along, onA, pa), awayFrom(along, onB, pb)));
       const [use, other] = dot(normal(pa), gap) > 0 ? [back, front] : [front, back];
       clear(other);
       for (let s = 0; s <= BEND_STEPS; s++) {
@@ -493,7 +494,7 @@ function buildPart(
         const bulge = (width / 2) * Math.sin(Math.PI * t);
         // The bend's direction across the gap at this point, to find which way it faces.
         const slope = add(gap, scale(out, (width / 2) * Math.PI * Math.cos(Math.PI * t)));
-        const n = unit(cross(along, slope));
+        const n = normalize(cross(along, slope));
         for (let e = 0; e < 2; e++) {
           const v = first + s * 2 + e;
           use[0].set(add(lerp(onA[e], onB[e], t), scale(out, bulge)), v * 3);
@@ -566,7 +567,7 @@ function buildPart(
         pose[i].forEach((p) => {
           const group = smooth[c];
           positions.set(p, c * 3);
-          normals.set(group ? unit(group.reduce((n, b) => add(n, faceNormals[b]), [0, 0, 0] as Vec3)) : faceNormals[a], c * 3);
+          normals.set(group ? normalize(group.reduce((n, b) => add(n, faceNormals[b]), [0, 0, 0] as Vec3)) : faceNormals[a], c * 3);
           c++;
         });
       });
@@ -668,13 +669,6 @@ function union(a: [number, number][], b: [number, number][]): [number, number][]
   return out;
 }
 
-const add = (a: Vec3, b: Vec3): Vec3 => [a[0] + b[0], a[1] + b[1], a[2] + b[2]];
-const sub = (a: Vec3, b: Vec3): Vec3 => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
-const scale = (a: Vec3, k: number): Vec3 => [a[0] * k, a[1] * k, a[2] * k];
-const dot = (a: Vec3, b: Vec3) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
-const cross = (a: Vec3, b: Vec3): Vec3 => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
-const unit = (a: Vec3): Vec3 => scale(a, 1 / (Math.hypot(...a) || 1));
-const lerp = (a: Vec3, b: Vec3, t: number): Vec3 => add(a, scale(sub(b, a), t));
 const midpoint = ([a, b]: Vec3[]): Vec3 => lerp(a, b, 0.5);
 
 /** Across an edge of a face, in its plane, pointing out of the face. */
