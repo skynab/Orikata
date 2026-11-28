@@ -27,11 +27,9 @@ export const GRAZES: Record<string, Record<number, number>> = {
   // Pulling up the neck: with rigid paper its body is a closed tube (PLAN.md, milestone 13).
   swan: { 13: 0.014 },
   // Turning the tail up, an outside reverse fold: its lower layers go over the top with the rest, and come down
-  // through the body to their place beneath it. Opening the fins out in 3D: the lower fin turns up from inside the
-  // body (docs/clipping-plan.md).
-  whale: { 21: 0.0075, 22: 0.009 },
-  // Opening the fins out in 3D, deepest as they start: the lower fin turns up from inside the body.
-  dolphin: { 24: 0.01 },
+  // through the body to their place beneath it (docs/clipping-plan.md). (Opening the fins, and the dolphin's, came
+  // off on 28 November 2026: the lower fin turned up from inside the body, and now turns down.)
+  whale: { 21: 0.0075 },
   // Lifting the front legs against the other front quarter, turning out the back legs, and bending the legs
   // (docs/origami-me-plan.md). The last back leg, joined up where it once came a little apart instead (from 0.0055,
   // 28 November 2026: see `joinFixes` in fold/animate.ts).
@@ -58,8 +56,9 @@ export const GRAZES: Record<string, Record<number, number>> = {
   swallow: { 28: 0.004 },
   // Folding the top down: the white side triangles lie on the point it turns up through as it starts.
   heart: { 12: 0.013 },
-  // Raising the neck, for a moment as it lands; turning the tail and head, and opening the flippers.
-  seal: { 17: 0.007, 18: 0.005, 19: 0.004, 20: 0.005 },
+  // Raising the neck, for a moment as it lands; turning the tail and head. (Opening the flippers came off on
+  // 28 November 2026, the lower one turned down.)
+  seal: { 17: 0.007, 18: 0.005, 19: 0.004 },
   // The open sink, as it closes up, and opening it out (the crimp, 0.025 until 26 November 2026, now plays its
   // two reverse folds in turn).
   'folds-lesson': { 65: 0.0045, 66: 0.0045 },
