@@ -78,6 +78,8 @@ export const ja: Record<string, string> = {
     "縦半分に折る",
   "Bring the left edge over to the right edge and crease down the middle.":
     "左の辺を右の辺に合わせ、真ん中に折り目をつけます。",
+  "Start coloured side down. Bring the left edge over to the right edge and crease down the middle.":
+    "色の面を下にしてはじめます。左の辺を右の辺に合わせ、真ん中に折り目をつけます。",
   "Open it back up, leaving a crease.":
     "開いて、折り目を残します。",
   "Fold the top-left corner to the middle":
@@ -3217,6 +3219,8 @@ export const ja: Record<string, string> = {
     "ひこうきを裏返して胴体の下で立たせると、前に主翼、うしろに尾翼があります。そっと投げると遠くまですべるように飛びます。",
   "With the paper sideways, bring the left edge over to the right edge, crease down the middle and open it again.":
     "紙をよこ長に置き、左のふちを右のふちに合わせてまん中に折りすじをつけ、開きます。",
+  "Start coloured side down, the paper sideways. Bring the left edge over to the right edge, crease down the middle and open it again.":
+    "色の面を下にして、紙をよこ長に置きます。左のふちを右のふちに合わせてまん中に折りすじをつけ、開きます。",
   "Fold the top layers down along a line from the nose to the back, a little deeper at the back, so the wings sweep back.":
     "上の紙を、先からうしろまで、うしろが少し低くなる線で下に折ります。翼がうしろへそります。",
   "Turn the wingtips up":

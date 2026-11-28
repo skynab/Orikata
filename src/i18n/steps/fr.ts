@@ -78,6 +78,8 @@ export const fr: Record<string, string> = {
     "Plier en deux dans la longueur",
   "Bring the left edge over to the right edge and crease down the middle.":
     "Amenez le bord gauche sur le bord droit et marquez un pli au milieu.",
+  "Start coloured side down. Bring the left edge over to the right edge and crease down the middle.":
+    "Commencez face colorée dessous. Amenez le bord gauche sur le bord droit et marquez un pli au milieu.",
   "Open it back up, leaving a crease.":
     "Rouvrez-le en gardant un pli.",
   "Fold the top-left corner to the middle":
@@ -3217,6 +3219,8 @@ export const fr: Record<string, string> = {
     "Retournez l’avion pour qu’il repose sur sa quille, l’aile principale devant et l’empennage derrière. Lancez-le en douceur : il plane très loin.",
   "With the paper sideways, bring the left edge over to the right edge, crease down the middle and open it again.":
     "La feuille à l’horizontale, amenez le bord gauche sur le bord droit, marquez le milieu et rouvrez.",
+  "Start coloured side down, the paper sideways. Bring the left edge over to the right edge, crease down the middle and open it again.":
+    "Commencez face colorée dessous, la feuille à l’horizontale. Amenez le bord gauche sur le bord droit, marquez le milieu et rouvrez.",
   "Fold the top layers down along a line from the nose to the back, a little deeper at the back, so the wings sweep back.":
     "Rabattez les épaisseurs du dessus le long d’une ligne allant du nez à l’arrière, un peu plus basse à l’arrière, pour que les ailes soient en flèche.",
   "Turn the wingtips up":

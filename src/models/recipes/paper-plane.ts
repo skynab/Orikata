@@ -15,11 +15,11 @@ export function paperPlane() {
     id: 'paper-plane',
     title: 'Paper plane',
     card: 'angled',
-    sheet: { size: [w, h], front: '#e8553f', back: '#f6f3ec' },
+    sheet: { size: [w, h], front: '#f6f3ec', back: '#e8553f' },
   })
     .crease(paper(l, 0), paper(r, 0), {
       title: 'Fold in half lengthwise',
-      text: 'Bring the left edge over to the right edge and crease down the middle.',
+      text: 'Start coloured side down. Bring the left edge over to the right edge and crease down the middle.',
     })
     .onto(paper(l, top), table(0, corner), {
       title: 'Fold the top-left corner to the middle',

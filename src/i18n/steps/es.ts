@@ -78,6 +78,8 @@ export const es: Record<string, string> = {
     "Dobla por la mitad a lo largo",
   "Bring the left edge over to the right edge and crease down the middle.":
     "Lleva el borde izquierdo hasta el derecho y marca un pliegue por el centro.",
+  "Start coloured side down. Bring the left edge over to the right edge and crease down the middle.":
+    "Empieza con el lado de color hacia abajo. Lleva el borde izquierdo hasta el derecho y marca un pliegue por el centro.",
   "Open it back up, leaving a crease.":
     "Ábrelo de nuevo, dejando un pliegue.",
   "Fold the top-left corner to the middle":
@@ -3217,6 +3219,8 @@ export const es: Record<string, string> = {
     "Da la vuelta al avión para que se apoye en la quilla, con el ala principal delante y la cola detrás. Lánzalo con suavidad y planeará muy lejos.",
   "With the paper sideways, bring the left edge over to the right edge, crease down the middle and open it again.":
     "Con el papel en horizontal, lleva el borde izquierdo sobre el derecho, marca el centro y vuelve a abrirlo.",
+  "Start coloured side down, the paper sideways. Bring the left edge over to the right edge, crease down the middle and open it again.":
+    "Empieza con el lado de color hacia abajo y el papel en horizontal. Lleva el borde izquierdo sobre el derecho, marca el centro y vuelve a abrirlo.",
   "Fold the top layers down along a line from the nose to the back, a little deeper at the back, so the wings sweep back.":
     "Dobla las capas de arriba hacia abajo por una línea que va del morro a la parte de atrás, un poco más baja atrás, para que las alas queden hacia atrás.",
   "Turn the wingtips up":
