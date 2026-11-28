@@ -241,8 +241,15 @@ export function shape(
     const up = ups[i];
     const b = base.get(nearest(i));
     const stack = b && !over(i) && !cornerOf[i] && turnedBy(i) === 1;
-    if (!up || (!p.layer && !over(i) && !onOver(i) && !(stack && (b.rest || b.between !== null)) && !b?.beyond)) return;
-    const shift = b?.beyond && !stack && b.between === null ? b.beyond : [0, 0, 0];
+    // Paper turned further, beyond a stack turned by one bend that stands up (a wing's ribs, beyond its spread), stands
+    // off as that stack does, from the same layer, along its own way up: so each rib meets the next as layers meet at
+    // any fold. Counted by its layer from the table instead, and hinged beyond the stack, each rib stood off its
+    // neighbours by a different number of layers, as much as the stack's thickness: the dragon's wings in rows 3 mm
+    // apart (November 2026). Not beyond a stack lying lower (the lily's petals, curling out): there, stood off from
+    // the stack's layer, a curl's rows swing through each other's layers as they turn.
+    const ribbed = b && b.beyond !== null && !stack && !over(i) && !onOver(i) && !cornerOf[i] && b.between === null;
+    if (!up || (!p.layer && !over(i) && !onOver(i) && !((stack || ribbed) && (b.rest || b.between !== null)) && !b?.beyond)) return;
+    const shift = b?.beyond && !stack && !ribbed && b.between === null ? b.beyond : [0, 0, 0];
     const offset = (
       over(i)
         ? [0, (upside(p.layer) - p.layer) * LAYER_GAP, 0]
@@ -254,12 +261,12 @@ export function shape(
             up.map((c, n) => c * (p.layer - overInside.get(ownLine(i))!) * LAYER_GAP + (n === 1 ? upside(p.layer) * LAYER_GAP : 0))
         : stack && b.between !== null
           ? up.map((c, n) => c * (b.level.get(i)! - b.depth / 2) * LAYER_GAP + (n === 1 ? b.between! * LAYER_GAP : 0))
-        : stack && b.lifted
+        : (stack || ribbed) && b.lifted
           ? // Lifted, the fold's inside is the stack's top: it turns about that, its lower layers swinging out round
             // it. Turned about its bottom layer, its upper layers' edges swung in past the crease, through any
             // paper lying still on top there (the butterfly's wings, lifted beside its body).
             up.map((c, n) => c * (p.layer - b.top) * LAYER_GAP + (n === 1 ? (b.rest + b.top - b.bottom) * LAYER_GAP : 0))
-        : stack
+        : stack || ribbed
           ? up.map((c, n) => c * (p.layer - b.bottom) * LAYER_GAP + (n === 1 ? b.rest * LAYER_GAP : 0))
           : up.map((c) => c * p.layer * LAYER_GAP)
     ).map((c, n) => c + shift[n]) as Vec3;

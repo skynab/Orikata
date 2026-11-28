@@ -119,9 +119,9 @@ export const BREAKS: Record<string, number> = {
   // folded down onto the body, above the paper it's joined to. (The lower one, and the dolphin's and whale's lower
   // fins, turned up through the body until 28 November 2026, standing on top of it: now they turn down.)
   seal: 0.012,
-  // Curling the petals out and spreading the wings, each in rows turned by bends of their own: the rows stand off
-  // their neighbours by different numbers of layers.
-  dragon: 0.0202,
+  // Curling the petals out, in rows turned by bends of their own: the rows stand off their neighbours by different
+  // numbers of layers. (The dragon's wings, spread the same way, came off on 28 November 2026: their ribs, beyond a
+  // wing standing up, now stand off as the wing does.)
   lily: 0.0125,
   // Pressing it flat and joining the ends: rigid links set on a ring, where they hook into each other.
   'rainbow-chain': 0.011,
