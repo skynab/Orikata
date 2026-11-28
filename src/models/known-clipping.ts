@@ -32,7 +32,7 @@ export const GRAZES: Record<string, Record<number, number>> = {
   whale: { 21: 0.0075 },
   // Lifting the front legs against the other front quarter, turning out the back legs, and bending the legs
   // (docs/origami-me-plan.md). The last back leg, joined up where it once came a little apart instead (from 0.0055,
-  // 28 November 2026: see `joinFixes` in fold/animate.ts).
+  // 28 November 2026: see `joinFixes` in fold/animate/joined.ts).
   frog: { 44: 0.01, 45: 0.011, 46: 0.0095, 47: 0.01, 48: 0.01, 49: 0.0075, 50: 0.006 },
   // Raising the walls: riding layers sit a little off the faces they ride on. Halfway up, the end flaps' corners
   // pass through the corners' ears below them, eight layers thick since they were stacked apart (27 November 2026,
