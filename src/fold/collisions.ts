@@ -1,6 +1,7 @@
 import { partedBy, poseAt, stepTransition, together, type Transition } from './animate';
 import { facePositions, framesOf, LAYER_GAP } from './frames';
 import { box, clearanceAt, clearanceDepth, cornerKeys, normalOf, overlapping } from './cross3d';
+import { bentOnTheWay } from './ops';
 import { sheetOf } from './sheets';
 import type { FoldFrame, OrigamiModel, Vec2, Vec3 } from './types';
 
@@ -49,7 +50,7 @@ export const PLAYING = [
  */
 export function playing(model: OrigamiModel, k: number): number[] {
   const step = model.steps[k - 1];
-  const via = step.op?.op === 'collapse' && step.op.bent ? (step.via?.length ?? 0) : 0;
+  const via = bentOnTheWay(step.op) ? (step.via?.length ?? 0) : 0;
   return via ? [...new Set([...PLAYING, ...Array.from({ length: via - 1 }, (_, i) => (i + 1) / via)])].sort((a, b) => a - b) : PLAYING;
 }
 

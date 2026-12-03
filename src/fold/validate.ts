@@ -3,7 +3,7 @@ import { crumpleOf } from './bend/frame';
 import { toFlat } from './fold';
 import { framesOf } from './frames';
 import { overlapArea, signedArea } from './geometry2d';
-import type { Op } from './ops';
+import { bentOnTheWay, type Op } from './ops';
 import type { FoldFrame, OrigamiModel, Vec2, Vec3 } from './types';
 
 /**
@@ -27,7 +27,7 @@ export function problems(model: OrigamiModel): string[] {
     const bent = !!frame.soft?.length;
     // A fold bent on the way (bend/reverse.ts) ends flat, but plays bent: held to bent paper's strain as it plays.
     const op = k ? model.steps[k - 1].op : undefined;
-    const playsBent = op?.op === 'collapse' && !!op.bent;
+    const playsBent = !!bentOnTheWay(op);
     if (k && ((bent && op?.op === 'bend') || playsBent)) {
       const { still, playing } = bendStrain(model, k);
       if (still > BENT_STRAIN) out.push(`${where}: bent paper stretches by ${percent(still)}`);

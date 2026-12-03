@@ -1,5 +1,5 @@
 import { framesOf } from '../frames';
-import { applyOp, lastFold, reopened } from '../ops';
+import { applyOp, bentOnTheWay, lastFold, reopened } from '../ops';
 import type { FoldFrame, OrigamiModel } from '../types';
 import { comingIn, copies, foldedLikeTheFirst, transition, transitionBetween } from './transition';
 import type { Transition } from './types';
@@ -21,7 +21,7 @@ export function stepTransition(model: OrigamiModel, k: number): Transition {
   // A fold bent on the way (bend/reverse.ts) plays through its bent frames to the last, the paper as it lands: played
   // on into its flat frame, each face would move as one of the triangles it came from, unbent. It rests on the flat
   // frame, the next step starting from there.
-  if (op?.op === 'collapse' && op.bent) {
+  if (bentOnTheWay(op)) {
     const t = transitionVia([frames[k - 1], ...model.steps[k - 1].via!]);
     // Each triangle moves on its own from frame to frame, its corners not drawn together with its neighbours'. Into
     // the first, they start where their faces lay, a layer's gap apart for each layer between them, and drawn
@@ -122,7 +122,7 @@ function partOf(from: FoldFrame, to: FoldFrame): FoldFrame {
  */
 export function playedTo(model: OrigamiModel, k: number): FoldFrame {
   const step = model.steps[k - 1];
-  return step.op?.op === 'collapse' && step.op.bent && step.via?.length ? step.via[step.via.length - 1] : step.frame;
+  return bentOnTheWay(step.op) && step.via?.length ? step.via[step.via.length - 1] : step.frame;
 }
 
 /** How the paper gets through a list of frames, one after another, as a single step. */

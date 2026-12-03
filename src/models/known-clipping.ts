@@ -54,8 +54,9 @@ export const GRAZES: Record<string, Record<number, number>> = {
   horse: { 30: 0.008, 31: 0.008 }, // The tail and head, through the neck's stack (whatever the head's angle).
   crane: { 27: 0.004 },
   swallow: { 28: 0.004 },
-  // Folding the top down: the white side triangles lie on the point it turns up through as it starts.
-  heart: { 12: 0.013 },
+  // Folding the top down: the white side triangles lie on the point it turns up through as it starts. Bent on the way
+  // since 2 December 2026 (0.0123 to 0.0058); off when they can lift aside (docs/lift-aside-plan.md).
+  heart: { 12: 0.0065 },
   // Raising the neck, for a moment as it lands; turning the tail and head. (Opening the flippers came off on
   // 28 November 2026, the lower one turned down.)
   seal: { 17: 0.007, 18: 0.005, 19: 0.004 },

@@ -79,7 +79,16 @@ export type BendGoal = { point: { paper: Vec2 }; to: Vec3 } | { crease: [Vec2, V
 export type { Mark } from './types';
 
 export type Op =
-  | { op: 'fold'; line: LineSpec; flip?: boolean; kind?: FoldKind; layers?: number; only?: Faces }
+  | {
+      op: 'fold';
+      line: LineSpec;
+      flip?: boolean;
+      kind?: FoldKind;
+      layers?: number;
+      only?: Faces;
+      /** Plays bending on the way, though it ends flat (see bend/reverse.ts): a point folded out from under a flap. */
+      bent?: BentWay;
+    }
   | {
       op: 'collapse';
       creases: { line: LineSpec; flip?: boolean; kind: CreaseKind; only?: Faces }[];
@@ -162,6 +171,7 @@ export function parseOp(x: unknown, path = 'op', depth = 0): Op {
         ...opt(o, 'kind', (v, p) => oneOf(v, p, FOLD_KINDS), path),
         ...opt(o, 'layers', count, path),
         ...opt(o, 'only', (v, p) => faces(v, p, 0), path),
+        ...opt(o, 'bent', bentWayOf, path),
       };
     case 'collapse':
       return {
@@ -350,6 +360,14 @@ const count: Check<number> = (x, path) => {
   if (!Number.isInteger(n) || n < 0) throw new OpError(`${path}: expected a whole number`);
   return n;
 };
+
+/**
+ * How a step bends on the way, if it does (see bend/reverse.ts): a fold or collapse that ends flat but plays through
+ * bent frames, kept as the step's `via`.
+ */
+export function bentOnTheWay(op: Op | undefined): BentWay | undefined {
+  return op && (op.op === 'fold' || op.op === 'collapse') ? op.bent : undefined;
+}
 
 const bentWayOf: Check<BentWay> = (x, path) => {
   const r = record(x, path);
@@ -693,7 +711,8 @@ function runOp(op: Op, ctx: Context): { frame: FoldFrame; via?: FoldFrame[]; fla
   switch (op.op) {
     case 'fold': {
       const line = lineOf(op.line, frame, op.flip);
-      return { frame: fold(frame, { line, kind: op.kind ?? 'valley', layers: op.layers, only: test(op.only, line) }) };
+      const folded = fold(frame, { line, kind: op.kind ?? 'valley', layers: op.layers, only: test(op.only, line) });
+      return op.bent ? { frame: folded, via: bentWay(folded, transitionBetween(frame, folded, { check: false }), op.bent) } : { frame: folded };
     }
     case 'collapse': {
       const creases = op.creases.map((c) => {

@@ -43,6 +43,11 @@ interface FoldStep {
   layers?: number;
   /** Fold only the faces of this part of the sheet, given as a test on a face's centre on the sheet. */
   only?: (centre: Vec2) => boolean;
+  /**
+   * Bending on the way, though it ends flat (see bend/reverse.ts): for paper folded out from under a flap that rigid
+   * paper can only take through it.
+   */
+  bent?: BentWay;
 }
 
 /**
@@ -669,17 +674,24 @@ export class Recipe {
     return { ...this.info, start: this.start, steps: this.steps };
   }
 
-  private fold(spec: LineSpec, { title, text, kind = 'valley', layers, only }: FoldStep): this {
+  private fold(spec: LineSpec, { title, text, kind = 'valley', layers, only, bent }: FoldStep): this {
     const test = only && recorder(only);
     try {
       const frame = fold(this.current, { line: lineOf(spec, this.current), kind, layers, only: test });
-      return this.push({ title, text, kind: 'fold' }, frame, {
+      const op: Op = {
         op: 'fold',
         line: spec,
         ...(kind !== 'valley' && { kind }),
         ...(layers !== undefined && { layers }),
         ...(test && { only: test.faces() }),
-      });
+        ...(bent && { bent }),
+      };
+      if (!bent) return this.push({ title, text, kind: 'fold' }, frame, op);
+      // Made as replaying makes it, so the model and its file agree exactly.
+      const made = applyOp(this.build(), op);
+      this.push({ title, text, kind: 'fold' }, made.frame, op);
+      if (made.via) this.steps.at(-1)!.via = made.via;
+      return this;
     } catch (e) {
       if (e instanceof FoldError) e.message = `${this.info.id}, step ${this.steps.length + 1} (${title}): ${e.message}`;
       throw e;
