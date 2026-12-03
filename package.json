@@ -14,6 +14,7 @@
     "bend-report": "tsx scripts/bend-report.ts",
     "break-report": "tsx scripts/break-report.ts",
     "clip-report": "tsx scripts/clip-report.ts",
+    "changed-report": "tsx scripts/changed-report.ts",
     "icons": "tsx scripts/build-icons.ts"
   },
   "dependencies": {
