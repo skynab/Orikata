@@ -1,6 +1,7 @@
 import type { Vec3 } from '../types';
 import { topology, type Hinge, type Tri } from './mesh';
 import { minimize } from './minimize';
+import { EdgeContacts, edgeThrough, separateEdge, type EdgePair } from './edges';
 import { cross, dot, length, scale, sub } from '../geometry3d';
 
 /**
@@ -63,6 +64,11 @@ export interface BendProblem {
    * through the layer it lies on (folds pushed out round the layers inside them). Undefined to go by where it is.
    */
   side?: (point: number, triangle: number) => number | undefined;
+  /**
+   * Keep edges from passing through each other too, not only corners through triangles (see edges.ts): triangles
+   * crossing like the links of a chain have no corner through either. Guided bends only.
+   */
+  edgeContacts?: boolean;
   /** A height no point goes below (the table). Leave out for none. */
   floor?: number;
   /**
@@ -320,12 +326,18 @@ export function solve(problem: BendProblem): BendResult {
   // The side of each triangle a point was first seen on, and the gap kept, for good: a point pushed through stays
   // wrong side otherwise, as the next search would take where it ended up as where it belongs.
   const sides = new Map<number, Seen>();
-  const findPairs = (start = false) => (pairs = thickness > 0 ? nearPairs(p, problem.triangles, thickness, sides, problem.side, start) : []);
+  const edgeSearch = problem.edgeContacts && thickness > 0 ? new EdgeContacts(edges, thickness) : undefined;
+  let edgePairs: EdgePair[] = [];
+  const findPairs = (start = false) => {
+    pairs = thickness > 0 ? nearPairs(p, problem.triangles, thickness, sides, problem.side, start) : [];
+    edgePairs = edgeSearch?.near(p) ?? [];
+  };
   /**
    * Whether any point has gone through paper, by more than a tenth of a gap (or deeper than it started through):
    * closer than its gap but on its own side, it's out of sight.
    */
   const through = () =>
+    edgePairs.some((pair) => edgeThrough(p, pair, thickness)) ||
     pairs.some(({ v, t, side, gap }) => {
       const [a, b, c] = problem.triangles[t].map((i) => p[i]);
       const n = cross(sub(b, a), sub(c, a));
@@ -371,6 +383,7 @@ export function solve(problem: BendProblem): BendResult {
         lEnd[k] = project([a, b], [scale(n, -1), n], dl - lengths[k], lEnd[k], 0, mass);
       });
       for (const pair of pairs) separate(p, mass, problem.triangles, pair);
+      for (const pair of edgePairs) separateEdge(p, mass, pair);
       ground();
     }
     restore();
@@ -448,6 +461,7 @@ export function solve(problem: BendProblem): BendResult {
           goal: ENERGY.goal,
           triangles: problem.triangles,
           contacts: thickness > 0 ? () => nearPairs(p, problem.triangles, thickness, sides, problem.side) : undefined,
+          edgeContacts: edgeSearch && (() => edgeSearch.near(p)),
           contact: ENERGY.contact,
           floor,
           ...(crumpling && s < stages && { give }),

@@ -134,3 +134,51 @@ describe('solving', () => {
     }
   });
 });
+
+describe('edges kept apart', () => {
+  // Two strips crossing like the links of a chain, one over the other: no corner of either is over the other, so
+  // only their edges can meet. The upper one is led down through the lower, held still.
+  const crossed = (edgeContacts: boolean) => {
+    const points: Vec3[] = [
+      [-1, 0.002, -0.05],
+      [1, 0.002, -0.05],
+      [1, 0.002, 0.05],
+      [-1, 0.002, 0.05],
+      [-0.05, 0, -1],
+      [0.05, 0, -1],
+      [0.05, 0, 1],
+      [-0.05, 0, 1],
+    ];
+    const triangles: Tri[] = [
+      [0, 1, 2],
+      [0, 2, 3],
+      [4, 5, 6],
+      [4, 6, 7],
+    ];
+    const { frames } = solve({
+      points,
+      triangles,
+      pinned: [4, 5, 6, 7],
+      guides: [0, 1, 2, 3].map((v) => ({ ids: [v], weights: [1], path: [[points[v][0], -0.002, points[v][2]] as Vec3] })),
+      thickness: 0.0007,
+      stages: 4,
+      edgeContacts,
+    });
+    const p = frames[frames.length - 1];
+    // The upper strip's long edges, where they pass over the lower strip's.
+    return Math.min(
+      ...[
+        [0, 1],
+        [3, 2],
+      ].flatMap(([a, b]) => [-0.05, 0.05].map((x) => p[a][1] + ((x - p[a][0]) / (p[b][0] - p[a][0])) * (p[b][1] - p[a][1]))),
+    );
+  };
+
+  it('passes edge through edge with corners alone kept out of faces', () => {
+    expect(crossed(false)).toBeLessThan(0);
+  });
+
+  it('keeps the edges a gap apart with edge contacts', () => {
+    expect(crossed(true)).toBeGreaterThan(0.0003);
+  });
+});

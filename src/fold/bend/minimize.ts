@@ -1,6 +1,7 @@
 import type { Vec3 } from '../types';
 import type { Hinge, Tri } from './mesh';
 import { cross, dot, length, sub } from '../geometry3d';
+import { edgeContactNow, type EdgePair } from './edges';
 
 /**
  * A stage of bending paper as one energy brought to its least (see docs/bending-plan.md, "Improving the solver"):
@@ -41,6 +42,8 @@ export interface Energy {
   /** Points to keep a gap from a triangle, on a side of it (see solver.ts): looked for again each step. */
   contacts?: () => { v: number; t: number; side: number; gap: number }[];
   contact: number;
+  /** Edges to keep a gap from other edges, on a side of them (see edges.ts): looked for again each step. */
+  edgeContacts?: () => EdgePair[];
   /** A height no point goes below, and how stiffly. */
   floor?: number;
 }
@@ -152,6 +155,7 @@ export function minimize(
     for (let step = 0; step < steps; step++) {
       used++;
       const pairs = (energy.contacts?.() ?? []).filter((pair) => !beside(pair.v, pair.t));
+      const edgePairs = energy.edgeContacts?.() ?? [];
       // Everything the step needs, at where the paper is now: each term's residual and its gradients.
       const grad = new Float64Array(3 * n);
       const diag = new Float64Array(9 * n);
@@ -216,6 +220,17 @@ export function minimize(
         });
         return [{ ids, coef, n: now.n }];
       });
+      for (const pair of edgePairs) {
+        const now = edgeContactNow(p, pair);
+        const keep = SLACK * pair.gap;
+        if (!now || now.dist >= keep) continue;
+        const r = now.dist - keep;
+        now.ids.forEach((v, i) => {
+          for (let c = 0; c < 3; c++) grad[3 * v + c] += contact * r * now.coef[i] * now.n[c];
+          addDiag(v, now.n.map((x) => x * now.coef[i]) as Vec3, contact);
+        });
+        touching.push({ ids: now.ids, coef: now.coef, n: now.n });
+      }
       const below = floor === undefined ? [] : p.flatMap((q, v) => (w[v] && q[1] < floor ? [v] : []));
       for (const v of below) {
         grad[3 * v + 1] += contact * (p[v][1] - floor!);
@@ -333,6 +348,10 @@ export function minimize(
         for (const pair of pairs) {
           const now = contactNow(p, triangles[pair.t], pair.v, pair.side);
           if (now && now.d < SLACK * pair.gap) e += (contact / 2) * (now.d - SLACK * pair.gap) ** 2;
+        }
+        for (const pair of edgePairs) {
+          const now = edgeContactNow(p, pair);
+          if (now && now.dist < SLACK * pair.gap) e += (contact / 2) * (now.dist - SLACK * pair.gap) ** 2;
         }
         if (floor !== undefined) for (let v = 0; v < n; v++) if (w[v] && p[v][1] < floor) e += (contact / 2) * (p[v][1] - floor) ** 2;
         return e;

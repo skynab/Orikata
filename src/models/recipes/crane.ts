@@ -37,7 +37,8 @@ export function crane() {
     [{ through: [table(...root), table(...swing(-1))], kind: 'inside', only: legLeft }],
     paper(-0.3, 0.3),
     undefined,
-    {},
+    // Its edges kept out of each other too (see bend/edges.ts): two triangles near the root crossed like chain links.
+    { edges: true },
   ).collapse(
     { title: 'Reverse-fold the tail', text: 'Do the same with the right point to make the tail.', kind: 'reverse' },
     [{ through: [table(...root), table(...swing(1))], kind: 'inside', only: legRight }],

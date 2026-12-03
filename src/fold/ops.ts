@@ -378,6 +378,7 @@ const bentWayOf: Check<BentWay> = (x, path) => {
     ...opt(r, 'mesh', positive, path),
     ...opt(r, 'stages', some, path),
     ...opt(r, 'still', (v, p) => oneOf(v, p, ['loose'] as const), path),
+    ...opt(r, 'edges', bool, path),
   };
 };
 
