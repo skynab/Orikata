@@ -1004,18 +1004,12 @@ export const fr: Record<string, string> = {
     "Et le coin en bas à droite. C’est un losange.",
   "Fold the diamond’s left corner in to the middle.":
     "Rabats le coin gauche du losange jusqu’au milieu.",
-  "Fold the left point down":
-    "Rabats la pointe gauche",
-  "Fold the loose point at the top left down and out.":
-    "Rabats vers le bas et l’extérieur la pointe libre en haut à gauche.",
-  "Fold the right point down":
-    "Rabats la pointe droite",
   "And the one at the top right.":
     "Et celle en haut à droite.",
   "Tuck in the left point":
     "Glisse la pointe gauche",
-  "Tuck the point into the pocket of the flap below it.":
-    "Glisse la pointe dans la poche du rabat en dessous.",
+  "Fold the loose point at the top left down into the pocket of the flap below it, tucking its tip in.":
+    "Rabats la pointe libre en haut à gauche dans la poche du rabat en dessous, en rentrant son bout.",
   "Tuck in the right point":
     "Glisse la pointe droite",
   "And the right point.":

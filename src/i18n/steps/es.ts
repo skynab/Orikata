@@ -1004,18 +1004,12 @@ export const es: Record<string, string> = {
     "Y la esquina de abajo a la derecha. Es un rombo.",
   "Fold the diamond’s left corner in to the middle.":
     "Dobla la esquina izquierda del rombo hasta el centro.",
-  "Fold the left point down":
-    "Baja la punta izquierda",
-  "Fold the loose point at the top left down and out.":
-    "Dobla hacia abajo y hacia fuera la punta suelta de arriba a la izquierda.",
-  "Fold the right point down":
-    "Baja la punta derecha",
   "And the one at the top right.":
     "Y la de arriba a la derecha.",
   "Tuck in the left point":
     "Mete la punta izquierda",
-  "Tuck the point into the pocket of the flap below it.":
-    "Mete la punta en el bolsillo de la solapa de debajo.",
+  "Fold the loose point at the top left down into the pocket of the flap below it, tucking its tip in.":
+    "Dobla la punta suelta de arriba a la izquierda hacia abajo, dentro del bolsillo de la solapa de debajo, metiendo también su extremo.",
   "Tuck in the right point":
     "Mete la punta derecha",
   "And the right point.":

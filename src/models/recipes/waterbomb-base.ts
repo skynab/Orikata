@@ -73,25 +73,31 @@ export function tuckedSide(r: Recipe, last?: string) {
       }),
     );
   }
-  // The loose top points (the corners folded up first) fold down and out, along the side flaps' top edges.
+  // Each loose top point (the corner folded up first, above the side flap's top edge) folds down along that edge into
+  // the pocket in the side flap: under the flap's layers, on the paper it was folded in onto. The pocket opens along
+  // that edge, and the flap is folded at its outer edge, so the point's tip, which would reach past it, tucks in
+  // under the point as it goes. Folded down on top of the flap first and its tip then turned behind round the flap's
+  // outer edge, the tip went round the flap rather than into it, ending among the back flaps' layers, with the point
+  // still lying on top of the flap (December 2026).
   for (const s of [-1, 1]) {
-    r.along(table(s * 0.125, -0.375), table(0, -0.25), T, {
-      title: s < 0 ? 'Fold the left point down' : 'Fold the right point down',
-      text: s < 0 ? 'Fold the loose point at the top left down and out.' : 'And the one at the top right.',
-      only: corner[s],
-    });
-  }
-  // Each point's tip, past the side flap's edge, tucks into the pocket in that flap.
-  for (const s of [-1, 1]) {
+    const point = r.lying(([x, z]) => z < -0.25 - s * x + 1e-9 && s * x > -1e-9);
     r.collapse(
       {
         title: s < 0 ? 'Tuck in the left point' : 'Tuck in the right point',
-        text: last && s > 0 ? last : s < 0 ? 'Tuck the point into the pocket of the flap below it.' : 'And the right point.',
+        text:
+          last && s > 0
+            ? last
+            : s < 0
+              ? 'Fold the loose point at the top left down into the pocket of the flap below it, tucking its tip in.'
+              : 'And the right point.',
         kind: 'fold',
       },
-      [{ through: [table(s * 0.125, -1), table(s * 0.125, 1)], kind: 'mountain', only: corner[s] }],
+      [
+        { through: [table(s * 0.125, -0.375), table(0, -0.25)], kind: 'valley', only: corner[s] },
+        { through: [table(-1, -0.375), table(1, -0.375)], kind: 'mountain', only: (c) => corner[s](c) && point(c) },
+      ],
       paper(0, 0.3),
-      (c) => flap[s](c) && !corner[s](c),
+      flap[s],
     );
   }
 }

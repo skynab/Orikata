@@ -1004,18 +1004,12 @@ export const ja: Record<string, string> = {
     "右下の角も折り上げます。ひし形になります。",
   "Fold the diamond’s left corner in to the middle.":
     "ひし形の左の角を中心まで折ります。",
-  "Fold the left point down":
-    "左の先を折り下げる",
-  "Fold the loose point at the top left down and out.":
-    "左上のはなれている先を、外側に折り下げます。",
-  "Fold the right point down":
-    "右の先を折り下げる",
   "And the one at the top right.":
     "右上の先も同じようにします。",
   "Tuck in the left point":
     "左の先を差しこむ",
-  "Tuck the point into the pocket of the flap below it.":
-    "先を、下にあるひだのすきまに差しこみます。",
+  "Fold the loose point at the top left down into the pocket of the flap below it, tucking its tip in.":
+    "左上のはなれている先を、下にあるひだのすきまに折り下げて差しこみ、先端も中に入れます。",
   "Tuck in the right point":
     "右の先を差しこむ",
   "And the right point.":
