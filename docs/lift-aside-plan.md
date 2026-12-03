@@ -52,6 +52,13 @@ The heart's step is an `along` (op `fold`), and only `collapse` takes `bent`. Gi
 `op.op === 'collapse' && op.bent` now. A shared `bentOn(op)` keeps those in step. On its own this takes the heart from
 17.6 to 9.2 layers, so its entry comes down to 0.007, and the step takes about 6 s to make. Small.
 
+✅ Done 2 December 2026: `bent` on `fold` (and so on `along`, `onto` and `edgeOnto`), and `bentOnTheWay(op)` in
+ops.ts wherever a step bent on the way was tested for (`stepTransition`, `playedTo`, `playing`, and the bending
+strain check in validate.ts). The heart's step 12 from its recipe: 0.0123 to 0.0058 (8.3 layers), parting by 0.0005;
+5.5 s to make. Its entry is 0.0065. collisions.test.ts's coarse look at the heart (every tenth, over 0.005) leaves
+out folds bent on the way, as it left out the crane's: bent, the heart is 0.0051 at a tenth of the way, where rigid
+paper was 0.0043, though half as deep at its deepest. No other model's files change.
+
 ### 2. Still paper found to within a few layers
 
 In `solveBentWay`, a corner that stays put and a face that doesn't move are judged to within a few layers' gap
@@ -113,7 +120,7 @@ graze and isn't helped, so the boat stays listed for that. The boat takes about 
 
 | # | Work | Size |
 |---|---|---|
-| 1 | `bent` for plain folds; the heart's entry down to what it measures (0.007) | Small |
+| 1 | ✅ `bent` for plain folds; the heart's entry down to what it measures (0.0065) | Small |
 | 2 | Still paper and corners judged to within `SLACK`; the folds bent now solved again and compared | Small |
 | 3 | Sides that change: `undefined` where the frames disagree, forgotten once a point's clear | Medium |
 | 4 | Lift-aside guides for still paper in the way | Medium |
