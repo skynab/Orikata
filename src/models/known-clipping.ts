@@ -58,10 +58,8 @@ export const GRAZES: Record<string, Record<number, number>> = {
   // since 2 December 2026 (0.0123 to 0.0051, the paper round the triangles bending too); off when they can lift aside
   // (docs/lift-aside-plan.md).
   heart: { 12: 0.0055 },
-  // Raising the neck, for a moment as it lands; turning the tail up. (Opening the flippers came off on 28 November
-  // 2026, the lower one turned down; turning the head on 2 December, once it folded in half behind, its flaps
-  // outside the body, and the tail turned further out and steeper, from 0.55 along at 40° to 0.6 at 50°.)
-  seal: { 17: 0.0065, 18: 0.005 },
+  // (The seal came off on 2 December 2026: folded in half behind, its flaps outside the body as origami.me's diagrams
+  // have them, and its neck and tail bent on the way.)
   // The open sink, as it closes up, and opening it out (the crimp, 0.025 until 26 November 2026, now plays its
   // two reverse folds in turn).
   'folds-lesson': { 65: 0.0045, 66: 0.0045 },

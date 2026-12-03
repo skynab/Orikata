@@ -17,7 +17,9 @@ export function seal() {
   r.rotate(90, { title: 'Turn it', text: 'Turn it a quarter turn, so the flaps point to the left.' });
   // Lying on its side now: the fold along the bottom (z = spine), the head end on the left, the tail on the
   // right. Each reverse fold swings a point up between the layers about the line bisecting where it points
-  // and where it should, through a point on the bottom fold.
+  // and where it should, through a point on the bottom fold. The neck and tail bend on the way (bend/reverse.ts):
+  // rigid, each point swung through the layers either side of it as it landed (0.0060 and 0.0048; bent, 0.0027 and
+  // 0.0026, December 2026).
   const spine = r.where(paper(0, 0))[1];
   const swing = (root: number, from: Vec2, to: Vec2): [Vec2, Vec2] => {
     const bis: Vec2 = [from[0] + to[0], from[1] + to[1]];
@@ -29,12 +31,16 @@ export function seal() {
     { title: 'Raise the neck', text: 'Open the left point a little and push it up between the layers, for the neck.', kind: 'reverse' },
     [{ through: [table(...neck[0]), table(...neck[1])], kind: 'inside' }],
     paper(...sheet(0, h * 0.6)),
+    undefined,
+    {},
   );
   const tail = swing(0.6, [1, 0], dir(50));
   r.collapse(
     { title: 'Turn the tail up', text: 'Push the right point up between the layers, for the tail.', kind: 'reverse' },
     [{ through: [table(...tail[0]), table(...tail[1])], kind: 'inside' }],
     paper(...sheet(0, -h * 0.2)),
+    undefined,
+    {},
   );
   // The head: the neck's tip turned forward and down, between its layers.
   const nose = sheet(0, -h);
