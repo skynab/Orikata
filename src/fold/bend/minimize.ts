@@ -2,6 +2,7 @@ import type { Vec3 } from '../types';
 import type { Hinge, Tri } from './mesh';
 import { cross, dot, length, sub } from '../geometry3d';
 import { edgeContactNow, type EdgePair } from './edges';
+import { barrier, type SweptContacts } from './swept';
 
 /**
  * A stage of bending paper as one energy brought to its least (see docs/bending-plan.md, "Improving the solver"):
@@ -44,6 +45,11 @@ export interface Energy {
   contact: number;
   /** Edges to keep a gap from other edges, on a side of them (see edges.ts): looked for again each step. */
   edgeContacts?: () => EdgePair[];
+  /**
+   * Contacts that never let paper through (see swept.ts), in place of `contacts` and `edgeContacts`: held by a
+   * barrier `stiffness` strong, and each step cut short where paper would meet paper on its way.
+   */
+  swept?: { contacts: SweptContacts; stiffness: number };
   /** A height no point goes below, and how stiffly. */
   floor?: number;
 }
@@ -125,7 +131,7 @@ export function minimize(
   { rounds = 8, steps = 12, settled = 1e-4 }: { rounds?: number; steps?: number; settled?: number } = {},
 ): Minimized {
   const n = p.length;
-  const { edges, lengths, stretch, hinges, angles, stiffness, guides, guide, goals, goal, triangles, contact, floor, give } = energy;
+  const { edges, lengths, stretch, hinges, angles, stiffness, guides, guide, goals, goal, triangles, contact, floor, give, swept } = energy;
   const spring = edges.map((_, k) => stretch * lengths[k]);
   // Points next to a triangle (on an edge with one of its corners): across a fold lying flat they're almost on it,
   // and that's the fold, not paper touching paper.
@@ -154,8 +160,9 @@ export function minimize(
     let moved = 0;
     for (let step = 0; step < steps; step++) {
       used++;
-      const pairs = (energy.contacts?.() ?? []).filter((pair) => !beside(pair.v, pair.t));
-      const edgePairs = energy.edgeContacts?.() ?? [];
+      const pairs = swept ? [] : (energy.contacts?.() ?? []).filter((pair) => !beside(pair.v, pair.t));
+      const edgePairs = swept ? [] : (energy.edgeContacts?.() ?? []);
+      const held = swept ? swept.contacts.active(p) : [];
       // Everything the step needs, at where the paper is now: each term's residual and its gradients.
       const grad = new Float64Array(3 * n);
       const diag = new Float64Array(9 * n);
@@ -218,7 +225,7 @@ export function minimize(
           for (let c = 0; c < 3; c++) grad[3 * v + c] += contact * r * coef[i] * now.n[c];
           addDiag(v, now.n.map((x) => x * coef[i]) as Vec3, contact);
         });
-        return [{ ids, coef, n: now.n }];
+        return [{ ids, coef, n: now.n, h: contact }];
       });
       for (const pair of edgePairs) {
         const now = edgeContactNow(p, pair);
@@ -229,7 +236,16 @@ export function minimize(
           for (let c = 0; c < 3; c++) grad[3 * v + c] += contact * r * now.coef[i] * now.n[c];
           addDiag(v, now.n.map((x) => x * now.coef[i]) as Vec3, contact);
         });
-        touching.push({ ids: now.ids, coef: now.coef, n: now.n });
+        touching.push({ ids: now.ids, coef: now.coef, n: now.n, h: contact });
+      }
+      for (const c of held) {
+        const b = barrier(c.d, c.near);
+        const [g, h] = [swept!.stiffness * b.g, swept!.stiffness * b.h];
+        c.ids.forEach((v, i) => {
+          for (let x = 0; x < 3; x++) grad[3 * v + x] += g * c.coef[i] * c.n[x];
+          addDiag(v, c.n.map((x) => x * c.coef[i]) as Vec3, h);
+        });
+        touching.push({ ids: c.ids, coef: c.coef, n: c.n, h });
       }
       const below = floor === undefined ? [] : p.flatMap((q, v) => (w[v] && q[1] < floor ? [v] : []));
       for (const v of below) {
@@ -268,11 +284,11 @@ export function minimize(
           }
         });
         for (const { vertex: v } of goals) for (let c = 0; c < 3; c++) out[3 * v + c] += goal * x[3 * v + c];
-        for (const { ids, coef, n: nn } of touching) {
+        for (const { ids, coef, n: nn, h } of touching) {
           let j = 0;
           ids.forEach((v, i) => (j += coef[i] * (nn[0] * x[3 * v] + nn[1] * x[3 * v + 1] + nn[2] * x[3 * v + 2])));
           ids.forEach((v, i) => {
-            for (let c = 0; c < 3; c++) out[3 * v + c] += contact * coef[i] * j * nn[c];
+            for (let c = 0; c < 3; c++) out[3 * v + c] += h * coef[i] * j * nn[c];
           });
         }
         for (const v of below) out[3 * v + 1] += contact * x[3 * v + 1];
@@ -353,12 +369,14 @@ export function minimize(
           const now = edgeContactNow(p, pair);
           if (now && now.dist < SLACK * pair.gap) e += (contact / 2) * (now.dist - SLACK * pair.gap) ** 2;
         }
+        for (const c of held) e += swept!.stiffness * barrier(swept!.contacts.again(p, c).d, c.near).e;
         if (floor !== undefined) for (let v = 0; v < n; v++) if (w[v] && p[v][1] < floor) e += (contact / 2) * (p[v][1] - floor) ** 2;
         return e;
       };
       const start = p.map((q) => [...q] as Vec3);
       const before = value();
-      let scale = 1;
+      // Never further than paper can go before meeting paper.
+      let scale = swept ? swept.contacts.toi(p, delta) : 1;
       let after = Infinity;
       for (let tries = 0; tries < 12; tries++) {
         for (let v = 0; v < n; v++) for (let c = 0; c < 3; c++) p[v][c] = start[v][c] + scale * delta[3 * v + c];

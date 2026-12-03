@@ -36,6 +36,8 @@ export interface BentWay {
    * Not the default: it takes up to twice as long to solve.
    */
   edges?: boolean;
+  /** Never pass paper through paper on the way (see bend/swept.ts): contacts without sides, every move checked along its way. */
+  swept?: boolean;
 }
 
 const NEAR = 0.08;
@@ -147,6 +149,7 @@ function solveBentWay(end: FoldFrame, rigid: Transition, way: BentWay): FoldFram
     stages,
     compliance: { guide: GUIDE_COMPLIANCE },
     edgeContacts: way.edges,
+    swept: way.swept,
   });
   const from = end.faces_parent;
   return frames.map((coords, k) => ({

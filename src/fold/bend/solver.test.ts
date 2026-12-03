@@ -138,7 +138,7 @@ describe('solving', () => {
 describe('edges kept apart', () => {
   // Two strips crossing like the links of a chain, one over the other: no corner of either is over the other, so
   // only their edges can meet. The upper one is led down through the lower, held still.
-  const crossed = (edgeContacts: boolean) => {
+  const crossed = (edgeContacts: boolean, swept = false) => {
     const points: Vec3[] = [
       [-1, 0.002, -0.05],
       [1, 0.002, -0.05],
@@ -163,6 +163,7 @@ describe('edges kept apart', () => {
       thickness: 0.0007,
       stages: 4,
       edgeContacts,
+      swept,
     });
     const p = frames[frames.length - 1];
     // The upper strip's long edges, where they pass over the lower strip's.
@@ -180,5 +181,68 @@ describe('edges kept apart', () => {
 
   it('keeps the edges a gap apart with edge contacts', () => {
     expect(crossed(true)).toBeGreaterThan(0.0003);
+  });
+});
+
+describe('swept contacts', () => {
+  it('keeps chain-link strips apart, edges and all', () => {
+    // As above, the upper strip led down through the lower, with contacts that keep no sides.
+    const points: Vec3[] = [
+      [-1, 0.002, -0.05],
+      [1, 0.002, -0.05],
+      [1, 0.002, 0.05],
+      [-1, 0.002, 0.05],
+      [-0.05, 0, -1],
+      [0.05, 0, -1],
+      [0.05, 0, 1],
+      [-0.05, 0, 1],
+    ];
+    const triangles: Tri[] = [
+      [0, 1, 2],
+      [0, 2, 3],
+      [4, 5, 6],
+      [4, 6, 7],
+    ];
+    const { frames } = solve({
+      points,
+      triangles,
+      pinned: [4, 5, 6, 7],
+      guides: [0, 1, 2, 3].map((v) => ({ ids: [v], weights: [1], path: [[points[v][0], -0.002, points[v][2]] as Vec3] })),
+      thickness: 0.0007,
+      stages: 4,
+      swept: true,
+    });
+    for (const p of frames) {
+      for (const [a, b] of [
+        [0, 1],
+        [3, 2],
+      ])
+        for (const x of [-0.05, 0.05]) expect(p[a][1] + ((x - p[a][0]) / (p[b][0] - p[a][0])) * (p[b][1] - p[a][1])).toBeGreaterThan(0);
+    }
+  });
+
+  it('never lets a point through a triangle, however far it is led in one go', () => {
+    // A small triangle led straight down through a big one held still, in a single stage.
+    const points: Vec3[] = [
+      [-0.02, 0.01, -0.02],
+      [0.02, 0.01, -0.02],
+      [0, 0.01, 0.02],
+      [-1, 0, -1],
+      [1, 0, -1],
+      [0, 0, 1],
+    ];
+    const { frames } = solve({
+      points,
+      triangles: [
+        [0, 1, 2],
+        [3, 4, 5],
+      ],
+      pinned: [3, 4, 5],
+      guides: [0, 1, 2].map((v) => ({ ids: [v], weights: [1], path: [[points[v][0], -0.5, points[v][2]] as Vec3] })),
+      thickness: 0.0007,
+      stages: 1,
+      swept: true,
+    });
+    for (const p of frames) for (const v of [0, 1, 2]) expect(p[v][1]).toBeGreaterThan(0);
   });
 });
