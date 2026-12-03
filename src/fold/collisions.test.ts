@@ -31,7 +31,11 @@ import { bentOnTheWay } from './ops';
 import type { FoldFrame, Vec2, Vec3 } from './types';
 
 const square = (y: number): Vec3[] => [[-1, y, -1], [1, y, -1], [1, y, 1], [-1, y, 1]];
-const deep = (model: Parameters<typeof crossings>[0]) => crossings(model).filter((c) => c.depth > 0.005);
+/** The checks' coarse samples (crossings' own default), every tenth of the way. */
+const TENTHS = [0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9];
+/** Crossings deeper than 0.005, at every tenth of each step but those `skip` leaves out, which aren't looked at. */
+const deep = (model: Parameters<typeof crossings>[0], skip: (k: number) => boolean = () => false) =>
+  crossings(model, (_, k) => (skip(k) ? [] : TENTHS)).filter((c) => c.depth > 0.005);
 // Only the models these tests look at, built before they run: building every model takes minutes.
 const models = [
   basics, boat, bulldogDart, crane, cup, fish, fortuneTeller, fox, glider, heart, jumpingFrog, kingBee, lily, navyPlane,
@@ -146,7 +150,8 @@ describe('paper passing through paper', () => {
     const reverse = crane.steps.flatMap((s, i) => (s.kind === 'reverse' ? [i + 1] : []));
     for (const id of ['heart', 'jumping-frog', 'tulip', 'crane']) {
       const model = byId(id);
-      const looked = deep(model).filter((c) => !(id === 'crane' && reverse.includes(c.step)) && !bentOnTheWay(model.steps[c.step - 1].op));
+      // Left out before they're looked at: their thousands of bent triangles took the test past its time.
+      const looked = deep(model, (k) => (id === 'crane' && reverse.includes(k)) || !!bentOnTheWay(model.steps[k - 1].op));
       expect(looked, id).toEqual([]);
     }
   });
