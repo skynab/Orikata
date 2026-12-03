@@ -62,6 +62,10 @@ function unfoldingBackwards(model: OrigamiModel, k: number, t: Transition): Tran
     // the paper lies before step a as it does at b. Each face here is a piece of one of step a's faces.
     const a = passes[j];
     if (a < 1) return part;
+    // A fold bent on the way plays through its bent frames' triangles, not the faces this part has: followed as
+    // though they were, the paper went to triangles numbered as its faces were, anywhere on the sheet (an open sink
+    // bent on the way, opened out again, 0.042 through itself). It unfolds straight instead.
+    if (bentOnTheWay(model.steps[a - 1].op) && model.steps[a - 1].via?.length) return part;
     const forward = stepTransition(model, a);
     const ancestors = part.faces.map((_, f) => {
       let i = f;
