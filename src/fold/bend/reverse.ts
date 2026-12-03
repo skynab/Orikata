@@ -1,4 +1,5 @@
 import { fixedPose, type Transition } from '../animate';
+import { SLACK } from '../animate/types';
 import { LAYER_GAP } from '../frames';
 import type { FoldFrame, Vec2, Vec3 } from '../types';
 import { meshFrame } from './frame';
@@ -19,6 +20,15 @@ export interface BentWay {
   mesh?: number;
   /** The frames it passes through, each the paper brought to rest along the way (guided, the solver's iterations aren't used). */
   stages?: number;
+  /**
+   * 'loose': paper counts as staying put, and the moving paper's corners as the corner, if they move no more than the
+   * few layers' gap stacked paper moves by as its layers are numbered again (`SLACK`), rather than not at all. Where a
+   * hinge's ends rise a layer or two as the stack is renumbered (the heart's top, folded down out from under the white
+   * triangles), judged exactly there's no corner, so no paper staying put can bend. Not the default: judged loosely,
+   * the folds bent on the way before it went deeper, the pinwheel's squashes from 3.1 and 4.7 layers to 10.6 and 8.7,
+   * the fox's tail from 4.8 to 9.6, the penguin's head from 4.9 to 7.0 (December 2026).
+   */
+  still?: 'loose';
 }
 
 const NEAR = 0.08;
@@ -47,11 +57,12 @@ export function bentWay(end: FoldFrame, rigid: Transition, way: BentWay = {}): F
 function solveBentWay(end: FoldFrame, rigid: Transition, way: BentWay): FoldFrame[] {
   const stages = way.stages ?? STAGES;
   const [startPose, endPose] = [fixedPose(rigid, 0), fixedPose(rigid, 1)];
-  const moves = rigid.faces.map((_, f) => startPose[f].some((q, j) => dist(q, endPose[f][j]) > 1e-6));
-  // The corner: the moving paper's corners that stay put, along the crease.
+  // Paper that stays put, and the corner: the moving paper's corners that stay put, along the crease (see `still`).
+  const STILL = way.still === 'loose' ? SLACK : 1e-6;
+  const moves = rigid.faces.map((_, f) => startPose[f].some((q, j) => dist(q, endPose[f][j]) > STILL));
   const corner: Vec2[] = [];
   rigid.faces.forEach((_, f) => {
-    if (moves[f]) startPose[f].forEach((q, j) => dist(q, endPose[f][j]) < 1e-6 && corner.push([q[0], q[2]]));
+    if (moves[f]) startPose[f].forEach((q, j) => dist(q, endPose[f][j]) < STILL && corner.push([q[0], q[2]]));
   });
   const near = way.near ?? NEAR;
   const flex = rigid.faces.flatMap((_, f) => {

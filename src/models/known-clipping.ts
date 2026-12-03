@@ -55,8 +55,9 @@ export const GRAZES: Record<string, Record<number, number>> = {
   crane: { 27: 0.004 },
   swallow: { 28: 0.004 },
   // Folding the top down: the white side triangles lie on the point it turns up through as it starts. Bent on the way
-  // since 2 December 2026 (0.0123 to 0.0058); off when they can lift aside (docs/lift-aside-plan.md).
-  heart: { 12: 0.0065 },
+  // since 2 December 2026 (0.0123 to 0.0051, the paper round the triangles bending too); off when they can lift aside
+  // (docs/lift-aside-plan.md).
+  heart: { 12: 0.0055 },
   // Raising the neck, for a moment as it lands; turning the tail and head. (Opening the flippers came off on
   // 28 November 2026, the lower one turned down.)
   seal: { 17: 0.007, 18: 0.005, 19: 0.004 },

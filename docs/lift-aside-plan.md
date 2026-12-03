@@ -69,6 +69,15 @@ crane's neck, tail and head, the fox's tail, the penguin's head, the swallow's s
 and wherever `squashEnd` is given `bent`): each is solved again and looked at, and if any gets worse, the new judging is asked for by the fold (`BentWay.still: 'loose'`) rather than
 made the default.
 
+✅ Done 2 December 2026, as an option. Made the default, five of the six other models bent on the way went deeper as
+they play: the pinwheel's squashes from 3.1 and 4.7 layers to 10.6 and 8.7, the fox's tail from 4.8 to 9.6, the
+penguin's head from 4.9 to 7.0, the crane's neck from 5.2 to 5.8 and the swallow's second wing from 5.2 to 5.3. So a
+fold asks for it: `BentWay.still: 'loose'` (checked in ops.ts's `bentWayOf`). For the heart it does nothing at the
+usual `near` (0.08: the white triangles lie further from the corner than that), and at 0.15 and 0.25 judged exactly
+nothing changes either, as no corner is found. Judged loosely, 0.15 takes it from 9.2 layers to 8.4 and 0.25 to 7.6
+(from its file). The heart's step 12 now has `{ near: 0.25, still: 'loose' }`: from its recipe 0.0058 to 0.0051
+(7.3 layers), parting by 0.0003; 18 s to make rather than 5.5. Its entry is 0.0055. No other model's files change.
+
 ### 3. Paper that changes sides
 
 The heart of it, in src/fold/bend/solver.ts. For a pair (point, triangle) that the step's start and end stack on
@@ -121,7 +130,7 @@ graze and isn't helped, so the boat stays listed for that. The boat takes about 
 | # | Work | Size |
 |---|---|---|
 | 1 | ✅ `bent` for plain folds; the heart's entry down to what it measures (0.0065) | Small |
-| 2 | Still paper and corners judged to within `SLACK`; the folds bent now solved again and compared | Small |
+| 2 | ✅ Still paper and corners judged to within `SLACK`, as an option (`still: 'loose'`); the heart's entry 0.0055 | Small |
 | 3 | Sides that change: `undefined` where the frames disagree, forgotten once a point's clear | Medium |
 | 4 | Lift-aside guides for still paper in the way | Medium |
 | 5 | The boat's step 8 bent, with 2 to 4 | Small, once 1 to 4 work |

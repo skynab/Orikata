@@ -373,7 +373,12 @@ const bentWayOf: Check<BentWay> = (x, path) => {
   const r = record(x, path);
   const positive: Check<number> = (v, p) => between(num(v, p), p, 1e-3, 1);
   const some: Check<number> = (v, p) => between(count(v, p), p, 1, 64);
-  return { ...opt(r, 'near', positive, path), ...opt(r, 'mesh', positive, path), ...opt(r, 'stages', some, path) };
+  return {
+    ...opt(r, 'near', positive, path),
+    ...opt(r, 'mesh', positive, path),
+    ...opt(r, 'stages', some, path),
+    ...opt(r, 'still', (v, p) => oneOf(v, p, ['loose'] as const), path),
+  };
 };
 
 function between(n: number, path: string, lo: number, hi: number): number {
