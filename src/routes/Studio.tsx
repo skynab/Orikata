@@ -1,6 +1,7 @@
 import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link, useNavigate, useParams } from 'react-router';
+import { Footer } from '../app/Footer';
 import { StudioIcon } from '../app/icons';
 import { TopBar } from '../app/TopBar';
 import { AccountButton, SignInDialog } from '../auth/AccountButton';
@@ -88,7 +89,7 @@ function Library() {
   const importFile = async (f: File | undefined) => {
     if (!f) return;
     try {
-      // Read through the model, so a file Gami can't fold is turned away here rather than in the editor.
+      // Read through the model, so a file Orikata can't fold is turned away here rather than in the editor.
       const file = toFoldFile(fromFoldFile(JSON.parse(await f.text()) as FoldFile));
       await add(designOf(file, { dirty: true }));
     } catch (e) {
@@ -200,6 +201,7 @@ function Library() {
         )}
         <CloudNote />
       </main>
+      <Footer />
     </div>
   );
 }

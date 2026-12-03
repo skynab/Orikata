@@ -14,6 +14,7 @@ import { isPenColour } from './marks';
 import { pinchedUnfold } from './pinch';
 import { keepIn, tape } from './tape';
 import { frontUp, sideOf } from './geometry2d';
+import type { BentWay } from './bend/reverse';
 import { applyOp, inTurnVia, lastFold, lineOf, reopened, select, type At, type BendGoal, type Faces, type LineSpec, type Op } from './ops';
 import { presetOp, type Preset } from './presets';
 import type { FoldFrame, Mark, OrigamiModel, Sheet, Step, Vec2, Vec3 } from './types';
@@ -42,6 +43,11 @@ interface FoldStep {
   layers?: number;
   /** Fold only the faces of this part of the sheet, given as a test on a face's centre on the sheet. */
   only?: (centre: Vec2) => boolean;
+  /**
+   * Bending on the way, though it ends flat (see bend/reverse.ts): for paper folded out from under a flap that rigid
+   * paper can only take through it.
+   */
+  bent?: BentWay;
 }
 
 /**
@@ -68,15 +74,15 @@ export class Recipe {
   /** The section the next step starts, from `section()`. */
   private sectionName?: string;
 
-  private info: { id: string; title: string; sheets: Sheet[]; card?: OrigamiModel['card'] };
+  private info: { id: string; title: string; sheets: Sheet[]; card?: OrigamiModel['card']; cardTurn?: number };
 
   /**
    * One `sheet`, or several `sheets`. Each sheet starts flat on the table, front up, with its centre at `at`
    * (by default, at its own `origin`).
    */
-  constructor(info: { id: string; title: string; card?: OrigamiModel['card'] } & ({ sheet: Sheet } | { sheets: (Sheet & { at?: Vec2 })[] })) {
+  constructor(info: { id: string; title: string; card?: OrigamiModel['card']; cardTurn?: number } & ({ sheet: Sheet } | { sheets: (Sheet & { at?: Vec2 })[] })) {
     const sheets: (Sheet & { at?: Vec2 })[] = 'sheet' in info ? [info.sheet] : info.sheets;
-    this.info = { id: info.id, title: info.title, sheets: sheets.map(({ at: _, ...s }) => s as Sheet), ...(info.card && { card: info.card }) };
+    this.info = { id: info.id, title: info.title, sheets: sheets.map(({ at: _, ...s }) => s as Sheet), ...(info.card && { card: info.card }), ...(info.cardTurn && { cardTurn: info.cardTurn }) };
     this.start = startFrame(sheets);
   }
 
@@ -291,6 +297,11 @@ export class Recipe {
     anchor: At,
     /** Tucking: the moving paper slides under the faces this picks out (by their centre on the sheet). */
     under?: (centre: Vec2) => boolean,
+    /**
+     * Bending on the way, though it ends flat (see bend/reverse.ts): for a point turned in between layers that stay
+     * put on both sides, which rigid paper can only take through them.
+     */
+    bent?: BentWay,
   ): this {
     const lines = creases.map((c) => ({
       spec: { through: c.through } as LineSpec,
@@ -303,12 +314,19 @@ export class Recipe {
     try {
       const tuck = under && recorder(under);
       const frame = collapse(this.current, { creases: lines, anchor: at, under: tuck });
-      return this.push({ title: step.title, text: step.text, kind: step.kind ?? 'fold' }, frame, {
+      const op: Op = {
         op: 'collapse',
         creases: lines.map((c) => ({ line: c.spec, kind: c.kind, ...(c.only && { only: c.only.faces() }) })),
         anchor: { paper: at },
         ...(tuck && { under: tuck.faces() }),
-      });
+        ...(bent && { bent }),
+      };
+      if (!bent) return this.push({ title: step.title, text: step.text, kind: step.kind ?? 'fold' }, frame, op);
+      // Made as replaying makes it, so the model and its file agree exactly.
+      const made = applyOp(this.build(), op);
+      this.push({ title: step.title, text: step.text, kind: step.kind ?? 'fold' }, made.frame, op);
+      if (made.via) this.steps.at(-1)!.via = made.via;
+      return this;
     } catch (e) {
       if (e instanceof FoldError) e.message = `${this.info.id}, step ${this.steps.length + 1} (${step.title}): ${e.message}`;
       throw e;
@@ -572,17 +590,19 @@ export class Recipe {
   /**
    * Cuts with scissors from one point to another, through every layer the cut crosses (or the top `layers`, or
    * the faces `only` picks, by their centre on the sheet). Paper either side of a cut is no longer joined there.
+   * `away`: a point on a piece the cut leaves cut right off, which is thrown away.
    */
-  cut(from: At, to: At, step: { title: string; text?: string; layers?: number; only?: (centre: Vec2) => boolean }): this {
+  cut(from: At, to: At, step: { title: string; text?: string; layers?: number; only?: (centre: Vec2) => boolean; away?: At }): this {
     const test = step.only && recorder(step.only);
     try {
-      const frame = cut(this.current, { from: this.where(from), to: this.where(to), layers: step.layers, only: test });
+      const frame = cut(this.current, { from: this.where(from), to: this.where(to), layers: step.layers, only: test, away: step.away && this.where(step.away) });
       return this.push({ title: step.title, text: step.text, kind: 'cut' }, frame, {
         op: 'cut',
         from,
         to,
         ...(step.layers !== undefined && { layers: step.layers }),
         ...(test && { only: test.faces() }),
+        ...(step.away && { away: step.away }),
       });
     } catch (e) {
       if (e instanceof FoldError) e.message = `${this.info.id}, step ${this.steps.length + 1} (${step.title}): ${e.message}`;
@@ -654,17 +674,24 @@ export class Recipe {
     return { ...this.info, start: this.start, steps: this.steps };
   }
 
-  private fold(spec: LineSpec, { title, text, kind = 'valley', layers, only }: FoldStep): this {
+  private fold(spec: LineSpec, { title, text, kind = 'valley', layers, only, bent }: FoldStep): this {
     const test = only && recorder(only);
     try {
       const frame = fold(this.current, { line: lineOf(spec, this.current), kind, layers, only: test });
-      return this.push({ title, text, kind: 'fold' }, frame, {
+      const op: Op = {
         op: 'fold',
         line: spec,
         ...(kind !== 'valley' && { kind }),
         ...(layers !== undefined && { layers }),
         ...(test && { only: test.faces() }),
-      });
+        ...(bent && { bent }),
+      };
+      if (!bent) return this.push({ title, text, kind: 'fold' }, frame, op);
+      // Made as replaying makes it, so the model and its file agree exactly.
+      const made = applyOp(this.build(), op);
+      this.push({ title, text, kind: 'fold' }, made.frame, op);
+      if (made.via) this.steps.at(-1)!.via = made.via;
+      return this;
     } catch (e) {
       if (e instanceof FoldError) e.message = `${this.info.id}, step ${this.steps.length + 1} (${title}): ${e.message}`;
       throw e;

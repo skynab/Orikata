@@ -5,6 +5,7 @@ import { framesOf } from '../frames';
 import { crumpleOf } from './frame';
 import type { OrigamiModel, Vec2, Vec3 } from '../types';
 import { BEND_SAMPLES } from '../validate';
+import { cross, sub } from '../geometry3d';
 
 /**
  * What a bent step does, to look at when it's wrong (see docs/bending-plan.md): how far its paper stretches, in
@@ -43,8 +44,6 @@ export interface BendReport {
   bytes: number;
 }
 
-const sub = (a: Vec3, b: Vec3): Vec3 => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
-const cross = (a: Vec3, b: Vec3): Vec3 => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
 const middle = (pts: Vec2[]): Vec2 => [pts.reduce((s, q) => s + q[0], 0) / pts.length, pts.reduce((s, q) => s + q[1], 0) / pts.length];
 
 /** A report on bent step k of a model (counting from 1). `samples`: how many times to look for crossings as it plays. */

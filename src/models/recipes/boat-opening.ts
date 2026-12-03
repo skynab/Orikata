@@ -4,6 +4,7 @@ import { signedArea } from '../../fold/geometry2d';
 import type { BendGoal } from '../../fold/ops';
 import { locate } from '../../fold/select';
 import type { FoldFrame, Vec2, Vec3 } from '../../fold/types';
+import { add, cross, dot, normalize, scale, sub } from '../../fold/geometry3d';
 
 /**
  * The flat boat opened out and stood on its keel, worked out face by face, as guides for the boat's last step (see
@@ -36,12 +37,6 @@ const SPACING = 0.05;
 const MARGIN = 0.008;
 
 type V = Vec3;
-const add = (a: V, b: V): V => [a[0] + b[0], a[1] + b[1], a[2] + b[2]];
-const sub = (a: V, b: V): V => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
-const mul = (a: V, k: number): V => [a[0] * k, a[1] * k, a[2] * k];
-const dot = (a: V, b: V) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
-const cross = (a: V, b: V): V => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
-const unit = (a: V): V => mul(a, 1 / (Math.hypot(...a) || 1));
 const round6 = (x: number) => Math.round(x * 1e6) / 1e6 || 0;
 const smooth = (x: number) => {
   const t = Math.min(1, Math.max(0, x));
@@ -52,7 +47,7 @@ const smooth = (x: number) => {
 function turn(p: V, a: V, k: V, angle: number): V {
   const v = sub(p, a);
   const [c, s] = [Math.cos(angle), Math.sin(angle)];
-  return add(a, add(add(mul(v, c), mul(cross(k, v), s)), mul(k, dot(k, v) * (1 - c))));
+  return add(a, add(add(scale(v, c), scale(cross(k, v), s)), scale(k, dot(k, v) * (1 - c))));
 }
 
 // In the boat's own frame, (along the keel towards the bow, up towards the sail, out towards P's wall), with the
@@ -66,7 +61,7 @@ const gunwaleMiddle = (phi: number): V => [0, 0.25 * Math.cos(phi), 0.25 * Math.
 /** How far the end triangle turns about its crease with the wall's middle, so its point stays in the middle plane. */
 function endTurn(phi: number): number {
   const g = gunwaleMiddle(phi);
-  const axis = unit(sub(g, KEEL_END));
+  const axis = normalize(sub(g, KEEL_END));
   const point: V = [0.5, g[1], g[2]];
   const out = (angle: number) => turn(point, KEEL_END, axis, angle)[2];
   // The point drops towards the middle plane as the turn grows from 0, whichever way that is.
@@ -81,7 +76,7 @@ function endTurn(phi: number): number {
 }
 
 const wall = (p: V, phi: number) => turn(p, [0, 0, 0], KEEL, phi);
-const end = (p: V, phi: number) => turn(wall(p, phi), KEEL_END, unit(sub(gunwaleMiddle(phi), KEEL_END)), endTurn(phi));
+const end = (p: V, phi: number) => turn(wall(p, phi), KEEL_END, normalize(sub(gunwaleMiddle(phi), KEEL_END)), endTurn(phi));
 
 type Part = 'sail' | 'wall' | 'end';
 
@@ -130,17 +125,17 @@ export function openingGuides(frame: FoldFrame, stages = STAGES): BendGoal[] {
   const heights = facePositions(frame).map((points) => points.reduce((sum, q) => sum + q[1], 0) / points.length);
   const [s1, s2, tip] = ([[-0.25, -0.25], [0.25, -0.25], [0, 0]] as Vec2[]).map((q) => locate(frame, q));
   const origin: V = [(s1[0] + s2[0]) / 2, (Math.max(...heights) + Math.min(...heights)) / 2, (s1[1] + s2[1]) / 2];
-  const up = unit([tip[0] - origin[0], 0, tip[1] - origin[2]]);
+  const up = normalize([tip[0] - origin[0], 0, tip[1] - origin[2]]);
   // P's wall is on the frame's `out` side whichever way up the boat lies: on top, or (as it's folded) underneath.
   const centres = faces.map((face): Vec2 => [face.paper.reduce((s, q) => s + q[0], 0) / face.paper.length, face.paper.reduce((s, q) => s + q[1], 0) / face.paper.length]);
   const wallHeight = (v: number) => heights[centres.findIndex((c) => Math.abs(c[0]) < 0.1 && Math.abs(c[1] - v) < 0.1)];
   const way = wallHeight(-0.4) > wallHeight(0.4) ? 1 : -1;
-  const keel = unit([s1[0] - s2[0], 0, s1[1] - s2[1]]);
-  const along = cross(keel, up)[1] * way > 0 ? keel : mul(keel, -1);
+  const keel = normalize([s1[0] - s2[0], 0, s1[1] - s2[1]]);
+  const along = cross(keel, up)[1] * way > 0 ? keel : scale(keel, -1);
   const out = cross(along, up);
   if (out[1] * way < 0.99) throw new Error('The flat boat should lie flat on its side.');
   const local = (p: V): V => [dot(sub(p, origin), along), dot(sub(p, origin), up), dot(sub(p, origin), out)];
-  const world = ([k, u, n]: V): V => add(origin, add(add(mul(along, k), mul(up, u)), mul(out, n)));
+  const world = ([k, u, n]: V): V => add(origin, add(add(scale(along, k), scale(up, u)), scale(out, n)));
   // Turned as it stands up, so its keel ends along the table's x (the way nearer to its bow), and the side view
   // shows it side on.
   const VERTICAL: V = [0, 1, 0];

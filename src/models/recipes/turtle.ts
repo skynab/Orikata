@@ -4,13 +4,13 @@ import { onTop } from './face';
 import { cornersUp, T, waterbombBase } from './waterbomb-base';
 
 /**
- * A turtle seen from above, Gami's own: a water bomb base narrowed on each side as the water bomb is (corners up,
+ * A turtle seen from above, Orikata's own: a water bomb base narrowed on each side as the water bomb is (corners up,
  * corners in) into a tall six-sided shell, the loose points at the top then folded down and out as flippers rather
  * than tucked away: the back side's low down, the front side's high up. The base's top point is the head.
  */
 export function turtle() {
   const r = waterbombBase(new Recipe({ id: 'turtle', title: 'Turtle', sheet: { size: [1, 1], front: '#5f9e4a', back: '#c9e3a4' } }));
-  narrowedSide(r, 30, 'back flipper', ', low down');
+  narrowedSide(r, 38, 'back flipper', ', low down');
   r.turnOver('Turn the paper over.');
   narrowedSide(r, 55, 'front flipper');
   // Eyes near the head's point, and the shell's plates: a hexagon in the middle with a spoke from each corner.

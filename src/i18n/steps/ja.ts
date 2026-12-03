@@ -2,8 +2,8 @@
 export const ja: Record<string, string> = {
   "Stepping through":
     "手順の進め方",
-  "Welcome to Gami":
-    "Gamiへようこそ",
+  "Welcome to Orikata":
+    "Orikataへようこそ",
   "Each step shows one fold. Press Next step (›) or → to go on.":
     "手順ごとに一回ずつ折ります。次の手順（›）か→で進みます。",
   "Going back":
@@ -64,8 +64,8 @@ export const ja: Record<string, string> = {
     "このカードの˅で隠すと、モデルが広く見えます。説明を表示（I）で戻ります。",
   "Pick up where you left off":
     "続きから再開",
-  "Gami remembers your step in every model and marks the ones you finish. Press ? for every keyboard shortcut.":
-    "Gamiはモデルごとに手順を覚えていて、折り終えたものに印をつけます。?ですべてのキーボードショートカットを表示します。",
+  "Orikata remembers your step in every model and marks the ones you finish. Press ? for every keyboard shortcut.":
+    "Orikataはモデルごとに手順を覚えていて、折り終えたものに印をつけます。?ですべてのキーボードショートカットを表示します。",
   "Fold in half diagonally":
     "対角線で半分に折る",
   "Unfold":
@@ -78,6 +78,8 @@ export const ja: Record<string, string> = {
     "縦半分に折る",
   "Bring the left edge over to the right edge and crease down the middle.":
     "左の辺を右の辺に合わせ、真ん中に折り目をつけます。",
+  "Start coloured side down. Bring the left edge over to the right edge and crease down the middle.":
+    "色の面を下にしてはじめます。左の辺を右の辺に合わせ、真ん中に折り目をつけます。",
   "Open it back up, leaving a crease.":
     "開いて、折り目を残します。",
   "Fold the top-left corner to the middle":
@@ -242,8 +244,8 @@ export const ja: Record<string, string> = {
     "右も同じように折ります。これでひし形です。",
   "Fold the top down":
     "上を折り下げる",
-  "Fold the top point down to the bottom point. Leave the white triangles at the sides and the layers behind them where they are.":
-    "上の先を下の先まで折り下げます。両側の白い三角形と、その後ろの層はそのままにします。",
+  "Fold the top point down to the bottom point. Leave the white triangles at the sides and the layers behind them where they are, lifting the triangles a little to let the point out from under them.":
+    "上の先を下の先まで折り下げます。両側の白い三角形と、その後ろの層はそのままにします。先が下から抜けるように、三角形を少し持ち上げます。",
   "Fold the left corner in":
     "左の角を折り込む",
   "Fold the white triangle in, where the white meets the colour.":
@@ -340,8 +342,10 @@ export const ja: Record<string, string> = {
     "その半分を折り返す",
   "Fold the top part back down again, making a zig-zag pleat. This is the spring.":
     "上の部分をもう一度折り返して、段折りにします。これがばねです。",
-  "Turn the frog over. Press down on its back, slide your finger off, and it jumps!":
-    "カエルを裏返します。背中を押して指をすべらせると、跳びます！",
+  "Turn the frog over.":
+    "カエルを裏返します。",
+  "Draw two eyes on the head. Press down on its back, slide your finger off, and it jumps!":
+    "頭に目を二つかきます。背中を押して指をすべらせると、跳びます！",
   "Fold both in half":
     "両方を半分に折る",
   "Start white side up. Fold each square in half side to side.":
@@ -964,8 +968,14 @@ export const ja: Record<string, string> = {
     "細い方のはしを少し開いて、外側にかぶせるように折り上げ、しっぽにします。",
   "Open the fins":
     "ひれを開く",
-  "Lift the two flaps out from the sides, for the fins. Your whale is done!":
-    "両側の二つのひだを外に起こして、ひれにします。くじらのできあがり！",
+  "Fold a fin down":
+    "ひれを折り下げる",
+  "Fold the flap on this side down, on a line from the top of its crease, so its tip hangs below the belly: a fin.":
+    "こちら側のひだを、折り筋の上の端から引いた線で折り下げ、先がおなかの下にたれるようにします。これがひれです。",
+  "Fold the other fin down":
+    "もう一方のひれを折り下げる",
+  "Fold the flap on the other side down behind in the same way. Your whale is done!":
+    "反対側のひだも、同じように後ろへ折り下げます。クジラのできあがり！",
   "Make the feet":
     "足を作る",
   "Push the point of each leg up between its layers so one sticks out to the left and one to the right, for the feet.":
@@ -1000,18 +1010,12 @@ export const ja: Record<string, string> = {
     "右下の角も折り上げます。ひし形になります。",
   "Fold the diamond’s left corner in to the middle.":
     "ひし形の左の角を中心まで折ります。",
-  "Fold the left point down":
-    "左の先を折り下げる",
-  "Fold the loose point at the top left down and out.":
-    "左上のはなれている先を、外側に折り下げます。",
-  "Fold the right point down":
-    "右の先を折り下げる",
   "And the one at the top right.":
     "右上の先も同じようにします。",
   "Tuck in the left point":
     "左の先を差しこむ",
-  "Tuck the point into the pocket of the flap below it.":
-    "先を、下にあるひだのすきまに差しこみます。",
+  "Fold the loose point at the top left down into the pocket of the flap below it, tucking its tip in.":
+    "左上のはなれている先を、下にあるひだのすきまに折り下げて差しこみ、先端も中に入れます。",
   "Tuck in the right point":
     "右の先を差しこむ",
   "And the right point.":
@@ -1118,8 +1122,8 @@ export const ja: Record<string, string> = {
     "もう一つの尾びれを折り下げる",
   "Fold the other half of the tail down on a slant, inside the cut.":
     "しっぽのもう半分を、切れ目の中でななめに折り下げます。",
-  "Lift the two flaps out from the sides, for the fins. Your dolphin is done!":
-    "両側の二つのひだを外に起こして、ひれにします。イルカのできあがり！",
+  "Open the two flaps out from the sides, one up and one down, for the fins. Your dolphin is done!":
+    "両側の二つのひだを、一つは上に、もう一つは下に開いて、ひれにします。イルカのできあがり！",
   "Turn it a quarter turn, so the flaps point to the left.":
     "直角に回して、ひだを左に向けます。",
   "Raise the neck":
@@ -1130,10 +1134,16 @@ export const ja: Record<string, string> = {
     "右の先を重なりのあいだに押し上げ、しっぽにします。",
   "Push the tip of the neck forward between its layers, for the head.":
     "首の先を重なりのあいだに押しこんで前に向け、頭にします。",
-  "Open the flippers":
-    "ひれを開く",
-  "Lift the two flaps out from the sides, for the flippers. Your seal is done!":
-    "両側の二つのひだを外に起こして、ひれにします。アザラシのできあがり！",
+  "Fold a flipper down":
+    "ひれを折り下げる",
+  "Fold the flap on this side down, on a line from its top corner to the belly, so its tip hangs below the body: a flipper.":
+    "こちら側のひだを、上の角からおなかまでの線で折り下げ、先が体の下にたれるようにします。これがひれです。",
+  "Fold the other flipper down":
+    "もう一方のひれを折り下げる",
+  "Fold the flap on the other side down behind in the same way.":
+    "反対側のひだも、同じように後ろへ折り下げます。",
+  "Fold the tip of each flipper out square, and stand the seal up on them. Your seal is done!":
+    "それぞれのひれの先を直角に外へ折り、ひれで立たせます。アザラシのできあがり！",
   "With the paper sideways, bring the left edge over to the right edge and crease down the middle.":
     "紙を横向きに置き、左の辺を右の辺に合わせて、真ん中に折り筋をつけます。",
   "The corners meet on the centre crease in a wide point.":
@@ -1372,22 +1382,10 @@ export const ja: Record<string, string> = {
     "頭を折る",
   "Fold the tip of the head down behind. Your frog is finished.":
     "頭の先を後ろへ折り下げます。カエルの完成です。",
-  "Cut a slit in the wings":
-    "翼に切り込みを入れる",
-  "If you like, for tricks: with scissors, cut a short slit in from the back edge, through both wings at once.":
-    "好みで、宙返り用に:はさみで、うしろの辺から短い切り込みを入れます。両方の翼をいっしょに切ります。",
-  "Cut another slit":
-    "もう一つ切り込みを入れる",
-  "Cut a second slit the same length, further out. The strip between the slits is an aileron.":
-    "同じ長さの切り込みを、もう少し外側にも入れます。切り込みの間の帯が補助翼になります。",
   "Fold up the wingtips":
     "翼の先を折り上げる",
   "If you like, fold the tip of each wing straight up, on a line parallel to the body.":
     "好みで、それぞれの翼の先を、胴体と平行な線でまっすぐ上に折ります。",
-  "Bend up the ailerons":
-    "補助翼を上げる",
-  "Bend the strip between each wing’s slits up a little.":
-    "それぞれの翼の切り込みの間の帯を、少し上に曲げます。",
   "Valley fold":
     "谷折り",
   "Nearly every fold is a valley fold or a mountain fold. For a valley fold, fold the paper towards you: bring the bottom edge up to the top edge.":
@@ -1675,8 +1673,10 @@ export const ja: Record<string, string> = {
     "魚を左から右へ裏返します。",
   "Fold the head down":
     "頭を折り下ろす",
-  "Fold the top left corner down onto the bottom corner. That’s the head, and your fish is done!":
-    "左上の角を下の角に合わせて折り下ろします。これが頭です。魚の完成です!",
+  "Fold the top left corner down onto the bottom corner. That’s the head.":
+    "左上の角を下の角に合わせて折り下ろします。これが頭です。",
+  "Draw an eye on the head. Your fish is done!":
+    "頭に目をかきます。魚の完成です!",
   "Fold the bottom left corner towards the middle, stopping a little short of it.":
     "左下の角を中心に向かって折りますが、中心の少し手前で止めます。",
   "And the bottom right corner, leaving the same small gap.":
@@ -2247,8 +2247,12 @@ export const ja: Record<string, string> = {
     "宝石を帯の左はしにのせます。",
   "Curl the band round":
     "帯を丸める",
-  "Curl the rest of the band down and round underneath, so it meets the end under the gem. Your ring is ready to wear.":
-    "帯ののこりを下へ丸め、宝石の下のはしまで回します。指輪の完成です。",
+  "Turn it over, gem side down.":
+    "宝石を下にして裏返します。",
+  "Curl the rest of the band up and round over the top, so it meets the end above the gem.":
+    "帯ののこりを上へ丸めて上から回し、宝石の上のはしまで回します。",
+  "Turn it back over, gem on top. Your ring is ready to wear.":
+    "宝石が上になるように、もう一度裏返します。指輪の完成です。",
   "Turn it over: a plain strip.":
     "うら返します。何もない帯になります。",
   "Draw the weave":
@@ -2889,18 +2893,18 @@ export const ja: Record<string, string> = {
     "それぞれの葉を縦に半分に、左半分を後ろに折ります。",
   "Put the neck on":
     "首をつける",
-  "Stand the neck on the front of the body, leaning forwards, its fold at the back and the head looking ahead.":
-    "首を胴の前に立て、前に傾けます。折り目が後ろ、頭は前を向くようにします。",
+  "Slide the bottom of the neck in between the front of the body’s two sides, leaning forwards, its fold at the back and the head looking ahead.":
+    "首の下を胴の前の両側のあいだに差しこみ、前に傾けます。折り目が後ろ、頭は前を向くようにします。",
   "Put the horn on":
     "角をつける",
   "Set the horn on the forehead, pointing up and forwards.":
     "角をおでこにつけ、上の少し前を向くようにします。",
   "Put the mane on":
     "たてがみをつける",
-  "Ripple the mane back and forth across its length and stand it along the back of the neck, its fold against the neck.":
-    "たてがみを長さにそって交互に波打たせ、折り目を首に沿わせて首の後ろに立てます。",
-  "Ripple the tail the same way and hang it from the top of the back, its fold on top. Your unicorn is ready!":
-    "しっぽも同じように波打たせ、折り目を上にして背中の後ろの端から垂らします。ユニコーンのできあがり！",
+  "Ripple the mane back and forth across its length and stand it along the back of the neck, from the body up, its fold against the neck.":
+    "たてがみを長さにそって交互に波打たせ、折り目を首に沿わせて、胴から上の首の後ろに立てます。",
+  "Ripple the tail the same way and slide its top in between the back of the body’s two sides, hanging out behind, its fold on top. Your unicorn is ready!":
+    "しっぽも同じように波打たせ、上の端を胴の後ろの両側のあいだに差しこんで後ろに垂らし、折り目を上にします。ユニコーンのできあがり！",
   "Take the big square, light side up, the middle-sized one and the little dark one, and turn each so a corner points towards you.":
     "大きい正方形を明るい面を上にして、中くらいの一枚と小さい濃い色の一枚も用意し、それぞれ角が手前を向くように回します。",
   "Fold the body’s top behind":
@@ -3059,10 +3063,22 @@ export const ja: Record<string, string> = {
     "その折りすじで、下の角を外側にかぶせるように折り上げます。これが足です。",
   "Push the top corner down between the layers, for the beak.":
     "上の角を紙のあいだに下へ押しこんで、くちばしにします。",
+  "Open the comb":
+    "とさかを開く",
+  "Pull the beak’s outer point back up, undoing the reverse fold for it alone, so it stands up behind the beak. This is the comb.":
+    "くちばしのいちばん外側の先だけ中わり折りをもどして上に引き上げ、くちばしのうしろに立てます。これがとさかです。",
+  "Crease the comb":
+    "とさかに折りすじをつける",
+  "Fold the top of the comb straight down a little, keeping its left edge on the chest edge, and unfold.":
+    "とさかの上を少しまっすぐ下に折り、左のふちを胸のふちにそろえて、もどします。",
+  "Shape the comb":
+    "とさかの形を作る",
+  "Turn the top of the comb down round the outside, on that crease, so a little of its inside shows.":
+    "その折りすじで、とさかの上を外側にかぶせるように下に折り（かぶせ折り）、内側が少し見えるようにします。",
   "Draw the comb":
     "とさかを描く",
-  "With a red pen, draw a comb along the top of the head and a wattle under the beak. Give her an eye too.":
-    "赤いペンで、頭のてっぺんにそってとさかを、くちばしの下に肉垂れを描きます。目も描きましょう。",
+  "With a red pen, colour in the comb’s turned-down tip, and draw a wattle under the beak. Give her an eye too.":
+    "赤いペンで、とさかの折り下げた先をぬり、くちばしの下に肉垂れを描きます。目も描きましょう。",
   "Turn the hen over, left to right.":
     "にわとりを左から右へ裏返します。",
   "Draw the other side":
@@ -3121,4 +3137,192 @@ export const ja: Record<string, string> = {
     "右の角をその印まで折り上げ、また右の辺のところだけをつまんで、開きます。",
   "Fold the bottom corner up to the second pinch on the right flap’s edge, and unfold.":
     "下の角を、右のふたの辺にある二つ目の印まで折り上げて、開きます。",
+  "Fold the lower left edge of the top layer in to the middle crease.":
+    "上の一枚の左下のふちを、まん中の折りすじに合わせて折ります。",
+  "Then the lower right edge, making a kite.":
+    "右下のふちも同じように折ると、たこの形になります。",
+  "Fold the top triangle down over the kite, along the top edges of its flaps, and crease it hard.":
+    "上の三角を、たこの折り返したふちにそって下に折り、しっかり折りすじをつけます。",
+  "Open the top and the kite flaps back out.":
+    "上の三角とたこの折り返しを開いてもどします。",
+  "Cut up the middle":
+    "まん中を切る",
+  "With scissors, cut just the top layer along the middle crease, from the bottom corner up to where the crease across meets it.":
+    "はさみで、上の一枚だけを、下の角からよこの折りすじのところまで、まん中の折りすじにそって切ります。",
+  "As before: the lower left edge of the top layer to the middle crease.":
+    "さっきと同じように、上の一枚の左下のふちをまん中の折りすじに合わせます。",
+  "Lift the front legs":
+    "前足を上げる",
+  "Fold each cut half up, on a line from its side corner to the top of the cut. They stand up as two tall points.":
+    "切った半分ずつを、よこの角から切りこみの上はしまでの線で上に折ります。二本の高い角が立ちます。",
+  "Fold in the hooves":
+    "ひづめを折る",
+  "Fold the tip of each leg in a little, straight across, for the hooves.":
+    "それぞれの足の先を、まっすぐ少しだけ内側に折って、ひづめにします。",
+  "Fold the left and right sides in to the middle, on the creases from the bottom corner to each leg’s tip.":
+    "下の角からそれぞれの足の先までの折りすじで、左右をまん中に折ります。",
+  "Lift the back legs":
+    "うしろ足を上げる",
+  "Lift this side’s cut halves the same way.":
+    "こちら側の切った半分も、同じように上げます。",
+  "Fold in the tips of these legs too.":
+    "こちらの足の先も折ります。",
+  "And fold the sides in to the middle on this side as well.":
+    "こちら側も、左右をまん中に折ります。",
+  "Make the tail":
+    "しっぽを作る",
+  "Push the bottom right point out to the right between its layers, so it sticks out level: the tail.":
+    "右下の角を、あいだに入れるようにして右へ出し、まっすぐよこにのばします。これがしっぽです。",
+  "Push the tip of the bottom left point out to the left between its layers, for the head. The rest of that point is the neck.":
+    "左下の角の先を、あいだに入れるようにして左へ出し、頭にします。残りの部分が首です。",
+  "Turn the horse round so it stands on its legs. Done!":
+    "うまの向きを変えて、足で立たせます。できあがり！",
+  "Fold the left edge in again":
+    "もう一度左のふちを折る",
+  "Once more, fold the left edge in to the centre crease. The point gets long and narrow.":
+    "もう一度、左のふちをまん中の折りすじに合わせて折ります。先が細長くなります。",
+  "Fold the right edge in again":
+    "もう一度右のふちを折る",
+  "And the right edge, to match.":
+    "右のふちも同じように折ります。",
+  "Fold the right flap out":
+    "右のフラップを外に折る",
+  "Fold the right flap back out along a line from the nose to the back, a little way out from the middle. Its edge fans out at the back.":
+    "右のフラップを、先からうしろまで、まん中から少しはなれた線で外側に折りかえします。うしろでふちが広がります。",
+  "Fold the left flap out":
+    "左のフラップを外に折る",
+  "Fold the left flap out the same way.":
+    "左のフラップも同じように外に折ります。",
+  "Fold the wing down along a line about 1 cm (3/8 inch) above the bottom, from the nose to the back.":
+    "下から1cm（3/8インチ）くらいの線で、先からうしろまで翼を下に折ります。",
+  "Turn the plane over so it stands on its keel. A staple in the body, near the middle, keeps it shut. It flies fast, and may twist as it goes: bend the backs of the wings a little to steady it.":
+    "ひこうきを裏返して、胴体の下で立たせます。胴体のまん中あたりをホチキスでとめると開きません。速く飛び、ねじれながら飛ぶこともあります。翼のうしろを少し曲げると安定します。",
+  "Fold the point down to the bottom of the corner flaps, leaving a flat top.":
+    "先を、角のフラップの下のはしまで下に折り、上を平らにします。",
+  "Fold the top left in":
+    "上の左を折る",
+  "Fold the left half of the flat top down onto the centre crease, on a line from the middle of the top.":
+    "平らな上の左半分を、上のまん中から出る線で、まん中の折りすじに合わせて下に折ります。",
+  "Fold the top right in":
+    "上の右を折る",
+  "Match it on the right. The top comes to a point again.":
+    "右も同じように折ります。上がまたとがります。",
+  "Fold the point down to the bottom":
+    "先を下まで折る",
+  "Fold the whole point down so its tip meets the bottom edge.":
+    "先が下のふちにとどくように、とがった部分をまるごと下に折ります。",
+  "Fold the point back up":
+    "先を上に折りかえす",
+  "Fold the point back up along a line about 2.5 cm (1 inch) below the top edge, so it sticks up above it.":
+    "上のふちから2.5cm（1インチ）くらい下の線で先を上に折りかえし、上のふちからとび出させます。",
+  "Cut out the notch":
+    "切りこみを入れる",
+  "With scissors, cut through all the layers straight in from the open edges, a little under halfway back, to under halfway to the fold.":
+    "はさみで、すべての紙を、開いている側のふちから、長さの半分より少し手前でまっすぐ、折り目までの半分より少し手前まで切ります。",
+  "Then cut on a slant towards the back and out a little.":
+    "つぎに、うしろへ向かって少し外側へななめに切ります。",
+  "Then cut straight back to the back edge, and throw the corner away. The back is now narrower than the front.":
+    "つぎに、うしろのふちまでまっすぐ切り、角を取りのぞきます。うしろが前よりせまくなります。",
+  "Fold the wing down along a line about 3.2 cm (1 1/4 inch) above the bottom. The tailplane folds down with it.":
+    "下から3.2cm（1 1/4インチ）くらいの線で翼を下に折ります。尾翼もいっしょに折れます。",
+  "Turn the plane over, so it stands on its keel with the main wing in front and the tailplane behind. Give it a smooth throw and it glides a long way.":
+    "ひこうきを裏返して胴体の下で立たせると、前に主翼、うしろに尾翼があります。そっと投げると遠くまですべるように飛びます。",
+  "With the paper sideways, bring the left edge over to the right edge, crease down the middle and open it again.":
+    "紙をよこ長に置き、左のふちを右のふちに合わせてまん中に折りすじをつけ、開きます。",
+  "Start coloured side down, the paper sideways. Bring the left edge over to the right edge, crease down the middle and open it again.":
+    "色の面を下にして、紙をよこ長に置きます。左のふちを右のふちに合わせてまん中に折りすじをつけ、開きます。",
+  "Fold the top layers down along a line from the nose to the back, a little deeper at the back, so the wings sweep back.":
+    "上の紙を、先からうしろまで、うしろが少し低くなる線で下に折ります。翼がうしろへそります。",
+  "Turn the wingtips up":
+    "翼のはしを立てる",
+  "Fold a strip at the tip of each wing straight up, parallel to the body.":
+    "それぞれの翼のはしを、胴体と平行な細い帯にして、まっすぐ上に折ります。",
+  "Turn the plane over, so it stands on its keel with its wingtips up. Give the wings a slight upward V and throw it gently: it glides a long way.":
+    "ひこうきを裏返して胴体の下で立たせると、翼のはしが上を向いています。翼を少しV字に開き、そっと投げると遠くまで飛びます。",
+  "Bring the top edge down to the bottom edge. The fold along the top is the front of the wing.":
+    "上のふちを下のふちに合わせて折ります。上の折り目が翼の前になります。",
+  "Roll the front edge":
+    "前のふちを巻く",
+  "Fold the folded top edge down about 2.5 cm (1 inch).":
+    "上の折り目を2.5cm（1インチ）くらい下に折ります。",
+  "Fold it down once more, the same amount, so the front edge is thick and heavy.":
+    "同じはばでもう一度折り、前のふちを厚く重くします。",
+  "Fold the wing down along a line about 1 cm (3/8 inch) above the bottom. It’s long and narrow.":
+    "下から1cm（3/8インチ）くらいの線で翼を下に折ります。細長い翼です。",
+  "Turn the plane over, so it stands on its keel with its long wings out flat. Give them a slight upward V and launch it gently: it glides slowly round in wide circles.":
+    "ひこうきを裏返して胴体の下で立たせ、長い翼を平らに広げます。少しV字に開いてそっと投げると、大きな円をえがいてゆっくり飛びます。",
+  "Fold in the top-left corner":
+    "左上の角を折る",
+  "Fold the top-left corner down, so its edges meet the top and side about 8 cm (3 inch) from the corner.":
+    "左上の角を、ふちが角から8cm（3インチ）くらいのところで上と横に合うように下に折ります。",
+  "Fold in the top-right corner":
+    "右上の角を折る",
+  "And the top-right corner, to match.":
+    "右上の角も同じように折ります。",
+  "Fold over the front edge":
+    "前のふちを折る",
+  "Fold the top edge down about 2 cm (3/4 inch), over the corners.":
+    "上のふちを、角の上から2cm（3/4インチ）くらい下に折ります。",
+  "Fold it over again":
+    "もう一度折る",
+  "Fold the thick edge down again, the same amount.":
+    "厚くなったふちを、同じはばでもう一度下に折ります。",
+  "Fold it down a third time. The weight at the front makes it glide.":
+    "三回目も折ります。前が重いので、すべるように飛びます。",
+  "Fold a strip at each side, about 3 cm (1 1/4 inch) wide, straight up, front to back.":
+    "両はしを3cm（1 1/4インチ）くらいのはばで、前からうしろまでまっすぐ上に折ります。",
+  "Open it into a V":
+    "V字に開く",
+  "Bend the two halves up a little along the middle crease, so the wing makes a shallow V. It’s ready to fly: launch it gently, level, and let it float.":
+    "まん中の折りすじで左右を少し上に曲げ、浅いV字にします。できあがり。水平にそっと投げて、ふわりと飛ばしましょう。",
+  "With scissors, cut the long lower point up the middle, through all the layers, as far as the widest part. Each corner of the paper parts into two thin flaps.":
+    "はさみで、下の長い角を、すべての紙をいっしょに、いちばん広いところまでまん中で切ります。紙のそれぞれの角が、細い二つのフラップに分かれます。",
+  "Narrow the flaps":
+    "フラップを細くする",
+  "Fold the lower edges of the top layer in to the middle line.":
+    "上の一枚の下のふちを、まん中の線に合わせて折ります。",
+  "Turn two pages":
+    "二ページめくる",
+  "Turn the top two flaps on the right over to the left.":
+    "右の上の二枚を左へめくります。",
+  "Fold these lower edges in to the middle line too.":
+    "この下のふちも、まん中の線に合わせて折ります。",
+  "Turn the top two flaps on the right over to the left here too.":
+    "こちらでも、右の上の二枚を左へめくります。",
+  "Narrow the last flaps":
+    "最後のフラップを細くする",
+  "Cut the shoulders":
+    "肩に切りこみを入れる",
+  "With scissors, make a short cut in from each side of the top part, slanting a little down, through all the layers.":
+    "はさみで、上の部分の両側から、少し下向きにななめに、すべての紙をいっしょに短く切ります。",
+  "Fold the top point down between the cuts, on a level line through their ends, over the front. The bits beside the cuts stay up as eyes.":
+    "切りこみのあいだで、切りこみのはしを通るよこの線で、上の角を前に折り下げます。切りこみの横の部分は立ったまま、目になります。",
+  "Turn out the first legs":
+    "最初の足を出す",
+  "Fold the top flap on each side out to the side, on a line slanting down from the middle. They stick out nearly level.":
+    "それぞれの側の上のフラップを、まん中からななめ下に下がる線で外へ折ります。ほぼよこに出ます。",
+  "Turn out the next legs":
+    "つぎの足を出す",
+  "Fold the next flap on each side out over the first pair, from a little lower down and a little steeper, so they fan out above it.":
+    "つぎのフラップを、最初の足の上に、少し下から少し上向きに外へ折ります。扇のように広がります。",
+  "Turn out a third leg":
+    "三番目の足を出す",
+  "The same with the third flap on the left, a little lower and steeper again.":
+    "左の三番目のフラップも同じように、少し下から、さらに上向きに折ります。",
+  "And the third flap on the right.":
+    "右の三番目のフラップも。",
+  "Turn out the claws":
+    "はさみを出す",
+  "And the last pair, lower again and steepest of all: these are the claws.":
+    "最後の二本は、さらに下から、いちばん上向きに折ります。これがはさみです。",
+  "Bend the claws":
+    "はさみを曲げる",
+  "Fold the tip of each claw in towards the middle, about halfway along.":
+    "それぞれのはさみの先を、半分くらいのところで、まん中に向けて折ります。",
+  "Bend the legs":
+    "足を曲げる",
+  "Fold the tip of each leg down and out, about halfway along.":
+    "それぞれの足の先を、半分くらいのところで、下の外側に折ります。",
+  "Turn the crab over. It’s finished!":
+    "かにを裏返します。できあがり！",
 };

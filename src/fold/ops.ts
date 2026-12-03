@@ -10,6 +10,8 @@ import { anchorFor, centre, inside, locate, smallerSideMoves, topLayers } from '
 import { curl, radial, reparent, shape, type Bend, type Ray } from './shape';
 import { sheetOf } from './sheets';
 import { bendFrame } from './bend/frame';
+import { bentWay, type BentWay } from './bend/reverse';
+import { transitionBetween } from './animate';
 import { isPenColour } from './marks';
 import { pinchedUnfold } from './pinch';
 import { keepIn, tape } from './tape';
@@ -77,7 +79,16 @@ export type BendGoal = { point: { paper: Vec2 }; to: Vec3 } | { crease: [Vec2, V
 export type { Mark } from './types';
 
 export type Op =
-  | { op: 'fold'; line: LineSpec; flip?: boolean; kind?: FoldKind; layers?: number; only?: Faces }
+  | {
+      op: 'fold';
+      line: LineSpec;
+      flip?: boolean;
+      kind?: FoldKind;
+      layers?: number;
+      only?: Faces;
+      /** Plays bending on the way, though it ends flat (see bend/reverse.ts): a point folded out from under a flap. */
+      bent?: BentWay;
+    }
   | {
       op: 'collapse';
       creases: { line: LineSpec; flip?: boolean; kind: CreaseKind; only?: Faces }[];
@@ -85,6 +96,8 @@ export type Op =
       anchor: { paper: Vec2 } | { auto: true; among?: Faces };
       /** Tucking: the moving paper slides under these faces. */
       under?: Faces;
+      /** Plays bending on the way, though it ends flat (see bend/reverse.ts): a point turned in between layers. */
+      bent?: BentWay;
     }
   /**
    * Opens back up to the paper after step `to` (0: the start). Left out: undoes the last fold since the last unfold.
@@ -131,7 +144,7 @@ export type Op =
   /** Draws on the paper, leaving it where it is: a face, say. */
   | { op: 'draw'; marks: Mark[] }
   /** A scissor cut along a segment, through every layer it crosses, the top N, or the faces `only` picks. */
-  | { op: 'cut'; from: At; to: At; layers?: number; only?: Faces }
+  | { op: 'cut'; from: At; to: At; layers?: number; only?: Faces; away?: At }
   /** A strip of sticky tape laid on top of the paper from one point to another, `width` wide (see tape.ts). */
   | { op: 'tape'; from: At; to: At; width?: number }
   /** Several operations shown as one step: played at the same time, or with `inTurn` one after another. */
@@ -158,6 +171,7 @@ export function parseOp(x: unknown, path = 'op', depth = 0): Op {
         ...opt(o, 'kind', (v, p) => oneOf(v, p, FOLD_KINDS), path),
         ...opt(o, 'layers', count, path),
         ...opt(o, 'only', (v, p) => faces(v, p, 0), path),
+        ...opt(o, 'bent', bentWayOf, path),
       };
     case 'collapse':
       return {
@@ -173,6 +187,7 @@ export function parseOp(x: unknown, path = 'op', depth = 0): Op {
         }),
         anchor: anchor(o.anchor, `${path}.anchor`),
         ...opt(o, 'under', (v, p) => faces(v, p, 0), path),
+        ...opt(o, 'bent', bentWayOf, path),
       };
     case 'unfold':
       return { op: 'unfold', ...opt(o, 'to', count, path), ...opt(o, 'pinch', (v, p) => pair(v, p, vec2), path) };
@@ -285,6 +300,7 @@ export function parseOp(x: unknown, path = 'op', depth = 0): Op {
         to: at(o.to, `${path}.to`),
         ...opt(o, 'layers', count, path),
         ...opt(o, 'only', (v, p) => faces(v, p, 0), path),
+        ...opt(o, 'away', at, path),
       };
     case 'tape':
       return {
@@ -343,6 +359,26 @@ const count: Check<number> = (x, path) => {
   const n = num(x, path);
   if (!Number.isInteger(n) || n < 0) throw new OpError(`${path}: expected a whole number`);
   return n;
+};
+
+/**
+ * How a step bends on the way, if it does (see bend/reverse.ts): a fold or collapse that ends flat but plays through
+ * bent frames, kept as the step's `via`.
+ */
+export function bentOnTheWay(op: Op | undefined): BentWay | undefined {
+  return op && (op.op === 'fold' || op.op === 'collapse') ? op.bent : undefined;
+}
+
+const bentWayOf: Check<BentWay> = (x, path) => {
+  const r = record(x, path);
+  const positive: Check<number> = (v, p) => between(num(v, p), p, 1e-3, 1);
+  const some: Check<number> = (v, p) => between(count(v, p), p, 1, 64);
+  return {
+    ...opt(r, 'near', positive, path),
+    ...opt(r, 'mesh', positive, path),
+    ...opt(r, 'stages', some, path),
+    ...opt(r, 'still', (v, p) => oneOf(v, p, ['loose'] as const), path),
+  };
 };
 
 function between(n: number, path: string, lo: number, hi: number): number {
@@ -680,7 +716,8 @@ function runOp(op: Op, ctx: Context): { frame: FoldFrame; via?: FoldFrame[]; fla
   switch (op.op) {
     case 'fold': {
       const line = lineOf(op.line, frame, op.flip);
-      return { frame: fold(frame, { line, kind: op.kind ?? 'valley', layers: op.layers, only: test(op.only, line) }) };
+      const folded = fold(frame, { line, kind: op.kind ?? 'valley', layers: op.layers, only: test(op.only, line) });
+      return op.bent ? { frame: folded, via: bentWay(folded, transitionBetween(frame, folded, { check: false }), op.bent) } : { frame: folded };
     }
     case 'collapse': {
       const creases = op.creases.map((c) => {
@@ -694,7 +731,9 @@ function runOp(op: Op, ctx: Context): { frame: FoldFrame; via?: FoldFrame[]; fla
         if (!found) throw new NoStillError('noStill');
         anchor = found;
       }
-      return { frame: collapse(frame, { creases, anchor, under: test(op.under) }) };
+      const folded = collapse(frame, { creases, anchor, under: test(op.under) });
+      // Bent on the way: the frames it passes through, guided along the way rigid paper goes (see bend/reverse.ts).
+      return op.bent ? { frame: folded, via: bentWay(folded, transitionBetween(frame, folded, { check: false }), op.bent) } : { frame: folded };
     }
     case 'unfold': {
       let to = op.to;
@@ -801,7 +840,7 @@ function runOp(op: Op, ctx: Context): { frame: FoldFrame; via?: FoldFrame[]; fla
     case 'draw':
       return { frame: { ...frame, faces_parent: undefined }, marks: op.marks };
     case 'cut':
-      return { frame: cut(frame, { from: where(op.from), to: where(op.to), layers: op.layers, only: test(op.only) }) };
+      return { frame: cut(frame, { from: where(op.from), to: where(op.to), layers: op.layers, only: test(op.only), away: op.away && where(op.away) }) };
     case 'tape':
       return { frame: tape(frame, where(op.from), where(op.to), op.width) };
     case 'together': {

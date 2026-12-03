@@ -3,9 +3,9 @@ import type { Vec2 } from '../../fold/types';
 import { fishBase } from './fish-base';
 
 /**
- * The traditional whale, following the order of folds at origami.me/whale: a fish base, its top point folded
- * behind for a blunt head, the sides narrowed, folded in half, the fish base's two flaps folded down as fins
- * and the tail turned up by a reverse fold.
+ * The traditional whale, following origami.me/whale (its last two steps the other way round): a fish base, its
+ * top point folded behind for a blunt head, the sides narrowed, folded in half, the tail turned up by a reverse
+ * fold and the fish base's two flaps folded down as fins.
  */
 export function whale() {
   const r = new Recipe({ id: 'whale', title: 'Whale', card: 'finished', sheet: { size: [1, 1], front: '#f6f3ec', back: '#3f7cc0' } });
@@ -36,20 +36,29 @@ export function whale() {
     [{ through: [T(at, back), T(at - 0.1, back + 0.1)], kind: 'outside' }],
     paper(0, 0),
   );
-  // The fins: the fish base's two flaps lie flat on the sides, one each side, joined to the body along their
-  // crease from P (where the kite creases meet) to the sheet's outer edge. No flat fold can swing them below the
-  // belly as origami.me's diagrams show without tearing, so they're bent out from the sides instead.
-  const d = (h - k) / 2;
-  const fins = [-1, 1].map((s) => ({
-    through: [paper(...sheet(s * k, 0)), paper(...sheet(s * (k + d), -d))] as [At, At],
-    moving: paper(...sheet(s * h, 0)),
-    degrees: 35,
-    only: (c: Vec2) => {
-      const [x0, z] = onDiamond(c);
-      const x = s * x0;
-      return x > k - 1e-9 && z > -(x - k) - 1e-9;
-    },
-  }));
-  r.shape({ title: 'Open the fins', text: 'Lift the two flaps out from the sides, for the fins. Your whale is done!' }, fins);
+  // The fins, as origami.me folds them: the fish base's two flaps lie flat on the sides, one each side, outside the
+  // body, their tips pointing up and forward from the belly. Each folds flat on a line from the top of its crease to
+  // the body, halfway between where its tip points and straight down, so the tip lands straight below, hanging under
+  // the belly. (Bent out from the sides instead, one up and one down, until December 2026: the comment said no flat
+  // fold could swing them below the belly, which was so of the seal's, folded in half with its flaps inside.)
+  const flap = (s: number) => (c: Vec2) => {
+    const [x0, z] = onDiamond(c);
+    const x = s * x0;
+    return x > k - 1e-9 && z > -(x - k) - 1e-9;
+  };
+  const P = r.where(paper(...sheet(k, 0)));
+  const fin = r.where(paper(...sheet(h, 0)));
+  const top: Vec2 = [P[0], fin[1]];
+  const line = (): [At, At] => [T(...top), T(top[0] - 1, top[1] + 1)];
+  r.along(...line(), paper(...sheet(-h, 0)), {
+    title: 'Fold a fin down',
+    text: 'Fold the flap on this side down, on a line from the top of its crease, so its tip hangs below the belly: a fin.',
+    only: flap(-1),
+  }).along(...line(), paper(...sheet(h, 0)), {
+    title: 'Fold the other fin down',
+    text: 'Fold the flap on the other side down behind in the same way. Your whale is done!',
+    kind: 'mountain',
+    only: flap(1),
+  });
   return r.build();
 }

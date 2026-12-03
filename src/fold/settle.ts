@@ -1,7 +1,9 @@
 import { FoldError, toFlat } from './fold';
 import { LAYER_GAP } from './frames';
+import { overlap, signedArea } from './geometry2d';
 import { inside } from './select';
 import type { FoldFrame, Vec2, Vec3 } from './types';
+import { normal } from './geometry3d';
 
 /**
  * Pressing flat paper down, so each part of it is only as thick as the paper there. Flat paper's layers are one
@@ -20,9 +22,7 @@ export function settle(frame: FoldFrame): FoldFrame {
     const zs = f.world.map((p) => p[1]);
     return [Math.min(...xs), Math.max(...xs), Math.min(...zs), Math.max(...zs)];
   });
-  const vertices_paper: Vec2[] = [];
-  const vertices_coords: Vec3[] = [];
-  const faces_vertices = faces.map((f) => {
+  const placed = faces.map((f) => {
     const [cx, cz] = mean(f.world);
     // Each corner's height: the faces below this one that cover a point just inside it.
     const heights = f.world.map(([x, z]) => {
@@ -30,14 +30,46 @@ export function settle(frame: FoldFrame): FoldFrame {
       const under = faces.filter((g, j) => g.layer < f.layer && boxes[j][0] <= p[0] && p[0] <= boxes[j][1] && boxes[j][2] <= p[1] && p[1] <= boxes[j][3] && inside(g.world, p));
       return under.length * LAYER_GAP;
     });
-    const placed = rigidFit(f.world, heights);
-    return placed.map((q, k) => {
+    return rigidFit(f.world, heights);
+  });
+  // Tilted to fit, a face can dip to the height of paper below it that lies nearly level with it, where they overlap
+  // (two of the rainbow chain's links, one on the other): the viewer would show the paper below through it. Lowest
+  // first, each is raised to lie a layer above all such paper.
+  const order = faces.map((_, i) => i).sort((a, b) => faces[a].layer - faces[b].layer);
+  const normals = placed.map(normal);
+  const heightAt = (i: number, [x, z]: Vec2) => {
+    // On the plane through face i's corners, where it lies over (x, z).
+    const n = normals[i];
+    const q = placed[i][0];
+    return q[1] - (n[0] * (x - q[0]) + n[2] * (z - q[2])) / n[1];
+  };
+  for (const [k, i] of order.entries()) {
+    let raise = 0;
+    for (const j of order.slice(0, k)) {
+      if (faces[j].layer === faces[i].layer || boxes[j][0] > boxes[i][1] || boxes[i][0] > boxes[j][1] || boxes[j][2] > boxes[i][3] || boxes[i][2] > boxes[j][3]) continue;
+      if (Math.abs(normals[i][0] * normals[j][0] + normals[i][1] * normals[j][1] + normals[i][2] * normals[j][2]) < LEVEL) continue;
+      const shared = overlap(faces[i].world, faces[j].world);
+      if (shared.length < 3 || Math.abs(signedArea(shared)) < COVERS) continue;
+      const lowest = Math.min(...shared.map((p) => heightAt(i, p) - heightAt(j, p)));
+      raise = Math.max(raise, LAYER_GAP - lowest);
+    }
+    if (raise > 1e-12) placed[i] = placed[i].map(([x, y, z]): Vec3 => [x, y + raise, z]);
+  }
+  const vertices_paper: Vec2[] = [];
+  const vertices_coords: Vec3[] = [];
+  const faces_vertices = faces.map((f, i) =>
+    placed[i].map((q, k) => {
       vertices_coords.push(q);
       return vertices_paper.push(f.paper[k]) - 1;
-    });
-  });
+    }),
+  );
   return { vertices_paper, vertices_coords, faces_vertices, faces_parent: faces.map((_, i) => i) };
 }
+
+/** How nearly level with each other two faces have to lie for the paper below to show through. */
+const LEVEL = 0.9999;
+/** How much two faces have to overlap for that: a 1.5 mm square on a 15 cm sheet. */
+const COVERS = 1e-4;
 
 const mean = (pts: Vec2[]): Vec2 => [pts.reduce((s, p) => s + p[0], 0) / pts.length, pts.reduce((s, p) => s + p[1], 0) / pts.length];
 

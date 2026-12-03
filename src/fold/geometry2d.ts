@@ -128,6 +128,12 @@ function push(q: Piece, w: Vec2, p: Vec2) {
 
 /** Area shared by two convex polygons (Sutherland–Hodgman clipping). */
 export function overlapArea(a: Vec2[], b: Vec2[]): number {
+  const out = overlap(a, b);
+  return out.length >= 3 ? Math.abs(signedArea(out)) : 0;
+}
+
+/** The polygon two convex polygons share (Sutherland–Hodgman clipping): fewer than three corners if none. */
+export function overlap(a: Vec2[], b: Vec2[]): Vec2[] {
   let out = signedArea(a) < 0 ? [...a].reverse() : a;
   const clip = signedArea(b) < 0 ? [...b].reverse() : b;
   for (let i = 0; i < clip.length && out.length; i++) {
@@ -150,7 +156,7 @@ export function overlapArea(a: Vec2[], b: Vec2[]): number {
       if (curIn) out.push(cur);
     }
   }
-  return out.length >= 3 ? Math.abs(signedArea(out)) : 0;
+  return out;
 }
 
 /** Whether two segments lie along the same line and share more than a point. */

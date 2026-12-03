@@ -3,6 +3,7 @@ import { FoldError, fromFlat, placeLike, toFlat, type FlatFace } from '../fold';
 import { facePositions, LAYER_GAP } from '../frames';
 import { joinedAlong, sharedSegment, signedArea, split } from '../geometry2d';
 import type { FoldFrame, Vec2, Vec3 } from '../types';
+import { frameKey, remembered } from './memo';
 import { topology, type Tri } from './mesh';
 import { solve } from './solver';
 
@@ -25,10 +26,10 @@ export interface FrameMesh {
 
 /**
  * Meshes a frame: the faces in `flex` into triangles no longer than `size` on the sheet, the rest into triangles
- * no longer than `rigidSize`. Triangles meet edge to edge, within faces and across creases where faces are joined
- * (not across cuts).
+ * no longer than `rigidSize`, but those in `whole` (paper joined to none that bends) into as few as they make.
+ * Triangles meet edge to edge, within faces and across creases where faces are joined (not across cuts).
  */
-export function meshFrame(frame: FoldFrame, flex: number[], size: number, rigidSize = 3 * size): FrameMesh {
+export function meshFrame(frame: FoldFrame, flex: number[], size: number, rigidSize = 3 * size, whole: ReadonlySet<number> = new Set()): FrameMesh {
   const corners = facePositions(frame);
   const polys = frame.faces_vertices.map((face) => face.map((v) => frame.vertices_paper[v]));
 
@@ -61,9 +62,9 @@ export function meshFrame(frame: FoldFrame, flex: number[], size: number, rigidS
   const thin = polys.map((poly) => {
     const around = poly.reduce((sum, a, i) => sum + Math.sqrt(dist2(a, poly[(i + 1) % poly.length])), 0);
     return (2 * Math.abs(signedArea(poly))) / around < size;
-  });
-  const limit = (f: number) => (flexible.has(f) || thin[f] ? size : rigidSize);
-  const grid = outlines.map((outline, f) => !thin[f] && halvedBadly(outline, limit(f)));
+  }).map((t, f) => t && !whole.has(f));
+  const limit = (f: number) => (whole.has(f) ? Infinity : flexible.has(f) || thin[f] ? size : rigidSize);
+  const grid = outlines.map((outline, f) => !thin[f] && !whole.has(f) && halvedBadly(outline, limit(f)));
   // A grid's squares' diagonals are as long as its triangles' edges may be.
   const spacing = (f: number) => limit(f) / Math.SQRT2;
   // How finely a stretch of a face's outline is cut, if at all: as finely as any thin face along it needs; else, along
@@ -411,6 +412,10 @@ const CREASE_COMPLIANCE = 0.1;
  * triangle back at the face of `frame` it came from) and the bent paper, and how far any triangle strains.
  */
 export function bendFrame(given: FoldFrame, options: BendOptions): { via: FoldFrame[]; frame: FoldFrame; strain: number } {
+  return remembered(`bendFrame ${frameKey(given)} ${JSON.stringify(options)}`, () => bendAfresh(given, options));
+}
+
+function bendAfresh(given: FoldFrame, options: BendOptions): { via: FoldFrame[]; frame: FoldFrame; strain: number } {
   // Cut along the lines it will fold along, if any; its faces then point back at the frame's (`origin`).
   const { frame, origin } = options.lines?.length ? cutAlong(given, options.lines) : { frame: given, origin: given.faces_vertices.map((_, f) => f) };
   const flex = frame.faces_vertices.flatMap((_, f) => (options.flex.includes(origin[f]) ? [f] : []));

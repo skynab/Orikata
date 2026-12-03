@@ -13,10 +13,11 @@ import {
   type LineSegments,
   type Mesh,
 } from 'three';
-import { affine, poseAt, stepTransition, transition, type Transition } from '../fold/animate';
+import { affine, playedTo, poseAt, stepTransition, transition, type Transition } from '../fold/animate';
 import { stackLifts, type StackLifts } from '../fold/bend/stack';
 import { FoldError } from '../fold/fold';
-import { framesOf, LAYER_GAP, normal } from '../fold/frames';
+import { framesOf, LAYER_GAP } from '../fold/frames';
+import { COVER_RANGE, DEPTH_BITS, lineCovers, SLACK, STEEPEST, SURFACE_OFFSET } from './depth';
 import { joinedSegment } from '../fold/geometry2d';
 import { MARK_WIDTH, markColour, marksUpTo, onFace } from '../fold/marks';
 import { drawnParts } from '../fold/pinch';
@@ -27,6 +28,7 @@ import { usePlayback } from '../state/playback';
 import { useSettings } from '../state/settings';
 import { patternTexture } from './pattern-texture';
 import { printedSide } from './patterns';
+import { add, cross, dot, lerp, normal, normalize, scale, sub } from '../fold/geometry3d';
 
 /**
  * The paper, posed wherever playback is. Each sheet has two meshes sharing one geometry, one per side, so each
@@ -48,8 +50,9 @@ export function FoldedPaper({ model, edgeColor }: { model: OrigamiModel; edgeCol
   const marks = useRef<Mesh | null>(null);
   const tape = useRef<Mesh | null>(null);
   const invalidate = useThree((s) => s.invalidate);
+  viewHeight.value = useThree((s) => s.size.height * s.viewport.dpr);
   const grain = useMemo(paperGrain, []);
-  // Patterned paper (an experiment, chosen in the Gami menu): printed on each sheet's coloured side, in its colour.
+  // Patterned paper (an experiment, chosen in the Orikata menu): printed on each sheet's coloured side, in its colour.
   const paper = useSettings((s) => s.paper);
   const sides = model.sheets.map((sheet) => {
     const printed = paper === 'plain' ? null : printedSide(sheet.front, sheet.back);
@@ -67,10 +70,14 @@ export function FoldedPaper({ model, edgeColor }: { model: OrigamiModel; edgeCol
     const draw = (pos: number) => {
       // Step k plays frame k − 1 → k. Before any step, show the start frame as a still.
       const k = Math.min(total, Math.max(0, Math.ceil(pos)));
-      let b = built.get(k);
+      // At rest after a fold bent on the way, its flat frame as a still: the paper as it lands, bent, is a few layers
+      // off it, its stacked layers showing through each other in specks along the folds.
+      const still = k > 0 && pos >= k && playedTo(model, k) !== frames[k];
+      const key = still ? -k : k;
+      let b = built.get(key);
       if (!b) {
-        b = build(k === 0 ? transition(frames[0], frames[0]) : stepTransition(model, k), model, k);
-        built.set(k, b);
+        b = still ? build(transition(frames[k], frames[k]), model, k, true) : build(k === 0 ? transition(frames[0], frames[0]) : stepTransition(model, k), model, k);
+        built.set(key, b);
       }
       if (b !== shown) {
         b.parts.forEach((part, i) => {
@@ -83,7 +90,7 @@ export function FoldedPaper({ model, edgeColor }: { model: OrigamiModel; edgeCol
         tape.current!.geometry = b.tape;
         shown = b;
       }
-      b.update(k === 0 ? 1 : pos - (k - 1));
+      b.update(k === 0 || still ? 1 : pos - (k - 1));
       invalidate();
       warm(k + 1);
     };
@@ -177,17 +184,18 @@ interface Built {
   dispose(): void;
 }
 
-/** Step k's paper (k from 1; 0 for the paper before any step). */
-function build(t: Transition, model: OrigamiModel, k: number): Built {
+/** Step k's paper (k from 1; 0 for the paper before any step); `still`, its frame at rest, `t` holding it still. */
+function build(t: Transition, model: OrigamiModel, k: number, still = false): Built {
   const { sheets } = model;
   const bySheet = sheets.map(() => [] as number[]);
   t.faces.forEach((f, i) => bySheet[sheetOf(sheets, f.paper)].push(i));
-  // Faces either side of a scissor cut aren't joined: no bend is drawn between them. The step's faces are its frame's.
-  const frame = k ? model.steps[k - 1].frame : model.start;
+  // Faces either side of a scissor cut aren't joined: no bend is drawn between them. The step's faces are those of
+  // the frame it plays to (a fold bent on the way plays to its last bent frame).
+  const frame = k ? (still ? model.steps[k - 1].frame : playedTo(model, k)) : model.start;
   // The paper before the step: where it had a pinch's unpressed stretch the step presses, or the step pinches (and
   // opens up) a fold, the line along it shows as it moves.
   const prior = k > 1 ? model.steps[k - 2].frame : model.start;
-  const ranks = stackRanks(model, k, t.faces.length);
+  const ranks = still ? undefined : stackRanks(model, k, t.faces.length);
   const parts = bySheet.map((faces) => buildPart(t, faces, frame, prior, ranks?.lifts));
   const marks = buildMarks(t, model, k);
   const tape = buildTape(t, model, k);
@@ -344,7 +352,7 @@ function onFaces(t: Transition, parts: Drawn[], turn: number, width: number, lif
         }
         pts.forEach((p, j) => {
           const along = sub(pts[Math.min(pts.length - 1, j + 1)], pts[Math.max(0, j - 1)]);
-          const across = Math.hypot(...along) > 1e-9 ? scale(unit(cross(up, along)), width / 2) : ([0, 0, 0] as Vec3);
+          const across = Math.hypot(...along) > 1e-9 ? scale(normalize(cross(up, along)), width / 2) : ([0, 0, 0] as Vec3);
           positions.set(add(p, across), (first + 2 * j) * 3);
           positions.set(sub(p, across), (first + 2 * j + 1) * 3);
           normals.set(up, (first + 2 * j) * 3);
@@ -389,7 +397,19 @@ function buildPart(
   const rank = new Float32Array(corners);
   const rankBack = new Float32Array(corners);
   const index: number[] = [];
-  const { lines, smooth, softly } = softness(frame, faceIndices, prior);
+  const softened = softness(frame, faceIndices, prior);
+  const { smooth, softly } = softened;
+  // Each line cut into stretches by the paper lying over it where the step comes to rest, on each side (see
+  // `lineCovers`): the shader leaves out a stretch whose paper is too close above it for the depth buffer to hide it.
+  // Bent paper is drawn in its stacking order instead (see LIFT).
+  const covers = frame.soft?.length ? null : lineCovers(t.faces.map((f) => f.after));
+  const lines = softened.lines.flatMap(([a, i, from, to, when]) => {
+    const after = tracks[a].after;
+    const stretches = covers ? covers(faceIndices[a], after[i], after[(i + 1) % after.length], from, to) : [{ from, to, front: Infinity, back: Infinity }];
+    return stretches.map((s) => [a, i, s.from, s.to, when, s.front, s.back] as const);
+  });
+  const coverFront = new Float32Array(lines.length * 2);
+  const coverBack = new Float32Array(lines.length * 2);
   const edgePositions = new Float32Array(lines.length * 6);
   // Each line drawn as near the eye as its face's side facing it.
   const edgeRanks = new Float32Array(lines.length * 2);
@@ -465,8 +485,8 @@ function buildPart(
         return;
       }
       // Out from the edge, away from both faces. The bend's outside is the side of face a facing away from b.
-      const along = unit(sub(onA[1], onA[0]));
-      const out = unit(add(awayFrom(along, onA, pa), awayFrom(along, onB, pb)));
+      const along = normalize(sub(onA[1], onA[0]));
+      const out = normalize(add(awayFrom(along, onA, pa), awayFrom(along, onB, pb)));
       const [use, other] = dot(normal(pa), gap) > 0 ? [back, front] : [front, back];
       clear(other);
       for (let s = 0; s <= BEND_STEPS; s++) {
@@ -474,7 +494,7 @@ function buildPart(
         const bulge = (width / 2) * Math.sin(Math.PI * t);
         // The bend's direction across the gap at this point, to find which way it faces.
         const slope = add(gap, scale(out, (width / 2) * Math.PI * Math.cos(Math.PI * t)));
-        const n = unit(cross(along, slope));
+        const n = normalize(cross(along, slope));
         for (let e = 0; e < 2; e++) {
           const v = first + s * 2 + e;
           use[0].set(add(lerp(onA[e], onB[e], t), scale(out, bulge)), v * 3);
@@ -500,6 +520,20 @@ function buildPart(
   edges.setAttribute('rank', new BufferAttribute(edgeRanks, 1));
   edges.setAttribute('rankBack', new BufferAttribute(edgeRanksBack, 1));
   edges.setAttribute('faceNormal', new BufferAttribute(edgeNormals, 3));
+  edges.setAttribute('coverFront', new BufferAttribute(coverFront, 1));
+  edges.setAttribute('coverBack', new BufferAttribute(coverBack, 1));
+  // The paper over each stretch counts only at rest: as the step plays, the paper moves off it.
+  let covering: boolean | null = null;
+  const cover = (resting: boolean) => {
+    if (resting === covering) return;
+    covering = resting;
+    lines.forEach(([, , , , , front, back], e) => {
+      coverFront[2 * e] = coverFront[2 * e + 1] = resting ? Math.min(front, NO_COVER) : NO_COVER;
+      coverBack[2 * e] = coverBack[2 * e + 1] = resting ? Math.min(back, NO_COVER) : NO_COVER;
+    });
+    edges.attributes.coverFront.needsUpdate = true;
+    edges.attributes.coverBack.needsUpdate = true;
+  };
 
   // The places each face is drawn nearer the eye, `bent` of the way from the flat stack's order (its layer from
   // one side, less its layer from the other) to its place in what it's still stacked with.
@@ -526,13 +560,14 @@ function buildPart(
     part: { surface, edges, bends },
     update(pose, bent, resting) {
       rankFaces(bent);
+      cover(resting);
       let c = 0;
       const faceNormals = faceIndices.map((i) => normal(pose[i]));
       faceIndices.forEach((i, a) => {
         pose[i].forEach((p) => {
           const group = smooth[c];
           positions.set(p, c * 3);
-          normals.set(group ? unit(group.reduce((n, b) => add(n, faceNormals[b]), [0, 0, 0] as Vec3)) : faceNormals[a], c * 3);
+          normals.set(group ? normalize(group.reduce((n, b) => add(n, faceNormals[b]), [0, 0, 0] as Vec3)) : faceNormals[a], c * 3);
           c++;
         });
       });
@@ -634,13 +669,6 @@ function union(a: [number, number][], b: [number, number][]): [number, number][]
   return out;
 }
 
-const add = (a: Vec3, b: Vec3): Vec3 => [a[0] + b[0], a[1] + b[1], a[2] + b[2]];
-const sub = (a: Vec3, b: Vec3): Vec3 => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
-const scale = (a: Vec3, k: number): Vec3 => [a[0] * k, a[1] * k, a[2] * k];
-const dot = (a: Vec3, b: Vec3) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
-const cross = (a: Vec3, b: Vec3): Vec3 => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
-const unit = (a: Vec3): Vec3 => scale(a, 1 / (Math.hypot(...a) || 1));
-const lerp = (a: Vec3, b: Vec3, t: number): Vec3 => add(a, scale(sub(b, a), t));
 const midpoint = ([a, b]: Vec3[]): Vec3 => lerp(a, b, 0.5);
 
 /** Across an edge of a face, in its plane, pointing out of the face. */
@@ -681,14 +709,16 @@ function paperGrain(): CanvasTexture {
  */
 function stackRanks(model: OrigamiModel, k: number, faces: number): { lifts: StackLifts; bending: boolean } | undefined {
   const frames = framesOf(model);
-  if (!k || !frames[k].soft?.length) return undefined;
+  // The paper the step plays to: a fold bent on the way plays to its last bent frame, though it ends flat.
+  const end = k ? playedTo(model, k) : undefined;
+  if (!k || !end?.soft?.length) return undefined;
   let b = k;
   while (b > 1 && frames[b - 1].soft?.length) b--;
   const parent = model.steps[b - 1].via?.[0]?.faces_parent;
   const before = frames[b - 1];
-  if (!parent || parent.length !== faces || frames[k].faces_vertices.length !== faces || !before.faces_layer) return undefined;
+  if (!parent || parent.length !== faces || end.faces_vertices.length !== faces || !before.faces_layer) return undefined;
   try {
-    return { lifts: stackLifts(before, parent, frames[k]), bending: b === k };
+    return { lifts: stackLifts(before, parent, end), bending: b === k };
   } catch (e) {
     // Bent from paper that wasn't lying flat: no stack to draw it in the order of.
     if (e instanceof FoldError) return undefined;
@@ -714,15 +744,38 @@ const lift = (rank: string) => (shader: { vertexShader: string }) => {
 };
 const liftFront = lift('rank');
 const liftBack = lift('rankBack');
-/** Lines take their face's lift, by which of its sides faces the eye. */
-const liftLines = (shader: { vertexShader: string }) => {
+/** No paper over a stretch of line (within `COVER_RANGE`), as the shader reads it. */
+const NO_COVER = 1e6;
+/** The height of the canvas in pixels, for the size of a pixel where each line is (see `coverNeeded`). */
+const viewHeight = { value: 800 };
+/**
+ * Lines take their face's lift, by which of its sides faces the eye. A stretch with paper over it on that side, too
+ * close above it for the depth buffer to hide it, is left out (`coverNeeded` in depth.ts, worked out here for each
+ * line as it's drawn: the size of a pixel where it is, how far its face is turned from the eye, and the near plane).
+ */
+const liftLines = (shader: { vertexShader: string; fragmentShader: string; uniforms: Record<string, { value: unknown }> }) => {
+  shader.uniforms.viewHeight = viewHeight;
   shader.vertexShader = shader.vertexShader
-    .replace('#include <common>', '#include <common>\nattribute float rank;\nattribute float rankBack;\nattribute vec3 faceNormal;')
+    .replace(
+      '#include <common>',
+      '#include <common>\nattribute float rank;\nattribute float rankBack;\nattribute vec3 faceNormal;\nattribute float coverFront;\nattribute float coverBack;\nuniform float viewHeight;\nvarying float vCovered;',
+    )
     .replace(
       '#include <project_vertex>',
-      `#include <project_vertex>\nfloat lifted = dot(normalMatrix * faceNormal, -mvPosition.xyz) >= 0.0 ? rank : rankBack;\nmvPosition.xyz *= 1.0 - lifted * ${LIFT.toFixed(6)} / max(length(mvPosition.xyz), 1e-6);\ngl_Position = projectionMatrix * mvPosition;`,
+      `#include <project_vertex>
+float towards = dot(normalize(normalMatrix * faceNormal), normalize(-mvPosition.xyz));
+float eyeDistance = length(mvPosition.xyz);
+float pixel = 2.0 * eyeDistance / (projectionMatrix[1][1] * viewHeight);
+float near = projectionMatrix[3][2] / (projectionMatrix[2][2] - 1.0);
+float slope = min(${STEEPEST.toFixed(1)}, sqrt(max(0.0, 1.0 - towards * towards)) / max(abs(towards), 1e-6));
+float needed = min(${(0.99 * COVER_RANGE).toFixed(6)}, 1.25 * pixel * slope + ${(SURFACE_OFFSET + SLACK).toFixed(1)} * eyeDistance * eyeDistance / (near * ${(2 ** DEPTH_BITS - 1).toFixed(1)}));
+vCovered = (towards >= 0.0 ? coverFront : coverBack) < needed ? 1.0 : 0.0;
+float lifted = towards >= 0.0 ? rank : rankBack;
+mvPosition.xyz *= 1.0 - lifted * ${LIFT.toFixed(6)} / max(eyeDistance, 1e-6);
+gl_Position = projectionMatrix * mvPosition;`,
     );
+  shader.fragmentShader = shader.fragmentShader.replace('void main() {', 'varying float vCovered;\nvoid main() {\n  if (vCovered > 0.5) discard;');
 };
-const liftLinesKey = () => 'lift-lines-by-side';
+const liftLinesKey = () => 'lift-lines-by-side-uncovered';
 const liftFrontKey = () => 'lift-front-by-side';
 const liftBackKey = () => 'lift-back-by-side';

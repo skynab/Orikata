@@ -6,7 +6,7 @@ import type { Vec2, Vec3 } from '../../fold/types';
 import { birdBase } from './bird-base';
 
 /**
- * A dragon, Gami's own: the traditional bird base, its lower points narrowed as the crane's are, then turned with
+ * A dragon, Orikata's own: the traditional bird base, its lower points narrowed as the crane's are, then turned with
  * outside reverse folds (wrapped round the body, as the hummingbird's are) into a neck rising forwards and a long
  * tail behind, sloping down so its end rests on the table once the dragon stands. The neck's top is turned out
  * again to stand straight up, and its tip pushed in between its layers for the head, pointing forwards and down: an
@@ -71,6 +71,9 @@ export function dragon() {
   const r = new Recipe({
     id: 'dragon',
     title: 'Dragon',
+    // Its card shows it finished, standing, as a sheet's flat state is only its pieces laid out.
+    card: 'finished',
+    cardTurn: -30,
     sheets: [
       { size: [1, 1], front: '#2f8f5b', back: '#d8ecb8', origin: [0, 0], at: [0, 0] },
       { size: [HORN * Math.SQRT2, HORN * Math.SQRT2], front: '#ece4ca', back: '#d4c8a2', origin: [10, 0], at: [1.0, -0.3] },

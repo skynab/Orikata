@@ -10,7 +10,7 @@ const COLOURS: [string, string][] = [
 ];
 
 /**
- * A chrysanthemum kusudama, Gami's own: after the look of the traditional one (origami.me's kusudama
+ * A chrysanthemum kusudama, Orikata's own: after the look of the traditional one (origami.me's kusudama
  * chrysanthemum), whose petals' folds its text leaves unsaid. Each unit is a windmill base, a square half as wide
  * as the paper with four arms whirling round it; six units go on the sides of a cube, glued where their squares'
  * corners meet, each one's arms opened out as petals.
@@ -37,6 +37,8 @@ export function chrysanthemum() {
     })
     .crease(paper(0, -0.5), paper(0, 0), { title: 'Fold the top to the middle', text: 'Fold the top edge to the middle, then unfold.', only: first })
     .crease(paper(0, 0.5), paper(0, 0), { title: 'Fold the bottom to the middle', text: 'And the bottom edge, then unfold.', only: first });
+  // Bent on the way, as the pinwheel's are (fold/bend/reverse.ts): rigid, 0.007 through as they play; bent, 0.0018
+  // and 0.0021 (December 2026). The copies replay the first unit's bent paper.
   const squash = (end: -1 | 1, left: 'side' | 'end', right: 'side' | 'end', step: { title: string; text: string }) =>
     r.collapse(
       { ...step, kind: 'fold' },
@@ -46,6 +48,8 @@ export function chrysanthemum() {
         only: (p: Vec2) => first(p) && c.only(p),
       })),
       paper(0, -end * 0.1),
+      undefined,
+      {},
     );
   squash(-1, 'side', 'end', {
     title: 'Squash the top',

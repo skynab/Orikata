@@ -1,3 +1,4 @@
+import { normal } from './geometry3d';
 import type { FoldFrame, OrigamiModel, Vec3 } from './types';
 
 /** Gap between stacked layers, so flat faces on top of each other don't flicker. */
@@ -24,22 +25,6 @@ export function facePositions(frame: FoldFrame): Vec3[][] {
 function isHorizontal(points: Vec3[]): boolean {
   const n = normal(points);
   return Math.abs(n[1]) > 0.999;
-}
-
-/** Unit normal of a planar polygon (Newell's method), pointing out of its front side. */
-export function normal(points: Vec3[]): Vec3 {
-  let x = 0;
-  let y = 0;
-  let z = 0;
-  for (let i = 0; i < points.length; i++) {
-    const [ax, ay, az] = points[i];
-    const [bx, by, bz] = points[(i + 1) % points.length];
-    x += (ay - by) * (az + bz);
-    y += (az - bz) * (ax + bx);
-    z += (ax - bx) * (ay + by);
-  }
-  const len = Math.hypot(x, y, z) || 1;
-  return [x / len, y / len, z / len];
 }
 
 /** Center and radius of a sphere around a set of points, for fitting the camera. */

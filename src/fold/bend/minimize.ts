@@ -1,5 +1,6 @@
 import type { Vec3 } from '../types';
 import type { Hinge, Tri } from './mesh';
+import { cross, dot, length, sub } from '../geometry3d';
 
 /**
  * A stage of bending paper as one energy brought to its least (see docs/bending-plan.md, "Improving the solver"):
@@ -65,10 +66,6 @@ const SLACK = 0.5;
 const GIVE = 3e-3;
 /** A step lowering the energy by less than this share of it ends the round. */
 const LEVEL = 1e-4;
-const sub = (a: Vec3, b: Vec3): Vec3 => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
-const dot = (a: Vec3, b: Vec3) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
-const cross = (a: Vec3, b: Vec3): Vec3 => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
-const len = (a: Vec3) => Math.sqrt(dot(a, a));
 const wrap = (x: number) => Math.atan2(Math.sin(x), Math.cos(x));
 
 /** A hinge's fold angle (as solver.ts's `hingeAngle`). */
@@ -76,13 +73,13 @@ function angleOf(p: Vec3[], h: Hinge): number {
   const e = sub(p[h.b], p[h.a]);
   const nA = cross(e, sub(p[h.c], p[h.a]));
   const nB = cross(sub(p[h.d], p[h.a]), e);
-  return Math.atan2(dot(cross(nA, nB), e) / len(e), dot(nA, nB));
+  return Math.atan2(dot(cross(nA, nB), e) / length(e), dot(nA, nB));
 }
 
 /** Its gradient for the hinge's four points, a, b, c, d (as solver.ts's `hingeGradient`). */
 function angleGradient(p: Vec3[], h: Hinge): Vec3[] {
   const e = sub(p[h.b], p[h.a]);
-  const el = len(e);
+  const el = length(e);
   const nA = cross(e, sub(p[h.c], p[h.a]));
   const nB = cross(sub(p[h.d], p[h.a]), e);
   const gc = nA.map((x) => (-x * el) / dot(nA, nA)) as Vec3;
@@ -98,7 +95,7 @@ function angleGradient(p: Vec3[], h: Hinge): Vec3[] {
 function contactNow(p: Vec3[], tri: Tri, v: number, side: number): { d: number; n: Vec3; foot: [number, number, number] } | null {
   const [a, b, c] = tri.map((i) => p[i]);
   const m = cross(sub(b, a), sub(c, a));
-  const ml = len(m);
+  const ml = length(m);
   if (ml < 1e-15) return null;
   const n = m.map((x) => (x * side) / ml) as Vec3;
   const q = p[v];
@@ -142,7 +139,7 @@ export function minimize(
     const s = (dl - lengths[k]) / lengths[k];
     return give?.[k] ? Math.max(0, s) : s;
   };
-  const strainNow = () => Math.max(0, ...edges.map(([a, b], k) => Math.abs(strainOf(k, len(sub(p[b], p[a]))))));
+  const strainNow = () => Math.max(0, ...edges.map(([a, b], k) => Math.abs(strainOf(k, length(sub(p[b], p[a]))))));
   /** An edge's term in the energy at length `dl`: its strain, offset by its multiplier, and its spring. */
   const edgeTerm = (k: number, dl: number) => {
     const s = (dl - lengths[k]) / lengths[k];
@@ -163,7 +160,7 @@ export function minimize(
       };
       const edgeDir = edges.map(([a, b], k) => {
         const d = sub(p[b], p[a]);
-        const dl = len(d) || 1e-12;
+        const dl = length(d) || 1e-12;
         const u = d.map((x) => x / dl) as Vec3;
         // Strain, offset by the multiplier: the spring's rest moved by how far it was off before. A crumpling edge's
         // has no multiplier, and drawn in, it's soft.
@@ -319,7 +316,7 @@ export function minimize(
       const value = () => {
         let e = 0;
         edges.forEach(([a, b], k) => {
-          const { c, stiff } = edgeTerm(k, len(sub(p[b], p[a])));
+          const { c, stiff } = edgeTerm(k, length(sub(p[b], p[a])));
           e += (stiff / 2) * c * c;
         });
         hinges.forEach((h, k) => {
@@ -363,7 +360,7 @@ export function minimize(
     }
     // The springs' rests moved by how far each edge is off.
     edges.forEach(([a, b], k) => {
-      if (!give?.[k]) multipliers[k] += spring[k] * ((len(sub(p[b], p[a])) - lengths[k]) / lengths[k]);
+      if (!give?.[k]) multipliers[k] += spring[k] * ((length(sub(p[b], p[a])) - lengths[k]) / lengths[k]);
     });
     if (strainNow() <= settled) {
       round++;

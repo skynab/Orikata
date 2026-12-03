@@ -1,4 +1,4 @@
-import { signedArea } from './geometry2d';
+import { dist, lerp, signedArea } from './geometry2d';
 import type { Op } from './ops';
 import type { Mark, OrigamiModel, Vec2 } from './types';
 export type { Mark } from './types';
@@ -112,5 +112,3 @@ function clipFill(points: Vec2[], poly: Vec2[]): Vec2[][] {
   return out.length >= 3 && Math.abs(signedArea(out)) > 1e-12 ? [out] : [];
 }
 
-const lerp = (a: Vec2, b: Vec2, t: number): Vec2 => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
-const dist = (a: Vec2, b: Vec2) => Math.hypot(a[0] - b[0], a[1] - b[1]);

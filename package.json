@@ -1,7 +1,7 @@
 {
-  "name": "gami",
+  "name": "orikata",
   "private": true,
-  "version": "0.1.0",
+  "version": "0.8.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -12,6 +12,7 @@
     "typecheck": "tsc --noEmit",
     "models": "tsx scripts/build-models.ts",
     "bend-report": "tsx scripts/bend-report.ts",
+    "break-report": "tsx scripts/break-report.ts",
     "clip-report": "tsx scripts/clip-report.ts",
     "icons": "tsx scripts/build-icons.ts"
   },

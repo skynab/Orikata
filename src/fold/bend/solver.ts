@@ -1,6 +1,7 @@
 import type { Vec3 } from '../types';
 import { topology, type Hinge, type Tri } from './mesh';
 import { minimize } from './minimize';
+import { cross, dot, length, scale, sub } from '../geometry3d';
 
 /**
  * Working out how paper bends (see docs/bending-plan.md): a mesh of small rigid triangles moved by
@@ -139,11 +140,6 @@ const AXES: Vec3[] = [
   [0, 0, 1],
 ];
 
-const sub = (a: Vec3, b: Vec3): Vec3 => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
-const dot = (a: Vec3, b: Vec3) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
-const cross = (a: Vec3, b: Vec3): Vec3 => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
-const scale = (a: Vec3, k: number): Vec3 => [a[0] * k, a[1] * k, a[2] * k];
-const len = (a: Vec3) => Math.sqrt(dot(a, a));
 
 /**
  * A hinge's fold angle: 0 lying flat, turning towards ±π as it folds right over (positive when the paper on
@@ -153,13 +149,13 @@ export function hingeAngle(p: Vec3[], h: Hinge): number {
   const e = sub(p[h.b], p[h.a]);
   const nA = cross(e, sub(p[h.c], p[h.a]));
   const nB = cross(sub(p[h.d], p[h.a]), e);
-  return Math.atan2(dot(cross(nA, nB), e) / len(e), dot(nA, nB));
+  return Math.atan2(dot(cross(nA, nB), e) / length(e), dot(nA, nB));
 }
 
 /** The gradient of `hingeAngle` with respect to the hinge's four points, in the order a, b, c, d. */
 export function hingeGradient(p: Vec3[], h: Hinge): [Vec3, Vec3, Vec3, Vec3] {
   const e = sub(p[h.b], p[h.a]);
-  const el = len(e);
+  const el = length(e);
   const nA = cross(e, sub(p[h.c], p[h.a]));
   const nB = cross(sub(p[h.d], p[h.a]), e);
   // Each opposite corner moves the angle by its distance from the edge, along its triangle's normal.
@@ -210,7 +206,7 @@ function inflate(p: Vec3[], w: number[], triangles: Tri[], air: { centre: Vec3; 
   for (let i = 0; i < p.length; i++) denom += w[i] * dot(g[i], g[i]);
   if (denom < 1e-18) return;
   let dl = (target - v) / denom;
-  const furthest = Math.max(...g.map((x, i) => w[i] * len(x)));
+  const furthest = Math.max(...g.map((x, i) => w[i] * length(x)));
   if (furthest * dl > most) dl = most / furthest;
   for (let i = 0; i < p.length; i++) {
     const m = w[i] * dl;
@@ -248,7 +244,7 @@ export function solve(problem: BendProblem): BendResult {
   for (const g of problem.goals ?? []) held[g.vertex] = 0;
 
   const sheet = problem.sheet;
-  const lengths = edges.map(([a, b]) => (sheet ? Math.hypot(sheet[b][0] - sheet[a][0], sheet[b][1] - sheet[a][1]) : len(sub(rest[b], rest[a]))));
+  const lengths = edges.map(([a, b]) => (sheet ? Math.hypot(sheet[b][0] - sheet[a][0], sheet[b][1] - sheet[a][1]) : length(sub(rest[b], rest[a]))));
   // How far a point may move in one step of solving everything together: a share of the paper's size, or of the
   // shortest edge if that's more. Not of the shortest edge alone: finer meshes would then move too little to keep
   // up, and a crease turning a flap would get only part of the way (half of a right angle, at a twentieth of the
@@ -298,7 +294,7 @@ export function solve(problem: BendProblem): BendResult {
     return compliance * own;
   };
 
-  const strainNow = () => Math.max(0, ...edges.map(([a, b], k) => Math.abs(len(sub(p[b], p[a])) - lengths[k]) / lengths[k]));
+  const strainNow = () => Math.max(0, ...edges.map(([a, b], k) => Math.abs(length(sub(p[b], p[a])) - lengths[k]) / lengths[k]));
   /**
    * Edges set right one at a time, off the table, until every edge is within `settled` of its length or `passes`
    * are done. Layers aren't kept apart here: with no creases held, pushing each pair apart in turn ratchets a deep
@@ -310,7 +306,7 @@ export function solve(problem: BendProblem): BendResult {
     for (let it = 0; it < passes && strainNow() > settled; it++) {
       edges.forEach(([a, b], k) => {
         const d = sub(p[b], p[a]);
-        const dl = len(d);
+        const dl = length(d);
         if (dl < 1e-12) return;
         const n = scale(d, 1 / dl);
         lEnd[k] = project([a, b], [scale(n, -1), n], dl - lengths[k], lEnd[k], 0, mass);
@@ -333,7 +329,7 @@ export function solve(problem: BendProblem): BendResult {
     pairs.some(({ v, t, side, gap }) => {
       const [a, b, c] = problem.triangles[t].map((i) => p[i]);
       const n = cross(sub(b, a), sub(c, a));
-      const nl = len(n);
+      const nl = length(n);
       if (nl < 1e-15) return false;
       const u = scale(n, side / nl);
       return dot(sub(p[v], a), u) < Math.min(gap, 0) - thickness / 10 && over(p[v], a, b, c, u);
@@ -369,7 +365,7 @@ export function solve(problem: BendProblem): BendResult {
       });
       edges.forEach(([a, b], k) => {
         const d = sub(p[b], p[a]);
-        const dl = len(d);
+        const dl = length(d);
         if (dl < 1e-12) return;
         const n = scale(d, 1 / dl);
         lEnd[k] = project([a, b], [scale(n, -1), n], dl - lengths[k], lEnd[k], 0, mass);
@@ -394,7 +390,7 @@ export function solve(problem: BendProblem): BendResult {
   // For the energy: each hinge's weight, from its triangles on the sheet, so bending costs the same however fine
   // the mesh (Grinspun et al., "Discrete shells", 2003); and the edges' multipliers, kept from stage to stage.
   const flatAt = (v: number): Vec3 => (sheet ? [sheet[v][0], 0, sheet[v][1]] : rest[v]);
-  const area = (a: number, b: number, c: number) => len(cross(sub(flatAt(b), flatAt(a)), sub(flatAt(c), flatAt(a)))) / 2;
+  const area = (a: number, b: number, c: number) => length(cross(sub(flatAt(b), flatAt(a)), sub(flatAt(c), flatAt(a)))) / 2;
   const hingeWeight = hinges.map((h) => (3 * dot(sub(flatAt(h.b), flatAt(h.a)), sub(flatAt(h.b), flatAt(h.a)))) / Math.max(1e-12, area(h.a, h.b, h.c) + area(h.b, h.a, h.d)));
   const multipliers = new Float64Array(edges.length);
   // Edges that may crumple: every triangle on them may.
@@ -464,7 +460,7 @@ export function solve(problem: BendProblem): BendResult {
         if (s === stages) (problem.goals ?? []).forEach((g, k) => w[g.vertex] && (p[g.vertex] = [...goalAt[k]]));
         // Crumpling edges kept as short as they've drawn in, for now.
         const rest = crumpling && s < stages ? lengths.slice() : null;
-        if (rest) edges.forEach(([a, b], k) => give[k] && (lengths[k] = Math.min(rest[k], len(sub(p[b], p[a])))));
+        if (rest) edges.forEach(([a, b], k) => give[k] && (lengths[k] = Math.min(rest[k], length(sub(p[b], p[a])))));
         keepLengths(p, s === stages ? held : w, edges, lengths, 5, 1e-3);
         if (s < stages) settle(STAGE_POLISH, STAGE_SETTLED, held);
         settleLayers(LAYERED_POLISH, STAGE_SETTLED, targets, held);
@@ -483,12 +479,12 @@ export function solve(problem: BendProblem): BendResult {
       // Guides first, so the edges are set right after them: they lead the paper, and it follows as it can.
       guides.forEach((g, k) => {
         const d = sub(guided(g), guideAt[k]);
-        const dl = len(d);
+        const dl = length(d);
         if (dl > 1e-12) lGuide[k] = project(g.ids, g.weights.map((x) => scale(d, x / dl)), dl, lGuide[k], guideCompliance);
       });
       edges.forEach(([a, b], k) => {
         const d = sub(p[b], p[a]);
-        const dl = len(d);
+        const dl = length(d);
         if (dl < 1e-12) return;
         const n = scale(d, 1 / dl);
         lEdge[k] = project([a, b], [scale(n, -1), n], dl - lengths[k], lEdge[k], stretch);
@@ -501,7 +497,7 @@ export function solve(problem: BendProblem): BendResult {
       // Goals last but for layers keeping apart: the lengths they upset are set right at the end of the stage.
       (problem.goals ?? []).forEach((g, k) => {
         const d = sub(p[g.vertex], goalAt[k]);
-        const dl = len(d);
+        const dl = length(d);
         if (dl > 1e-12) lGoal[k] = project([g.vertex], [scale(d, 1 / dl)], dl, lGoal[k], g.compliance ?? DEFAULTS.goal);
       });
       if (problem.inflate) inflate(p, w, problem.triangles, problem.inflate, problem.inflate.volume * share, thickness / 2 || Infinity);
@@ -516,7 +512,7 @@ export function solve(problem: BendProblem): BendResult {
         const rows = new Rows(DAMPING);
         edges.forEach(([a, b], k) => {
           const d = sub(p[b], p[a]);
-          const dl = len(d);
+          const dl = length(d);
           if (dl > 1e-12) rows.add([a, b], [scale(d, -1 / dl), scale(d, 1 / dl)], dl - lengths[k], stretch, HARD_DAMPING);
         });
         hinges.forEach((h, k) => {
@@ -734,7 +730,7 @@ function nearPairs(p: Vec3[], triangles: Tri[], thickness: number, sides: Map<nu
   triangles.forEach((tri, t) => {
     const [a, b, c] = tri.map((i) => p[i]);
     const n = cross(sub(b, a), sub(c, a));
-    const nl = len(n);
+    const nl = length(n);
     if (nl < 1e-15) return;
     const u = scale(n, 1 / nl);
     const min = [0, 1, 2].map((i) => Math.min(a[i], b[i], c[i]) - grow);
@@ -770,9 +766,9 @@ function nearPairs(p: Vec3[], triangles: Tri[], thickness: number, sides: Map<nu
  */
 function over(q: Vec3, a: Vec3, b: Vec3, c: Vec3, u: Vec3, margin = 0): boolean {
   // The foot's distance inside each edge (negative outside).
-  const s1 = dot(cross(sub(b, a), sub(q, a)), u) / len(sub(b, a));
-  const s2 = dot(cross(sub(c, b), sub(q, b)), u) / len(sub(c, b));
-  const s3 = dot(cross(sub(a, c), sub(q, c)), u) / len(sub(a, c));
+  const s1 = dot(cross(sub(b, a), sub(q, a)), u) / length(sub(b, a));
+  const s2 = dot(cross(sub(c, b), sub(q, b)), u) / length(sub(c, b));
+  const s3 = dot(cross(sub(a, c), sub(q, c)), u) / length(sub(a, c));
   // A point right over an edge or corner counts for every triangle there, whatever rounding says.
   const m = margin + 1e-12;
   return (s1 >= -m && s2 >= -m && s3 >= -m) || (s1 <= m && s2 <= m && s3 <= m);

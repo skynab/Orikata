@@ -2,8 +2,8 @@
 export const fr: Record<string, string> = {
   "Stepping through":
     "Étape par étape",
-  "Welcome to Gami":
-    "Bienvenue dans Gami",
+  "Welcome to Orikata":
+    "Bienvenue dans Orikata",
   "Each step shows one fold. Press Next step (›) or → to go on.":
     "Chaque étape montre un pli. Appuyez sur Étape suivante (›) ou → pour continuer.",
   "Going back":
@@ -64,8 +64,8 @@ export const fr: Record<string, string> = {
     "Le ˅ de cette carte la masque, pour mieux voir le modèle. Afficher les instructions (I) la fait revenir.",
   "Pick up where you left off":
     "Reprendre où vous en étiez",
-  "Gami remembers your step in every model and marks the ones you finish. Press ? for every keyboard shortcut.":
-    "Gami retient votre étape dans chaque modèle et marque ceux que vous terminez. Appuyez sur ? pour voir tous les raccourcis clavier.",
+  "Orikata remembers your step in every model and marks the ones you finish. Press ? for every keyboard shortcut.":
+    "Orikata retient votre étape dans chaque modèle et marque ceux que vous terminez. Appuyez sur ? pour voir tous les raccourcis clavier.",
   "Fold in half diagonally":
     "Plier en deux en diagonale",
   "Unfold":
@@ -78,6 +78,8 @@ export const fr: Record<string, string> = {
     "Plier en deux dans la longueur",
   "Bring the left edge over to the right edge and crease down the middle.":
     "Amenez le bord gauche sur le bord droit et marquez un pli au milieu.",
+  "Start coloured side down. Bring the left edge over to the right edge and crease down the middle.":
+    "Commencez face colorée dessous. Amenez le bord gauche sur le bord droit et marquez un pli au milieu.",
   "Open it back up, leaving a crease.":
     "Rouvrez-le en gardant un pli.",
   "Fold the top-left corner to the middle":
@@ -242,8 +244,8 @@ export const fr: Record<string, string> = {
     "Pareil à droite. C’est maintenant un losange.",
   "Fold the top down":
     "Abaisser le haut",
-  "Fold the top point down to the bottom point. Leave the white triangles at the sides and the layers behind them where they are.":
-    "Abaissez la pointe du haut sur la pointe du bas. Laissez en place les triangles blancs sur les côtés et les couches derrière eux.",
+  "Fold the top point down to the bottom point. Leave the white triangles at the sides and the layers behind them where they are, lifting the triangles a little to let the point out from under them.":
+    "Abaissez la pointe du haut sur la pointe du bas. Laissez en place les triangles blancs sur les côtés et les couches derrière eux, en soulevant un peu les triangles pour dégager la pointe de dessous.",
   "Fold the left corner in":
     "Rentrer le coin gauche",
   "Fold the white triangle in, where the white meets the colour.":
@@ -340,8 +342,10 @@ export const fr: Record<string, string> = {
     "En rabattre la moitié",
   "Fold the top part back down again, making a zig-zag pleat. This is the spring.":
     "Rabattez de nouveau la partie du haut vers le bas, en faisant un pli en zigzag. C’est le ressort.",
-  "Turn the frog over. Press down on its back, slide your finger off, and it jumps!":
-    "Retournez la grenouille. Appuyez sur son dos, faites glisser le doigt, et elle saute !",
+  "Turn the frog over.":
+    "Retournez la grenouille.",
+  "Draw two eyes on the head. Press down on its back, slide your finger off, and it jumps!":
+    "Dessinez deux yeux sur la tête. Appuyez sur son dos, faites glisser le doigt, et elle saute !",
   "Fold both in half":
     "Plier les deux en deux",
   "Start white side up. Fold each square in half side to side.":
@@ -964,8 +968,14 @@ export const fr: Record<string, string> = {
     "Ouvre un peu le bout fin et relève-le par-dessus l’extérieur, pour la queue.",
   "Open the fins":
     "Ouvre les nageoires",
-  "Lift the two flaps out from the sides, for the fins. Your whale is done!":
-    "Écarte les deux rabats des côtés, pour les nageoires. Ta baleine est finie !",
+  "Fold a fin down":
+    "Rabattez une nageoire",
+  "Fold the flap on this side down, on a line from the top of its crease, so its tip hangs below the belly: a fin.":
+    "Rabattez le rabat de ce côté, sur une ligne partant du haut de son pli, pour que sa pointe pende sous le ventre : c’est une nageoire.",
+  "Fold the other fin down":
+    "Rabattez l’autre nageoire",
+  "Fold the flap on the other side down behind in the same way. Your whale is done!":
+    "Rabattez de la même façon, vers l’arrière, le rabat de l’autre côté. Votre baleine est terminée !",
   "Make the feet":
     "Fais les pattes",
   "Push the point of each leg up between its layers so one sticks out to the left and one to the right, for the feet.":
@@ -1000,18 +1010,12 @@ export const fr: Record<string, string> = {
     "Et le coin en bas à droite. C’est un losange.",
   "Fold the diamond’s left corner in to the middle.":
     "Rabats le coin gauche du losange jusqu’au milieu.",
-  "Fold the left point down":
-    "Rabats la pointe gauche",
-  "Fold the loose point at the top left down and out.":
-    "Rabats vers le bas et l’extérieur la pointe libre en haut à gauche.",
-  "Fold the right point down":
-    "Rabats la pointe droite",
   "And the one at the top right.":
     "Et celle en haut à droite.",
   "Tuck in the left point":
     "Glisse la pointe gauche",
-  "Tuck the point into the pocket of the flap below it.":
-    "Glisse la pointe dans la poche du rabat en dessous.",
+  "Fold the loose point at the top left down into the pocket of the flap below it, tucking its tip in.":
+    "Rabats la pointe libre en haut à gauche dans la poche du rabat en dessous, en rentrant son bout.",
   "Tuck in the right point":
     "Glisse la pointe droite",
   "And the right point.":
@@ -1118,8 +1122,8 @@ export const fr: Record<string, string> = {
     "Abaisse l’autre lobe de la queue",
   "Fold the other half of the tail down on a slant, inside the cut.":
     "Abaisse en biais l’autre moitié de la queue, à l’intérieur de la coupe.",
-  "Lift the two flaps out from the sides, for the fins. Your dolphin is done!":
-    "Écarte les deux rabats des côtés, pour les nageoires. Ton dauphin est fini !",
+  "Open the two flaps out from the sides, one up and one down, for the fins. Your dolphin is done!":
+    "Écarte les deux rabats des côtés, l’un vers le haut et l’autre vers le bas, pour les nageoires. Ton dauphin est fini !",
   "Turn it a quarter turn, so the flaps point to the left.":
     "Tourne-le d’un quart de tour, les rabats vers la gauche.",
   "Raise the neck":
@@ -1130,10 +1134,16 @@ export const fr: Record<string, string> = {
     "Pousse la pointe droite vers le haut entre les couches, pour la queue.",
   "Push the tip of the neck forward between its layers, for the head.":
     "Pousse le bout du cou vers l’avant entre ses couches, pour la tête.",
-  "Open the flippers":
-    "Ouvre les nageoires",
-  "Lift the two flaps out from the sides, for the flippers. Your seal is done!":
-    "Écarte les deux rabats des côtés, pour les nageoires. Ton phoque est fini !",
+  "Fold a flipper down":
+    "Rabattez une nageoire",
+  "Fold the flap on this side down, on a line from its top corner to the belly, so its tip hangs below the body: a flipper.":
+    "Rabattez le rabat de ce côté, sur une ligne allant de son coin du haut au ventre, pour que sa pointe pende sous le corps : c’est une nageoire.",
+  "Fold the other flipper down":
+    "Rabattez l’autre nageoire",
+  "Fold the flap on the other side down behind in the same way.":
+    "Rabattez de la même façon, vers l’arrière, le rabat de l’autre côté.",
+  "Fold the tip of each flipper out square, and stand the seal up on them. Your seal is done!":
+    "Pliez la pointe de chaque nageoire vers l’extérieur, à angle droit, et mettez le phoque debout dessus. Votre phoque est terminé !",
   "With the paper sideways, bring the left edge over to the right edge and crease down the middle.":
     "Papier à l’horizontale, amenez le bord gauche sur le bord droit et marquez un pli au milieu.",
   "The corners meet on the centre crease in a wide point.":
@@ -1372,22 +1382,10 @@ export const fr: Record<string, string> = {
     "Plie la tête",
   "Fold the tip of the head down behind. Your frog is finished.":
     "Plie la pointe de la tête vers l’arrière. Ta grenouille est terminée.",
-  "Cut a slit in the wings":
-    "Coupez une fente dans les ailes",
-  "If you like, for tricks: with scissors, cut a short slit in from the back edge, through both wings at once.":
-    "Si vous voulez, pour des acrobaties : avec des ciseaux, coupez une courte fente depuis le bord arrière, à travers les deux ailes à la fois.",
-  "Cut another slit":
-    "Coupez une autre fente",
-  "Cut a second slit the same length, further out. The strip between the slits is an aileron.":
-    "Coupez une deuxième fente de la même longueur, plus loin vers l’extérieur. La bande entre les fentes est un aileron.",
   "Fold up the wingtips":
     "Relevez le bout des ailes",
   "If you like, fold the tip of each wing straight up, on a line parallel to the body.":
     "Si vous voulez, relevez le bout de chaque aile à la verticale, le long d’une ligne parallèle au fuselage.",
-  "Bend up the ailerons":
-    "Relevez les ailerons",
-  "Bend the strip between each wing’s slits up a little.":
-    "Relevez un peu la bande entre les fentes de chaque aile.",
   "Valley fold":
     "Pli vallée",
   "Nearly every fold is a valley fold or a mountain fold. For a valley fold, fold the paper towards you: bring the bottom edge up to the top edge.":
@@ -1675,8 +1673,10 @@ export const fr: Record<string, string> = {
     "Retournez le poisson de gauche à droite.",
   "Fold the head down":
     "Pliez la tête vers le bas",
-  "Fold the top left corner down onto the bottom corner. That’s the head, and your fish is done!":
-    "Rabattez le coin supérieur gauche sur le coin du bas. C’est la tête, et votre poisson est fini !",
+  "Fold the top left corner down onto the bottom corner. That’s the head.":
+    "Rabattez le coin supérieur gauche sur le coin du bas. C’est la tête.",
+  "Draw an eye on the head. Your fish is done!":
+    "Dessinez un œil sur la tête. Votre poisson est fini !",
   "Fold the bottom left corner towards the middle, stopping a little short of it.":
     "Pliez le coin inférieur gauche vers le centre, en vous arrêtant un peu avant.",
   "And the bottom right corner, leaving the same small gap.":
@@ -2247,8 +2247,12 @@ export const fr: Record<string, string> = {
     "Posez la pierre sur le bout gauche de la bande.",
   "Curl the band round":
     "Enrouler la bande",
-  "Curl the rest of the band down and round underneath, so it meets the end under the gem. Your ring is ready to wear.":
-    "Enroulez le reste de la bande vers le bas et par-dessous, jusqu’à rejoindre le bout sous la pierre. Votre bague est prête à porter.",
+  "Turn it over, gem side down.":
+    "Retournez-la, la pierre en dessous.",
+  "Curl the rest of the band up and round over the top, so it meets the end above the gem.":
+    "Enroulez le reste de la bande vers le haut et par-dessus, jusqu’à rejoindre le bout au-dessus de la pierre.",
+  "Turn it back over, gem on top. Your ring is ready to wear.":
+    "Retournez-la encore, la pierre au-dessus. Votre bague est prête à porter.",
   "Turn it over: a plain strip.":
     "Retournez-la : une bande unie.",
   "Draw the weave":
@@ -2889,18 +2893,18 @@ export const fr: Record<string, string> = {
     "Pliez chaque feuille en deux dans la longueur, la moitié gauche derrière.",
   "Put the neck on":
     "Poser le cou",
-  "Stand the neck on the front of the body, leaning forwards, its fold at the back and the head looking ahead.":
-    "Dressez le cou à l’avant du corps, penché vers l’avant, le pli derrière et la tête tournée vers l’avant.",
+  "Slide the bottom of the neck in between the front of the body’s two sides, leaning forwards, its fold at the back and the head looking ahead.":
+    "Glissez le bas du cou entre les deux côtés du corps, à l’avant, penché vers l’avant, le pli derrière et la tête tournée vers l’avant.",
   "Put the horn on":
     "Poser la corne",
   "Set the horn on the forehead, pointing up and forwards.":
     "Posez la corne sur le front, pointée vers le haut et l’avant.",
   "Put the mane on":
     "Poser la crinière",
-  "Ripple the mane back and forth across its length and stand it along the back of the neck, its fold against the neck.":
-    "Ondulez la crinière d’un côté puis de l’autre sur toute sa longueur et dressez-la le long de l’arrière du cou, le pli contre le cou.",
-  "Ripple the tail the same way and hang it from the top of the back, its fold on top. Your unicorn is ready!":
-    "Ondulez la queue de la même façon et suspendez-la au haut du dos, le pli au-dessus. Votre licorne est prête !",
+  "Ripple the mane back and forth across its length and stand it along the back of the neck, from the body up, its fold against the neck.":
+    "Ondulez la crinière d’un côté puis de l’autre sur toute sa longueur et dressez-la le long de l’arrière du cou, à partir du corps, le pli contre le cou.",
+  "Ripple the tail the same way and slide its top in between the back of the body’s two sides, hanging out behind, its fold on top. Your unicorn is ready!":
+    "Ondulez la queue de la même façon et glissez son haut entre les deux côtés du corps, à l’arrière, pendant derrière, le pli au-dessus. Votre licorne est prête !",
   "Take the big square, light side up, the middle-sized one and the little dark one, and turn each so a corner points towards you.":
     "Prenez le grand carré, face claire vers le haut, le moyen et le petit foncé, et tournez-les pour qu’un coin pointe vers vous.",
   "Fold the body’s top behind":
@@ -3059,10 +3063,22 @@ export const fr: Record<string, string> = {
     "Rabattez le coin du bas vers le haut par l’extérieur, le long de ce pli, pour les pattes.",
   "Push the top corner down between the layers, for the beak.":
     "Poussez le coin du haut vers le bas entre les épaisseurs, pour le bec.",
+  "Open the comb":
+    "Ouvrir la crête",
+  "Pull the beak’s outer point back up, undoing the reverse fold for it alone, so it stands up behind the beak. This is the comb.":
+    "Remontez la pointe extérieure du bec en défaisant le pli inversé pour elle seule, afin qu’elle se dresse derrière le bec. C’est la crête.",
+  "Crease the comb":
+    "Marquer la crête",
+  "Fold the top of the comb straight down a little, keeping its left edge on the chest edge, and unfold.":
+    "Rabattez un peu le haut de la crête bien droit vers le bas, son bord gauche sur le bord de la poitrine, puis dépliez.",
+  "Shape the comb":
+    "Former la crête",
+  "Turn the top of the comb down round the outside, on that crease, so a little of its inside shows.":
+    "Rabattez le haut de la crête vers le bas par l’extérieur, sur ce pli, pour qu’un peu de son intérieur apparaisse.",
   "Draw the comb":
     "Dessiner la crête",
-  "With a red pen, draw a comb along the top of the head and a wattle under the beak. Give her an eye too.":
-    "Avec un stylo rouge, dessinez une crête le long du haut de la tête et un barbillon sous le bec. Dessinez-lui aussi un œil.",
+  "With a red pen, colour in the comb’s turned-down tip, and draw a wattle under the beak. Give her an eye too.":
+    "Avec un stylo rouge, coloriez la pointe rabattue de la crête et dessinez un barbillon sous le bec. Dessinez-lui aussi un œil.",
   "Turn the hen over, left to right.":
     "Retournez la poule, de gauche à droite.",
   "Draw the other side":
@@ -3121,4 +3137,192 @@ export const fr: Record<string, string> = {
     "Pliez le coin droit vers le haut jusqu’à la marque, en n’écrasant de nouveau qu’au bord droit, puis dépliez.",
   "Fold the bottom corner up to the second pinch on the right flap’s edge, and unfold.":
     "Pliez le coin du bas vers le haut jusqu’à la deuxième marque sur le bord du rabat droit, puis dépliez.",
+  "Fold the lower left edge of the top layer in to the middle crease.":
+    "Rabattez le bord inférieur gauche de l’épaisseur du dessus sur le pli du milieu.",
+  "Then the lower right edge, making a kite.":
+    "Puis le bord inférieur droit, pour former un cerf-volant.",
+  "Fold the top triangle down over the kite, along the top edges of its flaps, and crease it hard.":
+    "Rabattez le triangle du haut sur le cerf-volant, le long du bord supérieur de ses rabats, et marquez bien le pli.",
+  "Open the top and the kite flaps back out.":
+    "Dépliez le haut et les rabats du cerf-volant.",
+  "Cut up the middle":
+    "Couper au milieu",
+  "With scissors, cut just the top layer along the middle crease, from the bottom corner up to where the crease across meets it.":
+    "Avec des ciseaux, coupez seulement l’épaisseur du dessus le long du pli du milieu, du coin du bas jusqu’au pli horizontal.",
+  "As before: the lower left edge of the top layer to the middle crease.":
+    "Comme avant : le bord inférieur gauche de l’épaisseur du dessus sur le pli du milieu.",
+  "Lift the front legs":
+    "Lever les pattes avant",
+  "Fold each cut half up, on a line from its side corner to the top of the cut. They stand up as two tall points.":
+    "Relevez chaque moitié coupée, sur une ligne allant de son coin latéral au haut de la coupe. Elles se dressent en deux pointes hautes.",
+  "Fold in the hooves":
+    "Plier les sabots",
+  "Fold the tip of each leg in a little, straight across, for the hooves.":
+    "Rabattez un peu la pointe de chaque patte vers l’intérieur, bien droit, pour les sabots.",
+  "Fold the left and right sides in to the middle, on the creases from the bottom corner to each leg’s tip.":
+    "Rabattez les côtés gauche et droit au milieu, sur les plis qui vont du coin du bas à la pointe de chaque patte.",
+  "Lift the back legs":
+    "Lever les pattes arrière",
+  "Lift this side’s cut halves the same way.":
+    "Relevez de la même façon les moitiés coupées de ce côté.",
+  "Fold in the tips of these legs too.":
+    "Rabattez aussi les pointes de ces pattes.",
+  "And fold the sides in to the middle on this side as well.":
+    "Et rabattez aussi les côtés au milieu de ce côté.",
+  "Make the tail":
+    "Former la queue",
+  "Push the bottom right point out to the right between its layers, so it sticks out level: the tail.":
+    "Poussez la pointe en bas à droite vers l’extérieur, entre ses épaisseurs, pour qu’elle sorte bien à l’horizontale : la queue.",
+  "Push the tip of the bottom left point out to the left between its layers, for the head. The rest of that point is the neck.":
+    "Poussez le bout de la pointe en bas à gauche vers l’extérieur, entre ses épaisseurs, pour la tête. Le reste de cette pointe est l’encolure.",
+  "Turn the horse round so it stands on its legs. Done!":
+    "Retournez le cheval pour qu’il tienne sur ses pattes. C’est fini !",
+  "Fold the left edge in again":
+    "Rabattre encore le bord gauche",
+  "Once more, fold the left edge in to the centre crease. The point gets long and narrow.":
+    "Encore une fois, rabattez le bord gauche sur le pli du milieu. La pointe devient longue et fine.",
+  "Fold the right edge in again":
+    "Rabattre encore le bord droit",
+  "And the right edge, to match.":
+    "Puis le bord droit, de la même façon.",
+  "Fold the right flap out":
+    "Ressortir le rabat droit",
+  "Fold the right flap back out along a line from the nose to the back, a little way out from the middle. Its edge fans out at the back.":
+    "Repliez le rabat droit vers l’extérieur, le long d’une ligne allant du nez à l’arrière, un peu à l’écart du milieu. Son bord s’évase à l’arrière.",
+  "Fold the left flap out":
+    "Ressortir le rabat gauche",
+  "Fold the left flap out the same way.":
+    "Ressortez le rabat gauche de la même façon.",
+  "Fold the wing down along a line about 1 cm (3/8 inch) above the bottom, from the nose to the back.":
+    "Rabattez l’aile le long d’une ligne à environ 1 cm (3/8 de pouce) du bas, du nez jusqu’à l’arrière.",
+  "Turn the plane over so it stands on its keel. A staple in the body, near the middle, keeps it shut. It flies fast, and may twist as it goes: bend the backs of the wings a little to steady it.":
+    "Retournez l’avion pour qu’il repose sur sa quille. Une agrafe dans le corps, près du milieu, le garde fermé. Il vole vite et peut vriller : courbez un peu l’arrière des ailes pour le stabiliser.",
+  "Fold the point down to the bottom of the corner flaps, leaving a flat top.":
+    "Rabattez la pointe jusqu’au bas des rabats des coins, pour laisser un haut plat.",
+  "Fold the top left in":
+    "Rabattre le haut à gauche",
+  "Fold the left half of the flat top down onto the centre crease, on a line from the middle of the top.":
+    "Rabattez la moitié gauche du haut plat sur le pli du milieu, le long d’une ligne partant du milieu du haut.",
+  "Fold the top right in":
+    "Rabattre le haut à droite",
+  "Match it on the right. The top comes to a point again.":
+    "Faites de même à droite. Le haut redevient pointu.",
+  "Fold the point down to the bottom":
+    "Rabattre la pointe jusqu’en bas",
+  "Fold the whole point down so its tip meets the bottom edge.":
+    "Rabattez toute la pointe vers le bas, jusqu’à ce qu’elle touche le bord inférieur.",
+  "Fold the point back up":
+    "Remonter la pointe",
+  "Fold the point back up along a line about 2.5 cm (1 inch) below the top edge, so it sticks up above it.":
+    "Remontez la pointe le long d’une ligne à environ 2,5 cm (1 pouce) sous le bord du haut, pour qu’elle dépasse au-dessus.",
+  "Cut out the notch":
+    "Découper l’encoche",
+  "With scissors, cut through all the layers straight in from the open edges, a little under halfway back, to under halfway to the fold.":
+    "Avec des ciseaux, coupez toutes les épaisseurs bien droit depuis les bords ouverts, un peu avant la moitié de la longueur, jusqu’à un peu moins de la moitié de la distance au pli.",
+  "Then cut on a slant towards the back and out a little.":
+    "Puis coupez en biais vers l’arrière, en ressortant un peu.",
+  "Then cut straight back to the back edge, and throw the corner away. The back is now narrower than the front.":
+    "Puis coupez tout droit jusqu’au bord arrière et jetez le coin. L’arrière est maintenant plus étroit que l’avant.",
+  "Fold the wing down along a line about 3.2 cm (1 1/4 inch) above the bottom. The tailplane folds down with it.":
+    "Rabattez l’aile le long d’une ligne à environ 3,2 cm (1 pouce 1/4) du bas. L’empennage se replie avec elle.",
+  "Turn the plane over, so it stands on its keel with the main wing in front and the tailplane behind. Give it a smooth throw and it glides a long way.":
+    "Retournez l’avion pour qu’il repose sur sa quille, l’aile principale devant et l’empennage derrière. Lancez-le en douceur : il plane très loin.",
+  "With the paper sideways, bring the left edge over to the right edge, crease down the middle and open it again.":
+    "La feuille à l’horizontale, amenez le bord gauche sur le bord droit, marquez le milieu et rouvrez.",
+  "Start coloured side down, the paper sideways. Bring the left edge over to the right edge, crease down the middle and open it again.":
+    "Commencez face colorée dessous, la feuille à l’horizontale. Amenez le bord gauche sur le bord droit, marquez le milieu et rouvrez.",
+  "Fold the top layers down along a line from the nose to the back, a little deeper at the back, so the wings sweep back.":
+    "Rabattez les épaisseurs du dessus le long d’une ligne allant du nez à l’arrière, un peu plus basse à l’arrière, pour que les ailes soient en flèche.",
+  "Turn the wingtips up":
+    "Relever les bouts d’ailes",
+  "Fold a strip at the tip of each wing straight up, parallel to the body.":
+    "Relevez bien droit une bande au bout de chaque aile, parallèle au corps.",
+  "Turn the plane over, so it stands on its keel with its wingtips up. Give the wings a slight upward V and throw it gently: it glides a long way.":
+    "Retournez l’avion pour qu’il repose sur sa quille, les bouts d’ailes relevés. Donnez aux ailes un léger V et lancez-le en douceur : il plane très loin.",
+  "Bring the top edge down to the bottom edge. The fold along the top is the front of the wing.":
+    "Amenez le bord du haut sur le bord du bas. Le pli du haut sera l’avant de l’aile.",
+  "Roll the front edge":
+    "Rouler le bord d’attaque",
+  "Fold the folded top edge down about 2.5 cm (1 inch).":
+    "Rabattez le bord plié du haut d’environ 2,5 cm (1 pouce).",
+  "Fold it down once more, the same amount, so the front edge is thick and heavy.":
+    "Rabattez-le encore une fois, de la même largeur, pour que le bord d’attaque soit épais et lourd.",
+  "Fold the wing down along a line about 1 cm (3/8 inch) above the bottom. It’s long and narrow.":
+    "Rabattez l’aile le long d’une ligne à environ 1 cm (3/8 de pouce) du bas. Elle est longue et étroite.",
+  "Turn the plane over, so it stands on its keel with its long wings out flat. Give them a slight upward V and launch it gently: it glides slowly round in wide circles.":
+    "Retournez l’avion pour qu’il repose sur sa quille, ses longues ailes bien à plat. Donnez-leur un léger V et lancez-le en douceur : il plane lentement en larges cercles.",
+  "Fold in the top-left corner":
+    "Rabattre le coin en haut à gauche",
+  "Fold the top-left corner down, so its edges meet the top and side about 8 cm (3 inch) from the corner.":
+    "Rabattez le coin en haut à gauche, pour que ses bords arrivent à environ 8 cm (3 pouces) du coin, en haut et sur le côté.",
+  "Fold in the top-right corner":
+    "Rabattre le coin en haut à droite",
+  "And the top-right corner, to match.":
+    "Puis le coin en haut à droite, de la même façon.",
+  "Fold over the front edge":
+    "Rabattre le bord d’attaque",
+  "Fold the top edge down about 2 cm (3/4 inch), over the corners.":
+    "Rabattez le bord du haut d’environ 2 cm (3/4 de pouce), par-dessus les coins.",
+  "Fold it over again":
+    "Le rabattre encore",
+  "Fold the thick edge down again, the same amount.":
+    "Rabattez encore le bord épais, de la même largeur.",
+  "Fold it down a third time. The weight at the front makes it glide.":
+    "Rabattez-le une troisième fois. Le poids à l’avant le fait planer.",
+  "Fold a strip at each side, about 3 cm (1 1/4 inch) wide, straight up, front to back.":
+    "Relevez bien droit une bande de chaque côté, d’environ 3 cm (1 pouce 1/4), de l’avant à l’arrière.",
+  "Open it into a V":
+    "Ouvrir en V",
+  "Bend the two halves up a little along the middle crease, so the wing makes a shallow V. It’s ready to fly: launch it gently, level, and let it float.":
+    "Relevez un peu les deux moitiés le long du pli du milieu, pour que l’aile forme un V ouvert. Il est prêt : lancez-le en douceur, à plat, et laissez-le flotter.",
+  "With scissors, cut the long lower point up the middle, through all the layers, as far as the widest part. Each corner of the paper parts into two thin flaps.":
+    "Avec des ciseaux, coupez la longue pointe du bas au milieu, à travers toutes les épaisseurs, jusqu’à la partie la plus large. Chaque coin du papier se sépare en deux rabats fins.",
+  "Narrow the flaps":
+    "Affiner les rabats",
+  "Fold the lower edges of the top layer in to the middle line.":
+    "Rabattez les bords inférieurs de l’épaisseur du dessus sur la ligne du milieu.",
+  "Turn two pages":
+    "Tourner deux pages",
+  "Turn the top two flaps on the right over to the left.":
+    "Tournez les deux rabats du dessus de droite à gauche.",
+  "Fold these lower edges in to the middle line too.":
+    "Rabattez aussi ces bords inférieurs sur la ligne du milieu.",
+  "Turn the top two flaps on the right over to the left here too.":
+    "Ici aussi, tournez les deux rabats du dessus de droite à gauche.",
+  "Narrow the last flaps":
+    "Affiner les derniers rabats",
+  "Cut the shoulders":
+    "Couper les épaules",
+  "With scissors, make a short cut in from each side of the top part, slanting a little down, through all the layers.":
+    "Avec des ciseaux, faites une petite coupe depuis chaque côté de la partie du haut, un peu en biais vers le bas, à travers toutes les épaisseurs.",
+  "Fold the top point down between the cuts, on a level line through their ends, over the front. The bits beside the cuts stay up as eyes.":
+    "Rabattez la pointe du haut entre les coupes, le long d’une ligne horizontale passant par leurs extrémités, par-devant. Les petits bouts à côté des coupes restent dressés : ce sont les yeux.",
+  "Turn out the first legs":
+    "Sortir les premières pattes",
+  "Fold the top flap on each side out to the side, on a line slanting down from the middle. They stick out nearly level.":
+    "Rabattez le rabat du dessus de chaque côté vers l’extérieur, le long d’une ligne qui descend en biais depuis le milieu. Elles sortent presque à l’horizontale.",
+  "Turn out the next legs":
+    "Sortir les pattes suivantes",
+  "Fold the next flap on each side out over the first pair, from a little lower down and a little steeper, so they fan out above it.":
+    "Rabattez le rabat suivant de chaque côté vers l’extérieur, par-dessus la première paire, d’un peu plus bas et un peu plus relevé, pour qu’elles s’étalent en éventail au-dessus.",
+  "Turn out a third leg":
+    "Sortir une troisième patte",
+  "The same with the third flap on the left, a little lower and steeper again.":
+    "Pareil avec le troisième rabat à gauche, un peu plus bas et encore plus relevé.",
+  "And the third flap on the right.":
+    "Et le troisième rabat à droite.",
+  "Turn out the claws":
+    "Sortir les pinces",
+  "And the last pair, lower again and steepest of all: these are the claws.":
+    "Et la dernière paire, plus bas encore et la plus relevée de toutes : ce sont les pinces.",
+  "Bend the claws":
+    "Plier les pinces",
+  "Fold the tip of each claw in towards the middle, about halfway along.":
+    "Rabattez la pointe de chaque pince vers le milieu, à peu près à mi-longueur.",
+  "Bend the legs":
+    "Plier les pattes",
+  "Fold the tip of each leg down and out, about halfway along.":
+    "Rabattez la pointe de chaque patte vers le bas et l’extérieur, à peu près à mi-longueur.",
+  "Turn the crab over. It’s finished!":
+    "Retournez le crabe. Il est terminé !",
 };

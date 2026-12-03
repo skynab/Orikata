@@ -57,7 +57,8 @@ describe('fold presets make the common folds as the lesson does', () => {
   });
 
   it('crimp: an inside and an outside reverse fold together', () => {
-    const { before, after } = at('Crimp');
+    // The lesson plays its crimp as the two reverse folds in turn, in one step (a `together`), ending the same.
+    const { before, after } = at('Crimp', false);
     const ray = (x: number, deg: number): Vec2 => [x + Math.cos((deg * Math.PI) / 180), -Math.sin((deg * Math.PI) / 180)];
     expectSame(make(before, { kind: 'crimp', picks: [[0.05, 0], ray(0.05, 85), [0.1, 0], ray(0.1, 70)] }), after);
   });
@@ -86,7 +87,8 @@ describe('fold presets elsewhere', () => {
     const before = { ...m, steps: m.steps.slice(0, i) };
     const corner = locate(before.steps.at(-1)!.frame, [0.5, 0.5]);
     expectSame(make(before, { kind: 'petal', picks: [corner] }), m.steps[i].frame);
-  });
+    // Making the crane solves its three reverse folds' bent frames: well over a minute with the other tests running.
+  }, 300_000);
 
   it('swivels a flap as Recipe.swivel does, the paper it swings across pleated', () => {
     // A square's corner folded over on a hinge from the middle of the bottom edge, swung 30° about that end.

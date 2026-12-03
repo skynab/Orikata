@@ -7,6 +7,7 @@
 // angles. See docs/bending-plan.md, step 7, the paper balloon.
 import { bary, bulge, CUBE_EDGES, CUBE_ENDS, cubeGuides as guidesFor, onCube as cubeMap, type EndShape } from '../src/models/recipes/balloon-cube';
 import type { FoldFrame, Vec2, Vec3 } from '../src/fold/types';
+import { add, cross, dot, normalize, scale, sub } from '../src/fold/geometry3d';
 
 export { CUBE_EDGES, CUBE_ENDS };
 export const STAGES = +(process.env.STAGES ?? 12);
@@ -19,12 +20,6 @@ const sideEnd = ([u, v]: Vec2) => Math.abs(v) < Math.abs(u) && (Math.abs(u) < E 
 const anyEnd = ([u, v]: Vec2) => (Math.abs(u) <= E && Math.abs(v) <= E) || Math.abs(u) > 3 * E || Math.abs(v) > 3 * E;
 
 type V = Vec3;
-const add = (a: V, b: V): V => [a[0] + b[0], a[1] + b[1], a[2] + b[2]];
-const sub = (a: V, b: V): V => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
-const mul = (a: V, k: number): V => [a[0] * k, a[1] * k, a[2] * k];
-const cross = (a: V, b: V): V => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
-const unit = (a: V): V => mul(a, 1 / (Math.hypot(...a) || 1));
-const dot = (a: V, b: V) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
 
 /**
  * The end triangles on the sides folded: the tip and the middle are nearer in 3D than on the sheet, so the line
@@ -37,10 +32,10 @@ const kinked: EndShape = ({ q, theta, top, tip, corner, middle, pt, pc, pm, outw
   // Which of the two pieces q is in: the one by the tip, or the one by the middle.
   const [wt, wc, wp] = bary(q, pt, pc, pp);
   if (wt >= -1e-9) {
-    return { at: add(add(mul(tip, wt), mul(corner, wc)), mul(bend, wp)), out: outward(unit(cross(sub(corner, tip), sub(bend, tip)))) };
+    return { at: add(add(scale(tip, wt), scale(corner, wc)), scale(bend, wp)), out: outward(normalize(cross(sub(corner, tip), sub(bend, tip)))) };
   }
   const [vp, vc, vm] = bary(q, pp, pc, pm);
-  return { at: add(add(mul(bend, vp), mul(corner, vc)), mul(middle, vm)), out: outward(unit(cross(sub(corner, bend), sub(middle, bend)))) };
+  return { at: add(add(scale(bend, vp), scale(corner, vc)), scale(middle, vm)), out: outward(normalize(cross(sub(corner, bend), sub(middle, bend)))) };
 };
 
 /**
@@ -57,7 +52,7 @@ const rolling: EndShape = ({ q, theta, top, front, corner, pc, pm, outward }) =>
   const dir = turn(beta);
   const next = turn(Math.min(beta + 1e-4, Math.PI / 4));
   const prev = turn(Math.max(beta - 1e-4, 0));
-  return { at: add(corner, mul(dir, rho)), out: outward(unit(cross(dir, sub(next, prev)))) };
+  return { at: add(corner, scale(dir, rho)), out: outward(normalize(cross(dir, sub(next, prev)))) };
 };
 
 const END: EndShape = MODE === 'kink' ? kinked : MODE === 'roll' ? rolling : bulge;
@@ -107,20 +102,20 @@ function rolled(theta: number, top: boolean, front: boolean): (beta: number) => 
   const d = 2 * E * s;
   const zEdge = top ? -3 * E : -E;
   const corner: V = [-E, front ? 0 : d, zEdge];
-  const a = unit(sub([-E + E * c, E * s, zEdge], corner));
-  const b = unit(sub(kink(theta, top).at, corner));
-  const tipDir = unit(sub([0, E * s, top ? -3 * E - E * c : -E + E * c], corner));
+  const a = normalize(sub([-E + E * c, E * s, zEdge], corner));
+  const b = normalize(sub(kink(theta, top).at, corner));
+  const tipDir = normalize(sub([0, E * s, top ? -3 * E - E * c : -E + E * c], corner));
   const angle = (x: V, y: V) => Math.acos(Math.max(-1, Math.min(1, dot(x, y))));
   const spin = (x: V, axis: V, w: number): V => {
     const [cw, sw] = [Math.cos(w), Math.sin(w)];
-    return add(add(mul(x, cw), mul(cross(axis, x), sw)), mul(axis, dot(axis, x) * (1 - cw)));
+    return add(add(scale(x, cw), scale(cross(axis, x), sw)), scale(axis, dot(axis, x) * (1 - cw)));
   };
   const all = Math.PI / 4;
   const at = Math.min(all, angle(a, b));
   const half = Math.min(ROLL, at, all - at);
   // The sharp fold: great circles through a and b, and b and the tip (where one isn't defined, b at an end, the
   // other), and how far the path turns between them at b.
-  const plane = (x: V, y: V) => (angle(x, y) > 1e-9 ? unit(cross(x, y)) : null);
+  const plane = (x: V, y: V) => (angle(x, y) > 1e-9 ? normalize(cross(x, y)) : null);
   const first = plane(a, b) ?? plane(b, tipDir)!;
   const second = plane(b, tipDir) ?? first;
   const sharp = Math.atan2(dot(cross(cross(first, b), cross(second, b)), b), dot(cross(first, b), cross(second, b)));
@@ -138,17 +133,17 @@ function rolled(theta: number, top: boolean, front: boolean): (beta: number) => 
       const [lo, hi] = [k * ds, (k + 1) * ds];
       // The share of this step within the turn (all of it, at its place, for a sharp one).
       const turning = half > 1e-9 ? Math.max(0, Math.min(hi, centre + half) - Math.max(lo, centre - half)) / (2 * half) : lo <= centre && centre < hi ? 1 : 0;
-      const r2 = add(mul(r, Math.cos(ds)), mul(tau, Math.sin(ds)));
-      let t2 = sub(mul(tau, Math.cos(ds)), mul(r, Math.sin(ds)));
+      const r2 = add(scale(r, Math.cos(ds)), scale(tau, Math.sin(ds)));
+      let t2 = sub(scale(tau, Math.cos(ds)), scale(r, Math.sin(ds)));
       if (turning) t2 = spin(t2, r2, gamma * turning);
-      r = unit(r2);
-      tau = unit(sub(t2, mul(r, dot(t2, r))));
+      r = normalize(r2);
+      tau = normalize(sub(t2, scale(r, dot(t2, r))));
       out.push(r);
     }
     return out;
   };
   // Newton on where it ends, in the plane square to the tip's direction.
-  const e1 = unit(cross(tipDir, Math.abs(tipDir[0]) < 0.9 ? [1, 0, 0] : [0, 1, 0]));
+  const e1 = normalize(cross(tipDir, Math.abs(tipDir[0]) < 0.9 ? [1, 0, 0] : [0, 1, 0]));
   const e2 = cross(tipDir, e1);
   const miss = (x: number[]) => {
     const end = trace(x[0], x[1])[N];
@@ -177,7 +172,7 @@ function rolled(theta: number, top: boolean, front: boolean): (beta: number) => 
   const turn = (beta: number): V => {
     const y = Math.max(0, Math.min(N, beta / ds));
     const i = Math.min(N - 1, Math.floor(y));
-    return unit(add(mul(path[i], 1 - (y - i)), mul(path[i + 1], y - i)));
+    return normalize(add(scale(path[i], 1 - (y - i)), scale(path[i + 1], y - i)));
   };
   rolls.set(key, turn);
   return turn;

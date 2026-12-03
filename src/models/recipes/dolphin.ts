@@ -47,14 +47,16 @@ export function dolphin() {
 
   // The fins: the fish base's two flaps lie one on each side, joined to the body along their crease from P
   // (where the kite creases meet) to the sheet's edge. No flat fold swings one above the back without
-  // origami.me's swivel fold, which tears with rigid paper here, so they're bent out from the sides instead.
+  // origami.me's swivel fold, which tears with rigid paper here, so they're bent out from the sides instead: the
+  // upper one up and the lower one down, splayed either side of the body. (Both turned up, the lower one came up
+  // through the body and stood on top of it, 2.6 mm off the paper it's joined to: November 2026.)
   const k = h * (Math.SQRT2 - 1);
   const d = (h - k) / 2;
-  r.shape({ title: 'Open the fins', text: 'Lift the two flaps out from the sides, for the fins. Your dolphin is done!' },
+  r.shape({ title: 'Open the fins', text: 'Open the two flaps out from the sides, one up and one down, for the fins. Your dolphin is done!' },
     [-1, 1].map((s) => ({
       through: [paper(...sheet(s * k, 0)), paper(...sheet(s * (k + d), -d))] as [At, At],
       moving: paper(...sheet(s * h, 0)),
-      degrees: 60,
+      degrees: s > 0 ? -60 : 60,
       only: (c: Vec2) => {
         const [x0, z] = onDiamond(c);
         const x = s * x0;

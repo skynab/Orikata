@@ -13,9 +13,15 @@ const PLATE_GAP = 0.006;
 const ARM = 0.09;
 const ARM_UP = 0.5;
 const ARM_DOWN = 35;
+/**
+ * How far in front of the chest the arms' wide end sits: nearly against it, 2 mm on a 15 cm sheet (0.03 until
+ * 28 November 2026, when it looked like a piece set beside the body). Closer, its corner behind the chest's slope
+ * lies right on the body's middle layers, and shows through them.
+ */
+const ARM_OFF = 0.015;
 
 /**
- * A kaiju, Gami's own generic monster, standing upright in 3D. The body is a big kite with its top corner folded
+ * A kaiju, Orikata's own generic monster, standing upright in 3D. The body is a big kite with its top corner folded
  * behind, so it stands on a straight edge, then folded in half: a tall column, straight up the back and its chest
  * sloping in to the top, where the point is turned out forwards with an outside reverse fold for the head. The tail
  * is a second kite folded in half, lying behind on the table and rising to the back. A row of three small squares,
@@ -37,6 +43,8 @@ export function kaiju() {
   const r = new Recipe({
     id: 'kaiju',
     title: 'Kaiju',
+    // Its card shows it finished, standing, as a sheet's flat state is only its pieces laid out.
+    card: 'finished',
     sheets: [
       { size: [1, 1], ...hide, origin: [0, 0], at: [0, 0] },
       { size: [t * Math.SQRT2, t * Math.SQRT2], ...tailColours, origin: [10, 0], at: [1.05, -0.2] },
@@ -158,7 +166,7 @@ export function kaiju() {
       { only: tail, pose: { from: table(tx, tz - t), to: [-0.004, tHigh, 0], x: [Math.sin(rise), -Math.cos(rise), 0], up: [0, 0, 1] } },
     ])
     .assemble({ title: 'Put the arms on', text: 'Set the arms on the chest, halfway up, pointing forwards and down.' }, [
-      { only: arms, pose: { from: table(ax, az - ARM), to: [chestX + 0.03, ARM_UP, 0], x: [-Math.sin(armA), -Math.cos(armA), 0], up: [0, 0, -1] } },
+      { only: arms, pose: { from: table(ax, az - ARM), to: [chestX + ARM_OFF, ARM_UP, 0], x: [-Math.sin(armA), -Math.cos(armA), 0], up: [0, 0, -1] } },
     ])
     .assemble({ title: 'Put the plates on', text: 'Stand the plates up the back, their folds against it and their points out behind, the biggest in the middle. Roar!' }, [
       ...PLATES.map((size, i) => {

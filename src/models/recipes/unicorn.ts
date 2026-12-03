@@ -7,34 +7,46 @@ const HEAD_DOWN = 45;
 /** How much of the neck's long point turns out for the head, and where an eye goes on it before it turns. */
 const TIP = 0.34;
 const EYE: Vec2 = [0.065, 0.14];
-/** Where the bottom of the neck's fold sits: this far in front of the body and above its back. */
-const NECK_X = 0.02;
-const NECK_Y = 0.01;
-/** The mane's fold, this far behind the neck's; its ripples, and the tail's, and how far the tail hangs from upright. */
+/**
+ * Where the bottom of the neck's fold sits: this far inside the front of the body and below its back, between the
+ * body's sides, which open apart below the back. Leaning forwards, the neck's fold comes out through the front of the
+ * body well below the back, clear of it. (Until 28 November 2026 it stood just in front of the body, above its back,
+ * and looked like a piece set beside it.)
+ */
+const NECK_IN = 0.02;
+const NECK_DOWN = 0.05;
+/** The mane's fold, this far behind the neck's, from this far above the body's back; its ripples, and the tail's. */
 const MANE_GAP = 0.006;
+const MANE_ABOVE = 0.004;
+/** The top of the tail's fold: this far inside the back of the body and below its back, between its sides. */
+const TAIL_IN = 0.015;
+const TAIL_DOWN = 0.035;
+/** How far the tail hangs from upright. */
 const RIPPLES = 8;
 const RIPPLE_DEG = 25;
 const TAIL_DROP = 45;
+/** How much of the back of the neck is inside the body, below where the mane starts. */
+const NECK_HIDDEN = (NECK_DOWN + MANE_ABOVE) / Math.cos((NECK_LEAN * Math.PI) / 180);
 
 /**
- * A unicorn standing on four legs, in 3D, Gami's own, with the look of OrigamiOK's (Imai Yudai's, collapsed from
+ * A unicorn standing on four legs, in 3D, Orikata's own, with the look of OrigamiOK's (Imai Yudai's, collapsed from
  * one square) but built as the standing fox is, from several sheets. A rectangle for the body, snipped for four
  * long legs, its belly strips folded inside and folded in half along the back; a kite with its top corner folded
  * behind and folded in half for the neck, its tip turned out forwards with an outside reverse fold for the head; a
  * small kite folded in half for the horn; and two long, narrow leaves (a diamond with all four edges folded to the
  * middle, as the palm leaf starts), folded in half and rippled, for the mane and the tail.
  *
- * Everything but the body lies in the body's middle plane, between its sides, so the pieces meet edge to edge rather
- * than overlapping: the neck stands just in front of the body, as its back is a fold with no room inside it, and the
- * mane's fold runs along the neck's.
+ * Everything but the body lies in the body's middle plane, between its sides: the neck and the tail go in between
+ * them, below the back (a fold with no room inside it), as they slot into a real one, and the mane's fold runs along
+ * the neck's, from where it comes out of the body.
  */
 export function unicorn() {
   // Half of each sheet's side: the body (a rectangle), the neck, the horn, the mane and the tail.
   const [bw, bh] = [0.4, 0.6];
   const k = 0.42;
   const c = 0.07;
-  // The mane is as long as the back of the neck: from the kite's side corners to where the head turns.
-  const m = (k * Math.SQRT2 * Math.SQRT2 - TIP - 0.02) / (2 * Math.SQRT2);
+  // The mane is as long as the back of the neck that shows: from where it comes out of the body to where the head turns.
+  const m = (k * Math.SQRT2 * Math.SQRT2 - TIP - 0.02 - NECK_HIDDEN) / (2 * Math.SQRT2);
   const t = 0.2;
   const white = { front: '#f8f5fb', back: '#dccbf0' };
   // The neck, horn, mane and tail show their backs once folded into kites.
@@ -44,6 +56,9 @@ export function unicorn() {
   const r = new Recipe({
     id: 'unicorn',
     title: 'Unicorn',
+    // Its card shows it finished, standing, as a sheet's flat state is only its pieces laid out.
+    card: 'finished',
+    cardTurn: 30,
     sheets: [
       { size: [2 * bw, 2 * bh], ...white, origin: [0, 0], at: [0, 0] },
       { size: [2 * k, 2 * k], ...neckColours, origin: [10, 0], at: [1.05, -0.1] },
@@ -182,9 +197,9 @@ export function unicorn() {
   const up3: Vec3 = [Math.sin(lean), Math.cos(lean), 0];
   const front3: Vec3 = [Math.cos(lean), -Math.sin(lean), 0];
   const base: Vec2 = [hx, sideZ];
-  const neckAt: Vec3 = [bw + NECK_X, high + NECK_Y, 0];
+  const neckAt: Vec3 = [bw - NECK_IN, high - NECK_DOWN, 0];
   const onNeck = ([x, z]: Vec2): Vec3 => [0, 1, 2].map((i) => neckAt[i] + (x - base[0]) * front3[i] + (z - base[1]) * up3[i]) as Vec3;
-  r.assemble({ title: 'Put the neck on', text: 'Stand the neck on the front of the body, leaning forwards, its fold at the back and the head looking ahead.' }, [
+  r.assemble({ title: 'Put the neck on', text: 'Slide the bottom of the neck in between the front of the body’s two sides, leaning forwards, its fold at the back and the head looking ahead.' }, [
     { only: neck, pose: { from: table(...base), to: neckAt, x: front3, up: [0, 0, -1] } },
   ]);
 
@@ -204,13 +219,13 @@ export function unicorn() {
       return { through: [table(x - 1, at), table(x + 1, at)], moving: table(x, z + dd), degrees: i === 0 ? degrees / 2 : i % 2 ? -degrees : degrees, only };
     });
 
-  // The mane along the back of the neck, its fold against it, rippled. The back of the neck is the neck's fold, from its
-  // bottom to where the head turns.
-  const neckBottom = onNeck(base);
+  // The mane along the back of the neck, its fold against it, rippled. The back of the neck is the neck's fold, from just
+  // above the body's back to where the head turns.
+  const neckBottom = onNeck([base[0], base[1] + NECK_HIDDEN]);
   const N: Vec3 = [-up3[1], up3[0], 0];
   const mid: Vec3 = [(neckBottom[0] + poll[0]) / 2 + N[0] * MANE_GAP, (neckBottom[1] + poll[1]) / 2 + N[1] * MANE_GAP, 0];
   // The mane's fold (x = mx on the table) along the neck, its open edges, at +x, away from it, along N.
-  r.assemble({ title: 'Put the mane on', text: 'Ripple the mane back and forth across its length and stand it along the back of the neck, its fold against the neck.' }, [
+  r.assemble({ title: 'Put the mane on', text: 'Ripple the mane back and forth across its length and stand it along the back of the neck, from the body up, its fold against the neck.' }, [
     { only: mane, bends: ripples(mane, [mx, mz], halves[2], RIPPLES, RIPPLE_DEG), pose: { from: table(mx, mz), to: mid, x: N, up: [0, 0, 1] } },
   ]);
 
@@ -218,9 +233,9 @@ export function unicorn() {
   const dt = halves[3];
   const drop = (TAIL_DROP * Math.PI) / 180;
   const T: Vec3 = [-Math.sin(drop), -Math.cos(drop), 0];
-  const tailTop: Vec3 = [-bw - 0.02, high - 0.02, 0];
+  const tailTop: Vec3 = [-bw + TAIL_IN, high - TAIL_DOWN, 0];
   return r
-    .assemble({ title: 'Put the tail on', text: 'Ripple the tail the same way and hang it from the top of the back, its fold on top. Your unicorn is ready!' }, [
+    .assemble({ title: 'Put the tail on', text: 'Ripple the tail the same way and slide its top in between the back of the body’s two sides, hanging out behind, its fold on top. Your unicorn is ready!' }, [
       {
         only: tail,
         bends: ripples(tail, [tx, tz], dt, RIPPLES, RIPPLE_DEG),

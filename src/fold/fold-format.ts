@@ -3,8 +3,9 @@ import { CATEGORIES, DIFFICULTIES, STEP_KINDS, type About, type FoldFrame, type 
 
 /**
  * Reading and writing .fold files (https://github.com/edemaine/fold). The start of the model is the file's
- * top-level frame and each step is one of `file_frames`. Standard fields keep their FOLD names; Gami's own
- * fields are prefixed `gami:`, which other FOLD tools ignore.
+ * top-level frame and each step is one of `file_frames`. Standard fields keep their FOLD names; Orikata's own
+ * fields are prefixed `gami:`, which other FOLD tools ignore. (The prefix is from the app's first name, Gami.
+ * It stays, so files already saved and shared still open.)
  *
  * A step may also say how it was made (`gami:op`, see ops.ts), so it can be folded again after an earlier
  * step changes. Files with operations say which version of them they use in `gami:ops`.
@@ -66,7 +67,7 @@ export interface FoldFile extends FoldFileFrame {
   'gami:sheets': OrigamiModel['sheets'];
   /** Files from before multi-sheet models had a single sheet. */
   'gami:sheet'?: OrigamiModel['sheets'][number];
-  'gami:about'?: About & { card?: OrigamiModel['card'] };
+  'gami:about'?: About & { card?: OrigamiModel['card']; cardTurn?: number };
   /** The version of the operations in `gami:op`, when any step has one. */
   'gami:ops'?: number;
   file_frames: FoldFileFrame[];
@@ -75,12 +76,12 @@ export interface FoldFile extends FoldFileFrame {
 export function toFoldFile(model: OrigamiModel): FoldFile {
   return {
     file_spec: 1.2,
-    file_creator: 'Gami',
+    file_creator: 'Orikata',
     file_title: model.title,
     file_classes: ['diagrams'],
     'gami:id': model.id,
     'gami:sheets': model.sheets,
-    ...((model.about || model.card) && { 'gami:about': { ...model.about, ...(model.card && { card: model.card }) } }),
+    ...((model.about || model.card) && { 'gami:about': { ...model.about, ...(model.card && { card: model.card }), ...(model.cardTurn && { cardTurn: model.cardTurn }) } }),
     ...(model.steps.some((s) => s.op) && { 'gami:ops': OPS_VERSION }),
     // The start is kept exactly, as everything replayed from the file starts from it: a sheet's corners can be
     // irrational (an A4 sheet's are at ±√2/2), and rounded they'd put every later step a hair out.
@@ -99,15 +100,15 @@ export function toFoldFile(model: OrigamiModel): FoldFile {
 }
 
 /**
- * Reads a .fold file made by Gami. Operations that aren't well formed, or are from a newer version of Gami,
+ * Reads a .fold file made by Orikata. Operations that aren't well formed, or are from a newer version of Orikata,
  * are left out, so those steps can only be played, not folded again; `warnings` collects why.
  */
 export function fromFoldFile(file: FoldFile, warnings: string[] = []): OrigamiModel {
   const sheets = file['gami:sheets'] ?? (file['gami:sheet'] && [file['gami:sheet']]);
-  if (!sheets || !Array.isArray(file.file_frames)) throw new Error('This .fold file wasn’t made by Gami.');
+  if (!sheets || !Array.isArray(file.file_frames)) throw new Error('This .fold file wasn’t made by Orikata.');
   const version = file['gami:ops'];
   const withOps = version === OPS_VERSION;
-  if (version !== undefined && !withOps) warnings.push(`This file’s steps were saved by a newer Gami, so they can be played but not changed.`);
+  if (version !== undefined && !withOps) warnings.push(`This file’s steps were saved by a newer Orikata, so they can be played but not changed.`);
   const opOf = (f: FoldFileFrame, k: number): { op?: Op } => {
     if (!withOps || f['gami:op'] === undefined) return {};
     try {
@@ -150,7 +151,7 @@ export function fromFoldFile(file: FoldFile, warnings: string[] = []): OrigamiMo
 }
 
 /** The gallery details in a file, keeping only what's well formed. */
-function aboutOf(x: unknown): Pick<OrigamiModel, 'about' | 'card'> {
+function aboutOf(x: unknown): Pick<OrigamiModel, 'about' | 'card' | 'cardTurn'> {
   if (typeof x !== 'object' || x === null) return {};
   const o = x as Record<string, unknown>;
   const about: About = {
@@ -161,7 +162,8 @@ function aboutOf(x: unknown): Pick<OrigamiModel, 'about' | 'card'> {
   };
   return {
     ...(Object.keys(about).length && { about }),
-    ...((o.card === 'flat' || o.card === 'finished') && { card: o.card }),
+    ...((o.card === 'flat' || o.card === 'finished' || o.card === 'angled') && { card: o.card }),
+    ...(typeof o.cardTurn === 'number' && Number.isFinite(o.cardTurn) && o.cardTurn !== 0 && { cardTurn: ((o.cardTurn % 360) + 360) % 360 }),
   };
 }
 
@@ -199,9 +201,24 @@ function writeFrame(f: FoldFrame, exact = false): FoldFileFrame {
  * A step's in-between frames: as moves (see MovedFrame) when they're a bend's, with the step's triangles, points on
  * the sheet and seams, else as frames of their own.
  */
-function writeVia(via: FoldFrame[], frame: FoldFrame): FoldFileFrame[] | MovedFrame[] {
-  const shared = (v: FoldFrame) =>
-    v.vertices_coords.length === frame.vertices_coords.length && same(v.faces_vertices, frame.faces_vertices) && same(v.vertices_paper, frame.vertices_paper) && same(v.soft, frame.soft);
+function writeVia(via: FoldFrame[], frame: FoldFrame): (FoldFileFrame | MovedFrame)[] {
+  const sharedWith = (to: FoldFrame) => (v: FoldFrame) =>
+    v.vertices_coords.length === to.vertices_coords.length && same(v.faces_vertices, to.faces_vertices) && same(v.vertices_paper, to.vertices_paper) && same(v.soft, to.soft);
+  const shared = sharedWith(frame);
+  // A fold bent on the way (bend/reverse.ts) ends flat: its bent frames share the first's triangles, which is written
+  // whole, the rest as moves from it.
+  if (!frame.soft?.length && via.length > 1 && via[0].soft?.length && via.slice(1).every(sharedWith(via[0]))) {
+    let at = via[0].vertices_coords.flatMap((p) => p.map((x) => Math.round(x * BENT)));
+    return [
+      writeFrame(via[0]),
+      ...via.slice(1).map((v): MovedFrame => {
+        const now = v.vertices_coords.flatMap((p) => p.map((x) => Math.round(x * BENT)));
+        const moves = now.map((x, i) => x - at[i] || 0);
+        at = now;
+        return { 'gami:moves': moves };
+      }),
+    ];
+  }
   if (!frame.soft?.length || !via.every(shared)) return via.map((v) => writeFrame(v));
   let before = frame.vertices_coords.flatMap(() => [0, 0, 0]);
   return via.map((v): MovedFrame => {
@@ -216,6 +233,25 @@ function writeVia(via: FoldFrame[], frame: FoldFrame): FoldFileFrame[] | MovedFr
 function viaOf(entries: (FoldFileFrame | MovedFrame)[], frame: FoldFrame, k: number, warnings: string[]): FoldFrame[] | undefined {
   if (!Array.isArray(entries)) return undefined;
   if (!entries.some((e) => 'gami:moves' in e)) return entries.map((e) => readFrame(e as FoldFileFrame));
+  // The first written whole, the rest moves from it (a fold bent on the way: see writeVia).
+  if (!('gami:moves' in entries[0])) {
+    const first = readFrame(entries[0] as FoldFileFrame);
+    const m = first.vertices_coords.length * 3;
+    const rest = entries.slice(1);
+    if (!rest.every((e) => 'gami:moves' in e && Array.isArray(e['gami:moves']) && e['gami:moves'].length === m && e['gami:moves'].every((x) => Number.isSafeInteger(x)))) {
+      warnings.push(`Step ${k + 1}’s in-between frames aren’t well formed, so it plays straight to its end.`);
+      return undefined;
+    }
+    let at = first.vertices_coords.flatMap((p) => p.map((x) => Math.round(x * BENT)));
+    const { faces_parent: _, ...shape } = first;
+    return [
+      first,
+      ...(rest as MovedFrame[]).map((e): FoldFrame => {
+        at = at.map((x, i) => x + e['gami:moves'][i]);
+        return { ...shape, vertices_coords: first.vertices_coords.map((_q, v) => [at[3 * v] / BENT || 0, at[3 * v + 1] / BENT || 0, at[3 * v + 2] / BENT || 0]) };
+      }),
+    ];
+  }
   const n = frame.vertices_coords.length * 3;
   const whole = (m: unknown): m is number[] => Array.isArray(m) && m.length === n && m.every((x) => Number.isSafeInteger(x));
   if (!entries.every((e) => 'gami:moves' in e && whole(e['gami:moves']))) {

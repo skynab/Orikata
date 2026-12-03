@@ -6,6 +6,9 @@ import type { Vec2 } from '../../fold/types';
  * a waterbomb base at the top makes the head and front legs, another upside down at the bottom the back
  * legs, and a pleat across the body the spring. Press down on its back and let go to make it jump.
  */
+/** A round mark: a dozen points on a circle. */
+const round = (c: Vec2, radius: number): Vec2[] => Array.from({ length: 12 }, (_, k) => [c[0] + radius * Math.cos((k * Math.PI) / 6), c[1] + radius * Math.sin((k * Math.PI) / 6)]);
+
 /** Whether a point is inside a convex polygon (or on its edge). */
 function inside(poly: Vec2[], p: Vec2): boolean {
   const s = poly.map((a, i) => {
@@ -137,6 +140,13 @@ export function jumpingFrog() {
       text: 'Fold the top part back down again, making a zig-zag pleat. This is the spring.',
       only: ([, v]) => v > fold1,
     })
-    .turnOver('Turn the frog over. Press down on its back, slide your finger off, and it jumps!')
+    .turnOver('Turn the frog over.')
+    // Its head is at the front (−z), the legs out either side of it: the eyes go on top, near the point.
+    .draw({ title: 'Draw the eyes', text: 'Draw two eyes on the head. Press down on its back, slide your finger off, and it jumps!' }, [
+      ...[-1, 1].flatMap((s) => [
+        { fill: round([s * 0.042, -0.135], 0.024), colour: '#ffffff' },
+        { fill: round([s * 0.042, -0.14], 0.012) },
+      ]),
+    ])
     .build();
 }

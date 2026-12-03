@@ -1,4 +1,5 @@
 import type { Vec2, Vec3 } from './types';
+import { add, cross, dot, sub } from './geometry3d';
 
 /** Testing flat polygons in 3D for passing through each other, for checking and steering animations. */
 
@@ -93,10 +94,6 @@ export function normalOf(points: Vec3[]): Vec3 | null {
   return len < 1e-12 ? null : [n[0] / len, n[1] / len, n[2] / len];
 }
 
-const sub = (a: Vec3, b: Vec3): Vec3 => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
-const add = (a: Vec3, b: Vec3): Vec3 => [a[0] + b[0], a[1] + b[1], a[2] + b[2]];
-const dot = (a: Vec3, b: Vec3) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
-const cross = (a: Vec3, b: Vec3): Vec3 => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
 
 /** Keys for a face's corners on the sheet: faces sharing one are joined there, and touch without crossing. */
 export function cornerKeys(paper: Vec2[]): Set<string> {

@@ -1,9 +1,10 @@
 import { paper, Recipe, table } from '../../fold/recipe';
 import type { Ray } from '../../fold/shape';
 import type { Vec2 } from '../../fold/types';
+import { dot, normalize } from '../../fold/geometry3d';
 
 /**
- * A pyramid, Gami's own, popped up from a creased square as the fortune teller opens, but point up: the diagonals
+ * A pyramid, Orikata's own, popped up from a creased square as the fortune teller opens, but point up: the diagonals
  * slope down from the middle to the corners as ridges, and each side's spare paper tucks inside along its middle
  * crease, so the sides stay flat. No glue.
  */
@@ -48,11 +49,6 @@ export function creased(r: Recipe, only?: (c: Vec2) => boolean): Recipe {
 }
 
 type V = [number, number, number];
-const unit = (v: V): V => {
-  const l = Math.hypot(...v);
-  return [v[0] / l, v[1] / l, v[2] / l];
-};
-const dot = (a: V, b: V) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
 
 /**
  * The creases of a pyramid whose four ridges, the diagonals, slope down from the middle by `slope` (or up, point
@@ -72,15 +68,15 @@ export function pyramidRays(slope: number, final = slope): Ray[] {
   const ray = (onPaper: number, v: V): Ray => ({ azimuth: onPaper, elevation: Math.atan2(v[1], Math.hypot(v[0], v[2])), heading: Math.atan2(v[2], v[0]) });
   // `side` round from a towards b, in the plane they span.
   const toward = (a: V, b: V): V => {
-    const w = unit(b.map((c, i) => c - dot(a, b) * a[i]) as V);
+    const w = normalize(b.map((c, i) => c - dot(a, b) * a[i]) as V);
     return a.map((c, i) => c * Math.cos(side) + w[i] * Math.sin(side)) as V;
   };
   return [0, 1, 2, 3].flatMap((k) => {
     const [a, b] = [ridge(slope, k), ridge(slope, k + 1)];
     const [p, q] = [toward(a, b), toward(b, a)];
     // The flap's crease: `tuck` from both, between them and in towards the middle.
-    const mid = unit([p[0] + q[0], p[1] + q[1], p[2] + q[2]]);
-    let inward = unit([a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]]);
+    const mid = normalize([p[0] + q[0], p[1] + q[1], p[2] + q[2]]);
+    let inward = normalize([a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]]);
     // Inside is below the point when it's up, above it when it's down.
     if (Math.sign(inward[1]) === Math.sign(final)) inward = [-inward[0], -inward[1], -inward[2]];
     const lift = Math.acos(Math.min(1, Math.cos(tuck) / Math.sqrt((1 + dot(p, q)) / 2)));

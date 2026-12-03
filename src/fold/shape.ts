@@ -1,6 +1,7 @@
-import { checkNoTear, FoldError, placeLike, toFlat, type FlatFace } from './fold';
+import { checkNoTear, compact, FoldError, placeLike, toFlat, type FlatFace } from './fold';
 import { joinedSegment, overlapArea, sideOf, split, type Cut, type Line } from './geometry2d';
-import { LAYER_GAP } from './frames';
+import { facePositions, LAYER_GAP } from './frames';
+import { cross, dot, normal, normalize, scale, sub } from './geometry3d';
 import { centre } from './select';
 import type { FoldFrame, Vec2, Vec3 } from './types';
 
@@ -148,9 +149,15 @@ export function shape(
   // would undo standing it off downwards. It's lifted instead so its layers, now upside down, end up stacked
   // the other way round, on the table.
   const over = (i: number) => ups[i] !== null && ups[i]![1] < -0.999;
-  const overTop = Math.max(0, ...pieces.filter((_, i) => over(i)).map((p) => p.layer));
-  // Paper turned further, at a slant, on paper turned right over (the king bee's aileron, on a wing turned over by
-  // the body's bend and the wing's) is lifted as that paper is, so it stays hinged to it. Lifted along its own way
+  // How many layers up a layer of paper turned right over ends up, upside down: counting only the layers paper turned
+  // over is in, in their order. Layers left empty by paper that stood up out of the stack (a plane's body, between
+  // its wings) close up: counted by its layer in the flat paper, the outer layer of the fast glider's wing, wrapped
+  // round the body's 24 layers there, lay 36 layers up, the body stood that high to clear it, and the paper the body
+  // is joined to at the bottom, 4 mm under it (November 2026).
+  const overLayers = [...new Set(pieces.filter((_, i) => over(i)).map((p) => p.layer))].sort((a, b) => a - b);
+  const upside = (layer: number) => overLayers.length - 1 - overLayers.filter((l) => l < layer).length;
+  // Paper turned further, at a slant, on paper turned right over (an aileron, as the king bee once had, on a wing turned
+  // over by the body's bend and the wing's) is lifted as that paper is, so it stays hinged to it. Lifted along its own way
   // up, which points down and to the side, it sat as many layers below and beside it (49 layers: 3 cm off).
   const onOver = (i: number) => {
     if (cornerOf[i] || over(i)) return false;
@@ -178,7 +185,7 @@ export function shape(
   };
   const nearest = (i: number) => lineOf(order.findLast((k) => moves[k][i]) ?? -1);
   const turnedBy = (i: number) => moves.filter((m) => m[i]).length;
-  const base = new Map<string, { bottom: number; top: number; lifted: boolean; rest: number; beyond: Vec3 | null }>();
+  const base = new Map<string, { bottom: number; top: number; lifted: boolean; rest: number; beyond: Vec3 | null; between: number | null; level: Map<number, number>; depth: number }>();
   pieces.forEach((_, i) => {
     const k = nearest(i);
     if (!ups[i] || over(i) || cornerOf[i] || turnedBy(i) !== 1 || base.has(k)) return;
@@ -188,30 +195,78 @@ export function shape(
     const under = pieces.filter((p, j) => !ups[j] && stack.some((q) => overlapArea(p.world, pieces[q].world) > 1e-6));
     const [ux, uy, uz] = ups[i]!;
     const width = (Math.max(...layers) - bottom + 1) * LAYER_GAP;
-    const rest = Math.max(bottom, 1 + Math.max(-1, ...under.map((p) => p.layer)));
     // Lifted only if all of it is: a stack can carry on past its line the other way, turned down by the same turn
     // (a plane's fin, past its body), and that part's fold has its inside at the bottom.
     const lifted = stack.every((j) => bends[order.findLast((b) => moves[b][j])!].angle > 0);
-    base.set(k, { bottom, top: Math.max(...layers), lifted, rest, beyond: Math.abs(uy) < 0.5 ? [ux * width, 0, uz * width] : null });
+    const downward = stack.every((j) => bends[order.findLast((b) => moves[b][j])!].angle < 0);
+    // Turned down (a fish's lower fin, splayed out below its body), it hangs below the paper lying still under it
+    // instead, its top a layer under the lowest of that, clear of it, and of the paper over it, which it turns away
+    // from. Stood on top of all of it, as a stack turned up is, it lay a stack's thickness off the paper it's joined
+    // to (the dolphin's lower fin, turned up through its body: 2.6 mm on a 15 cm sheet, November 2026).
+    const top = Math.max(...layers);
+    const beneath = under.filter((p) => p.layer < bottom).map((p) => p.layer);
+    const rest = downward
+      ? Math.min(bottom, beneath.length ? Math.min(...beneath) - 1 - (top - bottom) : bottom)
+      : Math.max(bottom, 1 + Math.max(-1, ...under.map((p) => p.layer)));
+    // A stack standing between paper lying still on one side and paper turned right over about the same line onto
+    // the other (a plane's body between its wings, opened out flat): it stands on both, as thick as the thicker,
+    // its layers either side of the line, those joined to each side's paper on that side. Turned about its top or
+    // bottom layer instead, its layers all to one side and its foot as high as its top was, the paper it's joined
+    // to on one side or both lay a stack's thickness or more away (the king bee's body, 6 mm off its wings on a
+    // 15 cm sheet; the navy plane's, 9.5 mm: November 2026). The paper turned over is hinged at the line, not beyond
+    // the stack, and so is paper turned further on it (a wingtip turned up). Not with a fin, which hangs down
+    // through the table at the line until the plane turns over: the paper turned over lies beyond the stack, out
+    // of its way, as before (the sprinter's).
+    const flipped = pieces.filter((_, j) => over(j) && nearest(j) === k).map((p) => p.layer);
+    const between = flipped.length && lifted ? Math.max(rest, 1 + upside(Math.min(...flipped))) : null;
+    // Standing, its layers no longer have the paper either side between them: stacked again by themselves, as thin
+    // as their own overlaps allow (the navy plane's body, 45 layers in the whole stack, came half a millimetre nearer
+    // its wings).
+    const packed = between === null ? [] : compact(stack.map((j) => pieces[j]));
+    const level = new Map(stack.map((j, n) => [j, packed[n] ?? 0]));
+    base.set(k, { bottom, top: Math.max(...layers), lifted, rest, beyond: Math.abs(uy) < 0.5 ? [ux * width, 0, uz * width] : null, between, level, depth: Math.max(0, ...packed) });
+  });
+  // For paper turned on paper turned right over, by the bend its own (the furthest out), the layer on the fold's
+  // inside: the top of its stack where that turns it up, the bottom where down.
+  const ownLine = (i: number) => lineOf(order.find((k) => moves[k][i]) ?? -1);
+  const overInside = new Map<string, number>();
+  pieces.forEach((p, i) => {
+    if (!onOver(i)) return;
+    const k = ownLine(i);
+    const upward = bends[order.find((b) => moves[b][i])!].angle > 0;
+    const known = overInside.get(k);
+    overInside.set(k, known === undefined ? p.layer : upward ? Math.max(known, p.layer) : Math.min(known, p.layer));
   });
   pieces.forEach((p, i) => {
     const up = ups[i];
     const b = base.get(nearest(i));
     const stack = b && !over(i) && !cornerOf[i] && turnedBy(i) === 1;
-    if (!up || (!p.layer && !over(i) && !onOver(i) && !(stack && b.rest) && !b?.beyond)) return;
-    const shift = b?.beyond && !stack ? b.beyond : [0, 0, 0];
+    // Paper turned further, beyond a stack turned by one bend that stands up (a wing's ribs, beyond its spread), stands
+    // off as that stack does, from the same layer, along its own way up: so each rib meets the next as layers meet at
+    // any fold. Counted by its layer from the table instead, and hinged beyond the stack, each rib stood off its
+    // neighbours by a different number of layers, as much as the stack's thickness: the dragon's wings in rows 3 mm
+    // apart (November 2026). Not beyond a stack lying lower (the lily's petals, curling out): there, stood off from
+    // the stack's layer, a curl's rows swing through each other's layers as they turn.
+    const ribbed = b && b.beyond !== null && !stack && !over(i) && !onOver(i) && !cornerOf[i] && b.between === null;
+    if (!up || (!p.layer && !over(i) && !onOver(i) && !((stack || ribbed) && (b.rest || b.between !== null)) && !b?.beyond)) return;
+    const shift = b?.beyond && !stack && !ribbed && b.between === null ? b.beyond : [0, 0, 0];
     const offset = (
       over(i)
-        ? [0, (overTop - 2 * p.layer) * LAYER_GAP, 0]
+        ? [0, (upside(p.layer) - p.layer) * LAYER_GAP, 0]
         : onOver(i)
-          ? // As the paper it's on ends up, which is also lifted by its layer when drawn, flat; this isn't.
-            [0, (overTop - p.layer) * LAYER_GAP, 0]
-        : stack && b.lifted
+          ? // As the paper it's on ends up, which is also lifted by its layer when drawn, flat; this isn't. And standing
+            // off its layer on the fold's inside (the top, turned up; the bottom, turned down) along its way up, as a
+            // stack turned about that layer: lifted only as if lying flat, standing upright, its layers stood back to
+            // back (the king bee's second wingtip, November 2026).
+            up.map((c, n) => c * (p.layer - overInside.get(ownLine(i))!) * LAYER_GAP + (n === 1 ? upside(p.layer) * LAYER_GAP : 0))
+        : stack && b.between !== null
+          ? up.map((c, n) => c * (b.level.get(i)! - b.depth / 2) * LAYER_GAP + (n === 1 ? b.between! * LAYER_GAP : 0))
+        : (stack || ribbed) && b.lifted
           ? // Lifted, the fold's inside is the stack's top: it turns about that, its lower layers swinging out round
             // it. Turned about its bottom layer, its upper layers' edges swung in past the crease, through any
             // paper lying still on top there (the butterfly's wings, lifted beside its body).
             up.map((c, n) => c * (p.layer - b.top) * LAYER_GAP + (n === 1 ? (b.rest + b.top - b.bottom) * LAYER_GAP : 0))
-        : stack
+        : stack || ribbed
           ? up.map((c, n) => c * (p.layer - b.bottom) * LAYER_GAP + (n === 1 ? b.rest * LAYER_GAP : 0))
           : up.map((c) => c * p.layer * LAYER_GAP)
     ).map((c, n) => c + shift[n]) as Vec3;
@@ -274,14 +329,9 @@ function cornerPlacer(a: Bend, b: Bend): { diagonal: Line; place(at: Vec2): (p: 
   const diagonal: Line = { p: O, d: ed };
   const O3: Vec3 = [O[0], 0, O[1]];
   const at = (p: Vec2, bend: Bend): Vec3 => turn([p[0], 0, p[1]], bend);
-  const minus = (p: Vec3, q: Vec3): Vec3 => [p[0] - q[0], p[1] - q[1], p[2] - q[2]];
-  const times = (p: Vec3, k: number): Vec3 => [p[0] * k, p[1] * k, p[2] * k];
-  const dot = (p: Vec3, q: Vec3) => p[0] * q[0] + p[1] * q[1] + p[2] * q[2];
-  const cross = (p: Vec3, q: Vec3): Vec3 => [p[1] * q[2] - p[2] * q[1], p[2] * q[0] - p[0] * q[2], p[0] * q[1] - p[1] * q[0]];
-  const norm = (p: Vec3): Vec3 => times(p, 1 / Math.hypot(...p));
   // Each half's hinge, where its wall has taken it: along b's line on a's wall, and along a's line on b's.
-  const ua = norm(minus(at([O[0] + eb[0], O[1] + eb[1]], a), at(O, a)));
-  const ub = norm(minus(at([O[0] + ea[0], O[1] + ea[1]], b), at(O, b)));
+  const ua = normalize(sub(at([O[0] + eb[0], O[1] + eb[1]], a), at(O, a)));
+  const ub = normalize(sub(at([O[0] + ea[0], O[1] + ea[1]], b), at(O, b)));
   // The diagonal makes the same angle with each hinge as on the sheet. Two directions do: the one pointing out
   // from the corner is the one that rises smoothly from flat to standing straight up (the other turns in over
   // the box partway), so the ear points out.
@@ -292,7 +342,7 @@ function cornerPlacer(a: Bend, b: Bend): { diagonal: Line; place(at: Vec2): (p: 
   let q: Vec3;
   if (dot(n, n) < 1e-12) {
     // The hinges lie along one line (walls stood straight up): any direction round it at that angle fits.
-    const w = norm(minus(out, times(ua, dot(out, ua))));
+    const w = normalize(sub(out, scale(ua, dot(out, ua))));
     const sing = Math.sqrt(Math.max(0, 1 - cosg * cosg));
     q = [0, 1, 2].map((c) => ua[c] * cosg + w[c] * sing) as Vec3;
   } else {
@@ -305,9 +355,9 @@ function cornerPlacer(a: Bend, b: Bend): { diagonal: Line; place(at: Vec2): (p: 
   const half = (eh: Vec2, uh: Vec3) => {
     // Across the hinge towards the diagonal, on the sheet and now.
     const ep: Vec2 = eh[0] * ed[1] - eh[1] * ed[0] > 0 ? [-eh[1], eh[0]] : [eh[1], -eh[0]];
-    const up = norm(minus(q, times(uh, dot(q, uh))));
+    const up = normalize(sub(q, scale(uh, dot(q, uh))));
     // The sheet's up, carried along: (eh, ep) turned the same way round as (uh, up).
-    const normal = times(norm(cross(uh, up)), Math.sign(eh[1] * ep[0] - eh[0] * ep[1]));
+    const normal = scale(normalize(cross(uh, up)), Math.sign(eh[1] * ep[0] - eh[0] * ep[1]));
     return (p: Vec2, y: number): Vec3 => {
       const [x, z] = [p[0] - O[0], p[1] - O[1]];
       const al = x * eh[0] + z * eh[1];
@@ -396,6 +446,14 @@ function opened(frame: FoldFrame, bends: Bend[], anchor: Vec2, ride?: (paper: Ve
   };
   const moved: (M | null)[] = faces.map(() => null);
   moved[start] = identity;
+  // The order faces are reached in, and the latest bend (by its place in the list: the order they're folded in) on
+  // the way to each, for stacking faces that end up on one another (see below).
+  const reached: number[] = faces.map(() => Infinity);
+  const folded: number[] = faces.map(() => -1);
+  // The face each was reached from (or rides on).
+  const from: number[] = faces.map(() => -1);
+  let next = 0;
+  reached[start] = next++;
   const queue = [start];
   while (queue.length) {
     const u = queue.shift()!;
@@ -403,6 +461,9 @@ function opened(frame: FoldFrame, bends: Bend[], anchor: Vec2, ride?: (paper: Ve
       if (moved[w] || riding[w]) continue;
       const [a, b] = shared.map((q) => placeLike(faces[u])(q));
       const bend = onBend(a, b, u, w);
+      reached[w] = next++;
+      from[w] = u;
+      folded[w] = Math.max(folded[u], bend && bend.angle ? bends.indexOf(bend) : -1);
       if (!bend || !bend.angle) {
         moved[w] = moved[u];
         queue.push(w);
@@ -452,6 +513,7 @@ function opened(frame: FoldFrame, bends: Bend[], anchor: Vec2, ride?: (paper: Ve
     }
     if (under < 0) throw new FoldError('ridingOnNothing');
     moved[i] = moved[under];
+    [reached[i], folded[i], from[i]] = [reached[under], folded[under], under];
   }
   const index = new Map<string, number>();
   const vertices_paper: Vec2[] = [];
@@ -482,57 +544,169 @@ function opened(frame: FoldFrame, bends: Bend[], anchor: Vec2, ride?: (paper: Ve
       }
     }
   }
-  // Faces that end up lying exactly on each other (a box's corner folded flat against its wall, by a way round
-  // that loses their layers) would be drawn flickering through each other: the upper one in the flat paper is
-  // moved onto the side of the lower that its layers above went, by their layers' difference.
+  // Faces that end up lying exactly on each other (a box's corner folded flat against its wall, by a way round that
+  // loses their layers) would be drawn showing through each other: each such group, with the paper a layer or so
+  // off it, is stacked again (see `restack`), where they're drawn (paper lying level lifted by its layer).
   const placed = faces_vertices.map((face) => face.map((v) => vertices_coords[v]));
+  const drawn = facePositions({ vertices_paper, vertices_coords, faces_vertices, faces_layer: faces.map((f) => f.layer) });
   const upOf = (i: number): Vec3 => {
     const m = moved[i] ?? identity;
     const [o, u] = [apply(m, [0, 0, 0]), apply(m, [0, 1, 0])];
     return [u[0] - o[0], u[1] - o[1], u[2] - o[2]];
   };
-  const above = (i: number, j: number) => faces[j].layer > faces[i].layer || (faces[j].layer === faces[i].layer && j > i);
-  const shifted = new Set<number>();
-  for (let round = 0, more = true; more && round < SETTLE_ROUNDS; round++) {
-    more = false;
-    for (let i = 0; i < n; i++) {
-      for (let j = 0; j < n; j++) {
-        if (i === j || !above(i, j) || !together(placed[i], placed[j])) continue;
-        const up = upOf(i);
-        const gap = Math.max(1, faces[j].layer - faces[i].layer) * LAYER_GAP;
-        placed[j] = placed[j].map((q) => [q[0] + up[0] * gap, q[1] + up[1] * gap, q[2] + up[2] * gap] as Vec3);
-        shifted.add(j);
-        more = true;
-      }
+  // Faces joined along a crease folded right over, and whether it's a valley (their tops face each other) or not.
+  const flatFolds: { a: number; b: number; valley: boolean }[] = [];
+  for (let i = 0; i < n; i++) {
+    for (const { other: j, shared } of joins[i]) {
+      if (j < i) continue;
+      const [a, b] = shared.map((q) => placeLike(faces[i])(q));
+      const bend = onBend(a, b, i, j);
+      if (bend && Math.abs(Math.abs(bend.angle) - Math.PI) < 1e-6) flatFolds.push({ a: i, b: j, valley: bend.angle > 0 });
     }
   }
-  for (const j of shifted) {
-    faces_vertices[j] = placed[j].map((q, c) => {
-      vertices_paper.push(vertices_paper[faces_vertices[j][c]]);
-      return vertices_coords.push(q) - 1;
+  // Again with the faces where they've moved to, while that brings other faces onto them.
+  const info = { ups: faces.map((_, i) => upOf(i)), layers: faces.map((f) => f.layer), flat: faces.map((f) => f.world), reached, folded, flatFolds };
+  const shifts = new Map<number, Vec3>();
+  for (let round = 0; round < RESTACK_ROUNDS; round++) {
+    const more = restack(drawn, info);
+    if (!more.size) break;
+    more.forEach((by, j) => {
+      drawn[j] = drawn[j].map((q) => [q[0] + by[0], q[1] + by[1], q[2] + by[2]]);
+      const was = shifts.get(j) ?? [0, 0, 0];
+      shifts.set(j, [was[0] + by[0], was[1] + by[1], was[2] + by[2]]);
     });
   }
+  // The paper beyond a face that moves goes with it as far as it can without leaving its own plane, so it stays
+  // joined to it (a flap's foot on the floor, beyond its part on the wall, which moved out over the paper there),
+  // and its stacking is as it was.
+  const moving = new Map<number, Vec3>();
+  const total = (i: number): Vec3 => {
+    const known = moving.get(i);
+    if (known) return known;
+    moving.set(i, [0, 0, 0]);
+    const own = shifts.get(i) ?? [0, 0, 0];
+    const by = from[i] < 0 ? ([0, 0, 0] as Vec3) : total(from[i]);
+    const m = normal(placed[i]);
+    const off = by[0] * m[0] + by[1] * m[1] + by[2] * m[2];
+    const sum: Vec3 = [0, 1, 2].map((c) => own[c] + by[c] - off * m[c]) as Vec3;
+    moving.set(i, sum);
+    return sum;
+  };
+  for (let i = 0; i < n; i++) if (Math.hypot(...total(i)) > 1e-12) shifts.set(i, total(i));
+  shifts.forEach((by, j) => {
+    faces_vertices[j] = placed[j].map((q, c) => {
+      vertices_paper.push(vertices_paper[faces_vertices[j][c]]);
+      return vertices_coords.push([q[0] + by[0], q[1] + by[1], q[2] + by[2]]) - 1;
+    });
+  });
   return { vertices_paper, vertices_coords, faces_vertices, faces_parent: faces.map((f) => f.parent), faces_layer: faces.map((f) => f.layer) };
 }
 
-/** How many times over faces lying on each other are moved apart, a layer at a time. */
-const SETTLE_ROUNDS = 8;
+/** How many times over faces lying on one another are stacked again, as moving some brings others onto them. */
+const RESTACK_ROUNDS = 8;
 
-/** Whether two flat polygons lie in one plane, overlapping. */
-function together(a: Vec3[], b: Vec3[]): boolean {
-  const sub = (p: Vec3, q: Vec3): Vec3 => [p[0] - q[0], p[1] - q[1], p[2] - q[2]];
-  const cross = (p: Vec3, q: Vec3): Vec3 => [p[1] * q[2] - p[2] * q[1], p[2] * q[0] - p[0] * q[2], p[0] * q[1] - p[1] * q[0]];
-  const dot = (p: Vec3, q: Vec3) => p[0] * q[0] + p[1] * q[1] + p[2] * q[2];
-  const unit = (p: Vec3): Vec3 => {
-    const l = Math.hypot(...p) || 1;
-    return [p[0] / l, p[1] / l, p[2] / l];
+/**
+ * Stacks again the faces of a posed frame that lie right on one another (a box's corner folded flat against its wall,
+ * reached along two ways round the paper, neither knowing of the other), with the paper lying a layer or so off them:
+ * each group of them, in one plane, is put in order along its normal, and each face set a layer off the nearest paper
+ * it lies on in that order. The order, from the face reached first (which stays put), out along its way up:
+ * - faces stacked on the flat paper, still facing the same way, keep their order (by layer, along their way up);
+ * - faces joined by a crease folded right over lie on each other's top (a valley) or back (a mountain), beyond the
+ *   paper stacked with each on that side, as a flap folded over lands on the whole stack;
+ * - otherwise, paper folded later (by its last bend's place in the list) lies further out than paper folded earlier.
+ * Returns how far to move each face that moves, by its index.
+ */
+function restack(
+  placed: Vec3[][],
+  { ups, layers, flat, reached, folded, flatFolds }: { ups: Vec3[]; layers: number[]; flat: Vec2[][]; reached: number[]; folded: number[]; flatFolds: { a: number; b: number; valley: boolean }[] },
+): Map<number, Vec3> {
+  const n = placed.length;
+  const normals = placed.map(normal);
+  const boxes = placed.map((face) => [0, 1, 2].map((c) => [Math.min(...face.map((p) => p[c])), Math.max(...face.map((p) => p[c]))]));
+  const onPlane = (face: Vec3[], m: Vec3): Vec2[] => {
+    const e1 = normalize(cross(m, Math.abs(m[1]) < 0.9 ? [0, 1, 0] : [1, 0, 0]));
+    const e2 = cross(m, e1);
+    return face.map((p): Vec2 => [dot(p, e1), dot(p, e2)]);
   };
-  const n = unit(cross(sub(a[1], a[0]), sub(a[2], a[0])));
-  if (b.some((q) => Math.abs(dot(n, sub(q, a[0]))) > 1e-6)) return false;
-  const e1 = unit(sub(a[1], a[0]));
-  const e2 = cross(n, e1);
-  const flat = (pts: Vec3[]): Vec2[] => pts.map((q) => [dot(sub(q, a[0]), e1), dot(sub(q, a[0]), e2)]);
-  return overlapArea(flat(a), flat(b)) > 1e-6;
+  const covers = (i: number, j: number) => overlapArea(onPlane(placed[i], normals[i]), onPlane(placed[j], normals[i])) > 1e-6;
+  // Faces in one plane, or a layer or so apart, overlapping: those right on one another, and the paper near them.
+  const near = (i: number, j: number) => {
+    if (boxes[i].some(([lo, hi], c) => lo > boxes[j][c][1] + 2 * LAYER_GAP || boxes[j][c][0] > hi + 2 * LAYER_GAP)) return null;
+    if (Math.abs(dot(normals[i], normals[j])) < 0.9999) return null;
+    const gap = Math.abs(dot(normals[i], sub(placed[j][0], placed[i][0])));
+    return gap < 1.5 * LAYER_GAP && covers(i, j) ? gap : null;
+  };
+  const group = Array.from({ length: n }, (_, i) => i);
+  const find = (i: number): number => (group[i] === i ? i : (group[i] = find(group[i])));
+  const touching = new Set<number>();
+  for (let i = 0; i < n; i++) {
+    for (let j = i + 1; j < n; j++) {
+      const gap = near(i, j);
+      if (gap === null) continue;
+      group[find(i)] = find(j);
+      if (gap < LAYER_GAP / 4) touching.add(i).add(j);
+    }
+  }
+  const groups = new Map<number, number[]>();
+  for (let i = 0; i < n; i++) groups.set(find(i), [...(groups.get(find(i)) ?? []), i]);
+  const shifts = new Map<number, Vec3>();
+  for (const members of groups.values()) {
+    if (!members.some((i) => touching.has(i))) continue;
+    // The face reached first (of those, the one beneath: paper riding on it is reached with it).
+    const base = members.reduce((a, b) => (reached[b] < reached[a] || (reached[b] === reached[a] && layers[b] < layers[a]) ? b : a));
+    const up = ups[base];
+    const side = (i: number) => Math.sign(dot(ups[i], up));
+    const at = new Map(members.map((i) => [i, dot(up, sub(placed[i][0], placed[base][0]))]));
+    const inGroup = new Set(members);
+    // `below[b]` holds the faces lying beneath face b, along `up`.
+    const below = new Map(members.map((i) => [i, new Set<number>()]));
+    const order = (lower: number, upper: number) => lower !== upper && below.get(upper)!.add(lower);
+    const stacked = (i: number, j: number) => side(i) === side(j) && layers[i] !== layers[j] && overlapArea(flat[i], flat[j]) > 1e-6;
+    for (const i of members) for (const j of members) if (layers[j] > layers[i] && stacked(i, j)) side(i) > 0 ? order(i, j) : order(j, i);
+    for (const { a, b, valley } of flatFolds) {
+      // Only where the crease was turned over between them (not paper riding on paper either side of it).
+      if (!inGroup.has(a) || !inGroup.has(b) || side(a) === side(b)) continue;
+      // Each lies on the other's top (a valley) or back, beyond the paper stacked with the other on that side.
+      for (const [p, q] of [[a, b], [b, a]]) {
+        const way = (valley ? 1 : -1) * side(p);
+        for (const r of members) {
+          if (r !== p && !(stacked(p, r) && Math.sign(layers[r] - layers[p]) * (valley ? 1 : -1) > 0)) continue;
+          way > 0 ? order(r, q) : order(q, r);
+        }
+      }
+    }
+    // In order from the bottom: of the faces with nothing left beneath them, the one reached first (only paper that
+    // has to lie beneath it goes there), then the one folded earliest.
+    const sequence: number[] = [];
+    const left = new Set(members);
+    const key = (i: number) => (i === base ? [-Infinity, -Infinity] : [folded[i], reached[i]]);
+    const earlier = (i: number, j: number) => key(i)[0] - key(j)[0] || key(i)[1] - key(j)[1];
+    while (left.size) {
+      const free = [...left].filter((i) => ![...below.get(i)!].some((j) => left.has(j)));
+      const [pick] = (free.length ? free : [...left]).sort(earlier);
+      sequence.push(pick);
+      left.delete(pick);
+    }
+    // Spread out from the face reached first, which stays put: those after it up, those before it down, each a layer
+    // off the nearest paper it lies on (where it lies on none, where it is).
+    const k0 = sequence.indexOf(base);
+    const pos = new Map([[base, 0]]);
+    for (let k = k0 + 1; k < sequence.length; k++) {
+      const f = sequence[k];
+      const on = sequence.slice(0, k).filter((m) => pos.has(m) && covers(m, f));
+      pos.set(f, on.length ? Math.max(...on.map((m) => pos.get(m)! + LAYER_GAP)) : at.get(f)!);
+    }
+    for (let k = k0 - 1; k >= 0; k--) {
+      const f = sequence[k];
+      const on = sequence.slice(k + 1).filter((m) => pos.has(m) && covers(m, f));
+      pos.set(f, on.length ? Math.min(...on.map((m) => pos.get(m)! - LAYER_GAP)) : at.get(f)!);
+    }
+    for (const f of members) {
+      const by = pos.get(f)! - at.get(f)!;
+      if (Math.abs(by) > 1e-12) shifts.set(f, [up[0] * by, up[1] * by, up[2] * by]);
+    }
+  }
+  return shifts;
 }
 
 /**
@@ -637,6 +811,29 @@ export function radial(frame: FoldFrame, apex: Vec2, rays: Ray[], only?: (paper:
     }
     return 0;
   };
+  // A pleat pressed flat (a flap tucked in, its two halves back to back, as the pyramid's): two neighbouring sectors
+  // lying on one another, which the viewer would draw showing through each other. Each half stands off the other by
+  // half a layer's gap, towards the paper on its far side: the half next to a side lies against that side's end.
+  const normals = rays.map((r, k): Vec3 | null => {
+    const c = cross(dir(rays[(k + 1) % n]), dir(r));
+    const len = Math.hypot(...c);
+    return len < 1e-9 ? null : [c[0] / len, c[1] / len, c[2] / len];
+  });
+  // Stacked layers stand straight above each other, but a layer's height apart is less than that through paper on a
+  // slope (half of it at 60°, the fortune teller's points): there the inside layers showed through each other. So the
+  // layers rise further, by the steepest sector's slope, to lie at least a layer apart through the paper everywhere
+  // (up to four times as far, past which a sector is as good as upright).
+  const spacing = 1 / Math.max(0.25, Math.min(1, ...normals.map((m) => (m ? Math.abs(m[1]) : 1))));
+  const apart: Vec3[] = rays.map(() => [0, 0, 0]);
+  for (let k = 0; k < n; k++) {
+    const [j, a, b] = [(k + 1) % n, normals[k], normals[(k + 1) % n]];
+    if (!a || !b || dot(a, b) > -PRESSED) continue;
+    // Away from each other: k towards the ray before it, j towards the ray after.
+    for (const [s, m, far] of [[k, a, rays[(k + n - 1) % n]], [j, b, rays[(k + 3) % n]]] as const) {
+      const side = Math.sign(dot(m, dir(far)));
+      for (let c = 0; c < 3; c++) apart[s][c] += (side * m[c] * LAYER_GAP) / 2;
+    }
+  }
   const vertices_paper: Vec2[] = [];
   const vertices_coords: Vec3[] = [];
   const faces_vertices = pieces.map((p) => {
@@ -646,14 +843,14 @@ export function radial(frame: FoldFrame, apex: Vec2, rays: Ray[], only?: (paper:
     const [da, db] = [dir(ra), dir(rb)];
     const up: Vec3 = [0, 1, 0];
     const det = ua[0] * ub[1] - ua[1] * ub[0];
-    const rise = p.layer * LAYER_GAP;
+    const rise = p.layer * LAYER_GAP * spacing;
     // Each piece has its own corners, as stacked layers sit at different heights.
     return p.world.map((w, j) => {
       const [x, z] = [w[0] - apex[0], w[1] - apex[1]];
       const a = (x * ub[1] - z * ub[0]) / det;
       const b = (ua[0] * z - ua[1] * x) / det;
       vertices_paper.push(p.paper[j]);
-      return vertices_coords.push([0, 1, 2].map((c) => (c === 0 ? apex[0] : c === 2 ? apex[1] : 0) + a * da[c] + b * db[c] + rise * up[c]) as Vec3) - 1;
+      return vertices_coords.push([0, 1, 2].map((c) => (c === 0 ? apex[0] : c === 2 ? apex[1] : 0) + a * da[c] + b * db[c] + rise * up[c] + apart[k][c]) as Vec3) - 1;
     });
   });
   for (const p of still) {
@@ -666,6 +863,9 @@ export function radial(frame: FoldFrame, apex: Vec2, rays: Ray[], only?: (paper:
   }
   return { vertices_paper, vertices_coords, faces_vertices, faces_parent: [...pieces, ...still].map((p) => p.parent) };
 }
+
+/** How nearly opposite two sectors of a pop-up have to face to be a pleat pressed flat. */
+const PRESSED = 0.999;
 
 
 /** Whether a point on the sheet lies on one of its scissor cuts. */

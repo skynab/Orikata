@@ -2,22 +2,41 @@
  * Patterned paper, an experiment (docs/paper-textures-plan.md): traditional Japanese motifs printed on the paper's
  * coloured side, as on chiyogami. Each is drawn in code onto a canvas as one tile that repeats without a seam, in
  * two colours worked out from the model's own (so each model keeps its look), with a little grain so it still reads
- * as paper. Nothing is stored as an image: they stay sharp, a few kilobytes in all, and ours to licence. The motifs
+ * as paper. A few are printed in a second colour of their own besides the model's, as much chiyogami is: gold, or a
+ * hue that sets the model's off. Nothing is stored as an image: they stay sharp, a few kilobytes in all, and ours to licence. The motifs
  * themselves are centuries old and free of anyone's rights.
  */
 
-export const PATTERNS = ['asanoha', 'seigaiha', 'shippo', 'ichimatsu', 'kikko', 'same', 'sakura', 'washi'] as const;
+const MOTIF_IDS = ['asanoha', 'seigaiha', 'shippo', 'ichimatsu', 'kikko', 'same', 'sakura', 'washi'] as const;
+type Motif = (typeof MOTIF_IDS)[number];
+
+/**
+ * The papers on offer: each motif in the model's colour and a shade of it, then a few in a second colour (`SECOND`):
+ * gold lines, or the motif in a hue setting the model's off.
+ */
+export const PATTERNS = [...MOTIF_IDS, 'asanoha-gold', 'seigaiha-duo', 'ichimatsu-duo', 'sakura-duo'] as const;
 export type Pattern = (typeof PATTERNS)[number];
+
+/** Each paper's motif, and its second colour where it has one: gold, or a hue setting the model's off. */
+const SECOND: Record<Pattern, { motif: Motif; second?: 'gold' | 'contrast'; accent?: 'gold' }> = {
+  ...(Object.fromEntries(MOTIF_IDS.map((m) => [m, { motif: m }])) as Record<Motif, { motif: Motif }>),
+  'asanoha-gold': { motif: 'asanoha', second: 'gold' },
+  'seigaiha-duo': { motif: 'seigaiha', second: 'contrast' },
+  'ichimatsu-duo': { motif: 'ichimatsu', second: 'contrast' },
+  // Blossoms in the second colour, with gold middles.
+  'sakura-duo': { motif: 'sakura', second: 'contrast', accent: 'gold' },
+};
 
 export const isPattern = (id: unknown): id is Pattern => PATTERNS.includes(id as Pattern);
 
 /** How many tiles across a sheet's width: on a 15 cm sheet, a tile is 3 cm wide. */
 export const ACROSS = 5;
 
-type Draw = (ctx: CanvasRenderingContext2D, w: number, h: number, paper: string, ink: string) => void;
+/** Draws a tile in the paper's colour, the motif's (`ink`), and a third for small details (`accent`: the paper's unless it has one). */
+type Draw = (ctx: CanvasRenderingContext2D, w: number, h: number, paper: string, ink: string, accent: string) => void;
 
 /** Each motif: how tall its tile is for its width (the hexagonal ones repeat on a √3 grid), and how it's drawn. */
-const MOTIFS: Record<Pattern, { aspect: number; draw: Draw }> = {
+const MOTIFS: Record<Motif, { aspect: number; draw: Draw }> = {
   // Hemp leaf: a grid of equilateral triangles, each split into three by lines from its middle to its corners.
   asanoha: {
     aspect: Math.sqrt(3),
@@ -171,7 +190,7 @@ const MOTIFS: Record<Pattern, { aspect: number; draw: Draw }> = {
   // Cherry blossoms, scattered: five notched petals round a small middle, some turned, some smaller.
   sakura: {
     aspect: 1,
-    draw(ctx, w, _h, paper, ink) {
+    draw(ctx, w, _h, _paper, ink, accent) {
       const blossoms: [number, number, number, number][] = [
         [0.18, 0.22, 0.13, 0.2],
         [0.66, 0.12, 0.09, 1.1],
@@ -204,7 +223,7 @@ const MOTIFS: Record<Pattern, { aspect: number; draw: Draw }> = {
             }
             ctx.beginPath();
             ctx.arc(cx, cy, s * 0.16, 0, Math.PI * 2);
-            ctx.fillStyle = paper;
+            ctx.fillStyle = accent;
             ctx.fill();
           }
         }
@@ -255,21 +274,22 @@ const MOTIFS: Record<Pattern, { aspect: number; draw: Draw }> = {
 };
 
 /** How tall a pattern's tile is for its width. */
-export const aspectOf = (pattern: Pattern) => MOTIFS[pattern].aspect;
+export const aspectOf = (pattern: Pattern) => MOTIFS[SECOND[pattern].motif].aspect;
 
 /** A pattern drawn on a canvas `width` px wide in the paper's colour, with grain. No three.js here: the gallery's menu draws swatches with it. */
 export function patternCanvas(pattern: Pattern, colour: string, width = 512): HTMLCanvasElement {
-  const { aspect, draw } = MOTIFS[pattern];
+  const { motif, second, accent } = SECOND[pattern];
+  const { aspect, draw } = MOTIFS[motif];
   const height = Math.round(width * aspect);
   const canvas = document.createElement('canvas');
   canvas.width = width;
   canvas.height = height;
   const ctx = canvas.getContext('2d')!;
   const paper = colour;
-  const ink = inkFor(colour, pattern);
+  const ink = second === 'gold' ? goldFor(colour) : second === 'contrast' ? contrastFor(colour) : inkFor(colour, motif);
   ctx.fillStyle = paper;
   ctx.fillRect(0, 0, width, height);
-  draw(ctx, width, height, paper, ink);
+  draw(ctx, width, height, paper, ink, accent === 'gold' ? goldFor(colour) : paper);
   // The grain: every pixel a little lighter or darker, the same each time. Per pixel, so it can't show a seam.
   const img = ctx.getImageData(0, 0, width, height);
   const random = seeded(11);
@@ -303,13 +323,50 @@ function colourfulness(hex: string): number {
 }
 
 /** The pattern's second colour: the paper's, lighter on dark paper and darker on light, a little less for washi. */
-function inkFor(colour: string, pattern: Pattern): string {
+function inkFor(colour: string, motif: Motif): string {
   const [r, g, b] = rgb(colour);
-  const light = 0.2126 * r + 0.7152 * g + 0.0722 * b;
-  const amount = pattern === 'washi' ? 0.35 : light < 0.5 ? 0.32 : 0.24;
+  const light = lightness(colour);
+  const amount = motif === 'washi' ? 0.35 : light < 0.5 ? 0.32 : 0.24;
   const to = light < 0.5 ? 1 : 0;
   const mix = (c: number) => Math.round((c + (to - c) * amount) * 255);
   return `rgb(${mix(r)}, ${mix(g)}, ${mix(b)})`;
+}
+
+/** Gold ink, as printed on chiyogami: a pale gold on dark paper, a deeper one on light. */
+function goldFor(colour: string): string {
+  return lightness(colour) < 0.5 ? '#e3c46e' : '#a67c1f';
+}
+
+/**
+ * A second colour setting the paper's off: its opposite hue, fairly strong, light on dark paper and dark on light
+ * so the motif reads. Paper with next to no hue (greys) has no opposite: gold instead.
+ */
+function contrastFor(colour: string): string {
+  const [r, g, b] = rgb(colour);
+  const max = Math.max(r, g, b);
+  const min = Math.min(r, g, b);
+  const l = (max + min) / 2;
+  const s = max === min ? 0 : (max - min) / (1 - Math.abs(2 * l - 1));
+  if (s < 0.12) return goldFor(colour);
+  const d = max - min;
+  const h = max === r ? ((g - b) / d + 6) % 6 : max === g ? (b - r) / d + 2 : (r - g) / d + 4;
+  return hsl((h * 60 + 180) % 360, Math.min(0.7, Math.max(0.45, s)), lightness(colour) < 0.5 ? 0.72 : 0.36);
+}
+
+/** How light a colour looks, 0–1 (its relative luminance, roughly). */
+function lightness(colour: string): number {
+  const [r, g, b] = rgb(colour);
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+}
+
+/** A colour from hue (degrees), saturation and lightness (0–1). */
+function hsl(h: number, s: number, l: number): string {
+  const a = s * Math.min(l, 1 - l);
+  const f = (n: number) => {
+    const k = (n + h / 30) % 12;
+    return Math.round((l - a * Math.max(-1, Math.min(k - 3, 9 - k, 1))) * 255);
+  };
+  return `rgb(${f(0)}, ${f(8)}, ${f(4)})`;
 }
 
 function rgb(hex: string): [number, number, number] {

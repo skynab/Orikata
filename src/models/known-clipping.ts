@@ -1,3 +1,4 @@
+import { BREAK } from '../fold/breaks';
 import { REST } from '../fold/collisions';
 
 /**
@@ -10,42 +11,61 @@ export { REST };
 
 /**
  * How deep paper may pass through paper as a model plays (a sheet's width is 1, a layer 0.0007): five layers, half a
- * millimetre on a 15 cm sheet (from seven on 20 November 2026, the models between listed below).
+ * millimetre on a 15 cm sheet (from seven on 20 November 2026, the steps between listed below).
  */
 export const GRAZE = 0.0035;
 /**
- * The models known to go deeper, each a little over what it was measured at (last on 11 November 2026), and where. Bent steps
- * are left to the bending checks: the viewer draws bent paper in its stacking order where layers meet.
+ * The steps known to go deeper, by model and step (1-based), each a little over what it was measured at, looking
+ * every hundredth of the way through (last on 27 November 2026, when the checks first looked step by step and that
+ * closely: until then a model's entry covered all its steps, hiding the boat's first squash, the whale's tail and
+ * the frog's legs behind other steps, and samples every tenth stepped over grazes peaking between them). Bent
+ * steps are left to the bending checks: the viewer draws bent paper in its stacking order where layers meet.
  */
-export const GRAZES: Record<string, number> = {
-  lily: 0.009, // Its squash-and-petal folds, joined up all the way (see collisions.test.ts).
-  swan: 0.014, // Pulling up the neck: with rigid paper its body is a closed tube (PLAN.md, milestone 13).
-  whale: 0.009, // Opening the fins out in 3D: the lower fin turns up from inside the body (docs/clipping-plan.md).
-  dolphin: 0.01, // Opening the fins out in 3D, deepest as they start: the lower fin turns up from inside the body.
-  frog: 0.011, // Turning out a back leg, and lifting the front legs against the other front quarter (docs/origami-me-plan.md).
-  'masu-shallow-lid': 0.0085, // Raising the walls: riding layers sit a little off the faces they ride on.
-  'rainbow-chain': 0.034, // Joining the ends: rigid links set on a ring dip into each other where they cross.
-  // The second squash, its twelve layers grazing as they turn (docs/bending-plan.md, step 7).
-  boat: 0.0105,
+export const GRAZES: Record<string, Record<number, number>> = {
+  // Its squash-and-petal folds, joined up all the way (see collisions.test.ts).
+  lily: { 22: 0.007, 25: 0.006, 28: 0.011, 31: 0.008 },
+  // Pulling up the neck: with rigid paper its body is a closed tube (PLAN.md, milestone 13).
+  swan: { 13: 0.014 },
+  // Turning the tail up, an outside reverse fold: its lower layers go over the top with the rest, and come down
+  // through the body to their place beneath it (docs/clipping-plan.md). (Opening the fins, and the dolphin's, came
+  // off on 28 November 2026: the lower fin turned up from inside the body, and now turns down.)
+  whale: { 21: 0.0075 },
+  // Lifting the front legs against the other front quarter, turning out the back legs, and bending the legs
+  // (docs/origami-me-plan.md). The last back leg, joined up where it once came a little apart instead (from 0.0055,
+  // 28 November 2026: see `joinFixes` in fold/animate/joined.ts).
+  frog: { 44: 0.01, 45: 0.011, 46: 0.0095, 47: 0.01, 48: 0.01, 49: 0.0075, 50: 0.006 },
+  // Raising the walls: riding layers sit a little off the faces they ride on. Halfway up, the end flaps' corners
+  // pass through the corners' ears below them, eight layers thick since they were stacked apart (27 November 2026,
+  // from 0.008, when they lay on one another, no thickness at all, and showed through each other at rest).
+  'masu-shallow-lid': { 30: 0.011 },
+  // Pressing it flat and joining the ends: rigid links set on a ring dip into each other where they cross. (Adding the
+  // last links, step 13, came off on 28 November 2026, joined up as it plays now that `joinFixes` can.)
+  'rainbow-chain': { 14: 0.024, 15: 0.0505 },
+  // The first squash, tucking one end of the strip under the other: the back end reaches past the diagonal the
+  // back triangle turns about, which runs through where the ends overlap (docs/clipping-plan.md, Progress). The
+  // second squash, its twelve layers grazing as they turn (docs/bending-plan.md, step 7), and pulling it out into
+  // a boat, for a moment as it starts.
+  boat: { 8: 0.012, 13: 0.0105, 14: 0.004 },
   // Reverse folds, their points tucked in between the flap's halves (November 2026): the point turns as one and
   // settles in between, through about half the stack. Real paper bends a little to open the flap; rigid paper
-  // can't without opening it right out (docs/next-tasks-plan.md).
-  crane: 0.008, // The neck, tail and head. (The seal's tail came off the list on 11 November: see LANDS in animate.ts.)
-  swallow: 0.0095, // The second wing, as the crane's neck and tail (0.0093, 24 November 2026; 0.0066 to 0.01 for other wing angles and heights).
-  // The same, found bringing GRAZE down to five layers (20 November 2026).
-  penguin: 0.0055, // Turning the head down, as it lands.
-  crow: 0.0048, // Making the feet.
-  'flapping-bird': 0.0045, // Pulling out the neck: 0.013 at its deepest, between the samples.
-  turtle: 0.005, // Folding out the back flippers: the four-layer flap's lower layers dip into the shell as it lands.
-  fox: 0.008, // Folding the tail in, deepest as it lands.
-  // Found looking near the ends of steps and at points tucked through (20 November 2026).
-  heart: 0.0095, // Folding the top down: the white side triangles lie on the point it turns up through as it starts.
-  seal: 0.007, // Raising the neck, for a moment as it lands.
-  // Found looking closer at the ends of steps (20 November 2026), once the snaps there were fixed.
-  'folds-lesson': 0.026, // The crimp: two reverse folds at once, the point settling in between the layers.
-  'diamond-ring': 0.0095, // Curling the band round, as it closes.
-  pinwheel: 0.007, // Squashing an end: the paper the joins held lets go in the last fortieth of the step.
-  chrysanthemum: 0.007, // Its pinwheel unit's squash, as the pinwheel's.
+  // can't without opening it right out (docs/next-tasks-plan.md). Played bent on the way (`bent`, see
+  // fold/bend/reverse.ts), most don't; the crane's neck and the swallow's second wing, bent, still just over
+  // between the old samples (0.0037; no mesh or number of frames tried took them under, 27 November 2026).
+  horse: { 30: 0.008, 31: 0.008 }, // The tail and head, through the neck's stack (whatever the head's angle).
+  crane: { 27: 0.004 },
+  swallow: { 28: 0.004 },
+  // Folding the top down: the white side triangles lie on the point it turns up through as it starts. Bent on the way
+  // since 2 December 2026 (0.0123 to 0.0051, the paper round the triangles bending too); off when they can lift aside
+  // (docs/lift-aside-plan.md).
+  heart: { 12: 0.0055 },
+  // (The seal came off on 2 December 2026: folded in half behind, its flaps outside the body as origami.me's diagrams
+  // have them, and its neck and tail bent on the way.)
+  // The open sink, as it closes up, and opening it out (the crimp, 0.025 until 26 November 2026, now plays its
+  // two reverse folds in turn).
+  'folds-lesson': { 65: 0.0045, 66: 0.0045 },
+  // (The chrysanthemum's pinwheel unit's squashes came off on 2 December 2026, bent on the way as the pinwheel's are,
+  // its five copies replaying the bent paper triangle by triangle: followed face by face, they came apart by half a
+  // sheet.)
 };
 
 /**
@@ -72,9 +92,48 @@ export const TEAR = 0.01;
  */
 export const TEARS: Record<string, number> = {
   // Found looking at the last fortieth of each step (20 November 2026), where the joins can let go of paper held
-  // the way it started, so it jumps into place (docs/clipping-plan.md).
-  chrysanthemum: 0.013, // Its pinwheel unit's squash, as the pinwheel's.
+  // the way it started, so it jumps into place (docs/clipping-plan.md). (The chrysanthemum's squashes, 0.013, came
+  // off on 2 December 2026, bent on the way.)
   'rainbow-chain': 0.043, // Joining the ends.
   lily: 0.018, // The petal folds, stood up first so they no longer snap down at the end: apart a little on the way.
-  pinwheel: 0.013, // Squashing the bottom, as it lands.
 };
+
+/**
+ * How far joined paper may be apart where a step comes to rest, as the viewer draws it, other than stacked layers'
+ * gaps at a fold (see fold/breaks.ts): as far as `TEAR`. Until 27 November 2026 nothing looked, and the king bee's
+ * body stood 6 mm clear of its wings once they opened, every plane's a little (see `between` in fold/shape.ts).
+ */
+export { BREAK };
+/**
+ * The models known to come further apart at rest, each a little over what it was measured at (on 27 November 2026),
+ * and where. Each shows as paper floating off the paper it's folded from: to be fixed, not added to. `npm run
+ * break-report` says where.
+ */
+export const BREAKS: Record<string, number> = {
+  // Opening the wings: the body stands on its wings, as thick as the thicker, its layers either side of the hinge,
+  // but the wings are many layers thick there, and their bottom layers are joined to the body's foot. (The wing
+  // turned over once counted the body's own layers too, which it wrapped round flat: the fast glider 4.1 mm apart,
+  // and the kestrel 1.6 mm, off the list since, both on 28 November 2026.)
+  'fast-glider': 0.0105,
+  'navy-plane': 0.015,
+  // (The seal's upper flipper, 1.7 mm off, came off on 2 December 2026: it lay inside the body, under its outer layer,
+  // and stood on that layer to turn up. Folded in half behind, as origami.me's diagrams have it, its flaps lie
+  // outside. The dolphin's and whale's lower fins turned up through the body until 28 November 2026.)
+  // Curling the petals out, in rows turned by bends of their own: the rows stand off their neighbours by different
+  // numbers of layers. (The dragon's wings, spread the same way, came off on 28 November 2026: their ribs, beyond a
+  // wing standing up, now stand off as the wing does.)
+  lily: 0.0125,
+  // Pressing it flat and joining the ends: rigid links set on a ring, where they hook into each other.
+  'rainbow-chain': 0.011,
+};
+
+/**
+ * The steps (1-based) known to have paper lying right on other paper, no gap between, as each comes to rest: the
+ * paper underneath shows through the paper on top, its crease lines or its other side, from close up as from far
+ * off (see viewer/depth.ts). Found 27 November 2026, when the check first looked, in ten models; to be fixed, not
+ * added to. Paper a layer's gap apart stays hidden from as far off as the camera goes. The same day all ten were
+ * fixed: the pop-ups' pleats pressed back to back now stand half a layer off each other (`radial`), the masu boxes'
+ * corner ears lie in order on their walls (`restack` in fold/shape.ts), the king bee's second wingtip stands its
+ * layers apart along their way up, and the rainbow chain's links, pressed flat, lie a layer apart (fold/settle.ts).
+ */
+export const SHOWING: Record<string, number[]> = {};

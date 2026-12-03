@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { crossings, partings, PLAYING, restingCrossings } from '../fold/collisions';
+import { restingBreaks } from '../fold/breaks';
+import { crossings, partings, playing, restingCrossings } from '../fold/collisions';
 import { fromFoldFile, toFoldFile } from '../fold/fold-format';
 import { framesOf } from '../fold/frames';
 import { guidesFor } from '../fold/guides';
@@ -9,7 +10,8 @@ import { previewSvg, thumbnailSvg } from '../fold/thumbnail';
 import { problems } from '../fold/validate';
 import { MODELS } from '../gallery/catalog';
 import { paperRatio } from '../gallery/ModelCard';
-import { GRAZE, GRAZES, REST, RESTS, TEAR, TEARS } from './known-clipping';
+import { stepsShowingThrough } from '../viewer/depth';
+import { BREAK, BREAKS, GRAZE, GRAZES, REST, RESTS, SHOWING, TEAR, TEARS } from './known-clipping';
 import { RECIPES } from './recipes';
 
 /**
@@ -35,18 +37,41 @@ function checks(id: string, model: ReturnType<(typeof RECIPES)[number]>) {
   }, 90_000);
 
   it('passes paper through paper no deeper than a few layers, or than it’s known to', () => {
-    // Faces meeting at a point compared too, so a flap's point tucked through what it meets there is found.
-    const deepest = Math.max(0, ...crossings(model, PLAYING, 'edge').filter((c) => !model.steps[c.step - 1].frame.soft?.length).map((c) => c.depth));
-    expect(deepest).toBeLessThanOrEqual(GRAZES[id] ?? GRAZE);
-    // A model that no longer goes deeper comes off the list.
-    if (id in GRAZES) expect(deepest).toBeGreaterThan(GRAZE);
-  }, 60_000);
+    // Faces meeting at a point compared too, so a flap's point tucked through what it meets there is found. Step
+    // by step: a model's entry once covered all its steps, which hid others going deeper than the limit.
+    const deepest = new Map<number, number>();
+    for (const c of crossings(model, playing, 'edge')) {
+      if (model.steps[c.step - 1].frame.soft?.length) continue;
+      deepest.set(c.step, Math.max(deepest.get(c.step) ?? 0, c.depth));
+    }
+    const known = GRAZES[id] ?? {};
+    const name = (k: number) => `step ${k} “${model.steps[k - 1]?.title}”`;
+    expect([...deepest].filter(([k, d]) => d > (known[k] ?? GRAZE)).map(([k, d]) => `${name(k)}: ${d.toFixed(4)}`)).toEqual([]);
+    // A step that no longer goes deeper comes off the list.
+    expect(Object.keys(known).map(Number).filter((k) => (deepest.get(k) ?? 0) <= GRAZE).map(name)).toEqual([]);
+  }, 90_000);
 
   it('rests without paper through paper deeper than a few layers, or than it’s known to', () => {
     const deepest = Math.max(0, ...restingCrossings(model).filter((c) => !c.stacked).map((c) => c.depth));
     expect(deepest).toBeLessThanOrEqual(RESTS[id] ?? REST);
     // A model that no longer goes deeper comes off the list.
     if (id in RESTS) expect(deepest).toBeGreaterThan(REST);
+  });
+
+  it('rests with joined paper together, or no further apart than it’s known to', () => {
+    // Faces joined along a crease, as the viewer draws them where each step comes to rest: apart, but for stacked
+    // layers' gaps at a fold (which the viewer closes with a bend), the paper shows torn there.
+    const widest = Math.max(0, ...restingBreaks(model, 0).map((b) => b.gap));
+    expect(widest).toBeLessThanOrEqual(BREAKS[id] ?? BREAK);
+    // A model that no longer comes apart further comes off the list.
+    if (id in BREAKS) expect(widest).toBeGreaterThan(BREAK);
+  });
+
+  it('keeps paper underneath out of sight, even zoomed right out, or where it’s known not to', () => {
+    // The depth buffer's steps, from as far off as the camera goes, have to keep each layer apart from the paper on
+    // top of it, or the crease lines underneath show through (viewer/depth.ts). A step that no longer shows through
+    // comes off the list.
+    expect(stepsShowingThrough(model)).toEqual(SHOWING[id] ?? []);
   });
 
   // After the crossings, which work out each step's motion: about half a second a model.
@@ -69,7 +94,8 @@ function checks(id: string, model: ReturnType<(typeof RECIPES)[number]>) {
       const g = guidesFor(fs[k - 1], fs[k], model.steps[k - 1].via);
       expect(g.arrows.length + g.creases.length + g.cuts.length, `step ${k}`).toBeGreaterThan(0);
     }
-  }, 60_000);
+    // The kusudama's 61 sheets took over 60 s with every shard running (26 November 2026).
+  }, 180_000);
 
   it('has a title on every step', () => {
     for (const s of model.steps) expect(s.title.trim()).not.toBe('');
@@ -81,9 +107,10 @@ function checks(id: string, model: ReturnType<(typeof RECIPES)[number]>) {
     expect(file(`${id}-preview.svg`)).toBe(previewSvg(model));
   });
 
-  // Replaying a bend solves it again: up to 38 s on its own (the balloon and balloon rabbit, 24 November), and
-  // past 60 s with the other shards' workers sharing the cores.
-  it('folds again from its .fold file exactly as its recipe did', { timeout: 180_000 }, () => {
+  // Replaying a bend solves it again: up to 40 s on its own (the balloon and balloon rabbit), over 60 s with the
+  // other shards' workers sharing the cores (26 November 2026); the crane's three reverse folds, bent on the way,
+  // about 85 s on their own.
+  it('folds again from its .fold file exactly as its recipe did', { timeout: 420_000 }, () => {
     const warnings: string[] = [];
     const read = fromFoldFile(JSON.parse(JSON.stringify(toFoldFile(model))), warnings);
     expect(warnings).toEqual([]);

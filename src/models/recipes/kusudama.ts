@@ -1,6 +1,7 @@
 import type { Faces } from '../../fold/ops';
 import { paper, Recipe, table, type At, type ShapeBend } from '../../fold/recipe';
 import type { Sheet, Vec2, Vec3 } from '../../fold/types';
+import { add, cross, dot, normalize, scale, sub } from '../../fold/geometry3d';
 
 const PETALS = 60;
 const FLOWERS = PETALS / 5;
@@ -76,7 +77,7 @@ export function kusudama() {
   const m: Vec3 = [-h / 2, 0, -h / 2];
   const n3: Vec3 = [(h / 2) * Math.cos(2 * theta), (h / 2) * Math.sin(2 * theta), -h / 2];
   const a: Vec3 = [0, 0, -h];
-  const across = (v: Vec3, along: Vec3) => unit(sub(v, scale(unit(along), dot(v, unit(along)))));
+  const across = (v: Vec3, along: Vec3) => normalize(sub(v, scale(normalize(along), dot(v, normalize(along)))));
   const phi = Math.acos(dot(across(a, m), across(n3, m)));
   const deg = (x: number) => (x * 180) / Math.PI;
   // A flap, the quarter of its square on the side `s` of the middle (as `left` and `right`), kept in the file as
@@ -93,13 +94,13 @@ export function kusudama() {
   };
 
   // The cone's own axis, towards the middle of its open end, and the way its flaps face, from the middle crease.
-  const axis = unit(add(add(a, m), n3));
+  const axis = normalize(add(add(a, m), n3));
   const out = across(sub(scale(add(m, n3), 0.5), a), axis);
   // A petal set in a flower: its point at the flower's middle `centre`, its axis tilted `TILT` out from the flower's
   // `up` towards `towards`, its flaps facing out of the flower.
   const TILT = (78 * Math.PI) / 180;
   const pose = (n: number, centre: Vec3, up: Vec3, towards: Vec3) => {
-    const P = unit(add(scale(up, Math.cos(TILT)), scale(across(towards, up), Math.sin(TILT))));
+    const P = normalize(add(scale(up, Math.cos(TILT)), scale(across(towards, up), Math.sin(TILT))));
     const U = across(up, P);
     // The turn taking (axis, out, axis × out) to (P, U, P × U).
     const [w, W] = [cross(axis, out), cross(P, U)];
@@ -108,7 +109,7 @@ export function kusudama() {
   };
   // Where a flower's petals' far corners go, to keep them all off the table: the cone's corners, and where its
   // flaps meet, halfway between OM and ON, as far from O as the flaps' corners on the diamond's edge, (h − ½, −½).
-  const meet = scale(unit(add(unit(m), unit(n3))), Math.hypot(h - 0.5, 0.5));
+  const meet = scale(normalize(add(normalize(m), normalize(n3))), Math.hypot(h - 0.5, 0.5));
   const lowest = (poses: { to: Vec3; turn: (v: Vec3) => Vec3 }[]) =>
     Math.min(...poses.flatMap((p) => [a, m, n3, meet].map((c) => add(p.to, p.turn(c))[1])));
 
@@ -135,13 +136,13 @@ export function kusudama() {
     [1, 0, g], [-1, 0, g], [1, 0, -g], [-1, 0, -g],
     [0, g, 1], [0, g, -1], [0, -g, 1], [0, -g, -1],
     [g, 1, 0], [-g, 1, 0], [g, -1, 0], [-g, -1, 0],
-  ].map((v) => unit(v as Vec3));
+  ].map((v) => normalize(v as Vec3));
   // Lowest faces first, so the ball is built up from the bottom.
   faces.sort((p, q) => p[1] - q[1]);
   const corners: Vec3[] = [
     ...[-1, 1].flatMap((x) => [-1, 1].flatMap((y) => [-1, 1].map((z): Vec3 => [x, y, z]))),
     ...[-1, 1].flatMap((s) => [-1, 1].flatMap((t): Vec3[] => [[0, s / g, t * g], [s / g, t * g, 0], [t * g, 0, s / g]])),
-  ].map(unit);
+  ].map((c) => normalize(c));
   // How far each flower's middle is from the ball's, and how far each is turned about its middle from pointing its
   // petals straight at its face's corners: turned, the flowers' petals slip in beside their neighbours' rather than
   // meeting them tip to tip, so the flowers sit close, the ball shut but for a few gaps, and no petal passes into
@@ -194,9 +195,3 @@ export function kusudama() {
 /** Each flower's colour, on the back of its squares: the side that ends up outside. */
 const COLOURS = ['#e5534b', '#f0883e', '#a66bd6', '#5b8def'];
 
-const dot = (a: Vec3, b: Vec3) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
-const add = (a: Vec3, b: Vec3): Vec3 => [a[0] + b[0], a[1] + b[1], a[2] + b[2]];
-const sub = (a: Vec3, b: Vec3): Vec3 => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
-const scale = (a: Vec3, k: number): Vec3 => [a[0] * k, a[1] * k, a[2] * k];
-const unit = (a: Vec3): Vec3 => scale(a, 1 / Math.hypot(...a));
-const cross = (a: Vec3, b: Vec3): Vec3 => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];

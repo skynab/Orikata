@@ -66,7 +66,7 @@ export const StudioIcon = icon(
   </>,
 );
 
-/** A square sheet with one corner folded over: Gami's stand-in for "a model". */
+/** A square sheet with one corner folded over: Orikata's stand-in for "a model". */
 export const PaperIcon = icon(
   <>
     <path d="M4 4l16 16H4z" fill="currentColor" fillOpacity=".22" stroke="none" />
@@ -118,6 +118,14 @@ export const NotIcon = icon(
   <>
     <circle cx="12" cy="12" r="7.5" />
     <path d="M6.7 17.3 17.3 6.7" />
+  </>,
+);
+/** Two sliders: the filters, shown or put away. */
+export const FiltersIcon = icon(
+  <>
+    <path d="M4 8h9M17 8h3M4 16h3M11 16h9" />
+    <circle cx="15" cy="8" r="2" />
+    <circle cx="9" cy="16" r="2" />
   </>,
 );
 export const SortIcon = icon(<path d="M7 4v16M3.5 16.5 7 20l3.5-3.5M13 6h8M13 12h6M13 18h3" />);
