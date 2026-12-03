@@ -244,8 +244,8 @@ export const fr: Record<string, string> = {
     "Pareil à droite. C’est maintenant un losange.",
   "Fold the top down":
     "Abaisser le haut",
-  "Fold the top point down to the bottom point. Leave the white triangles at the sides and the layers behind them where they are.":
-    "Abaissez la pointe du haut sur la pointe du bas. Laissez en place les triangles blancs sur les côtés et les couches derrière eux.",
+  "Fold the top point down to the bottom point. Leave the white triangles at the sides and the layers behind them where they are, lifting the triangles a little to let the point out from under them.":
+    "Abaissez la pointe du haut sur la pointe du bas. Laissez en place les triangles blancs sur les côtés et les couches derrière eux, en soulevant un peu les triangles pour dégager la pointe de dessous.",
   "Fold the left corner in":
     "Rentrer le coin gauche",
   "Fold the white triangle in, where the white meets the colour.":

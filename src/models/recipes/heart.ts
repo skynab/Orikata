@@ -31,10 +31,11 @@ export function heart() {
     // through them as it starts (1.8 mm on a 15 cm sheet). Bent on the way, about half that (December 2026), the paper
     // round the white triangles bending too: its hinge's ends rise a layer or two as the stack is renumbered, so its
     // corner is only found judged loosely (`still`), and the triangles reach further from it than the usual `near`.
-    // They can't yet lift aside to let it out from under them (docs/lift-aside-plan.md).
+    // They can't yet lift aside to let it out from under them (docs/lift-aside-plan.md), as origami.me's step 8 has
+    // hands do, which the text asks for.
     .along(table(-1, -0.125), table(1, -0.125), table(0, -0.5), {
       title: 'Fold the top down',
-      text: 'Fold the top point down to the bottom point. Leave the white triangles at the sides and the layers behind them where they are.',
+      text: 'Fold the top point down to the bottom point. Leave the white triangles at the sides and the layers behind them where they are, lifting the triangles a little to let the point out from under them.',
       only: (c) => !behind(c),
       bent: { near: 0.25, still: 'loose' },
     })

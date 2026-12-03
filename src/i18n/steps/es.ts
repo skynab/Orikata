@@ -244,8 +244,8 @@ export const es: Record<string, string> = {
     "Igual en la derecha. Ahora es un rombo.",
   "Fold the top down":
     "Dobla la parte de arriba hacia abajo",
-  "Fold the top point down to the bottom point. Leave the white triangles at the sides and the layers behind them where they are.":
-    "Dobla la punta de arriba hasta la de abajo. Deja como están los triángulos blancos de los lados y las capas de detrás.",
+  "Fold the top point down to the bottom point. Leave the white triangles at the sides and the layers behind them where they are, lifting the triangles a little to let the point out from under them.":
+    "Dobla la punta de arriba hasta la de abajo. Deja como están los triángulos blancos de los lados y las capas de detrás, levantando un poco los triángulos para que la punta salga de debajo.",
   "Fold the left corner in":
     "Dobla la esquina izquierda hacia dentro",
   "Fold the white triangle in, where the white meets the colour.":

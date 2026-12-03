@@ -244,8 +244,8 @@ export const ja: Record<string, string> = {
     "右も同じように折ります。これでひし形です。",
   "Fold the top down":
     "上を折り下げる",
-  "Fold the top point down to the bottom point. Leave the white triangles at the sides and the layers behind them where they are.":
-    "上の先を下の先まで折り下げます。両側の白い三角形と、その後ろの層はそのままにします。",
+  "Fold the top point down to the bottom point. Leave the white triangles at the sides and the layers behind them where they are, lifting the triangles a little to let the point out from under them.":
+    "上の先を下の先まで折り下げます。両側の白い三角形と、その後ろの層はそのままにします。先が下から抜けるように、三角形を少し持ち上げます。",
   "Fold the left corner in":
     "左の角を折り込む",
   "Fold the white triangle in, where the white meets the colour.":
