@@ -161,6 +161,20 @@ With step 2, faces 0 to 3 of the boat's step 8 count as still. The pair going th
 The boat's step 13 (14.2 layers, all through the step: its 12-layer stack, about a hundred pairs) is a different
 graze and isn't helped, so the boat stays listed for that. The boat takes about 46 s more to make, against 5 s now.
 
+**Tried 2 December 2026, with step 2 only** (step 8 made again from the recipe, looked at as the checks look):
+
+| Bent | Step 8 | Parting | To make |
+|---|---|---|---|
+| Rigid, as now | 16.3 layers | 0.0003 | 9 s |
+| `{}` | 7.7 layers, at 0.84 | 0.0088 | 80 s |
+| `{ still: 'loose' }`, `near` 0.08 or 0.15 | 19.7 layers, at 0.41 | 0.0025 | 78 s |
+| `{ still: 'loose', near: 0.3 }` | 7.9 layers, at 0.85 | 0.0023 | 88 s |
+
+Judged loosely, every face counts as still near the corner, and a small region bends worse than rigid paper. What's
+left, bent, is the two strip ends (the front's and back's, at the same place on the sheet either side of v = 0)
+cutting into each other, corner through face by up to 12 layers: they start stacked one way and end the other, the
+case step 3 freed the sides for, which didn't help. Not taken.
+
 ## Done when
 
 - The heart's step 12 and the boat's step 8 are under `GRAZE` (5 layers): the heart off `GRAZES`, the boat's entry
