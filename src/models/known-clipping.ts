@@ -58,9 +58,10 @@ export const GRAZES: Record<string, Record<number, number>> = {
   // since 2 December 2026 (0.0123 to 0.0051, the paper round the triangles bending too); off when they can lift aside
   // (docs/lift-aside-plan.md).
   heart: { 12: 0.0055 },
-  // Raising the neck, for a moment as it lands; turning the tail and head. (Opening the flippers came off on
-  // 28 November 2026, the lower one turned down.)
-  seal: { 17: 0.007, 18: 0.005, 19: 0.004 },
+  // Raising the neck, for a moment as it lands; turning the tail up. (Opening the flippers came off on 28 November
+  // 2026, the lower one turned down; turning the head on 2 December, once it folded in half behind, its flaps
+  // outside the body, and the tail turned further out and steeper, from 0.55 along at 40° to 0.6 at 50°.)
+  seal: { 17: 0.0065, 18: 0.005 },
   // The open sink, as it closes up, and opening it out (the crimp, 0.025 until 26 November 2026, now plays its
   // two reverse folds in turn).
   'folds-lesson': { 65: 0.0045, 66: 0.0045 },
@@ -117,10 +118,9 @@ export const BREAKS: Record<string, number> = {
   // and the kestrel 1.6 mm, off the list since, both on 28 November 2026.)
   'fast-glider': 0.0105,
   'navy-plane': 0.015,
-  // Opening the flippers: the upper one turns up with its foot as high as the paper over it, the head and neck
-  // folded down onto the body, above the paper it's joined to. (The lower one, and the dolphin's and whale's lower
-  // fins, turned up through the body until 28 November 2026, standing on top of it: now they turn down.)
-  seal: 0.012,
+  // (The seal's upper flipper, 1.7 mm off, came off on 2 December 2026: it lay inside the body, under its outer layer,
+  // and stood on that layer to turn up. Folded in half behind, as origami.me's diagrams have it, its flaps lie
+  // outside. The dolphin's and whale's lower fins turned up through the body until 28 November 2026.)
   // Curling the petals out, in rows turned by bends of their own: the rows stand off their neighbours by different
   // numbers of layers. (The dragon's wings, spread the same way, came off on 28 November 2026: their ribs, beyond a
   // wing standing up, now stand off as the wing does.)

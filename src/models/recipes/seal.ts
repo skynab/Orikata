@@ -10,7 +10,10 @@ import { fishBase } from './fish-base';
 export function seal() {
   const r = new Recipe({ id: 'seal', title: 'Seal', sheet: { size: [1, 1], front: '#f6f3ec', back: '#8a7a5c' } });
   const { h, k, sheet, onDiamond } = fishBase(r);
-  r.along(table(0, -1), table(0, 1), table(-0.1, 0), { title: 'Fold in half', text: 'Fold the left half over onto the right.' });
+  // Behind, so the fish base's flaps end up outside the body, one on each side, as origami.me's diagrams show (the
+  // base turned over, then folded in half): folded over the front, they lay inside it, under the body's outer layer,
+  // and the upper flipper stood on that layer to turn up, 1.7 mm off the paper it's joined to (until December 2026).
+  r.along(table(0, -1), table(0, 1), table(-0.1, 0), { title: 'Fold in half', text: 'Fold the left half behind onto the right.', kind: 'mountain' });
   r.rotate(90, { title: 'Turn it', text: 'Turn it a quarter turn, so the flaps point to the left.' });
   // Lying on its side now: the fold along the bottom (z = spine), the head end on the left, the tail on the
   // right. Each reverse fold swings a point up between the layers about the line bisecting where it points
@@ -27,7 +30,7 @@ export function seal() {
     [{ through: [table(...neck[0]), table(...neck[1])], kind: 'inside' }],
     paper(...sheet(0, h * 0.6)),
   );
-  const tail = swing(0.55, [1, 0], dir(40));
+  const tail = swing(0.6, [1, 0], dir(50));
   r.collapse(
     { title: 'Turn the tail up', text: 'Push the right point up between the layers, for the tail.', kind: 'reverse' },
     [{ through: [table(...tail[0]), table(...tail[1])], kind: 'inside' }],
@@ -54,7 +57,7 @@ export function seal() {
     [-1, 1].map((s) => ({
       through: [paper(...sheet(s * k, 0)), paper(...sheet(s * (k + d), -d))] as [At, At],
       moving: paper(...sheet(s * h, 0)),
-      degrees: s > 0 ? -60 : 60,
+      degrees: s > 0 ? 60 : -60,
       only: (c: Vec2) => {
         const [x0, z] = onDiamond(c);
         const x = s * x0;
