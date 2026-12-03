@@ -95,6 +95,32 @@ point ends between layers it starts beside), so every bend solved today solves t
 the test that each model's `.fold` file matches its recipe checks that. Medium, with the most risk: the bend solver's
 determinism (docs/bending-plan.md) must hold.
 
+**Tried 2 December 2026, and taken out again.** Built as above: `BendProblem.changes`, a pair whose point lies over
+or under the triangle (within 20 layers of its plane) at both ends of the step but on opposite sides, given no side
+and forgotten by `nearPairs` once the point isn't near. It engaged (the heart: 455 of 16 490 pairs looked at, 254
+points; the boat's step 8: 317 pairs), and didn't help:
+
+| | Heart, step 12 (recipe) | Boat, step 8 (file) |
+|---|---|---|
+| Sides kept, as now | 7.3 layers, parting 0.4 | 7.9 layers, parting 12.9 |
+| Sides free to change | 7.7 layers, parting 0.4 | 7.6 layers, parting 13.8 |
+
+The white triangles moved no more than 4.1 layers; the point went through them anyway. Two reasons:
+
+- **Contacts keep corners out of faces, not edges out of each other.** What's left is the white triangle's edges cutting
+  through the point's faces (and the other way), which no point–triangle pair sees, kept side or not.
+- **The point is inside a fold, not under a flap.** The white triangle (face 0 of the step's frame, layer 4) is folded
+  over at its diagonal crease, from (−⅜, −⅛) to (−¼, −¼) on the table, onto the paper beneath it (face 1, layer 0),
+  and the top point lies in between (layers 2 and 3), its hinge running through that crease's end. So it can't slide
+  out past an edge: the triangle has to open about its crease, by as much as the point turns while it's under it, up
+  to a right angle, and the triangle is joined along its other crease to the paper beside it (face 3), which then has
+  to bend a long way too. Real paper does: hands lift the triangle, fold the point down, and lay the triangle back.
+
+So the sides alone gain nothing, and step 4 as written (the flap lifted by a layer or so) is far too little for the
+heart. What it needs is the triangle led open about its own crease and closed again as the point passes, the paper
+beside it bending to follow: a guided path planned for the flap, as the boat's opening is planned (src/models/recipes/boat-opening.ts),
+rather than a nudge. That, or the recipe shows what hands do, in steps of its own.
+
 ### 4. Lifting the flap aside
 
 With the sides free, the flap still has to get out of the way: unguided it floats off, and held loosely it doesn't
@@ -131,7 +157,7 @@ graze and isn't helped, so the boat stays listed for that. The boat takes about 
 |---|---|---|
 | 1 | ✅ `bent` for plain folds; the heart's entry down to what it measures (0.0065) | Small |
 | 2 | ✅ Still paper and corners judged to within `SLACK`, as an option (`still: 'loose'`); the heart's entry 0.0055 | Small |
-| 3 | Sides that change: `undefined` where the frames disagree, forgotten once a point's clear | Medium |
+| 3 | ✗ Sides that change: tried, no gain (heart 7.3 to 7.7 layers, boat 7.9 to 7.6), taken out | Medium |
 | 4 | Lift-aside guides for still paper in the way | Medium |
 | 5 | The boat's step 8 bent, with 2 to 4 | Small, once 1 to 4 work |
 
