@@ -121,6 +121,26 @@ heart. What it needs is the triangle led open about its own crease and closed ag
 beside it bending to follow: a guided path planned for the flap, as the boat's opening is planned (src/models/recipes/boat-opening.ts),
 rather than a nudge. That, or the recipe shows what hands do, in steps of its own.
 
+**Both looked at, 2 December 2026; neither works.**
+
+- *Steps of its own* (lift the white triangles, fold the top down, lay them back): the white triangle is the tip of
+  the white corner flap (folded up at step 5) lying on the point, folded over at step 10's crease. It's joined to the
+  paper below along that crease and to the point along the corner flap's crease. Unfolding it alone along step 10's
+  crease is refused (`layersJoined`: it would tear from the point). Unfolding all of step 10's paper on that side
+  opens part of the point too, and the top then folds down as a different shape. As flat folds, there's no lifting it.
+- *Rigid paper about the corner* (as `vertexFold` does for a squash's four panels): before step 12, four creases meet
+  at the corner, (−⅜, −⅛) on the sheet, at right angles (rays at ±45° and ±135°), the white triangle the quarter
+  between 135° and 225°; step 12 adds two more (at −90° and 0°, the hinge), and the point swings up as one wedge
+  (−90° to 0°, two layers folded on each other at −45°). The white triangle's only edges at the corner are its two
+  creases, at right angles, and its third edge is the sheet's own (u = −½). To get out of the wedge's way it would
+  have to turn about both creases at once, which rigid paper can only do if the paper beyond each turns with it: the
+  big white flap beyond one (held all round), the paper beyond the other (held by a crease further out). Neither can.
+  No rigid motion lets the point out: the triangle has to bend.
+
+So the heart stays at 7.3 layers (0.8 mm, around a tenth of the way through the step), on `GRAZES` at 0.0055, until
+bending can open a flap along a planned path, with the edges of bending paper kept out of each other as well as its
+corners out of faces.
+
 ### 4. Lifting the flap aside
 
 With the sides free, the flap still has to get out of the way: unguided it floats off, and held loosely it doesn't
