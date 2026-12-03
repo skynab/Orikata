@@ -1,7 +1,7 @@
 import { Matrix4, Quaternion, Vector3 } from 'three';
 import { box, clearanceAt, clearanceDepth, cornerKeys, overlapping } from '../cross3d';
 import { facePositions, framesOf, LAYER_GAP } from '../frames';
-import { type Op, select } from '../ops';
+import { bentOnTheWay, type Op, select } from '../ops';
 import { inside } from '../select';
 import { sheetOf } from '../sheets';
 import type { FoldFrame, OrigamiModel, Vec2, Vec3 } from '../types';
@@ -335,12 +335,25 @@ export function foldedLikeTheFirst(model: OrigamiModel, k: number, op: Op): Tran
   // Where the first unit's paper is `tau` of the way through its folding, each step played as it was. Moments are
   // rounded to `MOMENTS` a step and their poses kept, as many units fold at once and each frame asks again.
   const poses = new Map<number, Vec3[][]>();
+  // A fold bent on the way plays through its bent frames' triangles, not the faces it ends with: each corner of a
+  // copied face follows the triangle its paper lies in, and the face, which keeps its shape, is set as near those
+  // places as it goes (`fitted`); placed at them, a face across bent triangles stretched. Followed as the face it ends as, a copy's paper went to the triangle
+  // numbered as that face was, anywhere on the unit: the chrysanthemum's copies half a sheet apart (November 2026).
+  const bent = history.map((_, j) => !!(bentOnTheWay(model.steps[j].op) && model.steps[j].via?.length));
+  const triangles = new Map<string, number[]>();
+  const trianglesOf = (i: number, j: number): number[] => {
+    const key = `${i} ${j}`;
+    let out = triangles.get(key);
+    if (!out) triangles.set(key, (out = copied[i]!.paper.map((p) => within(history[j].faces, p))));
+    return out;
+  };
   const sourceAt = (i: number, tau: number): Vec3[] => {
     const c = copied[i]!;
     const x = Math.min(history.length - 1e-9, Math.round(tau * history.length * MOMENTS) / MOMENTS);
     const j = Math.floor(x);
     let pose = poses.get(x);
     if (!pose) poses.set(x, (pose = poseAt(history[j], x - j)));
+    if (bent[j]) return fitted(c.paper, c.paper.map((p, n) => affine(history[j].faces[trianglesOf(i, j)[n]].paper, pose[trianglesOf(i, j)[n]])(p)));
     const a = c.ancestors[j];
     return c.paper.map(affine(history[j].faces[a].paper, pose[a]));
   };
@@ -454,6 +467,68 @@ const TURN = 0.3;
 const TURN_LIFT = 0.3;
 /** How finely a copy's folding is played: the first unit's poses at this many moments a step. */
 const MOMENTS = 40;
+
+/**
+ * Paper (a flat face, on the sheet) set rigidly as near to `at` (where each of its corners should be) as it goes: about
+ * their middle, in the plane they lie closest to (by Newell's normal), turned to fit best, and not mirrored.
+ */
+function fitted(paper: Vec2[], at: Vec3[]): Vec3[] {
+  const n = paper.length;
+  const P = [0, 1].map((d) => paper.reduce((a, q) => a + q[d], 0) / n);
+  const C = [0, 1, 2].map((d) => at.reduce((a, q) => a + q[d], 0) / n);
+  const normal = new Vector3();
+  at.forEach((a, m) => {
+    const b = at[(m + 1) % n];
+    normal.x += (a[1] - b[1]) * (a[2] + b[2]);
+    normal.y += (a[2] - b[2]) * (a[0] + b[0]);
+    normal.z += (a[0] - b[0]) * (a[1] + b[1]);
+  });
+  if (normal.lengthSq() < 1e-24) return at;
+  normal.normalize();
+  const e1 = new Vector3(at[0][0] - C[0], at[0][1] - C[1], at[0][2] - C[2]);
+  e1.addScaledVector(normal, -e1.dot(normal));
+  if (e1.lengthSq() < 1e-24) return at;
+  e1.normalize();
+  // Newell's normal winds as the corners do, so the paper's own winding says which way round the plane is.
+  const area = paper.reduce((a, q, m) => a + q[0] * paper[(m + 1) % n][1] - paper[(m + 1) % n][0] * q[1], 0);
+  const e2 = new Vector3().crossVectors(normal, e1).multiplyScalar(area < 0 ? -1 : 1);
+  const m2 = at.map((q) => {
+    const v = new Vector3(q[0] - C[0], q[1] - C[1], q[2] - C[2]);
+    return [v.dot(e1), v.dot(e2)];
+  });
+  let [dot, crs] = [0, 0];
+  paper.forEach((q, k) => {
+    const [x, y] = [q[0] - P[0], q[1] - P[1]];
+    dot += x * m2[k][0] + y * m2[k][1];
+    crs += x * m2[k][1] - y * m2[k][0];
+  });
+  const th = Math.atan2(crs, dot);
+  const [co, si] = [Math.cos(th), Math.sin(th)];
+  return paper.map((q) => {
+    const [x, y] = [q[0] - P[0], q[1] - P[1]];
+    const [a, b] = [co * x - si * y, si * x + co * y];
+    return [0, 1, 2].map((d) => C[d] + a * e1.getComponent(d) + b * e2.getComponent(d)) as Vec3;
+  });
+}
+
+/** The face whose paper `p` lies in, or nearest to lying in (on an edge, rounding either way). */
+function within(faces: FaceTrack[], p: Vec2): number {
+  let best = 0;
+  let most = -Infinity;
+  faces.forEach((f, n) => {
+    // How far inside its least side the point is, on a convex face.
+    const q = f.paper;
+    const turn = Math.sign(q.reduce((a, v, m) => a + (v[0] * q[(m + 1) % q.length][1] - q[(m + 1) % q.length][0] * v[1]), 0)) || 1;
+    let least = Infinity;
+    for (let m = 0; m < q.length; m++) {
+      const [a, b] = [q[m], q[(m + 1) % q.length]];
+      const len = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1;
+      least = Math.min(least, (turn * ((b[0] - a[0]) * (p[1] - a[1]) - (b[1] - a[1]) * (p[0] - a[0]))) / len);
+    }
+    if (least > most) [most, best] = [least, n];
+  });
+  return best;
+}
 
 export function blendedPose(t: Transition, s: number): Vec3[][] {
   const { moves, vertices } = t.blend!;

@@ -69,7 +69,7 @@ function solveBentWay(end: FoldFrame, rigid: Transition, way: BentWay): FoldFram
     const [x, z] = centre(endPose[f]);
     return moves[f] || corner.some((c) => Math.hypot(c[0] - x, c[1] - z) < near) ? [f] : [];
   });
-  const { paper, triangles, parent } = meshFrame(end, flex, way.mesh ?? MESH);
+  const { paper, triangles, parent } = meshFrame(end, flex, way.mesh ?? MESH, undefined, apart(end, flex));
 
   // Each point placed as its face is, through the step.
   const faceOf = paper.map(() => -1);
@@ -150,6 +150,31 @@ function solveBentWay(end: FoldFrame, rigid: Transition, way: BentWay): FoldFram
     ...(end.tapes?.length && { tapes: end.tapes }),
     ...(soft.length && { soft }),
   }));
+}
+
+/**
+ * The faces of paper joined to none that bends, by way of other faces (another sheet not yet folded, say), left whole
+ * when meshed: meshed as the rest of the still paper is, the chrysanthemum's five squares waiting to be folded made
+ * 2560 of its bottom squash's 4313 triangles, and the model too slow to check (December 2026).
+ */
+function apart(frame: FoldFrame, flex: number[]): Set<number> {
+  const key = (v: number) => frame.vertices_paper[v].map((c) => c.toFixed(9)).join(',');
+  const root = frame.faces_vertices.map((_, f) => f);
+  const find = (f: number): number => (root[f] === f ? f : (root[f] = find(root[f])));
+  // Faces sharing a corner on the sheet count as joined (even cut apart, or meeting only there): so any face left
+  // whole is on paper with no bending face anywhere on it, and no neighbour halves an edge it shares.
+  const at = new Map<string, number>();
+  frame.faces_vertices.forEach((face, f) =>
+    face.forEach((v) => {
+      const k = key(v);
+      const g = at.get(k);
+      if (g === undefined) return at.set(k, f);
+      const [a, b] = [find(f), find(g)];
+      if (a !== b) root[Math.max(a, b)] = Math.min(a, b);
+    }),
+  );
+  const bending = new Set(flex.map(find));
+  return new Set(frame.faces_vertices.flatMap((_, f) => (bending.has(find(f)) ? [] : [f])));
 }
 
 const dist = (p: Vec3, q: Vec3) => Math.hypot(p[0] - q[0], p[1] - q[1], p[2] - q[2]);

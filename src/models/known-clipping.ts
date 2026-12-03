@@ -63,9 +63,9 @@ export const GRAZES: Record<string, Record<number, number>> = {
   // The open sink, as it closes up, and opening it out (the crimp, 0.025 until 26 November 2026, now plays its
   // two reverse folds in turn).
   'folds-lesson': { 65: 0.0045, 66: 0.0045 },
-  // Its pinwheel unit's squash, as the pinwheel's was. Bent on the way, as the pinwheel's now is, its five copies
-  // (made by replaying the first unit's folding) came apart by half a sheet (26 November 2026).
-  chrysanthemum: { 10: 0.007, 11: 0.007 },
+  // (The chrysanthemum's pinwheel unit's squashes came off on 2 December 2026, bent on the way as the pinwheel's are,
+  // its five copies replaying the bent paper triangle by triangle: followed face by face, they came apart by half a
+  // sheet.)
 };
 
 /**
@@ -92,8 +92,8 @@ export const TEAR = 0.01;
  */
 export const TEARS: Record<string, number> = {
   // Found looking at the last fortieth of each step (20 November 2026), where the joins can let go of paper held
-  // the way it started, so it jumps into place (docs/clipping-plan.md).
-  chrysanthemum: 0.013, // Its pinwheel unit's squash, as the pinwheel's.
+  // the way it started, so it jumps into place (docs/clipping-plan.md). (The chrysanthemum's squashes, 0.013, came
+  // off on 2 December 2026, bent on the way.)
   'rainbow-chain': 0.043, // Joining the ends.
   lily: 0.018, // The petal folds, stood up first so they no longer snap down at the end: apart a little on the way.
 };
