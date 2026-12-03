@@ -1128,10 +1128,16 @@ export const fr: Record<string, string> = {
     "Pousse la pointe droite vers le haut entre les couches, pour la queue.",
   "Push the tip of the neck forward between its layers, for the head.":
     "Pousse le bout du cou vers l’avant entre ses couches, pour la tête.",
-  "Open the flippers":
-    "Ouvre les nageoires",
-  "Open the two flaps out from the sides, one up and one down, for the flippers. Your seal is done!":
-    "Écarte les deux rabats des côtés, l’un vers le haut et l’autre vers le bas, pour les nageoires. Ton phoque est fini !",
+  "Fold a flipper down":
+    "Rabattez une nageoire",
+  "Fold the flap on this side down, on a line from its top corner to the belly, so its tip hangs below the body: a flipper.":
+    "Rabattez le rabat de ce côté, sur une ligne allant de son coin du haut au ventre, pour que sa pointe pende sous le corps : c’est une nageoire.",
+  "Fold the other flipper down":
+    "Rabattez l’autre nageoire",
+  "Fold the flap on the other side down behind in the same way.":
+    "Rabattez de la même façon, vers l’arrière, le rabat de l’autre côté.",
+  "Fold the tip of each flipper out square, and stand the seal up on them. Your seal is done!":
+    "Pliez la pointe de chaque nageoire vers l’extérieur, à angle droit, et mettez le phoque debout dessus. Votre phoque est terminé !",
   "With the paper sideways, bring the left edge over to the right edge and crease down the middle.":
     "Papier à l’horizontale, amenez le bord gauche sur le bord droit et marquez un pli au milieu.",
   "The corners meet on the centre crease in a wide point.":

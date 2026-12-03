@@ -1128,10 +1128,16 @@ export const es: Record<string, string> = {
     "Empuja la punta derecha hacia arriba entre las capas, para hacer la cola.",
   "Push the tip of the neck forward between its layers, for the head.":
     "Empuja la punta del cuello hacia delante entre sus capas, para hacer la cabeza.",
-  "Open the flippers":
-    "Abre las aletas",
-  "Open the two flaps out from the sides, one up and one down, for the flippers. Your seal is done!":
-    "Separa las dos solapas de los lados, una hacia arriba y otra hacia abajo, para hacer las aletas. ¡Tu foca está lista!",
+  "Fold a flipper down":
+    "Dobla una aleta hacia abajo",
+  "Fold the flap on this side down, on a line from its top corner to the belly, so its tip hangs below the body: a flipper.":
+    "Dobla hacia abajo la solapa de este lado, por una línea que va de su esquina de arriba a la barriga, para que la punta cuelgue por debajo del cuerpo: es una aleta.",
+  "Fold the other flipper down":
+    "Dobla la otra aleta hacia abajo",
+  "Fold the flap on the other side down behind in the same way.":
+    "Dobla hacia abajo y hacia atrás, de la misma manera, la solapa del otro lado.",
+  "Fold the tip of each flipper out square, and stand the seal up on them. Your seal is done!":
+    "Dobla hacia fuera en ángulo recto la punta de cada aleta y pon la foca de pie sobre ellas. ¡Tu foca está lista!",
   "With the paper sideways, bring the left edge over to the right edge and crease down the middle.":
     "Con el papel en horizontal, lleva el borde izquierdo hasta el derecho y marca un pliegue por el centro.",
   "The corners meet on the centre crease in a wide point.":

@@ -1128,10 +1128,16 @@ export const ja: Record<string, string> = {
     "右の先を重なりのあいだに押し上げ、しっぽにします。",
   "Push the tip of the neck forward between its layers, for the head.":
     "首の先を重なりのあいだに押しこんで前に向け、頭にします。",
-  "Open the flippers":
-    "ひれを開く",
-  "Open the two flaps out from the sides, one up and one down, for the flippers. Your seal is done!":
-    "両側の二つのひだを、一つは上に、もう一つは下に開いて、ひれにします。アザラシのできあがり！",
+  "Fold a flipper down":
+    "ひれを折り下げる",
+  "Fold the flap on this side down, on a line from its top corner to the belly, so its tip hangs below the body: a flipper.":
+    "こちら側のひだを、上の角からおなかまでの線で折り下げ、先が体の下にたれるようにします。これがひれです。",
+  "Fold the other flipper down":
+    "もう一方のひれを折り下げる",
+  "Fold the flap on the other side down behind in the same way.":
+    "反対側のひだも、同じように後ろへ折り下げます。",
+  "Fold the tip of each flipper out square, and stand the seal up on them. Your seal is done!":
+    "それぞれのひれの先を直角に外へ折り、ひれで立たせます。アザラシのできあがり！",
   "With the paper sideways, bring the left edge over to the right edge and crease down the middle.":
     "紙を横向きに置き、左の辺を右の辺に合わせて、真ん中に折り筋をつけます。",
   "The corners meet on the centre crease in a wide point.":

@@ -1,4 +1,4 @@
-import { paper, Recipe, table, type At } from '../../fold/recipe';
+import { paper, Recipe, table, type ShapeBend } from '../../fold/recipe';
 import type { Vec2 } from '../../fold/types';
 import { fishBase } from './fish-base';
 
@@ -53,23 +53,40 @@ export function seal() {
     [{ through: [table(...hb), table(hb[0] + up[0] + fwd[0], hb[1] + up[1] + fwd[1])], kind: 'inside', only: (c) => Math.hypot(c[0] - nose[0], c[1] - nose[1]) < 0.4 }],
     paper(...sheet(0, h * 0.6)),
   );
-  // The flippers: the fish base's flaps lie one on each side, joined to the body along their crease from P
-  // (where the kite creases meet) to the sheet's edge. No flat fold swings them below the chest without
-  // tearing rigid paper, so they're bent out from the sides, as the whale's fins are: the upper one up and the
-  // lower one down, splayed either side of the body (both turned up, the lower one stood on top of the body,
-  // 2.6 mm off the paper it's joined to: November 2026).
-  const d = (h - k) / 2;
-  r.shape({ title: 'Open the flippers', text: 'Open the two flaps out from the sides, one up and one down, for the flippers. Your seal is done!' },
-    [-1, 1].map((s) => ({
-      through: [paper(...sheet(s * k, 0)), paper(...sheet(s * (k + d), -d))] as [At, At],
-      moving: paper(...sheet(s * h, 0)),
-      degrees: s > 0 ? 60 : -60,
-      only: (c: Vec2) => {
-        const [x0, z] = onDiamond(c);
-        const x = s * x0;
-        return x > k - 1e-9 && z > -(x - k) - 1e-9;
-      },
-    })),
-  );
+  // The flippers, as origami.me folds them: the fish base's flaps lie one on each side, outside the body, joined to
+  // it along their crease from P (where the kite creases meet, at the top) down to the belly, their tips pointing
+  // forward along it. Each folds flat on a line from P to the belly a little in front of that crease, so its tip
+  // swings down below the belly. (Folded in half with the flaps inside, they couldn't, and were bent out from the
+  // sides instead, the upper one standing 1.7 mm off the paper it's joined to: until December 2026.)
+  const flap = (s: number) => (c: Vec2) => {
+    const [x0, z] = onDiamond(c);
+    const x = s * x0;
+    return x > k - 1e-9 && z > -(x - k) - 1e-9;
+  };
+  const P = r.where(paper(...sheet(k, 0)));
+  const belly = table(P[0] - (spine - P[1]) / 2, spine);
+  r.along(table(...P), belly, paper(...sheet(h, 0)), {
+    title: 'Fold a flipper down',
+    text: 'Fold the flap on this side down, on a line from its top corner to the belly, so its tip hangs below the body: a flipper.',
+    only: flap(1),
+  }).along(table(...P), belly, paper(...sheet(-h, 0)), {
+    title: 'Fold the other flipper down',
+    text: 'Fold the flap on the other side down behind in the same way.',
+    kind: 'mountain',
+    only: flap(-1),
+  });
+  // Standing: each flipper's tip folds out square, away from the body, along a line across both, and the seal
+  // stands on them, the table's +z (the belly side) going down and its up towards the viewer.
+  const hanging = r.where(paper(...sheet(h, 0)));
+  const foot = spine + (hanging[1] - spine) * 0.6;
+  const feet: ShapeBend[] = [-1, 1].map((s) => ({
+    through: [table(-1, foot), table(1, foot)],
+    moving: paper(...sheet(s * h, 0)),
+    degrees: s * 90,
+    only: flap(s),
+  }));
+  r.assemble({ title: 'Stand it up', text: 'Fold the tip of each flipper out square, and stand the seal up on them. Your seal is done!' }, [
+    { sheet: 0, bends: feet, pose: { from: table(hanging[0], foot), to: [0, 0.002, 0], x: [1, 0, 0], up: [0, 0, 1] } },
+  ]);
   return r.build();
 }
