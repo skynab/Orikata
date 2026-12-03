@@ -968,8 +968,14 @@ export const ja: Record<string, string> = {
     "細い方のはしを少し開いて、外側にかぶせるように折り上げ、しっぽにします。",
   "Open the fins":
     "ひれを開く",
-  "Open the two flaps out from the sides, one up and one down, for the fins. Your whale is done!":
-    "両側の二つのひだを、一つは上に、もう一つは下に開いて、ひれにします。くじらのできあがり！",
+  "Fold a fin down":
+    "ひれを折り下げる",
+  "Fold the flap on this side down, on a line from the top of its crease, so its tip hangs below the belly: a fin.":
+    "こちら側のひだを、折り筋の上の端から引いた線で折り下げ、先がおなかの下にたれるようにします。これがひれです。",
+  "Fold the other fin down":
+    "もう一方のひれを折り下げる",
+  "Fold the flap on the other side down behind in the same way. Your whale is done!":
+    "反対側のひだも、同じように後ろへ折り下げます。クジラのできあがり！",
   "Make the feet":
     "足を作る",
   "Push the point of each leg up between its layers so one sticks out to the left and one to the right, for the feet.":

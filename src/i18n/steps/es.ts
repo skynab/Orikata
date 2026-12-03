@@ -968,8 +968,14 @@ export const es: Record<string, string> = {
     "Abre un poco el extremo fino y súbelo por fuera, para hacer la cola.",
   "Open the fins":
     "Abre las aletas",
-  "Open the two flaps out from the sides, one up and one down, for the fins. Your whale is done!":
-    "Separa las dos solapas de los lados, una hacia arriba y otra hacia abajo, para hacer las aletas. ¡Tu ballena está lista!",
+  "Fold a fin down":
+    "Dobla una aleta hacia abajo",
+  "Fold the flap on this side down, on a line from the top of its crease, so its tip hangs below the belly: a fin.":
+    "Dobla hacia abajo la solapa de este lado, por una línea que sale de lo alto de su pliegue, para que la punta cuelgue por debajo de la barriga: es una aleta.",
+  "Fold the other fin down":
+    "Dobla la otra aleta hacia abajo",
+  "Fold the flap on the other side down behind in the same way. Your whale is done!":
+    "Dobla hacia abajo y hacia atrás, de la misma manera, la solapa del otro lado. ¡Tu ballena está lista!",
   "Make the feet":
     "Haz las patas",
   "Push the point of each leg up between its layers so one sticks out to the left and one to the right, for the feet.":

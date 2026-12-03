@@ -968,8 +968,14 @@ export const fr: Record<string, string> = {
     "Ouvre un peu le bout fin et relève-le par-dessus l’extérieur, pour la queue.",
   "Open the fins":
     "Ouvre les nageoires",
-  "Open the two flaps out from the sides, one up and one down, for the fins. Your whale is done!":
-    "Écarte les deux rabats des côtés, l’un vers le haut et l’autre vers le bas, pour les nageoires. Ta baleine est finie !",
+  "Fold a fin down":
+    "Rabattez une nageoire",
+  "Fold the flap on this side down, on a line from the top of its crease, so its tip hangs below the belly: a fin.":
+    "Rabattez le rabat de ce côté, sur une ligne partant du haut de son pli, pour que sa pointe pende sous le ventre : c’est une nageoire.",
+  "Fold the other fin down":
+    "Rabattez l’autre nageoire",
+  "Fold the flap on the other side down behind in the same way. Your whale is done!":
+    "Rabattez de la même façon, vers l’arrière, le rabat de l’autre côté. Votre baleine est terminée !",
   "Make the feet":
     "Fais les pattes",
   "Push the point of each leg up between its layers so one sticks out to the left and one to the right, for the feet.":

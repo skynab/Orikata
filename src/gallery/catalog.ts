@@ -89,7 +89,7 @@ export const MODELS: ModelInfo[] = [
   { id: 'rose', title: 'Rose', blurb: 'A flat rose whose four petals spiral round, from corners folded to the middle twice.', difficulty: 2, category: 'flower', steps: 4, minutes: 6, sheets: 1, added: '2026-10-28' },
   { id: 'boat', title: 'Boat', blurb: 'The classic paper boat. It really floats, for a while.', difficulty: 2, category: 'object', form: '3d', steps: 15, minutes: 6, sheets: 1, paper: 1.41, added: '2026-11-09' },
   { id: 'flapping-bird', title: 'Flapping bird', blurb: 'Pull its tail and the wings flap.', difficulty: 3, category: 'toy', form: '3d', steps: 25, minutes: 12, sheets: 1, added: '2026-10-21' },
-  { id: 'whale', title: 'Whale', blurb: 'A fish base folded into a whale, with fins and a flicked-up tail.', difficulty: 2, category: 'animal', form: '3d', steps: 22, minutes: 8, sheets: 1, added: '2026-10-21' },
+  { id: 'whale', title: 'Whale', blurb: 'A fish base folded into a whale, with fins and a flicked-up tail.', difficulty: 2, category: 'animal', steps: 23, minutes: 8, sheets: 1, added: '2026-10-21' },
   { id: 'masu-box', title: 'Masu box', blurb: 'A square box from one sheet, its corners locked in by the ends.', difficulty: 2, category: 'object', form: '3d', steps: 22, minutes: 10, sheets: 1, added: '2026-10-22' },
   { id: 'masu-lid', title: 'Masu box lid', blurb: 'A lid for the masu box: the same folds, the corners stopping just short of the middle.', difficulty: 2, category: 'object', form: '3d', steps: 22, minutes: 10, sheets: 1, added: '2026-10-22' },
   { id: 'tulip', title: 'Tulip', blurb: 'A blossom and a stem from two squares.', difficulty: 3, category: 'flower', steps: 15, minutes: 10, sheets: 2, added: '2026-10-17' },
