@@ -31,9 +31,14 @@ export const GRAZES: Record<string, Record<number, number>> = {
   // off on 28 November 2026: the lower fin turned up from inside the body, and now turns down.)
   whale: { 21: 0.0075 },
   // Lifting the front legs against the other front quarter, turning out the back legs, and bending the legs
-  // (docs/origami-me-plan.md). The last back leg, joined up where it once came a little apart instead (from 0.0055,
-  // 28 November 2026: see `joinFixes` in fold/animate/joined.ts).
-  frog: { 44: 0.01, 45: 0.011, 46: 0.0095, 47: 0.01, 48: 0.01, 49: 0.0075, 50: 0.006 },
+  // (docs/origami-me-plan.md). The leg lifts (44–46) are played bent on the way (`bent`, see fold/bend/reverse.ts)
+  // since 4 December 2026, the layers near the corner giving way instead of the point cutting through them: from
+  // 0.0094–0.0107 to 0.0053–0.0073, the joins holding better too (a back lift's widest parting from 0.0043 to under
+  // a layer). The first front leg (43) is left rigid: it lifts against open paper, shallow enough to stay off the
+  // list, and bent it would go deeper (0.0025 to 0.0048). The knees (47–50) stay rigid: bending all seven leg steps
+  // put the crossings check over its 90 s budget, and the knees' own bends gain little (0.0066–0.0094 rigid, and 49
+  // and 50 go deeper on the coarse mesh a cheaper bend would need).
+  frog: { 44: 0.006, 45: 0.0054, 46: 0.0074, 47: 0.01, 48: 0.01, 49: 0.0075, 50: 0.006 },
   // Raising the walls: riding layers sit a little off the faces they ride on. Halfway up, the end flaps' corners
   // pass through the corners' ears below them, eight layers thick since they were stacked apart (27 November 2026,
   // from 0.008, when they lay on one another, no thickness at all, and showed through each other at rest).

@@ -1,4 +1,5 @@
 import { paper, Recipe, table } from '../../fold/recipe';
+import type { BentWay } from '../../fold/bend/reverse';
 import type { Vec2 } from '../../fold/types';
 import { frogBase } from './frog-base';
 
@@ -54,6 +55,7 @@ export function frog() {
     [from, to]: [number, number],
     only: (c: Vec2) => boolean,
     step: { title: string; text: string },
+    bent?: BentWay,
   ) => {
     const T = r.where(paper(0, 0));
     const p: Vec2 = [T[0] + at[0], T[1] + at[1]];
@@ -62,6 +64,8 @@ export function frog() {
       { ...step, kind: 'reverse' },
       [{ through: [table(...p), table(p[0] + f[0] + g[0], p[1] + f[1] + g[1])], kind: 'inside', only }],
       paper(-su * 0.1, -sv * 0.1),
+      undefined,
+      bent,
     );
   };
   /** A point `d` along a leg from `root` (straight below T), pointing at angle `a`. */
@@ -91,17 +95,33 @@ export function frog() {
       return Math.hypot(w[0] - p[0] - d[0] * k, w[1] - p[1] - d[1] * k) < 0.04;
     };
   };
-  const lift = (legs: [number, number][], l: typeof front, steps: { title: string; text: string }[]) =>
-    legs.forEach((q, i) => reverse(q, [0, l.root], [180, side(q, legs) * l.angle], quarter(...q), steps[i]));
+  // Each leg lift reverse-folds the point out between layers that stay put on both sides; played bent on the way the
+  // layers give way near the corner instead of the point cutting through them (and the joins hold, so they don't
+  // tear). The first front leg lifts against open paper and is shallow enough to leave rigid; bent it would go
+  // deeper. The knees below are left rigid: bending them too took the crossings check over its time budget for
+  // little gain (see frog in known-clipping.ts).
+  const legBend: BentWay = {};
+  const lift = (legs: [number, number][], l: typeof front, steps: { title: string; text: string }[], bents?: (BentWay | undefined)[]) =>
+    legs.forEach((q, i) => reverse(q, [0, l.root], [180, side(q, legs) * l.angle], quarter(...q), steps[i], bents?.[i]));
 
-  lift(frontLegs, front, [
-    { title: 'Lift a front leg', text: 'Open the front left flap a little and reverse-fold its lower point up between its layers, so it points up beside the head.' },
-    { title: 'Lift the other front leg', text: 'The same with the front right flap.' },
-  ]);
-  lift(backLegs, back, [
-    { title: 'Turn out a back leg', text: 'Reverse-fold the back left point out to the side, a little lower down.' },
-    { title: 'Turn out the other back leg', text: 'And the back right point.' },
-  ]);
+  lift(
+    frontLegs,
+    front,
+    [
+      { title: 'Lift a front leg', text: 'Open the front left flap a little and reverse-fold its lower point up between its layers, so it points up beside the head.' },
+      { title: 'Lift the other front leg', text: 'The same with the front right flap.' },
+    ],
+    [undefined, legBend],
+  );
+  lift(
+    backLegs,
+    back,
+    [
+      { title: 'Turn out a back leg', text: 'Reverse-fold the back left point out to the side, a little lower down.' },
+      { title: 'Turn out the other back leg', text: 'And the back right point.' },
+    ],
+    [legBend, legBend],
+  );
 
   // Knees: the front legs bend out level, the back legs down.
   const knee = (q: [number, number], l: typeof front, legs: [number, number][], to: number, step: { title: string; text: string }) => {
