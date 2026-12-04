@@ -37,6 +37,7 @@ export const en = {
     all: 'All',
     category: 'Category',
     form: 'Shape',
+    paper: 'Paper',
     hideFolded: 'Hide folded',
     filters: 'Filters',
     showFilters: 'Show filters',
@@ -59,6 +60,7 @@ export const en = {
   levels: { easy: 'Easy', medium: 'Medium', hard: 'Hard' },
   categories: { lesson: 'Lessons', animal: 'Animals', object: 'Objects', toy: 'Toys', plane: 'Planes', modular: 'Modular', flower: 'Flowers' },
   forms: { '2d': '2D', '3d': '3D' },
+  papers: { square: 'Square', rect: 'Rectangle', squareTitle: 'Folds from a square sheet', rectTitle: 'Folds from a rectangle (A4, US Letter, …)' },
   brandMenu: {
     title: 'Orikata menu',
     previews: 'Play the cards’ folds',

@@ -17,6 +17,15 @@ export function formOf(model: Pick<ModelInfo, 'form'>): Form {
   return model.form ?? '2d';
 }
 
+/** Whether a model folds from a square or from a rectangle (A4, US Letter, half a square, …). */
+export type Paper = 'square' | 'rect';
+
+export const PAPERS: Paper[] = ['square', 'rect'];
+
+export function paperOf(model: Pick<ModelInfo, 'paper'>): Paper {
+  return model.paper !== undefined && model.paper > 1 + 1e-6 ? 'rect' : 'square';
+}
+
 export interface ModelInfo {
   id: string;
   title: string;
@@ -230,6 +239,8 @@ export interface Filter {
   onlyNew?: boolean;
   /** Only the flat models, or only the 3D ones. */
   form?: Form | null;
+  /** Only the square-paper models, or only the rectangular (A4, …) ones. */
+  paper?: Paper | null;
 }
 
 /**
@@ -257,7 +268,7 @@ export function sortModels<M extends ModelInfo>(models: M[], sort: Sort, locale?
   return by ? [...models].sort(by) : models;
 }
 
-export function filterModels(models: ModelInfo[], { query = '', level, category, without, onlyNew, form }: Filter): ModelInfo[] {
+export function filterModels(models: ModelInfo[], { query = '', level, category, without, onlyNew, form, paper }: Filter): ModelInfo[] {
   const q = query.trim().toLowerCase();
   return models.filter(
     (m) =>
@@ -266,6 +277,7 @@ export function filterModels(models: ModelInfo[], { query = '', level, category,
       !without?.includes(m.category) &&
       (!onlyNew || isNew(m)) &&
       (!form || formOf(m) === form) &&
+      (!paper || paperOf(m) === paper) &&
       (!q || m.title.toLowerCase().includes(q) || m.blurb.toLowerCase().includes(q)),
   );
 }

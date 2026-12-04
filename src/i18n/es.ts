@@ -96,6 +96,7 @@ export const es: Messages = {
     all: 'Todos',
     category: 'Categoría',
     form: 'Forma',
+    paper: 'Papel',
     hideFolded: 'Ocultar plegados',
     filters: 'Filtros',
     showFilters: 'Mostrar filtros',
@@ -118,6 +119,7 @@ export const es: Messages = {
   levels: { easy: 'Fácil', medium: 'Medio', hard: 'Difícil' },
   categories: { lesson: 'Lecciones', animal: 'Animales', object: 'Objetos', toy: 'Juguetes', plane: 'Aviones', modular: 'Modulares', flower: 'Flores' },
   forms: { '2d': '2D', '3d': '3D' },
+  papers: { square: 'Cuadrado', rect: 'Rectángulo', squareTitle: 'Se pliega a partir de una hoja cuadrada', rectTitle: 'Se pliega a partir de un rectángulo (A4, Carta, …)' },
   brandMenu: {
     title: 'Menú de Orikata',
     previews: 'Mostrar los pliegues en las tarjetas',

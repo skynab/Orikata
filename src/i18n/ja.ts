@@ -96,6 +96,7 @@ export const ja: Messages = {
     all: 'すべて',
     category: 'カテゴリー',
     form: '形',
+    paper: '紙',
     hideFolded: '完成を隠す',
     filters: '絞り込み',
     showFilters: '絞り込みを表示',
@@ -118,6 +119,7 @@ export const ja: Messages = {
   levels: { easy: 'やさしい', medium: 'ふつう', hard: 'むずかしい' },
   categories: { lesson: 'レッスン', animal: '動物', object: 'もの', toy: 'おもちゃ', plane: '飛行機', modular: 'ユニット', flower: '花' },
   forms: { '2d': '平面', '3d': '立体' },
+  papers: { square: '正方形', rect: '長方形', squareTitle: '正方形の紙から折ります', rectTitle: '長方形の紙から折ります（A4、レターなど）' },
   brandMenu: {
     title: 'Orikata メニュー',
     previews: 'カードで折り方を再生する',

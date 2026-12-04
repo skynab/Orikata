@@ -96,6 +96,7 @@ export const fr: Messages = {
     all: 'Tous',
     category: 'Catégorie',
     form: 'Forme',
+    paper: 'Papier',
     hideFolded: 'Masquer les pliés',
     filters: 'Filtres',
     showFilters: 'Afficher les filtres',
@@ -118,6 +119,7 @@ export const fr: Messages = {
   levels: { easy: 'Facile', medium: 'Moyen', hard: 'Difficile' },
   categories: { lesson: 'Leçons', animal: 'Animaux', object: 'Objets', toy: 'Jouets', plane: 'Avions', modular: 'Modulaires', flower: 'Fleurs' },
   forms: { '2d': '2D', '3d': '3D' },
+  papers: { square: 'Carré', rect: 'Rectangle', squareTitle: 'Se plie à partir d’une feuille carrée', rectTitle: 'Se plie à partir d’un rectangle (A4, Letter, …)' },
   brandMenu: {
     title: 'Menu Orikata',
     previews: 'Montrer les plis sur les cartes',
