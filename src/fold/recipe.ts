@@ -303,6 +303,7 @@ export class Recipe {
      */
     bent?: BentWay,
   ): this {
+    bent = labBent(this.info.id, this.steps.length + 1) ?? bent;
     const lines = creases.map((c) => ({
       spec: { through: c.through } as LineSpec,
       line: lineOf({ through: c.through }, this.current),
@@ -675,6 +676,7 @@ export class Recipe {
   }
 
   private fold(spec: LineSpec, { title, text, kind = 'valley', layers, only, bent }: FoldStep): this {
+    bent = labBent(this.info.id, this.steps.length + 1) ?? bent;
     const test = only && recorder(only);
     try {
       const frame = fold(this.current, { line: lineOf(spec, this.current), kind, layers, only: test });
@@ -756,4 +758,10 @@ function recorder(only: (centre: Vec2) => boolean): ((poly: Vec2[]) => boolean) 
   };
   // Rounded as .fold files round coordinates: each face's centre stays well inside its outline.
   return Object.assign(test, { faces: (): Faces => ({ inPaper: [...picked.values()].map((poly) => poly.map((p) => p.map(roundCoord) as Vec2)) }) });
+}
+
+/** LAB: bending forced on listed steps (LAB_BENT="id:step,id:step", options from LAB_BENTWAY). */
+function labBent(id: string, step: number): BentWay | undefined {
+  const list = (process.env.LAB_BENT ?? '').split(',');
+  return list.includes(`${id}:${step}`) ? JSON.parse(process.env.LAB_BENTWAY ?? '{}') : undefined;
 }
