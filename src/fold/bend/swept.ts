@@ -13,13 +13,16 @@ import type { Tri } from './mesh';
  *   between looks, however far a step goes.
  *
  * Paper as it starts closer than `near` (layers touching at a fold, where the mesh can't round the paper off) is left
- * alone (see `TOUCHING`).
+ * alone (see `TOUCHING`), and so is paper already through other paper as it starts (see `crossed`): its points and
+ * triangles are left to the contacts that keep sides (`through`).
  *
  * Not yet used by any model (December 2026): with contacts that never give, the bent frames can't follow the rigid
  * motion where it passes through paper, and jam. The heart's top stopped 0.19 to 0.26 short of where it lands, its
  * paper stretched by 4% to 9%, the swan's neck 0.48 to 0.73 short, even with the paper that stays put led ten or a
- * hundred times more weakly; the crane's neck landed (0.011 off) but went 0.0049 deep against 0.0032. What it needs is
- * a way for the paper found round what's in its way, not along the rigid motion (docs/clipping-plan.md, Progress).
+ * hundred times more weakly; the crane's neck landed (0.011 off) but went 0.0049 deep against 0.0032. With paper
+ * crossed as it starts left to contacts with sides, the heart's top went 0.0045 deep (against 0.0051 for the step as
+ * it's made), but stretched by 8%, over the 5% allowed. Leading the paper in the way open and closed again on a path
+ * planned beforehand made it no better (docs/clipping-plan.md, Progress, "Planned paths").
  */
 
 /** A contact as it is now: how far apart, the points it moves, by how much each, which way, and the gap it's held to. */
@@ -48,6 +51,18 @@ const sub = (p: Vec3, q: Vec3): Vec3 => [p[0] - q[0], p[1] - q[1], p[2] - q[2]];
 const dot = (p: Vec3, q: Vec3) => p[0] * q[0] + p[1] * q[1] + p[2] * q[2];
 const cross = (p: Vec3, q: Vec3): Vec3 => [p[1] * q[2] - p[2] * q[1], p[2] * q[0] - p[0] * q[2], p[0] * q[1] - p[1] * q[0]];
 const lerp = (p: Vec3, q: Vec3, t: number): Vec3 => [p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t, p[2] + (q[2] - p[2]) * t];
+
+/** Whether segment ab passes through triangle tuv (crossing its plane inside it). */
+function edgeThroughTriangle(a: Vec3, b: Vec3, t: Vec3, u: Vec3, v: Vec3): boolean {
+  const n = cross(sub(u, t), sub(v, t));
+  const [da, db] = [dot(sub(a, t), n), dot(sub(b, t), n)];
+  if (da * db >= 0) return false;
+  const q = lerp(a, b, da / (da - db));
+  const s1 = dot(cross(sub(u, t), sub(q, t)), n);
+  const s2 = dot(cross(sub(v, u), sub(q, u)), n);
+  const s3 = dot(cross(sub(t, v), sub(q, v)), n);
+  return (s1 >= 0 && s2 >= 0 && s3 >= 0) || (s1 <= 0 && s2 <= 0 && s3 <= 0);
+}
 
 /** The point of triangle abc nearest p, and its barycentric weights (Ericson, "Real-time collision detection", 5.1.5). */
 export function nearestOnTriangle(p: Vec3, a: Vec3, b: Vec3, c: Vec3): { q: Vec3; w: [number, number, number] } {
@@ -158,6 +173,8 @@ export class SweptContacts {
   /** Pairs closer than `near` as the paper started: held to nine tenths of where they started. */
   private closer = new Map<string, number>();
   private joined = new Set<string>();
+  /** Points through triangles as the paper starts (see `crossed`): left to contacts that keep sides. */
+  private crossing = new Set<string>();
 
   constructor(
     private triangles: Tri[],
@@ -178,6 +195,62 @@ export class SweptContacts {
       if (c.d < TOUCHING * near) this.joined.add(c.key);
       else if (c.d < near) this.closer.set(c.key, 0.9 * c.d);
     }
+    // Through each other as the paper starts: left alone too, or the barrier holds them through, and deeper.
+    this.crossed(start);
+  }
+
+  /**
+   * Edges through triangles as the paper starts, and the pairs that see it (each end of the edge and the triangle,
+   * the edge and each of the triangle's), left alone: where faces on different layers meet at a corner, the mesh
+   * has one point there for all of them, and the small triangles about it lean through each other by up to a
+   * couple of layers (the heart's top: 153 of them, December 2026), on the wrong side of each other from the start.
+   * Held apart whichever side they're on, they'd be pushed further through.
+   */
+  private crossed(p: Vec3[]) {
+    const index = new Map<string, number>();
+    this.edges.forEach(([a, b], k) => index.set(a < b ? `${a},${b}` : `${b},${a}`, k));
+    const edgeOf = (a: number, b: number) => index.get(a < b ? `${a},${b}` : `${b},${a}`)!;
+    const boxOf = (ids: readonly number[]) => [0, 1, 2].map((i) => [Math.min(...ids.map((v) => p[v][i])), Math.max(...ids.map((v) => p[v][i]))]);
+    const triBoxes = this.triangles.map(boxOf);
+    const sizes = triBoxes.map((b) => Math.max(b[0][1] - b[0][0], b[1][1] - b[1][0], b[2][1] - b[2][0])).sort((x, y) => x - y);
+    const cell = Math.max(sizes[Math.floor(sizes.length / 2)] ?? 1, 1e-6);
+    const cells = new Map<string, number[]>();
+    triBoxes.forEach((b, t) => {
+      for (let i = Math.floor(b[0][0] / cell); i <= Math.floor(b[0][1] / cell); i++)
+        for (let j = Math.floor(b[1][0] / cell); j <= Math.floor(b[1][1] / cell); j++)
+          for (let l = Math.floor(b[2][0] / cell); l <= Math.floor(b[2][1] / cell); l++) {
+            const key = `${i},${j},${l}`;
+            const list = cells.get(key);
+            if (list) list.push(t);
+            else cells.set(key, [t]);
+          }
+    });
+    this.edges.forEach(([a, b], k) => {
+      const eb = boxOf([a, b]);
+      const seen = new Set<number>();
+      for (let i = Math.floor(eb[0][0] / cell); i <= Math.floor(eb[0][1] / cell); i++)
+        for (let j = Math.floor(eb[1][0] / cell); j <= Math.floor(eb[1][1] / cell); j++)
+          for (let l = Math.floor(eb[2][0] / cell); l <= Math.floor(eb[2][1] / cell); l++)
+            for (const t of cells.get(`${i},${j},${l}`) ?? []) {
+              if (seen.has(t)) continue;
+              seen.add(t);
+              const tri = this.triangles[t];
+              if (tri.includes(a) || tri.includes(b) || !edgeThroughTriangle(p[a], p[b], p[tri[0]], p[tri[1]], p[tri[2]])) continue;
+              for (const v of [a, b]) {
+                this.joined.add(`v${v},${t}`);
+                this.crossing.add(`v${v},${t}`);
+              }
+              for (let e = 0; e < 3; e++) {
+                const m = edgeOf(tri[e], tri[(e + 1) % 3]);
+                this.joined.add(k < m ? `e${k},${m}` : `e${m},${k}`);
+              }
+            }
+    });
+  }
+
+  /** Whether a point and a triangle went through each other as the paper started, and so are left to contacts with sides. */
+  through(v: number, t: number) {
+    return this.crossing.has(`v${v},${t}`);
   }
 
   /** Whether point v is a corner of triangle t or next to one: across a fold lying flat, that's the fold. */

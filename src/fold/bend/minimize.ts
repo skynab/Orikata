@@ -46,8 +46,9 @@ export interface Energy {
   /** Edges to keep a gap from other edges, on a side of them (see edges.ts): looked for again each step. */
   edgeContacts?: () => EdgePair[];
   /**
-   * Contacts that never let paper through (see swept.ts), in place of `contacts` and `edgeContacts`: held by a
-   * barrier `stiffness` strong, and each step cut short where paper would meet paper on its way.
+   * Contacts that never let paper through (see swept.ts), in place of `contacts` and `edgeContacts` (but for points
+   * through triangles as the paper starts, still kept to their sides by `contacts`): held by a barrier `stiffness`
+   * strong, and each step cut short where paper would meet paper on its way.
    */
   swept?: { contacts: SweptContacts; stiffness: number };
   /** A height no point goes below, and how stiffly. */
@@ -160,7 +161,7 @@ export function minimize(
     let moved = 0;
     for (let step = 0; step < steps; step++) {
       used++;
-      const pairs = swept ? [] : (energy.contacts?.() ?? []).filter((pair) => !beside(pair.v, pair.t));
+      const pairs = (energy.contacts?.() ?? []).filter((pair) => !beside(pair.v, pair.t) && (!swept || swept.contacts.through(pair.v, pair.t)));
       const edgePairs = swept ? [] : (energy.edgeContacts?.() ?? []);
       const held = swept ? swept.contacts.active(p) : [];
       // Everything the step needs, at where the paper is now: each term's residual and its gradients.
