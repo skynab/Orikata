@@ -245,7 +245,7 @@ export const fr: Messages = {
     'skull': { title: 'Crâne', blurb: 'Une tête de mort aux orbites sombres, obtenues par pliage et non au dessin. Un carré, le nez et les dents dessinés.' },
     'cute-whale': { title: 'Petite baleine', blurb: 'Une petite baleine trapue, la queue en l’air. Retournez-la, c’est une boîte : la boîte masu traditionnelle, posée à l’envers.' },
     'pot-plant': { title: 'Plante en pot', blurb: 'Trois longues feuilles dressées dans un petit pot de terre, en 3D. Cinq carrés, sans ciseaux ni colle.' },
-    'unicorn': { title: 'Licorne', blurb: 'Une licorne sur quatre pattes, d’après le cheval traditionnel : la tête et la queue retournées vers l’extérieur, et une corne pliée dans la pointe de la tête, coloriée en doré. Un carré avec deux coups de ciseaux.' },
+    'unicorn': { title: 'Licorne', blurb: 'Une licorne debout sur quatre pattes, en 3D, d’après le cheval traditionnel : une corne pliée dans la pointe de la tête et coloriée en doré, une crinière et une queue lilas. Un carré avec deux coups de ciseaux.' },
     'kaiju': { title: 'Kaiju', blurb: 'Un monstre géant debout, bien droit, en 3D, avec de petits bras, une longue queue et une rangée de plaques sur le dos. Six carrés, sans ciseaux ni colle.' },
     'dragon': { title: 'Dragon', blurb: 'Un dragon ailé en 3D, posé sur le ventre, la queue levée : un long cou en S, une corne qui part de la tête vers l’arrière et de grandes ailes nervurées déployées. Un carré, sans ciseaux ni colle.' },
     'necktie': { title: 'Cravate', blurb: 'Une cravate rayée au nœud uni, dans un seul carré. Les rayures se dessinent au feutre avant de plier le nœud.' },

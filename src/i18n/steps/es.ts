@@ -3271,16 +3271,20 @@ export const es: Record<string, string> = {
     "Abre la punta de la cabeza y envuélvela hacia atrás por fuera, a la altura del hocico, para que quede a lo largo de la cabeza.",
   "Wrap the tip round the outside once more, at the forehead, so it stands up and forwards out of the top of the head: the horn.":
     "Envuelve la punta por fuera una vez más, a la altura de la frente, para que salga de lo alto de la cabeza hacia arriba y hacia delante: el cuerno.",
-  "Turn the unicorn round so it stands on its legs.":
-    "Gira el unicornio para que se apoye en sus patas.",
-  "Colour the horn and draw an eye":
-    "Colorea el cuerno y dibuja un ojo",
-  "With a gold pen, colour in the horn. Then draw an eye on the head.":
-    "Con un bolígrafo dorado, colorea el cuerno. Luego dibuja un ojo en la cabeza.",
   "Turn the unicorn over, left to right.":
     "Da la vuelta al unicornio, de izquierda a derecha.",
-  "Colour the horn on this side too, and draw the other eye.":
-    "Colorea también el cuerno por este lado y dibuja el otro ojo.",
-  "Turn it back over. Your unicorn is ready!":
-    "Vuelve a darle la vuelta. ¡Tu unicornio está listo!",
+  "Turn the tail down":
+    "Baja la cola",
+  "Wrap the end of the tail round the outside, so it hangs down behind.":
+    "Envuelve el extremo de la cola por fuera, para que cuelgue por detrás.",
+  "Turn the unicorn round so its legs point down.":
+    "Gira el unicornio para que las patas apunten hacia abajo.",
+  "Colour the horn, mane and tail":
+    "Colorea el cuerno, la crin y la cola",
+  "With a gold pen, colour in the horn. With a lilac one, colour a mane down the back of the neck, and the tail. Then draw an eye on the head.":
+    "Con un bolígrafo dorado, colorea el cuerno. Con uno lila, colorea una crin a lo largo de la parte de atrás del cuello, y la cola. Luego dibuja un ojo en la cabeza.",
+  "Colour the horn, mane and tail on this side too, and draw the other eye.":
+    "Colorea también el cuerno, la crin y la cola por este lado y dibuja el otro ojo.",
+  "Stand the unicorn up on its four legs, the near ones and the far ones a little apart. Your unicorn is ready!":
+    "Pon el unicornio de pie sobre sus cuatro patas, con las de este lado un poco separadas de las del otro. ¡Tu unicornio está listo!",
 };

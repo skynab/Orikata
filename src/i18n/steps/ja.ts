@@ -3271,16 +3271,20 @@ export const ja: Record<string, string> = {
     "頭の先を開き、鼻のところで外側にかぶせてうしろへ折り返し、頭にそわせます。",
   "Wrap the tip round the outside once more, at the forehead, so it stands up and forwards out of the top of the head: the horn.":
     "おでこのところで先をもう一度外側にかぶせ、頭の上から上の少し前に向かって立つようにします。これが角です。",
-  "Turn the unicorn round so it stands on its legs.":
-    "ユニコーンの向きを変えて、足で立たせます。",
-  "Colour the horn and draw an eye":
-    "角をぬって目をかく",
-  "With a gold pen, colour in the horn. Then draw an eye on the head.":
-    "金色のペンで角をぬります。それから頭に目をかきます。",
   "Turn the unicorn over, left to right.":
     "ユニコーンを左から右へ裏返します。",
-  "Colour the horn on this side too, and draw the other eye.":
-    "こちら側の角もぬって、もう片方の目をかきます。",
-  "Turn it back over. Your unicorn is ready!":
-    "もう一度裏返して元にもどします。ユニコーンのできあがり！",
+  "Turn the tail down":
+    "しっぽを下げる",
+  "Wrap the end of the tail round the outside, so it hangs down behind.":
+    "しっぽの先を外側にかぶせ、うしろに垂れ下がるようにします。",
+  "Turn the unicorn round so its legs point down.":
+    "ユニコーンの向きを変えて、足が下を向くようにします。",
+  "Colour the horn, mane and tail":
+    "角とたてがみとしっぽをぬる",
+  "With a gold pen, colour in the horn. With a lilac one, colour a mane down the back of the neck, and the tail. Then draw an eye on the head.":
+    "金色のペンで角をぬります。うす紫のペンで首のうしろにたてがみを、それからしっぽをぬります。最後に頭に目をかきます。",
+  "Colour the horn, mane and tail on this side too, and draw the other eye.":
+    "こちら側の角とたてがみとしっぽもぬって、もう片方の目をかきます。",
+  "Stand the unicorn up on its four legs, the near ones and the far ones a little apart. Your unicorn is ready!":
+    "ユニコーンを四本の足で立たせ、手前の足とおくの足を少しはなします。ユニコーンのできあがり！",
 };

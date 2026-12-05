@@ -3271,16 +3271,20 @@ export const fr: Record<string, string> = {
     "Ouvrez le bout de la tête et rabattez-le vers l’arrière par-dessus l’extérieur, au niveau du museau, pour qu’il se couche le long de la tête.",
   "Wrap the tip round the outside once more, at the forehead, so it stands up and forwards out of the top of the head: the horn.":
     "Rabattez encore une fois la pointe par-dessus l’extérieur, au niveau du front, pour qu’elle se dresse vers le haut et l’avant au sommet de la tête : la corne.",
-  "Turn the unicorn round so it stands on its legs.":
-    "Retournez la licorne pour qu’elle tienne sur ses pattes.",
-  "Colour the horn and draw an eye":
-    "Colorier la corne et dessiner un œil",
-  "With a gold pen, colour in the horn. Then draw an eye on the head.":
-    "Avec un stylo doré, coloriez la corne. Puis dessinez un œil sur la tête.",
   "Turn the unicorn over, left to right.":
     "Retournez la licorne, de gauche à droite.",
-  "Colour the horn on this side too, and draw the other eye.":
-    "Coloriez aussi la corne de ce côté et dessinez l’autre œil.",
-  "Turn it back over. Your unicorn is ready!":
-    "Retournez-la à nouveau. Votre licorne est prête !",
+  "Turn the tail down":
+    "Rabattre la queue vers le bas",
+  "Wrap the end of the tail round the outside, so it hangs down behind.":
+    "Rabattez le bout de la queue par-dessus l’extérieur, pour qu’elle pende derrière.",
+  "Turn the unicorn round so its legs point down.":
+    "Faites pivoter la licorne pour que ses pattes pointent vers le bas.",
+  "Colour the horn, mane and tail":
+    "Colorier la corne, la crinière et la queue",
+  "With a gold pen, colour in the horn. With a lilac one, colour a mane down the back of the neck, and the tail. Then draw an eye on the head.":
+    "Avec un stylo doré, coloriez la corne. Avec un stylo lilas, coloriez une crinière le long de l’arrière du cou, puis la queue. Ensuite, dessinez un œil sur la tête.",
+  "Colour the horn, mane and tail on this side too, and draw the other eye.":
+    "Coloriez aussi la corne, la crinière et la queue de ce côté et dessinez l’autre œil.",
+  "Stand the unicorn up on its four legs, the near ones and the far ones a little apart. Your unicorn is ready!":
+    "Mettez la licorne debout sur ses quatre pattes, celles de ce côté un peu écartées de celles de l’autre. Votre licorne est prête !",
 };
