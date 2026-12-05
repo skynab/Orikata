@@ -245,7 +245,7 @@ export const es: Messages = {
     'skull': { title: 'Calavera', blurb: 'Una calavera con las cuencas de los ojos oscuras, hechas al doblar, no al dibujar. Un cuadrado, con la nariz y los dientes dibujados.' },
     'cute-whale': { title: 'Ballena mona', blurb: 'Una ballenita rechoncha con la cola en alto. Dale la vuelta y es una caja: la caja masu tradicional, puesta del revés.' },
     'pot-plant': { title: 'Planta en maceta', blurb: 'Tres hojas largas de pie en una macetita con tierra, en 3D. Cinco cuadrados, sin tijeras ni pegamento.' },
-    'unicorn': { title: 'Unicornio', blurb: 'Un unicornio de pie sobre cuatro patas largas, en 3D, con un cuerno dorado y la crin y la cola onduladas. Un rectángulo y cuatro cuadrados, con cuatro cortes.' },
+    'unicorn': { title: 'Unicornio', blurb: 'Un unicornio sobre cuatro patas, a partir del caballo tradicional: la cabeza y la cola hacia fuera, y un cuerno doblado con la punta de la cabeza y coloreado de dorado. Un cuadrado con dos cortes.' },
     'kaiju': { title: 'Kaiju', blurb: 'Un monstruo gigante de pie, erguido, en 3D, con brazos cortos, una cola larga y una fila de placas en el lomo. Seis cuadrados, sin tijeras ni pegamento.' },
     'dragon': { title: 'Dragón', blurb: 'Un dragón alado de pie en 3D, con un cuello largo curvado en S, cuernos, alas con nervios bien abiertas y cola. Tres cuadrados, sin tijeras ni pegamento.' },
     'necktie': { title: 'Corbata', blurb: 'Una corbata de rayas con el nudo liso, de un solo cuadrado. Las rayas se dibujan con un rotulador antes de doblar el nudo.' },

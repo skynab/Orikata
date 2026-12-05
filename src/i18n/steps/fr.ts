@@ -2839,12 +2839,6 @@ export const fr: Record<string, string> = {
     "Planter les feuilles",
   "Stand the three leaves on the soil on their thin points, in a fan: the middle one upright, the others leaning out. Done!":
     "Dressez les trois feuilles sur la terre, sur leurs pointes fines, en éventail : celle du milieu droite, les autres penchées vers l’extérieur. C’est fini !",
-  "White side up, the rectangle standing tall, cut two snips up from the bottom edge and two down from the top edge, a little in from each side.":
-    "Face blanche vers le haut, le rectangle dans la hauteur, faites deux entailles vers le haut depuis le bord du bas et deux vers le bas depuis le bord du haut, un peu à l’intérieur de chaque côté.",
-  "Start with four diamonds":
-    "Commencer avec quatre losanges",
-  "Take the four squares, coloured side up: a big one for the neck, a little one for the horn and two for the mane and tail. Turn each so a corner points towards you.":
-    "Prenez les quatre carrés, face colorée vers le haut : un grand pour le cou, un petit pour la corne et deux pour la crinière et la queue. Tournez-les pour qu’un coin pointe vers vous.",
   "Fold the diamonds in half":
     "Plier les losanges en deux",
   "Fold each diamond’s left corner over to its right corner.":
@@ -2855,56 +2849,12 @@ export const fr: Record<string, string> = {
     "Les plier en cerfs-volants",
   "Fold each diamond’s lower edges to its middle crease.":
     "Pliez les bords du bas de chaque losange sur son pli du milieu.",
-  "Fold the neck’s top behind":
-    "Plier le haut du cou derrière",
-  "Fold the neck’s top corner behind, along a line between its side corners.":
-    "Pliez le coin du haut du cou derrière, le long d’une ligne entre ses coins latéraux.",
-  "Fold the neck in half":
-    "Plier le cou en deux",
-  "Fold its left half behind, along its middle crease.":
-    "Pliez sa moitié gauche derrière, le long du pli du milieu.",
   "Outside-reverse-fold the head":
     "Plier la tête en pli inversé extérieur",
-  "Open the neck’s point a little and wrap it round the outside, so it points the other way, forwards and a little down. This is the head.":
-    "Ouvrez un peu la pointe du cou et rabattez-la par-dessus l’extérieur, pour qu’elle pointe dans l’autre sens, vers l’avant et un peu vers le bas. C’est la tête.",
-  "Draw an eye on the head, near the top.":
-    "Dessinez un œil sur la tête, vers le haut.",
-  "Turn the neck over":
-    "Retourner le cou",
-  "Turn the neck over, left to right.":
-    "Retournez le cou, de gauche à droite.",
   "Draw the other eye":
     "Dessiner l’autre œil",
   "And an eye on this side.":
     "Et un œil de ce côté.",
-  "Turn the neck back over.":
-    "Retournez le cou à nouveau.",
-  "Fold the horn in half":
-    "Plier la corne en deux",
-  "Fold the horn’s left half behind, so it’s a thin spike.":
-    "Pliez la moitié gauche de la corne derrière : c’est une fine pointe.",
-  "Narrow the mane and tail":
-    "Affiner la crinière et la queue",
-  "Fold the mane’s and tail’s upper edges to the middle crease too, so each is a long, narrow leaf.":
-    "Pliez aussi les bords du haut de la crinière et de la queue sur le pli du milieu : chacune devient une longue feuille étroite.",
-  "Fold the mane and tail in half":
-    "Plier la crinière et la queue en deux",
-  "Fold each leaf in half along its length, its left half behind.":
-    "Pliez chaque feuille en deux dans la longueur, la moitié gauche derrière.",
-  "Put the neck on":
-    "Poser le cou",
-  "Slide the bottom of the neck in between the front of the body’s two sides, leaning forwards, its fold at the back and the head looking ahead.":
-    "Glissez le bas du cou entre les deux côtés du corps, à l’avant, penché vers l’avant, le pli derrière et la tête tournée vers l’avant.",
-  "Put the horn on":
-    "Poser la corne",
-  "Set the horn on the forehead, pointing up and forwards.":
-    "Posez la corne sur le front, pointée vers le haut et l’avant.",
-  "Put the mane on":
-    "Poser la crinière",
-  "Ripple the mane back and forth across its length and stand it along the back of the neck, from the body up, its fold against the neck.":
-    "Ondulez la crinière d’un côté puis de l’autre sur toute sa longueur et dressez-la le long de l’arrière du cou, à partir du corps, le pli contre le cou.",
-  "Ripple the tail the same way and slide its top in between the back of the body’s two sides, hanging out behind, its fold on top. Your unicorn is ready!":
-    "Ondulez la queue de la même façon et glissez son haut entre les deux côtés du corps, à l’arrière, pendant derrière, le pli au-dessus. Votre licorne est prête !",
   "Take the big square, light side up, the middle-sized one and the little dark one, and turn each so a corner points towards you.":
     "Prenez le grand carré, face claire vers le haut, le moyen et le petit foncé, et tournez-les pour qu’un coin pointe vers vous.",
   "Fold the body’s top behind":
@@ -3325,4 +3275,28 @@ export const fr: Record<string, string> = {
     "Rabattez la pointe de chaque patte vers le bas et l’extérieur, à peu près à mi-longueur.",
   "Turn the crab over. It’s finished!":
     "Retournez le crabe. Il est terminé !",
+  "Make the horn":
+    "Former la corne",
+  "Open the bottom right point a little and wrap it round the outside, so it sticks out level to the right: the tail.":
+    "Ouvrez un peu la pointe en bas à droite et rabattez-la par-dessus l’extérieur, pour qu’elle sorte bien à l’horizontale vers la droite : la queue.",
+  "Open the tip of the bottom left point and wrap it round the outside, out to the left, for the head. The rest of that point is the neck.":
+    "Ouvrez le bout de la pointe en bas à gauche et rabattez-le par-dessus l’extérieur, vers la gauche, pour la tête. Le reste de cette pointe est l’encolure.",
+  "Fold the tip back":
+    "Replier la pointe",
+  "Open the tip of the head and wrap it back round the outside at the nose, so it lies back along the head.":
+    "Ouvrez le bout de la tête et rabattez-le vers l’arrière par-dessus l’extérieur, au niveau du museau, pour qu’il se couche le long de la tête.",
+  "Wrap the tip round the outside once more, at the forehead, so it stands up and forwards out of the top of the head: the horn.":
+    "Rabattez encore une fois la pointe par-dessus l’extérieur, au niveau du front, pour qu’elle se dresse vers le haut et l’avant au sommet de la tête : la corne.",
+  "Turn the unicorn round so it stands on its legs.":
+    "Retournez la licorne pour qu’elle tienne sur ses pattes.",
+  "Colour the horn and draw an eye":
+    "Colorier la corne et dessiner un œil",
+  "With a gold pen, colour in the horn. Then draw an eye on the head.":
+    "Avec un stylo doré, coloriez la corne. Puis dessinez un œil sur la tête.",
+  "Turn the unicorn over, left to right.":
+    "Retournez la licorne, de gauche à droite.",
+  "Colour the horn on this side too, and draw the other eye.":
+    "Coloriez aussi la corne de ce côté et dessinez l’autre œil.",
+  "Turn it back over. Your unicorn is ready!":
+    "Retournez-la à nouveau. Votre licorne est prête !",
 };

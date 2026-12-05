@@ -27,6 +27,42 @@ function reflect(p: Vec2, a: Vec2, b: Vec2): Vec2 {
  */
 export function horse() {
   const r = new Recipe({ id: 'horse', title: 'Horse', sheet: { size: [1, 1], front: '#9a6440', back: '#f4ead8' } });
+  const { B, Pc, onLeft } = horseBody(r);
+
+  // The tail: the right inner flap's bottom point swung out level, its fold bisecting the middle line and the
+  // crease across, so the middle line lands on that crease. The head: the left one, swung up at an angle.
+  const rightHalf = r.lying((p) => p[0] > B[0]);
+  const leftHalf = onLeft();
+  const tailDir: Vec2 = [Math.SQRT1_2, Math.SQRT1_2];
+  r.collapse(
+    { title: 'Make the tail', text: 'Push the bottom right point out to the right between its layers, so it sticks out level: the tail.', kind: 'reverse' },
+    [{ through: [table(...Pc), table(Pc[0] + tailDir[0], Pc[1] + tailDir[1])], kind: 'inside', only: rightHalf }],
+    r.sheetAt([B[0] - 0.18, Pc[1] - 0.1]),
+  );
+  // The head: the left one's tip, `HEAD_AT` up from the bottom corner, its middle line (pointing down) turned to point
+  // left and `HEAD` above level, which is below level once the horse is turned round; the rest of the flap stands
+  // straight up as the neck.
+  const H: Vec2 = [B[0], B[1] - HEAD_AT];
+  const tilt = (HEAD * Math.PI) / 180;
+  const goal: Vec2 = [-Math.cos(tilt), -Math.sin(tilt)];
+  const bis: Vec2 = [goal[0], goal[1] + 1];
+  r.collapse(
+    { title: 'Make the head', text: 'Push the tip of the bottom left point out to the left between its layers, for the head. The rest of that point is the neck.', kind: 'reverse' },
+    [{ through: [table(...H), table(H[0] + bis[0], H[1] + bis[1])], kind: 'inside', only: leftHalf }],
+    r.sheetAt([B[0] + 0.18, Pc[1] - 0.1]),
+  );
+  r.rotate(180, { title: 'Stand it up', text: 'Turn the horse round so it stands on its legs. Done!' });
+  return r.build();
+}
+
+/**
+ * The traditional horse's body, as origami.me/horse folds it, up to its tail and head: a square base, cut up the middle
+ * front and back, four legs lifted with their hooves folded in, and the sides folded in to the middle on both sides.
+ * The two inner flaps are left at the bottom, the left one to be the neck and the right one the tail. Shared by the
+ * horse and the unicorn. Returns the bottom corner `B` (the neck's and tail's tips), the top of the cut `Pc`, and a
+ * test for the paper lying left of the middle, asked afresh each time.
+ */
+export function horseBody(r: Recipe) {
   squareBase(r);
   const b = squareBaseFlaps(r);
   const { T, B, P } = b;
@@ -109,29 +145,5 @@ export function horse() {
   legs(b.back, 'Lift the back legs', 'Lift this side’s cut halves the same way.');
   hooves(b.back, 'Fold in the hooves', 'Fold in the tips of these legs too.');
   sides((c) => b.back(c) || b.innerBack(c), 'Fold the sides in', 'And fold the sides in to the middle on this side as well.');
-
-  // The tail: the right inner flap's bottom point swung out level, its fold bisecting the middle line and the
-  // crease across, so the middle line lands on that crease. The head: the left one, swung up at an angle.
-  const rightHalf = r.lying((p) => p[0] > B[0]);
-  const leftHalf = onLeft();
-  const tailDir: Vec2 = [Math.SQRT1_2, Math.SQRT1_2];
-  r.collapse(
-    { title: 'Make the tail', text: 'Push the bottom right point out to the right between its layers, so it sticks out level: the tail.', kind: 'reverse' },
-    [{ through: [table(...Pc), table(Pc[0] + tailDir[0], Pc[1] + tailDir[1])], kind: 'inside', only: rightHalf }],
-    r.sheetAt([B[0] - 0.18, Pc[1] - 0.1]),
-  );
-  // The head: the left one's tip, `HEAD_AT` up from the bottom corner, its middle line (pointing down) turned to point
-  // left and `HEAD` above level, which is below level once the horse is turned round; the rest of the flap stands
-  // straight up as the neck.
-  const H: Vec2 = [B[0], B[1] - HEAD_AT];
-  const tilt = (HEAD * Math.PI) / 180;
-  const goal: Vec2 = [-Math.cos(tilt), -Math.sin(tilt)];
-  const bis: Vec2 = [goal[0], goal[1] + 1];
-  r.collapse(
-    { title: 'Make the head', text: 'Push the tip of the bottom left point out to the left between its layers, for the head. The rest of that point is the neck.', kind: 'reverse' },
-    [{ through: [table(...H), table(H[0] + bis[0], H[1] + bis[1])], kind: 'inside', only: leftHalf }],
-    r.sheetAt([B[0] + 0.18, Pc[1] - 0.1]),
-  );
-  r.rotate(180, { title: 'Stand it up', text: 'Turn the horse round so it stands on its legs. Done!' });
-  return r.build();
+  return { B, Pc, onLeft };
 }

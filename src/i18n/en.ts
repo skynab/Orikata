@@ -187,7 +187,7 @@ export const en = {
     'skull': { title: 'Skull', blurb: 'A skull face with dark eye sockets that come from folding, not drawing. One square, a nose and teeth drawn on.' },
     'cute-whale': { title: 'Cute whale', blurb: 'A chunky little whale with its tail in the air. Turn it over and it’s a box: the traditional masu box, worn upside down.' },
     'pot-plant': { title: 'Pot plant', blurb: 'Three long leaves standing in a little pot of soil, in 3D. Five squares, no scissors or glue.' },
-    'unicorn': { title: 'Unicorn', blurb: 'A unicorn standing on four long legs in 3D, with a golden horn and a wavy mane and tail. A rectangle and four squares, with four snips.' },
+    'unicorn': { title: 'Unicorn', blurb: 'A unicorn on four legs, from the traditional horse: its head and tail turned out, and a horn folded from the tip of its head and coloured gold. One square with two snips.' },
     'kaiju': { title: 'Kaiju', blurb: 'A giant monster standing upright in 3D, with short arms, a long tail and a row of plates up its back. Six squares, no scissors or glue.' },
     'dragon': { title: 'Dragon', blurb: 'A winged dragon standing in 3D, with a long neck curved in an S, horns, ribbed wings spread wide and a tail. Three squares, no scissors or glue.' },
     'necktie': { title: 'Necktie', blurb: 'A striped necktie with a plain knot, from one square. The stripes are drawn with a pen before the knot is folded.' },
