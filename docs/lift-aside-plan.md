@@ -199,7 +199,7 @@ case step 3 freed the sides for, which didn't help. Not taken.
 | 2 | ✅ Still paper and corners judged to within `SLACK`, as an option (`still: 'loose'`); the heart's entry 0.0055 | Small |
 | 3 | ✗ Sides that change: tried, no gain (heart 7.3 to 7.7 layers, boat 7.9 to 7.6), taken out | Medium |
 | 4 | ✗ Lift-aside guides: tried 3 December 2026 with edges kept apart too, the white triangles turned 60° and 100° about their diagonal creases before the fold starts and laid back after (0.0096 to 0.0114, worse); the paper beside each triangle crumples as it's dragged up. Taken out (docs/clipping-plan.md, Progress) | Medium |
-| 5 | The boat's step 8 bent, with 2 to 4 | Small, once 1 to 4 work |
+| 5 | ✅ The boat's step 8 bent (4 December 2026), plainly: judged loosely (2) it went deeper, 0.0138, and 3 and 4 had failed. Over 24 frames, 0.0114 to 0.0054, parting by 0.0032 as it plays (0.0088 over 16) | Small |
 
 Steps 1 and 2 are worth having even if 3 and 4 fail: the heart's entry halves.
 

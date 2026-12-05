@@ -47,10 +47,10 @@ export const GRAZES: Record<string, Record<number, number>> = {
   // last links, step 13, came off on 28 November 2026, joined up as it plays now that `joinFixes` can.)
   'rainbow-chain': { 14: 0.024, 15: 0.0505 },
   // The first squash, tucking one end of the strip under the other: the back end reaches past the diagonal the
-  // back triangle turns about, which runs through where the ends overlap (docs/clipping-plan.md, Progress). The
-  // second squash, its twelve layers grazing as they turn (docs/bending-plan.md, step 7), and pulling it out into
-  // a boat, for a moment as it starts.
-  boat: { 8: 0.012, 13: 0.0105, 14: 0.004 },
+  // back triangle turns about, which runs through where the ends overlap (docs/clipping-plan.md, Progress); bent on
+  // the way since 4 December 2026, from 0.0114 to 0.0054. The second squash, its twelve layers grazing as they turn
+  // (docs/bending-plan.md, step 7), and pulling it out into a boat, for a moment as it starts.
+  boat: { 8: 0.006, 13: 0.0105, 14: 0.004 },
   // Reverse folds, their points tucked in between the flap's halves (November 2026): the point turns as one and
   // settles in between, through about half the stack. Real paper bends a little to open the flap; rigid paper
   // can't without opening it right out (docs/next-tasks-plan.md). Played bent on the way (`bent`, see

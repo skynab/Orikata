@@ -82,6 +82,12 @@ export function smallDiamond() {
       { through: [table(0, 0), table(0.5, 0.5)], kind: 'flat', only: ([, v]) => v > 0 },
     ],
     paper(-0.3, -0.4),
+    undefined,
+    // Played bent on the way (fold/bend/reverse.ts), the back end of the strip, tucked under the front one, bends
+    // round the back triangle's diagonal rather than cutting through the layers there: 0.0114 deep to 0.0054. Over 24
+    // frames, the paper bending between them parts by 0.0032 at most (by 0.0088 over the usual 16); judged loosely
+    // (`still: 'loose'`) it goes deeper, 0.0138 (December 2026).
+    { stages: 24 },
   ).rotate(45, { title: 'Turn it', text: 'Turn the diamond so the closed point is at the top.' });
   const F = r.where(paper(0, -0.5));
   const K = r.where(paper(0, 0.5));
