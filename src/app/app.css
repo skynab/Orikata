@@ -1679,7 +1679,7 @@ kbd {
   margin-inline: auto;
   padding: 20px 16px 32px;
   border-top: 1px solid var(--line);
-  /* The links on the left, the version on the right, on one line. */
+  /* The links on the left, the copyright and version on the right, on one line. */
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;

@@ -2,7 +2,7 @@
 
 Internal notes on what Orikata needs, legally and as a business, before it goes on sale as a cheap paid app on
 Google Play and the App Store, with a website. The owner is **Zaro Software LLC**. These notes record decisions
-and what's still open. They aren't legal advice. Last reviewed 27 November 2026.
+and what's still open. They aren't legal advice. Last reviewed 5 December 2026.
 
 Related records: `PROVENANCE.md` (every model's designer and licence), `DESIGNS-LICENSE.md` (Orikata's own
 designs, CC BY 4.0), `docs/name-choice.md` (the name), `docs/privacy-policy-history.md` (the policy's versions).
@@ -25,6 +25,11 @@ designs, CC BY 4.0), `docs/name-choice.md` (the name), `docs/privacy-policy-hist
   See the note in `PROVENANCE.md`, which also says what that does and doesn't mean.
 - **The privacy policy has a version and a date** (1.0, 27 Nov 2026). Your choices shows only where something is
   held, so it's left out of the store apps.
+- **The code is Zaro Software LLC's, not open source** (decided 5 December 2026). `LICENSE` says "Copyright ©
+  2026 Zaro Software LLC. All rights reserved." and grants no licence, `package.json` says `UNLICENSED`, and the
+  footer shows "© 2026 Zaro Software LLC". The repository never had an open-source licence, so no earlier version
+  was given out under one. Orikata's own designs stay CC BY 4.0 (`DESIGNS-LICENSE.md`), and the libraries it's
+  built with keep their own licences. Whether the repository is also made private is still open (below).
 
 ## Open before launch
 
@@ -37,9 +42,10 @@ designs, CC BY 4.0), `docs/name-choice.md` (the name), `docs/privacy-policy-hist
    page says it's made for all ages.
 4. **Step wording.** Each recipe's step text should be Orikata's own words, not the tutorial's it followed. Only
    the heart and fox have been compared, out of about 57 recipes that follow a published tutorial.
-5. **The repository.** Recommended: make it private and add a notice "Copyright © 2026 Zaro Software LLC. All
-   rights reserved." An open-source licence would let anyone publish free copies of a paid app. Orikata's own
-   designs stay under CC BY 4.0 (`DESIGNS-LICENSE.md`) whatever the code's licence. Not decided yet.
+5. **The repository's visibility.** The copyright notice is in (see Decided); the repository is still public on
+   GitHub. Public, anyone can read the code, and GitHub's terms let people view and fork it on GitHub, though not
+   use it anywhere else. Private would hide it, but on GitHub's free plan it also takes down the website on
+   GitHub Pages (`skynab.github.io/Orikata`), which needs GitHub Pro or another host. Not decided yet.
 6. **A lawyer's read** of the privacy policy, the fox decision and the ORIGATA question before charging money.
 
 ## The name (Orikata)
@@ -64,7 +70,8 @@ The full reasoning is in `docs/name-choice.md`.
 
 - **Privacy policy:** name Zaro Software LLC as the operator ("Orikata is made by Zaro Software LLC"), with the
   contact email. Move the policy to version 1.1 when it changes.
-- **Copyright line:** "© 2026 Zaro Software LLC" in the app's footer and on the website.
+- **Copyright line:** "© 2026 Zaro Software LLC" in the app's footer and on the website. Done 5 December 2026
+  (the website is the app's own build, so one footer covers both).
 - **Store developer accounts** in the LLC's name, as an organisation. Both Apple and Google need a **D-U-N-S
   number** for an organisation account. It's free from Dun & Bradstreet but can take a couple of weeks, so ask
   early. The LLC's name then shows as the seller on the store pages, rather than a person's.
