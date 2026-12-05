@@ -188,6 +188,13 @@ left, bent, is the two strip ends (the front's and back's, at the same place on 
 cutting into each other, corner through face by up to 12 layers: they start stacked one way and end the other, the
 case step 3 freed the sides for, which didn't help. Not taken.
 
+**5 December 2026, later:** still paper in the moving paper's way allowed to bend wherever it is, not only within `near`
+of the corner (each face the rigid motion takes paper through, every twentieth of the way). For the boat's step 8 it
+changes nothing: every one of its 12 faces already counts as moving (faces 0 to 3 shift by their layers), so all of
+it is meshed and bends already (0.0054 over 16 or 24 frames, 0.0053 with edges kept apart, against 0.0054 now). What
+goes through is the strip ends that start stacked one way and end the other, which bending as the solver has it
+doesn't find its way round. Taken out.
+
 ## Done when
 
 - The heart's step 12 and the boat's step 8 are under `GRAZE` (5 layers): the heart off `GRAZES`, the boat's entry
