@@ -1,7 +1,9 @@
 # Builds main and publishes it to GitHub Pages at https://<owner>.github.io/<repo>/.
 # Turn it on once in the repo: Settings → Pages → Source: GitHub Actions. main isn't the default branch, so
 # also allow it under Settings → Environments → github-pages → Deployment branches.
-# Accounts are optional: set VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY under Settings → Secrets and variables → Actions → Variables.
+# Variables go under Settings → Secrets and variables → Actions → Variables. Set VITE_CONTACT_EMAIL before launch: the
+# privacy policy gives it for questions and requests, and the app stores expect one. Accounts are optional: set
+# VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY.
 name: Deploy to GitHub Pages
 
 on:
@@ -35,6 +37,7 @@ jobs:
           BASE_PATH: /${{ github.event.repository.name }}/
           VITE_SUPABASE_URL: ${{ vars.VITE_SUPABASE_URL }}
           VITE_SUPABASE_ANON_KEY: ${{ vars.VITE_SUPABASE_ANON_KEY }}
+          VITE_CONTACT_EMAIL: ${{ vars.VITE_CONTACT_EMAIL }}
       # Pages has no rewrites, so deep links (/learn/crane) would 404. Its 404 page is the app shell instead.
       - run: cp dist/index.html dist/404.html
       - uses: actions/upload-pages-artifact@v5
