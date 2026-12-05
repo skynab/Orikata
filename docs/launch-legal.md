@@ -29,7 +29,10 @@ designs, CC BY 4.0), `docs/name-choice.md` (the name), `docs/privacy-policy-hist
   2026 Zaro Software LLC. All rights reserved." and grants no licence, `package.json` says `UNLICENSED`, and the
   footer shows "© 2026 Zaro Software LLC". The repository never had an open-source licence, so no earlier version
   was given out under one. Orikata's own designs stay CC BY 4.0 (`DESIGNS-LICENSE.md`), and the libraries it's
-  built with keep their own licences. Whether the repository is also made private is still open (below).
+  built with keep their own licences.
+- **The repository stays public** (decided 5 December 2026). Anyone can read the code, and GitHub's terms let
+  people view and fork it on GitHub, but `LICENSE` grants no right to use it anywhere else. Private would have
+  taken down the website on GitHub Pages (`skynab.github.io/Orikata`) on GitHub's free plan.
 
 ## Open before launch
 
@@ -42,11 +45,7 @@ designs, CC BY 4.0), `docs/name-choice.md` (the name), `docs/privacy-policy-hist
    page says it's made for all ages.
 4. **Step wording.** Each recipe's step text should be Orikata's own words, not the tutorial's it followed. Only
    the heart and fox have been compared, out of about 57 recipes that follow a published tutorial.
-5. **The repository's visibility.** The copyright notice is in (see Decided); the repository is still public on
-   GitHub. Public, anyone can read the code, and GitHub's terms let people view and fork it on GitHub, though not
-   use it anywhere else. Private would hide it, but on GitHub's free plan it also takes down the website on
-   GitHub Pages (`skynab.github.io/Orikata`), which needs GitHub Pro or another host. Not decided yet.
-6. **A lawyer's read** of the privacy policy, the fox decision and the ORIGATA question before charging money.
+5. **A lawyer's read** of the privacy policy, the fox decision and the ORIGATA question before charging money.
 
 ## The name (Orikata)
 
