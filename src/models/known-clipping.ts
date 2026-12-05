@@ -134,8 +134,10 @@ export const BREAKS: Record<string, number> = {
   // (The lily's petals, curled out, 1.8 mm off where they're hinged, came off on 4 December 2026: they opened on a line
   // short of the ends of slivers lying over them, so each stood up on top of those. The dragon's wings, spread the
   // same way, came off on 28 November 2026: their ribs, beyond a wing standing up, now stand off as the wing does.)
-  // Pressing it flat and joining the ends: rigid links set on a ring, where they hook into each other.
-  'rainbow-chain': 0.011,
+  // (The rainbow chain came off on 5 December 2026. Pressed flat, its first link's top half tilts 2.57° up over the
+  // next link's half while its bottom half lies flat, a hair past the 2.56° within which the viewer drew the bend
+  // round a fold, so its closed end showed 1.6 mm open. The viewer now draws it within 3.6°: see `PARALLEL` in
+  // fold/breaks.ts.)
 };
 
 /**

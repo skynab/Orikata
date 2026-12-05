@@ -15,6 +15,7 @@ import {
 } from 'three';
 import { affine, playedTo, poseAt, stepTransition, transition, type Transition } from '../fold/animate';
 import { stackLifts, type StackLifts } from '../fold/bend/stack';
+import { PARALLEL } from '../fold/breaks';
 import { FoldError } from '../fold/fold';
 import { framesOf, LAYER_GAP } from '../fold/frames';
 import { COVER_RANGE, DEPTH_BITS, lineCovers, SLACK, STEEPEST, SURFACE_OFFSET } from './depth';
@@ -483,7 +484,7 @@ function buildPart(
         for (let v = 0; v < (BEND_STEPS + 1) * 2; v++) positions.set(onA[0], (first + v) * 3);
       };
       // Only folds pressed flat stack their layers apart: faces at an angle (mid-fold, or shaped) need none.
-      if (width < 1e-5 || Math.abs(dot(normal(pa), normal(pb))) < 0.999) {
+      if (width < 1e-5 || Math.abs(dot(normal(pa), normal(pb))) < PARALLEL) {
         clear(front);
         clear(back);
         return;
