@@ -39,8 +39,9 @@ export const GRAZES: Record<string, Record<number, number>> = {
   // knees (47, 48) came to bend through 12 frames with their edges kept apart (bend/edges.ts): 0.0053 to 0.0041,
   // 0.0072 to 0.0049, and the knees 0.0094 rigid to 0.0077 and 0.0054 (once the crossings check compared only faces
   // whose boxes meet: before, the knees' frames took it over its 90 s budget with the other tests running). The back
-  // knees (49, 50) stay rigid: they go deeper on the coarse mesh a cheaper bend would need.
-  frog: { 44: 0.006, 45: 0.0045, 46: 0.0052, 47: 0.008, 48: 0.0058, 49: 0.0075, 50: 0.006 },
+  // knees (49, 50) the same way on 5 December: hardly shallower (0.0066 to 0.0063, 0.0058 as it was), but no longer
+  // parting by 0.0095 as they land.
+  frog: { 44: 0.006, 45: 0.0045, 46: 0.0052, 47: 0.008, 48: 0.0058, 49: 0.0066, 50: 0.006 },
   // Raising the walls: riding layers sit a little off the faces they ride on. Halfway up, the end flaps' corners
   // pass through the corners' ears below them, eight layers thick since they were stacked apart (27 November 2026,
   // from 0.008, when they lay on one another, no thickness at all, and showed through each other at rest).

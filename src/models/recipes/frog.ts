@@ -101,8 +101,9 @@ export function frog() {
   // deeper. The back legs and the front knees bend through 12 frames, the bending paper's edges kept out of each other
   // too (bend/edges.ts): 0.0053 to 0.0041 and 0.0072 to 0.0049 for the back legs, the front knees from 0.0094 rigid
   // to 0.0077 and 0.0054 (December 2026). The other front leg goes deeper so (0.0059 to 0.0068), and stays as it was.
-  // The back knees stay rigid: on the coarse mesh a cheaper bend needs they go deeper (see frog in known-clipping.ts).
-  // The crossings check takes 52 s over all this on its own, since it compares only faces whose boxes meet.
+  // The back knees too, so: they go hardly shallower (0.0066 to 0.0063, 0.0058 as it was), but the frog's widest
+  // parting as it plays, a back knee's, comes down from 0.0095 to 0.0053. The crossings check takes 52 s over all
+  // this on its own, since it compares only faces whose boxes meet.
   const legBend: BentWay = {};
   const fine: BentWay = { stages: 12, edges: true };
   const lift = (legs: [number, number][], l: typeof front, steps: { title: string; text: string }[], bents?: (BentWay | undefined)[]) =>
@@ -136,8 +137,8 @@ export function frog() {
   };
   knee(frontLegs[0], front, frontLegs, 90, { title: 'Bend a front leg', text: 'Reverse-fold the front left leg out sideways, halfway along.' }, fine);
   knee(frontLegs[1], front, frontLegs, 90, { title: 'Bend the other front leg', text: 'The same on the right.' }, fine);
-  knee(backLegs[0], back, backLegs, 165, { title: 'Bend a back leg', text: 'Reverse-fold the back left leg down, about halfway along.' });
-  knee(backLegs[1], back, backLegs, 165, { title: 'Bend the other back leg', text: 'And the back right leg.' });
+  knee(backLegs[0], back, backLegs, 165, { title: 'Bend a back leg', text: 'Reverse-fold the back left leg down, about halfway along.' }, fine);
+  knee(backLegs[1], back, backLegs, 165, { title: 'Bend the other back leg', text: 'And the back right leg.' }, fine);
 
   // Feet: the last bit of each leg, bent up at the front and out at the back.
   const foot = 0.05;
