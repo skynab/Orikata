@@ -619,6 +619,19 @@ is behind its guides stage by stage, how deep paper goes through paper, and its 
      other's half beyond its kite crease, which that flap's own petal fold folds in. So each flap's swivel has to
      come after its own petal fold and before its neighbour's, which round four flaps is a cycle. Real paper
      gives where the halves meet; it still waits for paper that bends and then lies flat again.
+   - **Why, exactly** (5 December 2026, folded again from scratch in the local lab, `scripts/lab/iris.ts`, after
+     origami.me's order: each flap petal-folded, its petal folded down, its kite flaps swivelled out, flap by flap).
+     The first two flaps (front and back) fold completely, swivels and all. The third flap's petal fold then can't
+     fold flat, and it isn't the placing: its creases were put on the table from a clean flap's layout, since the
+     neighbours' swivels had pleated the sheet points the shared petal fold places them by (the edge's end of the
+     squash line moves from 0.207 to 0.146 out). It's the geometry. Every swivel that folds flat with rigid paper,
+     whatever its pivot (the side corner or the bottom point), angle (15°, 22.5°, 30°) or reach, pleats only the
+     neighbouring flap's half, never the flap's own (searched: no swivel kept to the flap's own half folds flat), and
+     its pleat crosses that half's squash line below the hinge, as a vertex on it. The neighbour's petal fold has to
+     open exactly that stretch of squash line out flat, which leaves an odd number of creases at the vertex: no flat
+     fold has that (Maekawa). Folding all four petals first instead, every one of the eight swivels fails. So no order
+     of these folds is rigid; real paper takes a little new crease at the vertex as the petal fold passes. It waits
+     for row 10 of "Improving the solver" (creases that form), and stays coming soon until then.
 
 9. **The cup, opened** (October 2026). Squeezed at its sides, the cup's walls bow apart into a mouth; it's stood up on
    its bottom crease as it opens. In the gallery.

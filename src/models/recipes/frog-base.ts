@@ -22,7 +22,7 @@ type Crease = { through: [At, At]; kind: CreaseKind; only: (c: Vec2) => boolean 
 type Step = { title: string; text: string };
 
 /** The two halves of the flap with spine `d`: `side` 1 is the one towards d turned a quarter anticlockwise. */
-function flap(d: Vec2) {
+export function flap(d: Vec2) {
   const perp: Vec2 = [-d[1], d[0]];
   const at = (side: number) => (a: number, b: number): Vec2 => [d[0] * a + perp[0] * side * b, d[1] * a + perp[1] * side * b];
   // Along the spine, and out from it on that side.
@@ -39,7 +39,8 @@ function flap(d: Vec2) {
 }
 
 /** Squashes the flap with spine `d`, standing on the right of the square base. */
-function squash(r: Recipe, d: Vec2, step: Step) {
+/** Exported for the iris lab (scripts/lab/iris.ts), which folds the squashes itself. */
+export function squash(r: Recipe, d: Vec2, step: Step) {
   const { at, half, quarter } = flap(d);
   const creases: Crease[] = [
     { through: [paper(0, 0), paper(...at(1)(0.5, 0.5 * t))], kind: 'mountain', only: half(1) },
@@ -51,7 +52,7 @@ function squash(r: Recipe, d: Vec2, step: Step) {
 }
 
 /** The kite creases and the petal fold of the squashed flap with spine `d`, which lies on top. */
-function petal(r: Recipe, d: Vec2, kites: Step, step: Step) {
+export function petal(r: Recipe, d: Vec2, kites: Step, step: Step) {
   const { at, ab, half } = flap(d);
   const T = r.where(paper(0, 0));
   const B = table(T[0], T[1] + Math.SQRT1_2);
