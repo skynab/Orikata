@@ -323,7 +323,7 @@ The frog now grazes a little deeper, 0.0106 at most (step 45) against 0.0094, st
 
 | Batch | Status |
 |---|---|
-| OrigamiOK's advanced folds (`docs/origamiok-advanced-plan.md`) | ✅ All seven, 21–22 November, Orikata's own: hummingbird, skull, cute whale, pot plant, unicorn, dragon, kaiju. The unicorn and dragon are several sheets; one-sheet versions wait on reverse folds that bend (`docs/clipping-plan.md`, row 3). |
+| OrigamiOK's advanced folds (`docs/origamiok-advanced-plan.md`) | ✅ All seven, 21–22 November, Orikata's own: hummingbird, skull, cute whale, pot plant, unicorn, dragon, kaiju. The unicorn and dragon were several sheets until 5 December, when both became one sheet: the unicorn from the horse's body with its tail, head and horn turned out round the outside, the dragon with a horn from its head's tip and no legs (`docs/origamiok-advanced-plan.md`, Progress). |
 | Eight more from origami.me (`docs/origami-me-more-plan.md`) | ✅ **All eight**: necktie, kimono, wallet, parrot, chicken (22 November), a swallow of Orikata's own (24 November) in place of origami.me's, the horse (25 November) and the crab (26 November). |
 
 What the five left out, and the engine features that would bring it back (detail in `docs/origami-me-more-plan.md`):

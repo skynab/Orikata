@@ -2897,8 +2897,6 @@ export const ja: Record<string, string> = {
     "首を外側に中割り折りする",
   "Open the left point a little and wrap it round the outside of the body, so it points up and forwards. This is the neck.":
     "左の先を少し開いて胴の外側にかぶせ、上の前を向くようにします。これが首です。",
-  "Wrap the right point round the outside the same way, so it points back and a little down. This is the tail.":
-    "右の先も同じように外側にかぶせ、後ろの少し下を向くようにします。これがしっぽです。",
   "Outside-reverse-fold the upper neck":
     "首の上を外側に中割り折りする",
   "Wrap the top of the neck round the outside the same way, so it stands straight up.":
@@ -2913,26 +2911,6 @@ export const ja: Record<string, string> = {
     "ドラゴンを左から右へ裏返します。",
   "Turn the dragon back over.":
     "ドラゴンを元どおりに裏返します。",
-  "Turn the little squares":
-    "小さい正方形の向きを変える",
-  "Fold the little diamonds in half":
-    "小さいひし形を半分に折る",
-  "Take the little pale square and the little green one and turn each so a corner points towards you.":
-    "小さいうすい色の正方形と小さい緑の正方形を、それぞれ角が手前を向くように回します。",
-  "Fold each one’s lower edges to its middle crease.":
-    "それぞれ下の二辺を真ん中の折り筋に合わせて折ります。",
-  "Fold each kite’s left half behind, along its middle crease. The pale one is the horns, the green one the legs.":
-    "たこの形の左半分を、それぞれ真ん中の折り筋で後ろに折ります。うすい色のものが角、緑のものが脚です。",
-  "Open the wings out to the sides, and stand the dragon up.":
-    "つばさを左右に広げ、ドラゴンを立てます。",
-  "Put the legs on":
-    "脚をつける",
-  "Stand the dragon on its legs: the green kite under its belly, where the neck and tail part, leaning forwards a little.":
-    "ドラゴンを脚で立たせます。緑のたこの形を、首としっぽが分かれるおなかの下に、少し前に傾けて置きます。",
-  "Put the horns on":
-    "角をつける",
-  "Set the horns on the back of the head, sweeping back. Done!":
-    "角を頭の後ろに、後ろへなびくようにつけます。できあがり！",
   "Start with the plain side up and a corner pointing towards you.":
     "無地の面を上にして、角が手前を向くように置きます。",
   "Fold the long upper edges to the middle again, so the top is narrow: the part that goes round the neck.":
@@ -3275,8 +3253,14 @@ export const ja: Record<string, string> = {
     "それぞれの足の先を、半分くらいのところで、下の外側に折ります。",
   "Turn the crab over. It’s finished!":
     "かにを裏返します。できあがり！",
+  "Wrap the right point round the outside the same way, so it points back and a little up. This is the tail.":
+    "右の先も同じように外側にかぶせ、後ろの少し上を向くようにします。これがしっぽです。",
   "Make the horn":
     "角を作る",
+  "Push the tip of the head back in between its layers at the nose, so it sticks out behind the head: the horn.":
+    "頭の先を、鼻のところで重なりのあいだに押しこんでうしろへ折り返し、頭のうしろからつき出すようにします。これが角です。",
+  "Open the wings out to the sides, and set the dragon down on its belly and tail. Done!":
+    "つばさを左右に広げ、ドラゴンをおなかとしっぽで置きます。できあがり！",
   "Open the bottom right point a little and wrap it round the outside, so it sticks out level to the right: the tail.":
     "右下の角を少し開いて外側にかぶせ、右へまっすぐよこにのばします。これがしっぽです。",
   "Open the tip of the bottom left point and wrap it round the outside, out to the left, for the head. The rest of that point is the neck.":

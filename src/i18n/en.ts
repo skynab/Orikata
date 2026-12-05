@@ -189,7 +189,7 @@ export const en = {
     'pot-plant': { title: 'Pot plant', blurb: 'Three long leaves standing in a little pot of soil, in 3D. Five squares, no scissors or glue.' },
     'unicorn': { title: 'Unicorn', blurb: 'A unicorn on four legs, from the traditional horse: its head and tail turned out, and a horn folded from the tip of its head and coloured gold. One square with two snips.' },
     'kaiju': { title: 'Kaiju', blurb: 'A giant monster standing upright in 3D, with short arms, a long tail and a row of plates up its back. Six squares, no scissors or glue.' },
-    'dragon': { title: 'Dragon', blurb: 'A winged dragon standing in 3D, with a long neck curved in an S, horns, ribbed wings spread wide and a tail. Three squares, no scissors or glue.' },
+    'dragon': { title: 'Dragon', blurb: 'A winged dragon in 3D, resting on its belly with its tail raised: a long neck curved in an S, a horn sweeping back from its head, and ribbed wings spread wide. One square, no scissors or glue.' },
     'necktie': { title: 'Necktie', blurb: 'A striped necktie with a plain knot, from one square. The stripes are drawn with a pen before the knot is folded.' },
     'kimono': { title: 'Kimono', blurb: 'A kimono with a white collar, a gold obi and its sleeves out at the shoulders, from one square.' },
     'wallet': { title: 'Wallet', blurb: 'A little wallet that closes like a book, with a pocket each side, from one square. Its cover is half plain, half coloured.' },

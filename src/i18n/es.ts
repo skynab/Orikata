@@ -247,7 +247,7 @@ export const es: Messages = {
     'pot-plant': { title: 'Planta en maceta', blurb: 'Tres hojas largas de pie en una macetita con tierra, en 3D. Cinco cuadrados, sin tijeras ni pegamento.' },
     'unicorn': { title: 'Unicornio', blurb: 'Un unicornio sobre cuatro patas, a partir del caballo tradicional: la cabeza y la cola hacia fuera, y un cuerno doblado con la punta de la cabeza y coloreado de dorado. Un cuadrado con dos cortes.' },
     'kaiju': { title: 'Kaiju', blurb: 'Un monstruo gigante de pie, erguido, en 3D, con brazos cortos, una cola larga y una fila de placas en el lomo. Seis cuadrados, sin tijeras ni pegamento.' },
-    'dragon': { title: 'Dragón', blurb: 'Un dragón alado de pie en 3D, con un cuello largo curvado en S, cuernos, alas con nervios bien abiertas y cola. Tres cuadrados, sin tijeras ni pegamento.' },
+    'dragon': { title: 'Dragón', blurb: 'Un dragón alado en 3D, apoyado sobre el vientre con la cola levantada: un cuello largo curvado en S, un cuerno que sale de la cabeza hacia atrás y alas con nervios bien abiertas. Un cuadrado, sin tijeras ni pegamento.' },
     'necktie': { title: 'Corbata', blurb: 'Una corbata de rayas con el nudo liso, de un solo cuadrado. Las rayas se dibujan con un rotulador antes de doblar el nudo.' },
     'kimono': { title: 'Kimono', blurb: 'Un kimono con el cuello blanco, un obi dorado y las mangas saliendo de los hombros, de un solo cuadrado.' },
     'wallet': { title: 'Cartera', blurb: 'Una carterita que se cierra como un libro, con un bolsillo a cada lado, de un solo cuadrado. La tapa es mitad lisa, mitad de color.' },

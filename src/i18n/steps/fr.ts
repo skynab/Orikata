@@ -2897,8 +2897,6 @@ export const fr: Record<string, string> = {
     "Faire un pli inversé extérieur pour le cou",
   "Open the left point a little and wrap it round the outside of the body, so it points up and forwards. This is the neck.":
     "Ouvrez un peu la pointe gauche et rabattez-la par-dessus l’extérieur du corps, pour qu’elle pointe vers le haut et vers l’avant. C’est le cou.",
-  "Wrap the right point round the outside the same way, so it points back and a little down. This is the tail.":
-    "Rabattez la pointe droite par-dessus l’extérieur de la même façon, pour qu’elle pointe vers l’arrière et un peu vers le bas. C’est la queue.",
   "Outside-reverse-fold the upper neck":
     "Faire un pli inversé extérieur en haut du cou",
   "Wrap the top of the neck round the outside the same way, so it stands straight up.":
@@ -2913,26 +2911,6 @@ export const fr: Record<string, string> = {
     "Retournez le dragon, de gauche à droite.",
   "Turn the dragon back over.":
     "Retournez le dragon à nouveau.",
-  "Turn the little squares":
-    "Tourner les petits carrés",
-  "Fold the little diamonds in half":
-    "Plier les petits losanges en deux",
-  "Take the little pale square and the little green one and turn each so a corner points towards you.":
-    "Prenez le petit carré pâle et le petit vert, et tournez chacun pour qu’un coin pointe vers vous.",
-  "Fold each one’s lower edges to its middle crease.":
-    "Pliez les bords du bas de chacun sur son pli du milieu.",
-  "Fold each kite’s left half behind, along its middle crease. The pale one is the horns, the green one the legs.":
-    "Pliez derrière la moitié gauche de chaque cerf-volant, le long de son pli du milieu. Le pâle, ce sont les cornes ; le vert, les pattes.",
-  "Open the wings out to the sides, and stand the dragon up.":
-    "Ouvrez les ailes sur les côtés et mettez le dragon debout.",
-  "Put the legs on":
-    "Mettre les pattes",
-  "Stand the dragon on its legs: the green kite under its belly, where the neck and tail part, leaning forwards a little.":
-    "Mettez le dragon debout sur ses pattes : le cerf-volant vert sous le ventre, là où le cou et la queue se séparent, un peu penché vers l’avant.",
-  "Put the horns on":
-    "Mettre les cornes",
-  "Set the horns on the back of the head, sweeping back. Done!":
-    "Posez les cornes à l’arrière de la tête, tournées vers l’arrière. C’est fini !",
   "Start with the plain side up and a corner pointing towards you.":
     "Commencez face unie vers le haut, un coin pointant vers vous.",
   "Fold the long upper edges to the middle again, so the top is narrow: the part that goes round the neck.":
@@ -3275,8 +3253,14 @@ export const fr: Record<string, string> = {
     "Rabattez la pointe de chaque patte vers le bas et l’extérieur, à peu près à mi-longueur.",
   "Turn the crab over. It’s finished!":
     "Retournez le crabe. Il est terminé !",
+  "Wrap the right point round the outside the same way, so it points back and a little up. This is the tail.":
+    "Rabattez la pointe droite par-dessus l’extérieur de la même façon, pour qu’elle pointe vers l’arrière et un peu vers le haut. C’est la queue.",
   "Make the horn":
     "Former la corne",
+  "Push the tip of the head back in between its layers at the nose, so it sticks out behind the head: the horn.":
+    "Repoussez le bout de la tête vers l’arrière entre ses épaisseurs, au niveau du museau, pour qu’il dépasse derrière la tête : la corne.",
+  "Open the wings out to the sides, and set the dragon down on its belly and tail. Done!":
+    "Ouvrez les ailes sur les côtés et posez le dragon sur le ventre et la queue. C’est fini !",
   "Open the bottom right point a little and wrap it round the outside, so it sticks out level to the right: the tail.":
     "Ouvrez un peu la pointe en bas à droite et rabattez-la par-dessus l’extérieur, pour qu’elle sorte bien à l’horizontale vers la droite : la queue.",
   "Open the tip of the bottom left point and wrap it round the outside, out to the left, for the head. The rest of that point is the neck.":

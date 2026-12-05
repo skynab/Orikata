@@ -2897,8 +2897,6 @@ export const es: Record<string, string> = {
     "Haz un pliegue invertido exterior para el cuello",
   "Open the left point a little and wrap it round the outside of the body, so it points up and forwards. This is the neck.":
     "Abre un poco la punta izquierda y envuélvela por fuera del cuerpo, para que apunte hacia arriba y hacia delante. Es el cuello.",
-  "Wrap the right point round the outside the same way, so it points back and a little down. This is the tail.":
-    "Envuelve la punta derecha por fuera de la misma manera, para que apunte hacia atrás y un poco hacia abajo. Es la cola.",
   "Outside-reverse-fold the upper neck":
     "Haz un pliegue invertido exterior en lo alto del cuello",
   "Wrap the top of the neck round the outside the same way, so it stands straight up.":
@@ -2913,26 +2911,6 @@ export const es: Record<string, string> = {
     "Da la vuelta al dragón, de izquierda a derecha.",
   "Turn the dragon back over.":
     "Vuelve a dar la vuelta al dragón.",
-  "Turn the little squares":
-    "Gira los cuadrados pequeños",
-  "Fold the little diamonds in half":
-    "Dobla los rombos pequeños por la mitad",
-  "Take the little pale square and the little green one and turn each so a corner points towards you.":
-    "Toma el cuadrado pequeño pálido y el pequeño verde y gira cada uno para que una esquina apunte hacia ti.",
-  "Fold each one’s lower edges to its middle crease.":
-    "Dobla los bordes de abajo de cada uno hasta su pliegue central.",
-  "Fold each kite’s left half behind, along its middle crease. The pale one is the horns, the green one the legs.":
-    "Dobla hacia atrás la mitad izquierda de cada cometa, por su pliegue central. La pálida son los cuernos; la verde, las patas.",
-  "Open the wings out to the sides, and stand the dragon up.":
-    "Abre las alas hacia los lados y pon el dragón de pie.",
-  "Put the legs on":
-    "Pon las patas",
-  "Stand the dragon on its legs: the green kite under its belly, where the neck and tail part, leaning forwards a little.":
-    "Pon el dragón de pie sobre sus patas: la cometa verde bajo la barriga, donde se separan el cuello y la cola, un poco inclinada hacia delante.",
-  "Put the horns on":
-    "Pon los cuernos",
-  "Set the horns on the back of the head, sweeping back. Done!":
-    "Pon los cuernos en la parte de atrás de la cabeza, hacia atrás. ¡Listo!",
   "Start with the plain side up and a corner pointing towards you.":
     "Empieza con la cara lisa hacia arriba y una esquina apuntando hacia ti.",
   "Fold the long upper edges to the middle again, so the top is narrow: the part that goes round the neck.":
@@ -3275,8 +3253,14 @@ export const es: Record<string, string> = {
     "Dobla la punta de cada pata hacia abajo y hacia fuera, más o menos a la mitad.",
   "Turn the crab over. It’s finished!":
     "Da la vuelta al cangrejo. ¡Ya está terminado!",
+  "Wrap the right point round the outside the same way, so it points back and a little up. This is the tail.":
+    "Envuelve la punta derecha por fuera de la misma manera, para que apunte hacia atrás y un poco hacia arriba. Es la cola.",
   "Make the horn":
     "Haz el cuerno",
+  "Push the tip of the head back in between its layers at the nose, so it sticks out behind the head: the horn.":
+    "Empuja la punta de la cabeza hacia atrás entre sus capas, a la altura del hocico, para que asome por detrás de la cabeza: el cuerno.",
+  "Open the wings out to the sides, and set the dragon down on its belly and tail. Done!":
+    "Abre las alas hacia los lados y apoya el dragón sobre el vientre y la cola. ¡Listo!",
   "Open the bottom right point a little and wrap it round the outside, so it sticks out level to the right: the tail.":
     "Abre un poco la punta de abajo a la derecha y envuélvela por fuera, para que salga recta hacia la derecha: la cola.",
   "Open the tip of the bottom left point and wrap it round the outside, out to the left, for the head. The rest of that point is the neck.":
