@@ -147,6 +147,13 @@ with edges, 0.0096 at best with the triangles lifted): lifting the triangle abou
 up, and the paper beyond it, meshed and guided as still paper, crumples through the layer beneath and doesn't come
 back. That paper would need a path of its own too.
 
+**5 December 2026:** where the heart's step 12 grazes, from its file: 7.3 layers at 0.1 of the way, 6.5 at 0.15 and 5.1
+at 0.9675, each between two bent frames (16 of them, a sixteenth apart), the frames themselves at 4.8 layers or less.
+So the frames were packed closer together towards the start and end (each placed at x − a·sin(2πx)/2π along the rigid
+motion, or a cosine's way), to shorten the stretches where each small triangle moves on its own. Every way went deeper:
+a cosine's way through 12, 16 or 24 frames 0.0055, 0.0056 and 0.0061 (grazing in the middle, now the frames are
+furthest apart there); a = 0.5 through 16 or 24, 0.0055 and 0.0057; a = 0.3 through 20, 0.0055. Taken out.
+
 ### 4. Lifting the flap aside
 
 With the sides free, the flap still has to get out of the way: unguided it floats off, and held loosely it doesn't
