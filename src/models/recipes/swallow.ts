@@ -34,6 +34,8 @@ export function swallow() {
   const line = (dir: 1 | -1): Vec2 => normalize([dir * Math.cos(lift), 1 - Math.sin(lift)]);
   // The second wing a little lower, and bent on the way (fold/bend/reverse.ts): from the same point, rigid, it swung
   // through the first wing's layers there, 0.0093 deep (0.0063 bent from the same point; 0.0032 now, 26 November 2026).
+  // Through 12 frames, its edges kept out of each other too (bend/edges.ts): 0.0037 to 0.0030 (4 December 2026). Its
+  // depth jumps about with the settings rather than falling with finer ones: through 24 frames, 0.0066.
   const wing = (dir: 1 | -1, leg: (c: Vec2) => boolean, title: string, text: string) => {
     const at = dir > 0 ? up(0.46) : root;
     return r.collapse(
@@ -41,7 +43,7 @@ export function swallow() {
       [{ through: [table(...at), table(at[0] + line(dir)[0], at[1] + line(dir)[1])], kind: 'inside', only: leg }],
       paper(-0.3, 0.3),
       undefined,
-      dir > 0 ? {} : undefined,
+      dir > 0 ? { stages: 12, edges: true } : undefined,
     );
   };
   wing(-1, ([u, v]) => u > 0 && v > 0, 'Reverse-fold a wing', 'Push the left point up between the layers so it sticks out to the side, sloping up a little. This is a wing.');

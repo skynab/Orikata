@@ -1,6 +1,8 @@
 import type { Vec3 } from '../types';
 import { topology, type Hinge, type Tri } from './mesh';
 import { minimize } from './minimize';
+import { EdgeContacts, edgeThrough, separateEdge, type EdgePair } from './edges';
+import { SweptContacts } from './swept';
 import { cross, dot, length, scale, sub } from '../geometry3d';
 
 /**
@@ -63,6 +65,17 @@ export interface BendProblem {
    * through the layer it lies on (folds pushed out round the layers inside them). Undefined to go by where it is.
    */
   side?: (point: number, triangle: number) => number | undefined;
+  /**
+   * Keep edges from passing through each other too, not only corners through triangles (see edges.ts): triangles
+   * crossing like the links of a chain have no corner through either. Guided bends only.
+   */
+  edgeContacts?: boolean;
+  /**
+   * Never pass paper through paper (see swept.ts): every point near a triangle, and every two edges near each other,
+   * held apart by a barrier whichever side they're on, and every move of the paper cut short where paper would meet
+   * paper on its way. In place of `side` and `edgeContacts`. Guided bends only.
+   */
+  swept?: boolean;
   /** A height no point goes below (the table). Leave out for none. */
   floor?: number;
   /**
@@ -134,6 +147,12 @@ const SEARCH_EVERY = 10;
  * at most.
  */
 const ENERGY = { stretch: 1e2, guide: 10, bend: 1e-4, rigid: 1e-1, contact: 10, goal: 1e2, rounds: 4, steps: 15 };
+/**
+ * Swept contacts (BendProblem.swept): how close paper comes before the barrier holds it off, as a share of the
+ * layers' gap (well inside it, so layers lying a gap apart don't push each other), the barrier's stiffness, and the
+ * steps a round may take (steps cut short take more).
+ */
+const SWEPT = { near: 0.3, stiffness: 1e3, steps: 30 };
 const AXES: Vec3[] = [
   [1, 0, 0],
   [0, 1, 0],
@@ -320,12 +339,18 @@ export function solve(problem: BendProblem): BendResult {
   // The side of each triangle a point was first seen on, and the gap kept, for good: a point pushed through stays
   // wrong side otherwise, as the next search would take where it ended up as where it belongs.
   const sides = new Map<number, Seen>();
-  const findPairs = (start = false) => (pairs = thickness > 0 ? nearPairs(p, problem.triangles, thickness, sides, problem.side, start) : []);
+  const edgeSearch = problem.edgeContacts && thickness > 0 ? new EdgeContacts(edges, thickness) : undefined;
+  let edgePairs: EdgePair[] = [];
+  const findPairs = (start = false) => {
+    pairs = thickness > 0 ? nearPairs(p, problem.triangles, thickness, sides, problem.side, start) : [];
+    edgePairs = edgeSearch?.near(p) ?? [];
+  };
   /**
    * Whether any point has gone through paper, by more than a tenth of a gap (or deeper than it started through):
    * closer than its gap but on its own side, it's out of sight.
    */
   const through = () =>
+    edgePairs.some((pair) => edgeThrough(p, pair, thickness)) ||
     pairs.some(({ v, t, side, gap }) => {
       const [a, b, c] = problem.triangles[t].map((i) => p[i]);
       const n = cross(sub(b, a), sub(c, a));
@@ -371,6 +396,7 @@ export function solve(problem: BendProblem): BendResult {
         lEnd[k] = project([a, b], [scale(n, -1), n], dl - lengths[k], lEnd[k], 0, mass);
       });
       for (const pair of pairs) separate(p, mass, problem.triangles, pair);
+      for (const pair of edgePairs) separateEdge(p, mass, pair);
       ground();
     }
     restore();
@@ -383,6 +409,17 @@ export function solve(problem: BendProblem): BendResult {
     (problem.goals ?? []).forEach((g, k) => (goalStarts[k] = [...p[g.vertex]] as Vec3));
     guideStarts = guides.map(guided);
   }
+  // Swept contacts, from the paper as it starts; and every move made outside the energy cut short as they say.
+  const sweep = problem.swept && thickness > 0 ? new SweptContacts(problem.triangles, edges, SWEPT.near * thickness, p) : undefined;
+  const guarded = (move: () => void) => {
+    if (!sweep) return move();
+    const before = p.map((q) => [...q] as Vec3);
+    move();
+    const step = new Float64Array(3 * p.length);
+    p.forEach((q, v) => [0, 1, 2].forEach((i) => (step[3 * v + i] = q[i] - before[v][i])));
+    const t = sweep.toi(before, step);
+    p.forEach((q, v) => [0, 1, 2].forEach((i) => (q[i] = before[v][i] + t * step[3 * v + i])));
+  };
   // Paper as it starts, before anything moves: pairs crossed already (folds started a hair inside one another) are
   // kept no deeper through, rather than pushed out against the paper's shape at every step.
   findPairs(true);
@@ -448,22 +485,24 @@ export function solve(problem: BendProblem): BendResult {
           goal: ENERGY.goal,
           triangles: problem.triangles,
           contacts: thickness > 0 ? () => nearPairs(p, problem.triangles, thickness, sides, problem.side) : undefined,
+          edgeContacts: edgeSearch && (() => edgeSearch.near(p)),
+          ...(sweep && { swept: { contacts: sweep, stiffness: SWEPT.stiffness } }),
           contact: ENERGY.contact,
           floor,
           ...(crumpling && s < stages && { give }),
         },
         multipliers,
         // Close enough for setting the lengths exactly after (keepLengths) to move the paper only a little.
-        { rounds: ENERGY.rounds, steps: ENERGY.steps, settled: 1e-3 },
+        { rounds: ENERGY.rounds, steps: sweep ? SWEPT.steps : ENERGY.steps, settled: 1e-3 },
       );
       if (stretch === 0) {
         if (s === stages) (problem.goals ?? []).forEach((g, k) => w[g.vertex] && (p[g.vertex] = [...goalAt[k]]));
         // Crumpling edges kept as short as they've drawn in, for now.
         const rest = crumpling && s < stages ? lengths.slice() : null;
         if (rest) edges.forEach(([a, b], k) => give[k] && (lengths[k] = Math.min(rest[k], length(sub(p[b], p[a])))));
-        keepLengths(p, s === stages ? held : w, edges, lengths, 5, 1e-3);
-        if (s < stages) settle(STAGE_POLISH, STAGE_SETTLED, held);
-        settleLayers(LAYERED_POLISH, STAGE_SETTLED, targets, held);
+        guarded(() => keepLengths(p, s === stages ? held : w, edges, lengths, 5, 1e-3));
+        if (s < stages) guarded(() => settle(STAGE_POLISH, STAGE_SETTLED, held));
+        if (!sweep) settleLayers(LAYERED_POLISH, STAGE_SETTLED, targets, held);
         if (rest) rest.forEach((l, k) => (lengths[k] = l));
       }
       frames.push(p.map((q) => [...q] as Vec3));
@@ -561,10 +600,10 @@ export function solve(problem: BendProblem): BendResult {
   // A last pass on the edges, so every triangle keeps its shape as closely as it can: all of them at once, then one
   // at a time, the goals' points held where they can be and let give a little where they can't (an arch's end,
   // held, would leave it stretched), then one at a time with layers kept apart.
-  keepLengths(p, held, edges, lengths, 10, SETTLED / 10);
-  settle(POLISH, SETTLED, held);
-  settle(POLISH, SETTLED);
-  if (stretch === 0) settleLayers(LAST_LAYERED_POLISH, SETTLED * 10, targets, held);
+  guarded(() => keepLengths(p, held, edges, lengths, 10, SETTLED / 10));
+  guarded(() => settle(POLISH, SETTLED, held));
+  guarded(() => settle(POLISH, SETTLED));
+  if (stretch === 0 && !sweep) settleLayers(LAST_LAYERED_POLISH, SETTLED * 10, targets, held);
   frames[frames.length - 1] = p.map((q) => [...q] as Vec3);
   const strain = strainNow();
   return { frames, strain };

@@ -125,6 +125,33 @@ test.describe('viewer', () => {
     await expect(page.getByRole('button', { name: 'Table grid' })).toHaveAttribute('aria-pressed', 'false');
   });
 
+  test('prints a pattern on the paper, on one side or both, and remembers it', async ({ page, isMobile }) => {
+    await page.goto('/learn/crane');
+    if (isMobile) await page.getByRole('button', { name: 'View controls' }).click();
+    const button = page.getByRole('button', { name: 'Paper', exact: true });
+    await button.click();
+    const menu = page.getByRole('group', { name: 'Paper' });
+    await expect(menu.getByRole('radio', { name: 'Plain' })).toHaveAttribute('aria-checked', 'true');
+    await expect(menu.getByRole('button', { name: 'One side' })).toHaveAttribute('aria-pressed', 'true');
+    await menu.getByRole('radio', { name: 'Waves (seigaiha)' }).click();
+    await menu.getByRole('button', { name: 'Both sides' }).click();
+    // Picking keeps the menu open, to try another; a click elsewhere (here the top bar, as on a phone the menu
+    // covers the step card) closes it.
+    await expect(menu.getByRole('radio', { name: 'Waves (seigaiha)' })).toHaveAttribute('aria-checked', 'true');
+    await page.getByRole('banner').getByText('Crane').click();
+    await expect(menu).toBeHidden();
+
+    await page.reload();
+    if (isMobile) await page.getByRole('button', { name: 'View controls' }).click();
+    await page.getByRole('button', { name: 'Paper', exact: true }).click();
+    await expect(menu.getByRole('radio', { name: 'Waves (seigaiha)' })).toHaveAttribute('aria-checked', 'true');
+    await expect(menu.getByRole('button', { name: 'Both sides' })).toHaveAttribute('aria-pressed', 'true');
+    // The menu fits on the screen, phone or not.
+    const box = (await menu.boundingBox())!;
+    expect(box.x).toBeGreaterThanOrEqual(0);
+    expect(box.x + box.width).toBeLessThanOrEqual(page.viewportSize()!.width);
+  });
+
   test('marks where each part of a lesson starts, and goes there', async ({ page }) => {
     await page.goto('/learn/folding-geometry');
     await expect(page.getByRole('button', { name: /^Go to: / })).toHaveCount(8);

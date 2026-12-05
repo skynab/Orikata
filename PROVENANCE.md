@@ -143,6 +143,13 @@ noted when it was written, and the model was folded from the common traditional 
 
 ### Notes
 
+- **Iris** (checked again 5 December 2026, before writing its recipe). origami.me credits it as "Traditional" (its
+  diagrams by Kelly Tan, text by Peter Saydak). Gilad's origami database lists 181 designs for "iris"; those it showed
+  with designers named are other models (Yoshizawa's, Maekawa's, Gazzera's and others' irises, several from hexagons,
+  and rabbit-ear irises), none the frog-base iris with its petals folded down and its sides swivelled out, which is
+  folded and taught everywhere without a credit. Kept as Traditional. Still coming soon: rigid paper can't fold its
+  swivels in any order (`docs/bending-plan.md`, step 8); when it can, Orikata follows origami.me's order of folds
+  only, in its own words.
 - **Advanced models from OrigamiOK** (checked 21 November 2026; the plan is `docs/origamiok-advanced-plan.md`).
   Of the seven asked for, only the unicorn page names a designer (Imai Yudai). The hummingbird page says it's built on
   the bird base, and a reply from the site says OrigamiOK designed that version itself; the others name only their

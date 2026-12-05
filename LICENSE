@@ -1,0 +1,15 @@
+Copyright © 2026 Zaro Software LLC. All rights reserved.
+
+Orikata is not open-source software. Its source code, built files, model recipes and model files, step text,
+translations, pictures and icons belong to Zaro Software LLC. No licence is granted to use, copy, modify, publish,
+distribute, sublicense or sell any part of it without written permission from Zaro Software LLC. That this
+repository can be read does not grant any of those rights.
+
+Not covered by this notice:
+
+- Orikata's own origami designs (the folding sequences and finished forms listed in DESIGNS-LICENSE.md) are
+  licensed under CC BY 4.0, as that file says.
+- The other gallery models' designs are traditional or their designers' own, as PROVENANCE.md records. Orikata's
+  code, step text and pictures for them are covered by this notice; the designs themselves are not.
+- The third-party libraries Orikata is built with keep their own licences, listed on the app's Open-source
+  licences page (/licences).

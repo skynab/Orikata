@@ -1,16 +1,20 @@
+import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { basics } from '../models/basics';
 import { crane } from '../models/recipes/crane';
 import { envelope } from '../models/recipes/envelope';
 import { fox } from '../models/recipes/fox';
-import { frog } from '../models/recipes/frog';
 import { lily } from '../models/recipes/lily';
 import { masuBox } from '../models/recipes/masu-box';
 import { poseAt, stepTransition, transition } from './animate';
 import { crossingAt, crossings } from './collisions';
+import { fromFoldFile } from './fold-format';
 import { facePositions, framesOf, LAYER_GAP } from './frames';
 import { sharedSegment } from './geometry2d';
 import type { OrigamiModel, Vec2, Vec3 } from './types';
+
+/** A built-in model as the viewer reads it, from its file in public/models. */
+const shipped = (id: string): OrigamiModel => fromFoldFile(JSON.parse(readFileSync(new URL(`../../public/models/${id}.fold`, import.meta.url), 'utf8')));
 
 const frames = framesOf(basics);
 const steps = frames.slice(1).map((to, i) => transition(frames[i], to));
@@ -125,8 +129,9 @@ describe('compound folds', () => {
 
   it('keeps the paper joined through petal folds, if grazing a little', () => {
     // The lily's squash-and-petal folds came apart by 0.4 of the sheet, and the frog base's petal folds by
-    // 0.2: joining them up all the way grazes paper by up to about twenty layers instead.
-    for (const model of [lily(), frog()]) {
+    // 0.2: joining them up all the way grazes paper by up to about twenty layers instead. The frog as the viewer
+    // reads it from its file: made from its recipe, its legs' bent frames are solved too, minutes of work.
+    for (const model of [lily(), shipped('frog')]) {
       const petals = model.steps.flatMap((s, i) => (s.kind === 'petal' ? [i + 1] : []));
       expect(petals, model.id).toHaveLength(4);
       for (const k of petals) expect(torn(model, k), `${model.id} step ${k}`).toBeLessThan(0.02);

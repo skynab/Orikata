@@ -141,6 +141,19 @@ So the heart stays at 7.3 layers (0.8 mm, around a tenth of the way through the 
 bending can open a flap along a planned path, with the edges of bending paper kept out of each other as well as its
 corners out of faces.
 
+**3 December 2026:** the edges of bending paper can now be kept out of each other (`bent: { edges: true }`, see
+src/fold/bend/edges.ts), and a flap was led open along a planned path and laid back. Neither helped the heart (0.0061
+with edges, 0.0096 at best with the triangles lifted): lifting the triangle about its diagonal drags its other crease
+up, and the paper beyond it, meshed and guided as still paper, crumples through the layer beneath and doesn't come
+back. That paper would need a path of its own too.
+
+**5 December 2026:** where the heart's step 12 grazes, from its file: 7.3 layers at 0.1 of the way, 6.5 at 0.15 and 5.1
+at 0.9675, each between two bent frames (16 of them, a sixteenth apart), the frames themselves at 4.8 layers or less.
+So the frames were packed closer together towards the start and end (each placed at x − a·sin(2πx)/2π along the rigid
+motion, or a cosine's way), to shorten the stretches where each small triangle moves on its own. Every way went deeper:
+a cosine's way through 12, 16 or 24 frames 0.0055, 0.0056 and 0.0061 (grazing in the middle, now the frames are
+furthest apart there); a = 0.5 through 16 or 24, 0.0055 and 0.0057; a = 0.3 through 20, 0.0055. Taken out.
+
 ### 4. Lifting the flap aside
 
 With the sides free, the flap still has to get out of the way: unguided it floats off, and held loosely it doesn't
@@ -175,6 +188,13 @@ left, bent, is the two strip ends (the front's and back's, at the same place on 
 cutting into each other, corner through face by up to 12 layers: they start stacked one way and end the other, the
 case step 3 freed the sides for, which didn't help. Not taken.
 
+**5 December 2026, later:** still paper in the moving paper's way allowed to bend wherever it is, not only within `near`
+of the corner (each face the rigid motion takes paper through, every twentieth of the way). For the boat's step 8 it
+changes nothing: every one of its 12 faces already counts as moving (faces 0 to 3 shift by their layers), so all of
+it is meshed and bends already (0.0054 over 16 or 24 frames, 0.0053 with edges kept apart, against 0.0054 now). What
+goes through is the strip ends that start stacked one way and end the other, which bending as the solver has it
+doesn't find its way round. Taken out.
+
 ## Done when
 
 - The heart's step 12 and the boat's step 8 are under `GRAZE` (5 layers): the heart off `GRAZES`, the boat's entry
@@ -192,8 +212,8 @@ case step 3 freed the sides for, which didn't help. Not taken.
 | 1 | ✅ `bent` for plain folds; the heart's entry down to what it measures (0.0065) | Small |
 | 2 | ✅ Still paper and corners judged to within `SLACK`, as an option (`still: 'loose'`); the heart's entry 0.0055 | Small |
 | 3 | ✗ Sides that change: tried, no gain (heart 7.3 to 7.7 layers, boat 7.9 to 7.6), taken out | Medium |
-| 4 | Lift-aside guides for still paper in the way | Medium |
-| 5 | The boat's step 8 bent, with 2 to 4 | Small, once 1 to 4 work |
+| 4 | ✗ Lift-aside guides: tried 3 December 2026 with edges kept apart too, the white triangles turned 60° and 100° about their diagonal creases before the fold starts and laid back after (0.0096 to 0.0114, worse); the paper beside each triangle crumples as it's dragged up. Taken out (docs/clipping-plan.md, Progress) | Medium |
+| 5 | ✅ The boat's step 8 bent (4 December 2026), plainly: judged loosely (2) it went deeper, 0.0138, and 3 and 4 had failed. Over 24 frames, 0.0114 to 0.0054, parting by 0.0032 as it plays (0.0088 over 16) | Small |
 
 Steps 1 and 2 are worth having even if 3 and 4 fail: the heart's entry halves.
 

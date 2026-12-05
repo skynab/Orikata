@@ -94,6 +94,11 @@ export interface Transition {
    * bottom layer first, as it does by hand, instead of a lower layer coming down through upper ones.
    */
   landing?: number[];
+  /**
+   * Drawn as the motions or `replay` place it, not joined up or held apart as it plays (see `fixesFor`): paper pressed
+   * flat (`settle`), each corner going straight down to where it's pressed, which stays joined and in order as it is.
+   */
+  asIs?: boolean;
 }
 
 export const SAME = 1e-4;

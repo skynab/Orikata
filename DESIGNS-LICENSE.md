@@ -7,7 +7,8 @@ You may fold, teach, diagram, adapt and share these designs, including commercia
 **Orikata** as the designer and link to this licence.
 
 This covers the designs themselves: the folding sequences and the finished forms. It doesn't cover the
-site's source code, or any other model in the gallery.
+site's source code, which is © 2026 Zaro Software LLC, all rights reserved (see `LICENSE`), or any other model
+in the gallery.
 
 ## Orikata's own designs
 

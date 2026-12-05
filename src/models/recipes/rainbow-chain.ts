@@ -1,4 +1,5 @@
-import { paper, Recipe } from '../../fold/recipe';
+import { LAYER_GAP } from '../../fold/frames';
+import { paper, Recipe, table, type At } from '../../fold/recipe';
 import type { Sheet, Vec2, Vec3 } from '../../fold/types';
 
 const RAINBOW = ['#e5534b', '#f0883e', '#f2c94c', '#57ab5a', '#5b8def', '#6c63c7', '#a66bd6'];
@@ -103,22 +104,44 @@ export function rainbowChain() {
   const step = span / (LINKS - 1);
   const radius = (LINKS * step) / (2 * Math.PI);
   const centre: Vec3 = [m0[0], radius + 0.03, m0[1]];
+  // Each link bends across its middle, along the ring's axis, by its share of the round: so where links overlap, a
+  // half in the next one's sleeve, they lie flat on each other, as on the table. Rigid, each link a flat chord of
+  // the ring, the two met at an angle there, and the half in the sleeve went 20 layers through its sides (December
+  // 2026). The half towards the next link (its open end) turns up, in towards the ring's middle; the link is set
+  // down with its middle on the ring, its halves either side of the way round there.
+  const share = 360 / LINKS;
   const ring = Array.from({ length: LINKS }, (_, n) => {
     const m = middleOf(n);
     const d: Vec2 = [m[0] - m0[0], m[1] - m0[1]];
     const s = d[0] * along[0] + d[1] * along[2];
     const w = d[0] * across[0] + d[1] * across[2];
     const turn = (2 * Math.PI * s) / (LINKS * step);
+    // The link's closed half lies as the ring goes half a share before its middle.
+    const half = turn - Math.PI / LINKS;
     // Round the ring, the chain's way along it, and in towards its middle (where the table's up goes).
-    const tangent: Vec3 = [Math.cos(turn), Math.sin(turn), 0];
-    const inward: Vec3 = [-Math.sin(turn), Math.cos(turn), 0];
-    const to: Vec3 = [centre[0] - radius * inward[0], centre[1] - radius * inward[1], centre[2] + w];
+    const tangent: Vec3 = [Math.cos(half), Math.sin(half), 0];
+    const inward: Vec3 = [-Math.sin(half), Math.cos(half), 0];
+    // The middle, on the ring. The first link, slid into the last one's sleeves where the ends join, lies half a layer
+    // in from where it was pressed flat: the two were never pressed together, so their layers came out at the same
+    // heights there, right on one another, and showed through each other.
+    const lift = n ? 0 : LAYER_GAP / 2;
+    const to: Vec3 = [centre[0] + (radius - lift) * Math.sin(turn), centre[1] - (radius - lift) * Math.cos(turn), centre[2] + w];
     // Where the table's +x goes: its share along the chain round the ring, and its share across along z.
     const x: Vec3 = [along[0] * tangent[0], along[0] * tangent[1], across[0]];
-    return { sheet: n, pose: { from: { table: m }, to, x, up: inward } };
+    const open = at(n, 0.25);
+    return {
+      sheet: n,
+      bends: [{ through: [table(...m), table(m[0] + across[0], m[1] + across[2])] as [At, At], moving: table(...open), degrees: share }],
+      pose: { from: { table: m }, to, x, up: inward },
+    };
   });
+  // Curled up along its length through three frames on the way (`curl`), each joint bending a little further and each
+  // link following the one before: each link flying to its place on its own, the links went 45 layers through each
+  // other and the joins between them tore (December 2026). Through 7, 15 or 31 frames on the way it goes about as deep
+  // (9 to 9.6 layers, as the ends meet, against 8.5), and through two it parts further as it plays (0.0066, against
+  // 0.0022), each frame making the file bigger by about 200 KB.
   return r
     .settle({ title: 'Press it flat', text: 'Press the chain flat, so the links lie snug in each other.' })
-    .assemble({ title: 'Join the ends', text: 'Curl the chain round and slide the first link into the last one’s sleeves, to wear it as a bracelet.', straight: true }, ring)
+    .assemble({ title: 'Join the ends', text: 'Curl the chain round and slide the first link into the last one’s sleeves, to wear it as a bracelet.', straight: true, curl: 4 }, ring)
     .build();
 }

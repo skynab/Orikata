@@ -1,20 +1,39 @@
 # Patterned paper
 
-A hidden choice in the menu behind the Orikata name (on the gallery, `Brand` in `src/app/TopBar.tsx`): fold every model
-on patterned paper instead of plain coloured paper. Like real patterned origami paper (chiyogami, washi), the pattern
-is printed on one side and the other side stays plain white.
+A choice in the viewer (the **Paper** button in the step bar, beside Table grid): fold every model on patterned paper
+instead of plain coloured paper. Like real patterned origami paper (chiyogami, washi), the pattern is printed on the
+paper's coloured side, the other side kept as the model has it, or on both sides.
 
-**Built (15 November 2026), as an experiment:** steps 1–4 below. The Orikata menu has a *Paper* row (marked
-experimental) of swatches: plain and the eight patterns. The choice is kept in this browser and prints the pattern on
-each sheet's coloured side wherever the viewer folds a model (`src/viewer/patterns.ts` draws the tiles,
-`pattern-texture.ts` makes them textures, `FoldedPaper.tsx` puts them on the side `printedSide` picks). The cards'
-pictures stay plain (step 5), and the seam test (step 6) isn't written: canvas drawing doesn't run in the unit
-tests, so the tiles were checked by eye, tiled 2×2 in three colours. The questions under "To decide" are still open.
+**Built (15 November 2026), as an experiment:** steps 1–4 below, then behind the Orikata name on the gallery, marked
+experimental. The cards' pictures stay plain (step 5), and the seam test (step 6) isn't written: canvas drawing
+doesn't run in the unit tests, so the tiles were checked by eye, tiled 2×2 in three colours.
 
 **Two-colour papers (28 November 2026):** four more swatches print a second colour besides the model's own, as much
 chiyogami does: *hemp leaf in gold*, and *waves*, *checks* and *cherry blossom in two colours*, in the hue opposite the
 model's (light on dark paper, dark on light; gold for greys), the blossoms with gold middles (`SECOND` in
 `src/viewer/patterns.ts`).
+
+**Out of the experiment (5 December 2026):** the owner settled four of the five questions under "To decide" (below),
+and the choice moved into the viewer, no longer marked experimental:
+
+- **In the viewer** (`src/viewer/PaperMenu.tsx`): a small Paper button among the view controls (behind View controls
+  on a phone) opens a menu above it: *One side* or *Both sides*, then the papers, plain and the twelve patterns. The
+  model changes as soon as one is picked, and the menu stays open to try another. Each swatch shows the model's own
+  paper, its coloured side with a corner folded over to show the other side as it will look. The row is gone from the
+  Orikata menu, which keeps only the cards' previews.
+- **One setting for every model**, kept in this browser (`paper` and `bothSides` in `src/state/settings.ts`).
+- **Both ways round** (`printing` in `patterns.ts`): on *One side*, only the coloured side is printed and the other
+  keeps its own colour (white for most models, a colour for the 39 coloured on both sides). On *Both sides*, the other
+  side is printed too: in its own colour where it has one, and where it's white, in a paler shade of the coloured
+  side's (mixed 60% of the way to white), so both sides show colour and still tell apart. The swan, white on both
+  sides, stays plain either way. Every pattern can be printed either way; if some look better only one way, that's for
+  the look at the patterns (below).
+- **The cards stay plain.**
+
+Left: the look at the patterns themselves, which the owner will judge now the viewer shows them (below, "The motifs,
+and how bold"), then step 6's checks: the seam test (it can run in the end-to-end tests, where the browser draws) and
+a golden screenshot of one model on patterned paper, once the patterns are settled. `e2e/viewer.e2e.ts` already
+checks the menu: picking a paper and a side, keeping them on reload, and fitting on a phone.
 
 ## What's there to build on
 
@@ -64,11 +83,11 @@ model's (light on dark paper, dark on light; gold for greys), the blossoms with 
 
 ## To decide
 
-- **Which side.** Always the coloured side, or should the menu offer "both sides" (some papers, duo washi, are
-  printed on both)?
-- **Per model or everywhere.** One setting for the whole site (as planned), or a pattern picked on each model's page?
-- **The motifs, and how bold.** Small and subtle so the creases still read, or large and decorative? A first batch of
-  tiles rendered side by side, on two or three models, would settle it.
-- **Cards.** Plain pictures on the cards (simplest, and they load fastest), or patterned too (step 5)?
-- **Hidden or not.** It's behind the Orikata name for now, as asked. If people like it, it could move to the viewer's
-  own controls.
+- ✅ **Which side.** Decided 5 December 2026: both ways, a choice in the Paper menu (see the top).
+- ✅ **Per model or everywhere.** Decided 5 December 2026: one setting for every model.
+- **The motifs, and how bold.** Small and subtle so the creases still read, or large and decorative? Which of the
+  twelve to keep, and whether some should print only one way? To be judged in the viewer now it's there (5 December
+  2026), on two or three models.
+- ✅ **Cards.** Decided 5 December 2026: plain.
+- ✅ **Hidden or not.** Decided 5 December 2026: out of the Orikata menu and into the viewer, so its effect shows at
+  once.

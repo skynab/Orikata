@@ -33,11 +33,19 @@ export function shape(
     corners = false,
     chained,
     ride,
+    lying,
   }: {
     corners?: boolean;
     chained?: Vec2;
     /** With `chained`: faces (by their corners on the sheet) held flat on whatever lies beneath, moving with it. */
     ride?: (paper: Vec2[]) => boolean;
+    /**
+     * Not with `chained` or `corners`: where a point of the table on each face of `frame` (by its index) lies, for
+     * paper pressed flat (see settle.ts), where each part is only as thick as the paper there rather than stacked by
+     * layer. Each piece is turned from there, as it lies, and stood off nothing more; the result has no layers to
+     * draw it lifted by.
+     */
+    lying?: (face: number, at: Vec2) => Vec3;
   } = {},
 ): FoldFrame {
   if (chained) return opened(frame, bends, chained, ride);
@@ -137,6 +145,19 @@ export function shape(
       return v;
     }),
   );
+  // Pressed flat, each piece turns from where its paper lies, its corners its own (paper at one point of the sheet
+  // can lie at different heights on faces either side of a crease, as thick as the paper under each).
+  if (lying) {
+    const pressed = pieces.map((p, i) =>
+      p.world.map((w, j) => {
+        let q = lying(p.source, w);
+        for (const k of order) if (moves[k][i]) q = turn(q, bends[k]);
+        vertices_paper.push(p.paper[j]);
+        return vertices_coords.push(q) - 1;
+      }),
+    );
+    return { vertices_paper, vertices_coords, faces_vertices: pressed, faces_parent: pieces.map((p) => p.parent) };
+  }
   // A turned piece stands off its surface by its layer's gap (flat pieces get theirs when drawn), each with
   // its own corners: otherwise a thick stack's upper layers swing down through the lower ones at the bend.
   const ups = pieces.map((p, i): Vec3 | null => {

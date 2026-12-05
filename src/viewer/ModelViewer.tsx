@@ -260,6 +260,7 @@ export function ModelViewer({ progressKey, title, load, notice }: {
       <PlaybackBar
         sections={data?.steps.flatMap((st, i) => (st.section ? [{ step: i + 1, name: say(st.section) }] : [])) ?? []}
         keyPoints={data?.steps.flatMap((st, i) => (isKeyPoint(st) && !st.section ? [{ step: i + 1, name: say(st.title) }] : [])) ?? []}
+        sheet={data?.sheets[0]}
       />
     </div>
   );

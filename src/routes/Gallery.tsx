@@ -7,7 +7,7 @@ import { TopBar } from '../app/TopBar';
 import { AccountButton } from '../auth/AccountButton';
 import { accountsEnabled } from '../auth/store';
 import { STUDIO_ENABLED } from '../config';
-import { CATEGORIES, filterModels, FORMS, isNew, LEVELS, MODELS, SORTS, sortModels, withPairs, type Category, type Form, type Level, type Sort } from '../gallery/catalog';
+import { CATEGORIES, filterModels, FORMS, isNew, LEVELS, MODELS, PAPERS, SORTS, sortModels, withPairs, type Category, type Form, type Level, type Paper, type Sort } from '../gallery/catalog';
 import { ModelCard, PairCard } from '../gallery/ModelCard';
 import { useFavorites } from '../state/favorites';
 import { readHideFolded, readProgress, saveHideFolded } from '../state/progress';
@@ -25,6 +25,7 @@ interface Place {
   category: Category | null;
   without: Category[];
   form: Form | null;
+  paper: Paper | null;
   sort: Sort;
   favorites: boolean;
   onlyNew: boolean;
@@ -78,6 +79,7 @@ export function Gallery() {
   // Categories left out, each by the small ⊘ at the end of its chip. Picking one category to show clears them.
   const [without, setWithout] = useState<Category[]>(() => (Array.isArray(place.without) ? place.without.filter((c) => CATEGORIES.some((k) => k.id === c)) : []));
   const [form, setForm] = useState<Form | null>(FORMS.includes(place.form as Form) ? place.form! : null);
+  const [paper, setPaper] = useState<Paper | null>(PAPERS.includes(place.paper as Paper) ? place.paper! : null);
   const [sort, setSort] = useState<Sort>(SORTS.includes(place.sort as Sort) ? place.sort! : 'natural');
   const [onlyFavorites, setOnlyFavorites] = useState(place.favorites === true);
   const [onlyNew, setOnlyNew] = useState(anyNew && place.onlyNew === true);
@@ -85,8 +87,8 @@ export function Gallery() {
   const [hideFolded, setHideFolded] = useState(readHideFolded);
   const [filtersShown, setFiltersShown] = useState(readFiltersShown);
   useEffect(
-    () => savePlace({ query, level, category, without, form, sort, favorites: onlyFavorites, onlyNew }),
-    [query, level, category, without, form, sort, onlyFavorites, onlyNew],
+    () => savePlace({ query, level, category, without, form, paper, sort, favorites: onlyFavorites, onlyNew }),
+    [query, level, category, without, form, paper, sort, onlyFavorites, onlyNew],
   );
   // Before the first paint, so the page doesn't flash at the top first.
   useLayoutEffect(() => {
@@ -97,7 +99,7 @@ export function Gallery() {
   }, [place]);
   const named = MODELS.map((m) => ({ ...m, title: t(`models.${m.id}.title`, { defaultValue: m.title }), blurb: t(`models.${m.id}.blurb`, { defaultValue: m.blurb }) }));
   const models = sortModels(
-    filterModels(named, { query, level, category, without, form, onlyNew }).filter(
+    filterModels(named, { query, level, category, without, form, paper, onlyNew }).filter(
       (m) => (!hideFolded || !readProgress(m.id)?.done) && (!onlyFavorites || favorites.includes(m.id)),
     ),
     sort,
@@ -105,7 +107,7 @@ export function Gallery() {
   );
   // What's narrowing (or reordering) the list. With the filters put away their button counts these, so nothing is hidden by surprise.
   const filtersOn =
-    (level ? 1 : 0) + (category ? 1 : 0) + without.length + (form ? 1 : 0) + (onlyFavorites ? 1 : 0) + (onlyNew ? 1 : 0) + (hideFolded ? 1 : 0) + (sort !== 'natural' ? 1 : 0);
+    (level ? 1 : 0) + (category ? 1 : 0) + without.length + (form ? 1 : 0) + (paper ? 1 : 0) + (onlyFavorites ? 1 : 0) + (onlyNew ? 1 : 0) + (hideFolded ? 1 : 0) + (sort !== 'natural' ? 1 : 0);
   const toggleFilters = () => {
     setFiltersShown(!filtersShown);
     saveFiltersShown(!filtersShown);
@@ -210,6 +212,13 @@ export function Gallery() {
               {FORMS.map((f) => (
                 <button key={f} type="button" className="chip" aria-pressed={form === f} title={t(f === '3d' ? 'card.form3d' : 'card.form2d')} onClick={() => setForm(form === f ? null : f)}>
                   {t(`forms.${f}`)}
+                </button>
+              ))}
+            </div>
+            <div className="chips" role="group" aria-label={t('gallery.paper')}>
+              {PAPERS.map((p) => (
+                <button key={p} type="button" className="chip" aria-pressed={paper === p} title={t(p === 'rect' ? 'papers.rectTitle' : 'papers.squareTitle')} onClick={() => setPaper(paper === p ? null : p)}>
+                  {t(`papers.${p}`)}
                 </button>
               ))}
             </div>

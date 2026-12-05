@@ -19,7 +19,9 @@ concurrency:
 jobs:
   unit:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    # Working out every model's motions takes about 25 minutes here (5 December 2026), and each fold bent on the way
+    # adds to it; 60 leaves room, and still stops a run that hangs.
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7

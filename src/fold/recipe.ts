@@ -5,7 +5,7 @@ import { roundCoord } from './fold-format';
 import { inside, locate } from './select';
 export { locate } from './select';
 import { copyUnit } from './copy';
-import { assemble, type Piece } from './assemble';
+import { assemble, curling, type Piece } from './assemble';
 import { place } from './place';
 import { settle } from './settle';
 import { radial, reparent, shape, type Bend, type Ray } from './shape';
@@ -303,6 +303,7 @@ export class Recipe {
      */
     bent?: BentWay,
   ): this {
+    bent = labBent(this.info.id, this.steps.length + 1) ?? bent;
     const lines = creases.map((c) => ({
       spec: { through: c.through } as LineSpec,
       line: lineOf({ through: c.through }, this.current),
@@ -456,7 +457,7 @@ export class Recipe {
    * their places together (a chain curled round into a ring) rather than each coming in from outside.
    */
   assemble(
-    step: { title: string; text?: string; glue?: boolean; straight?: boolean },
+    step: { title: string; text?: string; glue?: boolean; straight?: boolean; curl?: number },
     pieces: { sheet?: number; only?: (centre: Vec2) => boolean; bends?: ShapeBend[]; pose?: { from: At; to: Vec3; x: Vec3; up: Vec3 } }[],
   ): this {
     const pressed = !this.assembling && this.steps.at(-1)?.op?.op === 'settle';
@@ -493,8 +494,10 @@ export class Recipe {
         })),
         ...(step.glue && { glue: true }),
         ...(step.straight && { straight: true }),
+        ...(step.curl && { curl: step.curl }),
       };
       this.push({ title: step.title, text: step.text, kind: 'assemble' }, this.assembling ? reparent(this.current, frame) : frame, op);
+      if (step.curl && !this.assembling) this.steps.at(-1)!.via = curling(base, all, { settled }, step.curl);
     } catch (e) {
       if (e instanceof FoldError) e.message = `${this.info.id}, step ${this.steps.length + 1} (${step.title}): ${e.message}`;
       throw e;
@@ -675,6 +678,7 @@ export class Recipe {
   }
 
   private fold(spec: LineSpec, { title, text, kind = 'valley', layers, only, bent }: FoldStep): this {
+    bent = labBent(this.info.id, this.steps.length + 1) ?? bent;
     const test = only && recorder(only);
     try {
       const frame = fold(this.current, { line: lineOf(spec, this.current), kind, layers, only: test });
@@ -756,4 +760,10 @@ function recorder(only: (centre: Vec2) => boolean): ((poly: Vec2[]) => boolean) 
   };
   // Rounded as .fold files round coordinates: each face's centre stays well inside its outline.
   return Object.assign(test, { faces: (): Faces => ({ inPaper: [...picked.values()].map((poly) => poly.map((p) => p.map(roundCoord) as Vec2)) }) });
+}
+
+/** LAB: bending forced on listed steps (LAB_BENT="id:step,id:step", options from LAB_BENTWAY). */
+function labBent(id: string, step: number): BentWay | undefined {
+  const list = (process.env.LAB_BENT ?? '').split(',');
+  return list.includes(`${id}:${step}`) ? JSON.parse(process.env.LAB_BENTWAY ?? '{}') : undefined;
 }

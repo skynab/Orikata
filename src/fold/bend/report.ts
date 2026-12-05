@@ -1,7 +1,7 @@
 import { poseAt, stepTransition } from '../animate';
 import { crossingAt } from '../collisions';
 import { toFoldFile } from '../fold-format';
-import { framesOf } from '../frames';
+import { framesOf, LAYER_GAP } from '../frames';
 import { crumpleOf } from './frame';
 import type { OrigamiModel, Vec2, Vec3 } from '../types';
 import { BEND_SAMPLES } from '../validate';
@@ -169,7 +169,8 @@ export function bendReport(model: OrigamiModel, k: number, { samples = 24 }: { s
 /** A report as lines to read. */
 export function describeBend(r: BendReport): string[] {
   const pct = (x: number) => `${(100 * x).toFixed(1)}%`;
-  const cm = (x: number) => `${(100 * x).toFixed(2)} cm`;
+  // As the other reports have it: in layers, and on a 15 cm sheet.
+  const far = (x: number) => `${(x / LAYER_GAP).toFixed(1)} layers (${(150 * x).toFixed(1)} mm)`;
   const at = (q: Vec2) => `(${q[0].toFixed(3)}, ${q[1].toFixed(3)})`;
   return [
     `Step ${r.step}: ${r.triangles} triangles, ${r.frames} frames, ${(r.bytes / 1024).toFixed(0)} KB of the file`,
@@ -178,9 +179,9 @@ export function describeBend(r: BendReport): string[] {
     ...(r.drawnIn ? [`  crumpling, drawn in    ${pct(r.drawnIn.strain)} in frame ${r.drawnIn.frame}, at ${at(r.drawnIn.at)}`] : []),
     `  turn between frames    ${r.turns.degrees.toFixed(0)}° from frame ${r.turns.frames[0]} to ${r.turns.frames[1]}, at ${at(r.turns.at)}; ${r.turns.over45} over 45°, ${r.turns.over90} over 90°`,
     ...(r.guides
-      ? [`  behind its guides      ${cm(r.guides.lag)} at stage ${r.guides.stage}, at ${at(r.guides.at)}; by stage ${r.guides.stages.map((s) => (100 * s.lag).toFixed(1)).join(' ')} (cm)`]
+      ? [`  behind its guides      ${far(r.guides.lag)} at stage ${r.guides.stage}, at ${at(r.guides.at)}; by stage ${r.guides.stages.map((s) => (150 * s.lag).toFixed(1)).join(' ')} (mm)`]
       : []),
-    `  paper through paper    ${cm(r.crossing.depth)}${r.crossing.at ? ` at ${r.crossing.time.toFixed(3)}, between ${at(r.crossing.at[0])} and ${at(r.crossing.at[1])}` : ''}`,
+    `  paper through paper    ${far(r.crossing.depth)}${r.crossing.at ? ` at ${r.crossing.time.toFixed(3)}, between ${at(r.crossing.at[0])} and ${at(r.crossing.at[1])}` : ''}`,
   ];
 }
 

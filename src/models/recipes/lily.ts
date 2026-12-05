@@ -168,11 +168,13 @@ export function lily() {
   // The petals' tips now lie on top of the short part, hinged at the waist. The narrowing folds caught slivers
   // of them just past the waist, so each opens on a line well beyond those: the top one furthest, each one
   // under it less, so none passes through another, and the bottom one stays on the table. Curled in eight
-  // bends, each petal stays clear of the stack by about a layer.
+  // bends, each petal stays clear of the stack by about a layer. The line is past the slivers' ends (0.15 on from
+  // the waist's crease; 0.13 until December 2026 left them lying 0.017 over the petals beyond it, so each petal
+  // stood up on top of them, 16 layers off its own paper short of the line).
   const T = r.where(paper(0, 0));
   const tipEnd = r.where(paper(0.5, 0.5));
   const along = Math.sign(tipEnd[1] - T[1]);
-  const hinge = T[1] + along * (0.5 - (2 - Math.SQRT2) / 4 + 0.13);
+  const hinge = T[1] + along * (0.5 - (2 - Math.SQRT2) / 4 + 0.15);
   const order: string[] = [];
   for (const [u, v] of r.stackAt([T[0] + 0.01, (hinge + tipEnd[1]) / 2])) {
     const key = `${Math.sign(u)},${Math.sign(v)}`;

@@ -35,8 +35,14 @@ export interface RestingBreak {
  */
 export const BREAK = 0.01;
 
-/** How nearly two faces have to face the same way, or opposite, for the viewer to draw a bend between them. */
-const PARALLEL = 0.999;
+/**
+ * How nearly two faces joined at a fold have to face the same way, or opposite, for the viewer to draw a bend
+ * between them (see FoldedPaper.tsx): within about 3.6°. Paper pressed flat (`settle`) tilts a little where it
+ * lies over more paper at one end than the other, and its fold still closes round: the rainbow chain's first link,
+ * its top half 2.57° up over the next link's half, showed a 1.6 mm gap at its closed end while this was 2.56°
+ * (until 5 December 2026).
+ */
+export const PARALLEL = 0.998;
 
 /** Joined paper apart by more than `limit` in each step's frame, as it comes to rest (see `RestingBreak`). */
 export function restingBreaks(model: OrigamiModel, limit = BREAK): RestingBreak[] {

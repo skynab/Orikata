@@ -31,29 +31,43 @@ export const GRAZES: Record<string, Record<number, number>> = {
   // off on 28 November 2026: the lower fin turned up from inside the body, and now turns down.)
   whale: { 21: 0.0075 },
   // Lifting the front legs against the other front quarter, turning out the back legs, and bending the legs
-  // (docs/origami-me-plan.md). The last back leg, joined up where it once came a little apart instead (from 0.0055,
-  // 28 November 2026: see `joinFixes` in fold/animate/joined.ts).
-  frog: { 44: 0.01, 45: 0.011, 46: 0.0095, 47: 0.01, 48: 0.01, 49: 0.0075, 50: 0.006 },
+  // (docs/origami-me-plan.md). The leg lifts (44–46) are played bent on the way (`bent`, see fold/bend/reverse.ts)
+  // since 4 December 2026, the layers near the corner giving way instead of the point cutting through them: from
+  // 0.0094–0.0107 to 0.0053–0.0073, the joins holding better too (a back lift's widest parting from 0.0043 to under
+  // a layer). The first front leg (43) is left rigid: it lifts against open paper, shallow enough to stay off the
+  // list, and bent it would go deeper (0.0025 to 0.0048). Later the same day the back lifts (45, 46) and the front
+  // knees (47, 48) came to bend through 12 frames with their edges kept apart (bend/edges.ts): 0.0053 to 0.0041,
+  // 0.0072 to 0.0049, and the knees 0.0094 rigid to 0.0077 and 0.0054 (once the crossings check compared only faces
+  // whose boxes meet: before, the knees' frames took it over its 90 s budget with the other tests running). The back
+  // knees (49, 50) stay rigid: bent the same way they go hardly shallower (0.0066 to 0.0063, 0.0058 as it was), and
+  // solving seven bent steps took folding the frog again from its file over its 420 s budget with the other tests
+  // running (10 minutes), and the whole suite from 20 minutes to 36.
+  frog: { 44: 0.006, 45: 0.0045, 46: 0.0052, 47: 0.008, 48: 0.0058, 49: 0.0075, 50: 0.006 },
   // Raising the walls: riding layers sit a little off the faces they ride on. Halfway up, the end flaps' corners
   // pass through the corners' ears below them, eight layers thick since they were stacked apart (27 November 2026,
   // from 0.008, when they lay on one another, no thickness at all, and showed through each other at rest).
   'masu-shallow-lid': { 30: 0.011 },
-  // Pressing it flat and joining the ends: rigid links set on a ring dip into each other where they cross. (Adding the
-  // last links, step 13, came off on 28 November 2026, joined up as it plays now that `joinFixes` can.)
-  'rainbow-chain': { 14: 0.024, 15: 0.0505 },
+  // Pressing it flat, and joining the ends: links set on a ring dip into each other where they cross, as they go
+  // round (0.0497 until 4 December 2026, when each link came to bend across its middle on the ring, so links lie flat
+  // on each other where they overlap; but for the corners a bend line at 45° across a link cuts off its overlaps).
+  // (Adding the last links, step 13, came off on 28 November 2026, joined up as it plays now that `joinFixes` can.)
+  // Pressing it flat went 0.0223 deep until 5 December 2026, when it came to play straight down (`pressed` in
+  // animate/transition.ts), and joining the ends 0.0317 until the chain came to curl up along its length (`curl`,
+  // `curling` in assemble.ts): what's left is where each comes to rest, links pressed through each other (`RESTS`),
+  // and the first link meeting the last as the ring closes.
+  'rainbow-chain': { 14: 0.0042, 15: 0.0062 },
   // The first squash, tucking one end of the strip under the other: the back end reaches past the diagonal the
-  // back triangle turns about, which runs through where the ends overlap (docs/clipping-plan.md, Progress). The
-  // second squash, its twelve layers grazing as they turn (docs/bending-plan.md, step 7), and pulling it out into
-  // a boat, for a moment as it starts.
-  boat: { 8: 0.012, 13: 0.0105, 14: 0.004 },
+  // back triangle turns about, which runs through where the ends overlap (docs/clipping-plan.md, Progress); bent on
+  // the way since 4 December 2026, from 0.0114 to 0.0054. The second squash, its twelve layers grazing as they turn
+  // (docs/bending-plan.md, step 7), and pulling it out into a boat, for a moment as it starts.
+  boat: { 8: 0.006, 13: 0.0105, 14: 0.004 },
   // Reverse folds, their points tucked in between the flap's halves (November 2026): the point turns as one and
   // settles in between, through about half the stack. Real paper bends a little to open the flap; rigid paper
   // can't without opening it right out (docs/next-tasks-plan.md). Played bent on the way (`bent`, see
-  // fold/bend/reverse.ts), most don't; the crane's neck and the swallow's second wing, bent, still just over
-  // between the old samples (0.0037; no mesh or number of frames tried took them under, 27 November 2026).
+  // fold/bend/reverse.ts), most don't. The crane's neck came off on 3 December 2026, its edges kept out of each other
+  // too (0.0037 to 0.0032: see bend/edges.ts), and the swallow's second wing on 4 December, through 12 frames with its
+  // edges kept apart (0.0037 to 0.0030).
   horse: { 30: 0.008, 31: 0.008 }, // The tail and head, through the neck's stack (whatever the head's angle).
-  crane: { 27: 0.004 },
-  swallow: { 28: 0.004 },
   // Folding the top down: the white side triangles lie on the point it turns up through as it starts. Bent on the way
   // since 2 December 2026 (0.0123 to 0.0051, the paper round the triangles bending too); off when they can lift aside
   // (docs/lift-aside-plan.md).
@@ -75,7 +89,9 @@ export const GRAZES: Record<string, Record<number, number>> = {
  * 3D fox and butterfly on 20 November, and the pirate hat the same day.
  */
 export const RESTS: Record<string, number> = {
-  'rainbow-chain': 0.017, // Pressing it flat and joining the ends: links dip into each other where they cross.
+  // Pressing it flat and joining the ends: links dip into each other where they cross, 6 layers at each joint round the
+  // ring, the corners of their overlaps cut off by each link's bend (from 0.017, rigid links, on 4 December 2026).
+  'rainbow-chain': 0.0047,
   'masu-shallow-lid': 0.0022, // Raising and locking the walls: at the inside corners, flaps run out to the corner's line, into the other wall's inner layers.
 };
 
@@ -93,8 +109,8 @@ export const TEAR = 0.01;
 export const TEARS: Record<string, number> = {
   // Found looking at the last fortieth of each step (20 November 2026), where the joins can let go of paper held
   // the way it started, so it jumps into place (docs/clipping-plan.md). (The chrysanthemum's squashes, 0.013, came
-  // off on 2 December 2026, bent on the way.)
-  'rainbow-chain': 0.043, // Joining the ends.
+  // off on 2 December 2026, bent on the way. The rainbow chain's ends, joined, 0.043, came off on 4 December 2026,
+  // when the checks first looked at models as the viewer reads them from their files: so played, they part by 0.0017.)
   lily: 0.018, // The petal folds, stood up first so they no longer snap down at the end: apart a little on the way.
 };
 
@@ -119,12 +135,13 @@ export const BREAKS: Record<string, number> = {
   // (The seal's upper flipper, 1.7 mm off, came off on 2 December 2026: it lay inside the body, under its outer layer,
   // and stood on that layer to turn up. Folded in half behind, as origami.me's diagrams have it, its flaps lie
   // outside. The dolphin's and whale's lower fins turned up through the body until 28 November 2026.)
-  // Curling the petals out, in rows turned by bends of their own: the rows stand off their neighbours by different
-  // numbers of layers. (The dragon's wings, spread the same way, came off on 28 November 2026: their ribs, beyond a
-  // wing standing up, now stand off as the wing does.)
-  lily: 0.0125,
-  // Pressing it flat and joining the ends: rigid links set on a ring, where they hook into each other.
-  'rainbow-chain': 0.011,
+  // (The lily's petals, curled out, 1.8 mm off where they're hinged, came off on 4 December 2026: they opened on a line
+  // short of the ends of slivers lying over them, so each stood up on top of those. The dragon's wings, spread the
+  // same way, came off on 28 November 2026: their ribs, beyond a wing standing up, now stand off as the wing does.)
+  // (The rainbow chain came off on 5 December 2026. Pressed flat, its first link's top half tilts 2.57° up over the
+  // next link's half while its bottom half lies flat, a hair past the 2.56° within which the viewer drew the bend
+  // round a fold, so its closed end showed 1.6 mm open. The viewer now draws it within 3.6°: see `PARALLEL` in
+  // fold/breaks.ts.)
 };
 
 /**

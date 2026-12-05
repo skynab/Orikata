@@ -29,6 +29,15 @@ export interface BentWay {
    * the fox's tail from 4.8 to 9.6, the penguin's head from 4.9 to 7.0 (December 2026).
    */
   still?: 'loose';
+  /**
+   * Keep edges from passing through each other as well as corners through paper (see edges.ts), where triangles
+   * would otherwise cross like the links of a chain. The crane's neck, from 0.0037 to 0.0032 (December 2026); the
+   * swallow's second wing barely changes (0.0037 to 0.0036), and the heart's top goes deeper (0.0051 to 0.0061).
+   * Not the default: it takes up to twice as long to solve.
+   */
+  edges?: boolean;
+  /** Never pass paper through paper on the way (see bend/swept.ts): contacts without sides, every move checked along its way. */
+  swept?: boolean;
 }
 
 const NEAR = 0.08;
@@ -139,6 +148,8 @@ function solveBentWay(end: FoldFrame, rigid: Transition, way: BentWay): FoldFram
     side,
     stages,
     compliance: { guide: GUIDE_COMPLIANCE },
+    edgeContacts: way.edges,
+    swept: way.swept,
   });
   const from = end.faces_parent;
   return frames.map((coords, k) => ({
