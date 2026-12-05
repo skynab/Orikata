@@ -218,7 +218,9 @@ describe('paper passing through paper', () => {
     ).map((q) => at(flat, q).layer);
     const up = [wallP, flapLow, brimP, flapHigh, sailP, sailS, brimS, wallS];
     expect(up).toEqual([...up].sort((a, b) => a - b));
-  });
+    // Looking through every step: the first squash plays through 24 bent frames (December 2026), over 5 s here with
+    // the other tests running.
+  }, 30_000);
 
   it('unfolds several folds one at a time, and keeps that in .fold files', () => {
     const r = new Recipe({ id: 'kite', title: 'Kite', sheet: { size: [1, 1], front: '#fff', back: '#000' } });
