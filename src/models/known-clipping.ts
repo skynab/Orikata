@@ -98,8 +98,8 @@ export const TEAR = 0.01;
 export const TEARS: Record<string, number> = {
   // Found looking at the last fortieth of each step (20 November 2026), where the joins can let go of paper held
   // the way it started, so it jumps into place (docs/clipping-plan.md). (The chrysanthemum's squashes, 0.013, came
-  // off on 2 December 2026, bent on the way.)
-  'rainbow-chain': 0.043, // Joining the ends.
+  // off on 2 December 2026, bent on the way. The rainbow chain's ends, joined, 0.043, came off on 4 December 2026,
+  // when the checks first looked at models as the viewer reads them from their files: so played, they part by 0.0017.)
   lily: 0.018, // The petal folds, stood up first so they no longer snap down at the end: apart a little on the way.
 };
 

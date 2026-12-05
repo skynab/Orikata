@@ -30,7 +30,12 @@ export function checkModels(shard: number) {
   describe.each(models.map((m) => [m.id, m] as const))('%s', (id, model) => checks(id, model));
 }
 
-function checks(id: string, model: ReturnType<(typeof RECIPES)[number]>) {
+function checks(id: string, built: ReturnType<(typeof RECIPES)[number]>) {
+  // The model as the viewer gets it, read back from its .fold file, which rounds coordinates to 1e-9: how a step
+  // plays can turn on that. The rainbow chain's ends, joined, came apart by 0.042 as its recipe made them, and by
+  // 0.0017 as the viewer plays them (4 December 2026), so its entry in `TEARS` covered a tear nobody saw. Only the
+  // checks of the files themselves, and of folding again from them, look at the model as built.
+  const model = fromFoldFile(JSON.parse(JSON.stringify(toFoldFile(built))));
   // Animating every step of the biggest models (the kusudama's 61 sheets) takes up to 20 s; the later tests reuse it.
   it('folds without stretching, tearing or tangling', () => {
     expect(problems(model)).toEqual([]);
@@ -102,9 +107,9 @@ function checks(id: string, model: ReturnType<(typeof RECIPES)[number]>) {
   });
 
   it('matches its generated files (run `npm run models` if not)', () => {
-    expect(JSON.parse(file(`${id}.fold`))).toEqual(JSON.parse(JSON.stringify(toFoldFile(model))));
-    expect(file(`${id}.svg`)).toBe(thumbnailSvg(model));
-    expect(file(`${id}-preview.svg`)).toBe(previewSvg(model));
+    expect(JSON.parse(file(`${id}.fold`))).toEqual(JSON.parse(JSON.stringify(toFoldFile(built))));
+    expect(file(`${id}.svg`)).toBe(thumbnailSvg(built));
+    expect(file(`${id}-preview.svg`)).toBe(previewSvg(built));
   });
 
   // Replaying a bend solves it again: up to 40 s on its own (the balloon and balloon rabbit), over 60 s with the
@@ -112,7 +117,7 @@ function checks(id: string, model: ReturnType<(typeof RECIPES)[number]>) {
   // about 85 s on their own.
   it('folds again from its .fold file exactly as its recipe did', { timeout: 420_000 }, () => {
     const warnings: string[] = [];
-    const read = fromFoldFile(JSON.parse(JSON.stringify(toFoldFile(model))), warnings);
+    const read = fromFoldFile(JSON.parse(JSON.stringify(toFoldFile(built))), warnings);
     expect(warnings).toEqual([]);
     const { model: again, status, error } = replay(read);
     expect(error).toBeUndefined();
