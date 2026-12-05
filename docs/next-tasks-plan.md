@@ -1,6 +1,6 @@
 # Plan: what's next (November 2026)
 
-Where Orikata stands on 7 November 2026 (brought up to date 23 November): the housekeeping done, what's waiting on a decision or on something
+Where Orikata stands on 7 November 2026 (brought up to date 23 November and 5 December): the housekeeping done, what's waiting on a decision or on something
 only the owner can see, and the order of work after that. Each area keeps its detail in its own plan; this
 one points to them and is kept up to date as items close.
 
@@ -16,16 +16,17 @@ request.
 | The decision on `PROVENANCE.md` was in the `PLAN.md` decisions log twice | Done: one copy removed. |
 | Fold'N Fly plan: "Orikata's own planes need names of their own" | Done: they're the corkscrew and the flying saucer. Taken off the open questions. |
 | A link here from `PLAN.md` | Done, under the milestones. |
-| CI's first run (`Tests`, 7 November, on `dev` at `933b887`) | **Failed in the end-to-end job**: found and fixed 8 November (see "Waiting" below), to confirm on CI. The type check and unit tests passed. The e2e job's report was never uploaded, as Playwright wasn't writing one; on CI it now writes an HTML report, with a trace of each test that fails once and is run again, which the workflow uploads as `playwright-report`. |
+| CI's first run (`Tests`, 7 November, on `dev` at `933b887`) | **Failed in the end-to-end job**: found and fixed 8 November (see "Waiting" below), confirmed on CI 3 December. The type check and unit tests passed. The e2e job's report was never uploaded, as Playwright wasn't writing one; on CI it now writes an HTML report, with a trace of each test that fails once and is run again, which the workflow uploads as `playwright-report`. |
 | Finished sessions' worktrees | Done: "Lesson: common origami folds", "Lesson: origami bases" and "Standardise fold vocabulary and unfold logic" are archived and their worktrees removed. Their work is all in `dev` (the third's commit, `5dbf414`, landed in another form: `CREASE_KINDS`, `FOLD_KINDS`, `lastFold`). |
 | Old branches, and the `fold-grazes` worktree | The branches are gone (checked 23 November: only `dev` and `main` here and on GitHub). The `fold-grazes` worktree and its branch were removed 26 November. |
-| Release `dev` to `main` | See Progress at the end. |
+| Release `dev` to `main` | Done 5 December: `dev-to-main-2` (#15) merged, so `main` is level with `dev` as of `b99ff6e` (see "Waiting"). |
 
 ## Waiting
 
 Things that can't be settled from the code alone.
 
-- **CI's e2e job, to confirm.** Found 8 November from its log: on the phone, two Studio tests (the tape tool, the
+- ✅ **CI's e2e job.** Confirmed 3 December: CI's first green run (on `dev`) passed it, as has every run since; it
+  takes about 3 minutes. Found 8 November from its log: on the phone, two Studio tests (the tape tool, the
   named folds) waited the whole 30 s to click a tool. A runner's fonts are wider than Windows', so the Studio's
   tool bar wraps onto more lines and leaves less height; on a narrow screen the 3D preview kept its 220 px and
   spilled down over the tools, taking their clicks. And the editor's top bar made the page wider than a phone
@@ -33,7 +34,7 @@ Things that can't be settled from the code alone.
   the preview shrinks into what height is left and the Studio's middle is clipped; on screens up to 760 px the
   editor's crowded top bar scrolls sideways in one line (its "Studio" title hidden; a screen-reader label inside it
   had been left past the screen's edge); a long hint wraps. A new test checks the editor fits the screen and its
-  tools take taps (it fails on the old layout). Passes here; confirm on CI's next run, after a push.
+  tools take taps (it fails on the old layout).
 - ✅ **The New cutoff.** Moved from `2026-10-28` (54 models New) to `2026-11-21` on 23 November: the 12 models
   of OrigamiOK's advanced batch and origami.me's latest five keep their stars.
 - ✅ **Sword or easy sword.** `easy-sword` (one square, 9 steps, difficulty 1) went in on 29 October "to compare
@@ -41,10 +42,17 @@ Things that can't be settled from the code alone.
   both, a strip and a square at two levels.
 - ✅ **The `paper-breaking-bug` branch**: gone, here and on GitHub (checked 23 November). "Creases round a point
   fold in step" and "Paper joined up sooner, and to the end" took on its problem.
-- **Releasing `dev` to `main`.** Branches `dev-to-main-11` and `dev-to-main-12` exist here (seen 26 November), so
-  releases have gone out since `dev-to-main-10` (14 November). The next carries the origami.me batch's last models
-  (horse, crab), the chicken's comb, five planes and cuts that throw a piece away; left to the owner (decided 26
-  November), after confirming the submissions migration (below) has been run on Supabase.
+- ✅ **Releasing `dev` to `main`.** `dev-to-main-12` (#13) went out 26 November, then the numbering started again:
+  `dev-to-main-1` (#14) on 3 December and `dev-to-main-2` (#15) on 5 December, which left `main` level with `dev` as
+  of `b99ff6e`. Between them they carried the origami.me batch's last models (horse, crab), five planes, cuts that
+  throw a piece away and everything since. The submissions migration (below) matters once the site has accounts,
+  which it doesn't yet (next item).
+- **The site's variables on GitHub.** None are set on the repository (checked 5 December), so the site on Pages
+  builds without them. `VITE_CONTACT_EMAIL`: the deploy workflow passes it since 5 December; set it before launch,
+  as the privacy policy gives it (`docs/launch-legal.md`, "Open before launch"). `VITE_SUPABASE_URL` and
+  `VITE_SUPABASE_ANON_KEY`: without them there are no accounts or cloud Studio; run the submissions migration before
+  setting them. The workflow doesn't pass the Donate links (`VITE_DONATE_LINK_*`) or `VITE_STUDIO`, so the site has
+  no Donate button and no Studio; add them to `pages.yml` if either is wanted there.
 - ✅ **The Studio's submissions** (`docs/studio-plan.md`, part 4: ownership and licence): decided and made 13
   November. **Before deploying**, run the new migration (`20261113000000_submissions.sql`) on the Supabase project
   (`docs/accounts.md`). Its other open questions are settled and done: the cloud panel stays for creators with Submit
@@ -59,8 +67,9 @@ Things that can't be settled from the code alone.
 
 ## Branches to delete by hand
 
-None (26 November): the `fold-grazes` worktree, merged into `dev` at `933b887` with only scratch files of its own,
-and its branch are removed.
+5 December: `dev-to-main-1` and `dev-to-main-2` here, and `dev-to-main-2` on GitHub, both merged (#14 and #15).
+Earlier (26 November) the `fold-grazes` worktree, merged into `dev` at `933b887` with only scratch files of its own,
+and its branch were removed.
 
 ## Order of work
 
@@ -81,10 +90,19 @@ the boat are in the gallery; the iris is still to come.
 
 ### 2. Grazes
 
-`GRAZES` in `src/models/model-checks.ts` (until 11 November in `models.test.ts`) lets models pass paper through
-paper deeper than a few layers (0.005). Each one taken off is a small, tested win; the test fails once a model no
-longer needs its entry, so the list can't go stale. Depths as measured on 11 November, each entry allowing a little
-more (the frog's tightened from 0.013 to 0.011):
+`GRAZES` in `src/models/known-clipping.ts` (until 11 November in `models.test.ts`), checked by
+`src/models/model-checks.ts`, lets steps pass paper through paper deeper than `GRAZE` (five layers, 0.0035, since
+20 November). Each one taken off is a small, tested win; the test fails once a model no longer needs its entry, so
+the list can't go stale. Since 27 November the entries are by step.
+
+Still listed on 5 December, ten models: the lily (steps 22, 25, 28, 31; 0.011 at most), swan (13, 0.014), whale (21,
+its tail turning up), frog (44 to 50), shallow masu lid (30), rainbow chain (14, 15), boat (8, 13, 14), horse (30,
+31), heart (12) and folds lesson (65, 66). Off since the table below: the crane, fox, penguin, pinwheel and swallow
+(folds bent on the way, 26 November to 4 December), the dolphin and the whale's fins (turned down, 28 November) and
+the seal (2 December, after it had come back on). The other lists: `RESTS` (through paper at rest) keeps the rainbow
+chain and shallow lid, `TEARS` (coming apart as it plays) the lily, and `BREAKS` (apart at rest) the fast glider and
+navy plane. The clipping plan's Progress (`docs/clipping-plan.md`) has every step tried since. The table is as
+measured on 11 November, each entry allowing a little more (the frog's tightened from 0.013 to 0.011):
 
 | Model | Depth | Where |
 |---|---|---|
@@ -139,13 +157,14 @@ the step, as the seal's and the king bee's had; a wider landing spread doesn't t
 
 The tests checked paper passing through paper as models play, but not joined paper coming apart, which is how
 the boat's small diamond tearing by 0.36 halfway went unnoticed (fixed 10 November). Since 11 November they check
-that too (`partings` in `collisions.ts`, `TEARS` in `src/models/model-checks.ts`): at 19 points through every step,
+that too (`partings` in `collisions.ts`, `TEARS` now in `src/models/known-clipping.ts`): at 19 points through every step,
 how much further each point of paper on several faces strays from where its corners are on average than it does
 at either end of the step, as the viewer draws it. What's apart at the ends anyway doesn't count: the gaps between
 layers at a fold, paper riding on paper, a cut's two sides. (A first survey, on 10 November, measured the copies'
 whole distance apart and counted those gaps, which made the rainbow chain's links look torn by 0.39; they part by
 0.002.) Up to 0.01 is allowed, about a 14-layer stack's thickness, 1.5 mm on a 15 cm sheet. Four models went
-further, each for a moment near a step's end; since 11 November none does, and `TEARS` is empty:
+further, each for a moment near a step's end; from 11 November none did, and `TEARS` was empty until 20 November,
+when the checks first looked at the last fortieth of each step and the lily's petal folds came back on (0.018):
 
 | Model | Apart | Where | Now | Why it parted |
 |---|---|---|---|---|
@@ -265,6 +284,10 @@ The frog now grazes a little deeper, 0.0106 at most (step 45) against 0.0094, st
   translations are checked against the models' files. 217 s, with 1075 tests (80 more: one guides check a model).
   The kusudama alone takes 84 s of checks, so its shard sets the pace; three or six shards would put the
   kusudama, rainbow chain, balloon and cup in one.
+
+  They've grown back since, with every fold bent on the way: on 5 December CI's unit job took 24 min 55 s of its
+  30-minute limit, so the limit went to 60 (`.github/workflows/test.yml`; the end-to-end job, about 3 minutes, keeps
+  its 30). More shards, or the bent models' checks spread across them, would bring it down.
 - ✅ **The fold engine's messages in every language** (13 November; milestone 9 had left them English only). The
   62 things the engine says when a fold can't be made (a squash with no flap there, a cut that misses the paper,
   folds that can't lie flat) are kept by code in `src/fold/messages.ts`, in English, which `en.ts` takes as its
@@ -290,7 +313,8 @@ The frog now grazes a little deeper, 0.0106 at most (step 45) against 0.0094, st
 - ✅ **CI's actions on Node 24** (12 November): `checkout`, `setup-node` and `upload-artifact` moved from `@v4`
   (built for Node 20, which GitHub has deprecated) to `@v7`, and Pages' `upload-pages-artifact@v3` and
   `deploy-pages@v4` to `@v5`. None of the breaking changes on the way reach these workflows: they don't use
-  `pull_request_target`, a registry token or dotfiles in `dist`. To confirm on CI's next run, after a push.
+  `pull_request_target`, a registry token or dotfiles in `dist`. Confirmed: CI's runs are green since 3 December,
+  and Pages deployed with them on 5 December.
   `ubuntu-latest` is also moving to Ubuntu 26.
 
 ### 5. Models, and the engine features they wait on
@@ -314,7 +338,7 @@ Also: the chicken stood up with `assemble`, and the wallet opened part way with 
 
 | Item | Status |
 |---|---|
-| Housekeeping | Done but for the `fold-grazes` worktree (above). 12 November: settled questions taken off "Waiting", CI's actions moved to Node 24 (see Smaller). 23 November: branches checked, the New cutoff moved, the content batches added (5), `docs/origami-me-candidates.md` brought up to date. |
+| Housekeeping | Done (the `fold-grazes` worktree removed 26 November). 12 November: settled questions taken off "Waiting", CI's actions moved to Node 24 (see Smaller). 23 November: branches checked, the New cutoff moved, the content batches added (5), `docs/origami-me-candidates.md` brought up to date. 5 December: CI's e2e fix and Node 24 actions confirmed, `dev` released to `main` (#15), the contact email passed to the Pages build, the merged release branches listed for deleting, and the graze lists brought up to date (see 2). |
 | Models | 21–22 November: OrigamiOK's advanced batch done, origami.me's eight paused at five (see 5). 23 November: coloured pen marks, and the chicken's comb, kimono's obi and parrot's beak drawn with them. 24 November: Orikata's own swallow, and pinches (the chicken's landmarks). 25 November: the chicken's comb folded as origami.me folds it, and the horse, both worked out from origami.me's diagrams looked at as pictures. |
 | Studio, rows 6 and the open questions | Done 11 November: bend with crease goals, share links, a first-visit tour, a note on phones, Submit hidden (`docs/studio-plan.md`). |
 | Unit tests' speed | Done 11 November: 444 s to 217 s, the model checks in four shards (see Smaller). |
