@@ -128,10 +128,9 @@ export const BREAKS: Record<string, number> = {
   // (The seal's upper flipper, 1.7 mm off, came off on 2 December 2026: it lay inside the body, under its outer layer,
   // and stood on that layer to turn up. Folded in half behind, as origami.me's diagrams have it, its flaps lie
   // outside. The dolphin's and whale's lower fins turned up through the body until 28 November 2026.)
-  // Curling the petals out, in rows turned by bends of their own: the rows stand off their neighbours by different
-  // numbers of layers. (The dragon's wings, spread the same way, came off on 28 November 2026: their ribs, beyond a
-  // wing standing up, now stand off as the wing does.)
-  lily: 0.0125,
+  // (The lily's petals, curled out, 1.8 mm off where they're hinged, came off on 4 December 2026: they opened on a line
+  // short of the ends of slivers lying over them, so each stood up on top of those. The dragon's wings, spread the
+  // same way, came off on 28 November 2026: their ribs, beyond a wing standing up, now stand off as the wing does.)
   // Pressing it flat and joining the ends: rigid links set on a ring, where they hook into each other.
   'rainbow-chain': 0.011,
 };
