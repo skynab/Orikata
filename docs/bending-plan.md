@@ -632,6 +632,22 @@ is behind its guides stage by stage, how deep paper goes through paper, and its 
      fold has that (Maekawa). Folding all four petals first instead, every one of the eight swivels fails. So no order
      of these folds is rigid; real paper takes a little new crease at the vertex as the petal fold passes. It waits
      for row 10 of "Improving the solver" (creases that form), and stays coming soon until then.
+   - **A new crease at the vertex, and swivels after all the petals, looked for** (5 December 2026, later). Before the
+     third flap's petal fold, the neighbours' swivel pleats meet its half at the meet itself (where the kite crease and
+     the hinge meet the squash line), not lower down: two pleats of 11.25° each (rays at −11.25° and 0°, and at 45° and
+     56.25°, measured from the meet with the spine pointing down), one the other's mirror image across the squash line,
+     because the swivel pleated both layers while the squash line was folded. Folded, they cancel and the meet's angles
+     balance (Kawasaki); once the petal fold opens the squash line there, their turns add, and the meet is 45° out
+     (alternate angles 202.5° and 157.5°). No small crease takes that up: one more crease leaves the count odd; keeping
+     the squash line folded and carrying the hinge on past the meet balances the angles (a crease at 90°), but every
+     petal fold made that way, valley or mountain, over the kite flap, the half, the quarter or every layer, with the
+     squash line opened or not, still can't fold flat further out. Absorbing 45° needs a 22.5° gusset, not a little
+     crease. Swivels after all four petal folds were searched too (pivot and hinge each the meet, the sheet corner, the
+     squash line's end, the tip, the spine's end or the top point; ±3.75° to ±45°; the pleat in the quarter, the half,
+     both quarters or every layer: 2880 a side): about 120–150 a side fold flat, but every one checked swings the
+     model's whole lower half across (the pleat reaching every layer), and the next petal then can't fold down.
+     Creases that form in the bend solver (row 10) wouldn't be enough alone either: bent paper can't be folded further,
+     and the iris folds on for seven more steps after its swivels. Still coming soon.
 
 9. **The cup, opened** (October 2026). Squeezed at its sides, the cup's walls bow apart into a mouth; it's stood up on
    its bottom crease as it opens. In the gallery.
