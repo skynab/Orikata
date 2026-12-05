@@ -64,9 +64,6 @@ export const en = {
   brandMenu: {
     title: 'Orikata menu',
     previews: 'Play the cards’ folds',
-    paper: 'Paper',
-    experimental: 'experimental',
-    patterns: { plain: 'Plain', asanoha: 'Hemp leaf (asanoha)', seigaiha: 'Waves (seigaiha)', shippo: 'Linked circles (shippō)', ichimatsu: 'Checks (ichimatsu)', kikko: 'Tortoiseshell (kikkō)', same: 'Shark skin dots (same komon)', sakura: 'Cherry blossom (sakura)', washi: 'Washi fibres', 'asanoha-gold': 'Hemp leaf in gold', 'seigaiha-duo': 'Waves in two colours', 'ichimatsu-duo': 'Checks in two colours', 'sakura-duo': 'Cherry blossom in two colours' },
   },
   card: {
     favorite: 'Favourite: {{name}}',
@@ -356,6 +353,13 @@ export const en = {
     tableTitle: 'Show the grid on the table, for a sense of scale (T)',
     reset: 'Reset view',
     resetTitle: 'Reset view (0) · hold to frame each step as it comes',
+    paper: 'Paper',
+    paperTitle: 'Paper: plain, or a pattern printed on it',
+    printOn: 'Print on',
+    oneSide: 'One side',
+    bothSides: 'Both sides',
+    patternsLabel: 'Paper patterns',
+    patterns: { plain: 'Plain', asanoha: 'Hemp leaf (asanoha)', seigaiha: 'Waves (seigaiha)', shippo: 'Linked circles (shippō)', ichimatsu: 'Checks (ichimatsu)', kikko: 'Tortoiseshell (kikkō)', same: 'Shark skin dots (same komon)', sakura: 'Cherry blossom (sakura)', washi: 'Washi fibres', 'asanoha-gold': 'Hemp leaf in gold', 'seigaiha-duo': 'Waves in two colours', 'ichimatsu-duo': 'Checks in two colours', 'sakura-duo': 'Cherry blossom in two colours' },
     resetFollowingTitle: 'Reset view (0) · framing each step · hold to stop',
     followOn: 'The view frames each new step',
     followOff: 'The view stays put between steps',

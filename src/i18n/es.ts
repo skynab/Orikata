@@ -122,9 +122,6 @@ export const es: Messages = {
   brandMenu: {
     title: 'Menú de Orikata',
     previews: 'Mostrar los pliegues en las tarjetas',
-    paper: 'Papel',
-    experimental: 'experimental',
-    patterns: { plain: 'Liso', asanoha: 'Hoja de cáñamo (asanoha)', seigaiha: 'Olas (seigaiha)', shippo: 'Círculos enlazados (shippō)', ichimatsu: 'Cuadros (ichimatsu)', kikko: 'Caparazón de tortuga (kikkō)', same: 'Puntos de piel de tiburón (same komon)', sakura: 'Flor de cerezo (sakura)', washi: 'Fibras de washi', 'asanoha-gold': 'Hoja de cáñamo en oro', 'seigaiha-duo': 'Olas en dos colores', 'ichimatsu-duo': 'Cuadros en dos colores', 'sakura-duo': 'Flor de cerezo en dos colores' },
   },
   card: {
     favorite: 'Favorito: {{name}}',
@@ -414,6 +411,13 @@ export const es: Messages = {
     tableTitle: 'Mostrar la cuadrícula de la mesa, para ver la escala (T)',
     reset: 'Restablecer vista',
     resetTitle: 'Restablecer vista (0) · mantén pulsado para encuadrar cada paso',
+    paper: 'Papel',
+    paperTitle: 'Papel: liso, o con un estampado',
+    printOn: 'Estampar en',
+    oneSide: 'Una cara',
+    bothSides: 'Las dos caras',
+    patternsLabel: 'Estampados del papel',
+    patterns: { plain: 'Liso', asanoha: 'Hoja de cáñamo (asanoha)', seigaiha: 'Olas (seigaiha)', shippo: 'Círculos enlazados (shippō)', ichimatsu: 'Cuadros (ichimatsu)', kikko: 'Caparazón de tortuga (kikkō)', same: 'Puntos de piel de tiburón (same komon)', sakura: 'Flor de cerezo (sakura)', washi: 'Fibras de washi', 'asanoha-gold': 'Hoja de cáñamo en oro', 'seigaiha-duo': 'Olas en dos colores', 'ichimatsu-duo': 'Cuadros en dos colores', 'sakura-duo': 'Flor de cerezo en dos colores' },
     resetFollowingTitle: 'Restablecer vista (0) · encuadrando cada paso · mantén pulsado para dejarlo',
     followOn: 'La vista encuadra cada paso nuevo',
     followOff: 'La vista no se mueve entre pasos',

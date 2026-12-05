@@ -1,6 +1,6 @@
 /**
- * Patterned paper, an experiment (docs/paper-textures-plan.md): traditional Japanese motifs printed on the paper's
- * coloured side, as on chiyogami. Each is drawn in code onto a canvas as one tile that repeats without a seam, in
+ * Patterned paper (docs/paper-textures-plan.md), chosen in the viewer: traditional Japanese motifs printed on the
+ * paper's coloured side, as on chiyogami, or on both sides. Each is drawn in code onto a canvas as one tile that repeats without a seam, in
  * two colours worked out from the model's own (so each model keeps its look), with a little grain so it still reads
  * as paper. A few are printed in a second colour of their own besides the model's, as much chiyogami is: gold, or a
  * hue that sets the model's off. Nothing is stored as an image: they stay sharp, a few kilobytes in all, and ours to licence. The motifs
@@ -304,13 +304,40 @@ export function patternCanvas(pattern: Pattern, colour: string, width = 512): HT
 }
 
 /**
+ * The colour each side of a sheet is printed in, or null where it stays plain. On one side, only the coloured side
+ * is printed (see `printedSide`) and the other keeps its own colour. On both sides, the other is printed too: in
+ * its own colour if it has one, and if it's white, in a paler shade of the coloured side's, so both sides show
+ * colour and the two still tell apart. A sheet white on both sides stays plain either way.
+ */
+export function printing(front: string, back: string, both: boolean): { front: string | null; back: string | null } {
+  const printed = printedSide(front, back);
+  if (!printed) return { front: null, back: null };
+  const colours = { front, back };
+  const other = printed === 'front' ? 'back' : 'front';
+  const result: { front: string | null; back: string | null } = { front: null, back: null };
+  result[printed] = colours[printed];
+  if (both) result[other] = colourfulness(colours[other]) < WHITE ? paler(colours[printed]) : colours[other];
+  return result;
+}
+
+/** How colourful a side has to be to count as coloured rather than white (see `colourfulness`). */
+const WHITE = 0.12;
+
+/** A colour mixed most of the way to white: a printed white side's colour on both-sided paper. */
+function paler(colour: string): string {
+  const [r, g, b] = rgb(colour);
+  const mix = (c: number) => Math.round((c + (1 - c) * 0.6) * 255);
+  return `#${[r, g, b].map((c) => mix(c).toString(16).padStart(2, '0')).join('')}`;
+}
+
+/**
  * Which side of a sheet to print on: the coloured one, the one further from white. Null if both are near white
  * (nothing to print in), or if both are coloured about as much, which is picked by the back (most models are
  * folded white side up, coloured side down).
  */
 export function printedSide(front: string, back: string): 'front' | 'back' | null {
   const [f, b] = [colourfulness(front), colourfulness(back)];
-  if (Math.max(f, b) < 0.12) return null;
+  if (Math.max(f, b) < WHITE) return null;
   return f > b + 0.05 ? 'front' : 'back';
 }
 

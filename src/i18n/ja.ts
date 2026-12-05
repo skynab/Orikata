@@ -122,9 +122,6 @@ export const ja: Messages = {
   brandMenu: {
     title: 'Orikata メニュー',
     previews: 'カードで折り方を再生する',
-    paper: '紙',
-    experimental: '試験中',
-    patterns: { plain: '無地', asanoha: '麻の葉', seigaiha: '青海波', shippo: '七宝', ichimatsu: '市松', kikko: '亀甲', same: '鮫小紋', sakura: '桜', washi: '和紙', 'asanoha-gold': '金の麻の葉', 'seigaiha-duo': '二色の青海波', 'ichimatsu-duo': '二色の市松', 'sakura-duo': '二色の桜' },
   },
   card: {
     favorite: 'お気に入り：{{name}}',
@@ -414,6 +411,13 @@ export const ja: Messages = {
     tableTitle: '机にグリッドを表示して大きさの目安にする (T)',
     reset: '視点をリセット',
     resetTitle: '視点をリセット（0）・長押しで手順ごとに合わせる',
+    paper: '紙',
+    paperTitle: '紙：無地、または柄を印刷',
+    printOn: '印刷する面',
+    oneSide: '片面',
+    bothSides: '両面',
+    patternsLabel: '紙の柄',
+    patterns: { plain: '無地', asanoha: '麻の葉', seigaiha: '青海波', shippo: '七宝', ichimatsu: '市松', kikko: '亀甲', same: '鮫小紋', sakura: '桜', washi: '和紙', 'asanoha-gold': '金の麻の葉', 'seigaiha-duo': '二色の青海波', 'ichimatsu-duo': '二色の市松', 'sakura-duo': '二色の桜' },
     resetFollowingTitle: '視点をリセット（0）・手順ごとに合わせ中・長押しでやめる',
     followOn: '手順ごとに視点を合わせます',
     followOff: '手順が変わっても視点はそのままです',

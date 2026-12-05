@@ -27,7 +27,7 @@ import type { FoldFrame, OrigamiModel, Vec2, Vec3 } from '../fold/types';
 import { usePlayback } from '../state/playback';
 import { useSettings } from '../state/settings';
 import { patternTexture } from './pattern-texture';
-import { printedSide } from './patterns';
+import { printing } from './patterns';
 import { add, cross, dot, lerp, normal, normalize, scale, sub } from '../fold/geometry3d';
 
 /**
@@ -52,12 +52,16 @@ export function FoldedPaper({ model, edgeColor }: { model: OrigamiModel; edgeCol
   const invalidate = useThree((s) => s.invalidate);
   viewHeight.value = useThree((s) => s.size.height * s.viewport.dpr);
   const grain = useMemo(paperGrain, []);
-  // Patterned paper (an experiment, chosen in the Orikata menu): printed on each sheet's coloured side, in its colour.
+  // Patterned paper (chosen in the viewer's Paper menu): printed on each sheet's coloured side, or on both, each in
+  // the colour `printing` gives it.
   const paper = useSettings((s) => s.paper);
+  const bothSides = useSettings((s) => s.bothSides);
   const sides = model.sheets.map((sheet) => {
-    const printed = paper === 'plain' ? null : printedSide(sheet.front, sheet.back);
-    const side = (which: 'front' | 'back') =>
-      printed === which && paper !== 'plain' ? { color: '#ffffff', map: patternTexture(paper, sheet[which]) } : { color: sheet[which], map: grain };
+    const printed = paper === 'plain' ? { front: null, back: null } : printing(sheet.front, sheet.back, bothSides);
+    const side = (which: 'front' | 'back') => {
+      const ink = printed[which];
+      return ink && paper !== 'plain' ? { color: '#ffffff', map: patternTexture(paper, ink) } : { color: sheet[which], map: grain };
+    };
     return { front: side('front'), back: side('back') };
   });
 

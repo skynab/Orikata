@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { FirstIcon, HalfStepIcon, LockIcon, MoreIcon, NextIcon, PauseIcon, PrevIcon, ReplayIcon, ResetIcon, TableIcon } from '../app/icons';
 import { usePlayback } from '../state/playback';
 import { useViewer } from '../state/viewer';
+import { PaperButton } from './PaperMenu';
 import { useHold } from './useHold';
 import { VIEWS } from './views';
 
@@ -23,9 +24,10 @@ interface Mark {
 
 /**
  * The viewer's step bar: going through the steps (first, back, replay, next, half a step, speed), the scrubber with
- * the model's sections and key points marked on it, and the view controls (the views, lock, table, reset).
+ * the model's sections and key points marked on it, and the view controls (the views, lock, table, paper, reset).
+ * `sheet` is the model's first sheet, whose colours the Paper menu's swatches show.
  */
-export function PlaybackBar({ sections, keyPoints }: { sections: Mark[]; keyPoints: Mark[] }) {
+export function PlaybackBar({ sections, keyPoints, sheet }: { sections: Mark[]; keyPoints: Mark[]; sheet?: { front: string; back: string } }) {
   const { t } = useTranslation();
   // Narrow screens hide the view controls (Free, Top, …) until asked for.
   const [viewsOpen, setViewsOpen] = useState(false);
@@ -106,6 +108,7 @@ export function PlaybackBar({ sections, keyPoints }: { sections: Mark[]; keyPoin
         >
           <TableIcon />
         </button>
+        <PaperButton sheet={sheet} />
         <ResetButton />
       </div>
     </footer>

@@ -66,6 +66,17 @@ export const StudioIcon = icon(
   </>,
 );
 
+/** Patterned paper: a printed sheet with its corner folded over, for the viewer's Paper menu. */
+export const PatternIcon = icon(
+  <>
+    <path d="M4 4h16v9l-7 7H4z" />
+    <path d="M20 13h-7v7" />
+    <circle cx="8.5" cy="8.5" r="1.3" fill="currentColor" stroke="none" />
+    <circle cx="14" cy="8.5" r="1.3" fill="currentColor" stroke="none" />
+    <circle cx="8.5" cy="14" r="1.3" fill="currentColor" stroke="none" />
+  </>,
+);
+
 /** A square sheet with one corner folded over: Orikata's stand-in for "a model". */
 export const PaperIcon = icon(
   <>

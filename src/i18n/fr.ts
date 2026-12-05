@@ -122,9 +122,6 @@ export const fr: Messages = {
   brandMenu: {
     title: 'Menu Orikata',
     previews: 'Montrer les plis sur les cartes',
-    paper: 'Papier',
-    experimental: 'expérimental',
-    patterns: { plain: 'Uni', asanoha: 'Feuille de chanvre (asanoha)', seigaiha: 'Vagues (seigaiha)', shippo: 'Cercles entrelacés (shippō)', ichimatsu: 'Damier (ichimatsu)', kikko: 'Écaille de tortue (kikkō)', same: 'Points peau de requin (same komon)', sakura: 'Fleur de cerisier (sakura)', washi: 'Fibres de washi', 'asanoha-gold': 'Feuille de chanvre dorée', 'seigaiha-duo': 'Vagues en deux couleurs', 'ichimatsu-duo': 'Damier en deux couleurs', 'sakura-duo': 'Fleur de cerisier en deux couleurs' },
   },
   card: {
     favorite: 'Favori : {{name}}',
@@ -414,6 +411,13 @@ export const fr: Messages = {
     tableTitle: 'Afficher le quadrillage de la table, pour juger de l’échelle (T)',
     reset: 'Réinitialiser la vue',
     resetTitle: 'Réinitialiser la vue (0) · maintenir pour cadrer chaque étape',
+    paper: 'Papier',
+    paperTitle: 'Papier : uni, ou avec un motif imprimé',
+    printOn: 'Imprimer sur',
+    oneSide: 'Une face',
+    bothSides: 'Les deux faces',
+    patternsLabel: 'Motifs du papier',
+    patterns: { plain: 'Uni', asanoha: 'Feuille de chanvre (asanoha)', seigaiha: 'Vagues (seigaiha)', shippo: 'Cercles entrelacés (shippō)', ichimatsu: 'Damier (ichimatsu)', kikko: 'Écaille de tortue (kikkō)', same: 'Points peau de requin (same komon)', sakura: 'Fleur de cerisier (sakura)', washi: 'Fibres de washi', 'asanoha-gold': 'Feuille de chanvre dorée', 'seigaiha-duo': 'Vagues en deux couleurs', 'ichimatsu-duo': 'Damier en deux couleurs', 'sakura-duo': 'Fleur de cerisier en deux couleurs' },
     resetFollowingTitle: 'Réinitialiser la vue (0) · cadre chaque étape · maintenir pour arrêter',
     followOn: 'La vue cadre chaque nouvelle étape',
     followOff: 'La vue reste en place entre les étapes',

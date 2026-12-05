@@ -208,57 +208,6 @@ button.brand {
   gap: 8px;
 }
 
-.brand-menu .menu-section {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  margin-block-start: 4px;
-  padding: 8px 10px 4px;
-  border-block-start: 1px solid var(--line);
-}
-
-.brand-menu .menu-label {
-  color: var(--muted);
-  font-size: 13px;
-}
-
-.brand-menu .experimental {
-  margin-inline-start: 4px;
-  padding: 1px 6px;
-  border-radius: 999px;
-  background: var(--accent-soft);
-  color: var(--accent);
-  font-size: 11px;
-  font-weight: 600;
-}
-
-/* The paper choices: small squares in a grid of five. */
-.brand-menu .swatches {
-  display: grid;
-  grid-template-columns: repeat(5, 36px);
-  gap: 6px;
-}
-
-.brand-menu .swatch {
-  display: block;
-  width: 36px;
-  height: 36px;
-  padding: 2px;
-  border: 2px solid transparent;
-  border-radius: 8px;
-}
-
-.brand-menu .swatch img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  border-radius: 5px;
-}
-
-.brand-menu .swatch[aria-checked='true'] {
-  border-color: var(--accent);
-}
-
 .brand-menu .check {
   display: inline-block;
   width: 1em;
@@ -2442,4 +2391,63 @@ fieldset.choice legend {
   border-radius: 8px;
   background: var(--bg);
   cursor: pointer;
+}
+
+/* The viewer's Paper menu, opening above its button in the step bar: one side or both, then the papers, small
+   squares in a grid of five. Last in the file, so a phone's tighter view controls don't reach into it. */
+.paper-box {
+  position: relative;
+  display: flex;
+}
+
+.paper-menu {
+  position: absolute;
+  inset-block-end: calc(100% + 10px);
+  inset-inline-end: 0;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 10px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--bg);
+  box-shadow: 0 12px 32px rgb(0 0 0 / 0.15);
+}
+
+.paper-menu .segmented button {
+  flex: 1;
+  justify-content: center;
+  padding-inline: 12px;
+}
+
+.paper-menu .swatches {
+  display: grid;
+  grid-template-columns: repeat(5, 36px);
+  gap: 6px;
+}
+
+.paper-menu .swatch {
+  display: block;
+  width: 36px;
+  height: 36px;
+  padding: 2px;
+  border: 2px solid transparent;
+  border-radius: 8px;
+  background: none;
+}
+
+.paper-menu .swatch:hover {
+  background: var(--surface-hover);
+}
+
+.paper-menu .swatch img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 5px;
+}
+
+.paper-menu .swatch[aria-checked='true'] {
+  border-color: var(--accent);
 }
