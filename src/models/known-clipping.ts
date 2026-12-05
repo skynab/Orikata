@@ -56,11 +56,10 @@ export const GRAZES: Record<string, Record<number, number>> = {
   // Reverse folds, their points tucked in between the flap's halves (November 2026): the point turns as one and
   // settles in between, through about half the stack. Real paper bends a little to open the flap; rigid paper
   // can't without opening it right out (docs/next-tasks-plan.md). Played bent on the way (`bent`, see
-  // fold/bend/reverse.ts), most don't; the swallow's second wing, bent, still just over between the old samples
-  // (0.0037; no mesh or number of frames tried took it under, 27 November 2026, nor its edges kept apart, 0.0036). The
-  // crane's neck came off on 3 December 2026, its edges kept out of each other too (0.0037 to 0.0032: see bend/edges.ts).
+  // fold/bend/reverse.ts), most don't. The crane's neck came off on 3 December 2026, its edges kept out of each other
+  // too (0.0037 to 0.0032: see bend/edges.ts), and the swallow's second wing on 4 December, through 12 frames with its
+  // edges kept apart (0.0037 to 0.0030).
   horse: { 30: 0.008, 31: 0.008 }, // The tail and head, through the neck's stack (whatever the head's angle).
-  swallow: { 28: 0.004 },
   // Folding the top down: the white side triangles lie on the point it turns up through as it starts. Bent on the way
   // since 2 December 2026 (0.0123 to 0.0051, the paper round the triangles bending too); off when they can lift aside
   // (docs/lift-aside-plan.md).
