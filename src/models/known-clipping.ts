@@ -43,9 +43,11 @@ export const GRAZES: Record<string, Record<number, number>> = {
   // pass through the corners' ears below them, eight layers thick since they were stacked apart (27 November 2026,
   // from 0.008, when they lay on one another, no thickness at all, and showed through each other at rest).
   'masu-shallow-lid': { 30: 0.011 },
-  // Pressing it flat and joining the ends: rigid links set on a ring dip into each other where they cross. (Adding the
-  // last links, step 13, came off on 28 November 2026, joined up as it plays now that `joinFixes` can.)
-  'rainbow-chain': { 14: 0.024, 15: 0.0505 },
+  // Pressing it flat, and joining the ends: links set on a ring dip into each other where they cross, as they go
+  // round (0.0497 until 4 December 2026, when each link came to bend across its middle on the ring, so links lie flat
+  // on each other where they overlap; but for the corners a bend line at 45° across a link cuts off its overlaps).
+  // (Adding the last links, step 13, came off on 28 November 2026, joined up as it plays now that `joinFixes` can.)
+  'rainbow-chain': { 14: 0.024, 15: 0.033 },
   // The first squash, tucking one end of the strip under the other: the back end reaches past the diagonal the
   // back triangle turns about, which runs through where the ends overlap (docs/clipping-plan.md, Progress); bent on
   // the way since 4 December 2026, from 0.0114 to 0.0054. The second squash, its twelve layers grazing as they turn
@@ -80,7 +82,9 @@ export const GRAZES: Record<string, Record<number, number>> = {
  * 3D fox and butterfly on 20 November, and the pirate hat the same day.
  */
 export const RESTS: Record<string, number> = {
-  'rainbow-chain': 0.017, // Pressing it flat and joining the ends: links dip into each other where they cross.
+  // Pressing it flat and joining the ends: links dip into each other where they cross, 6 layers at each joint round the
+  // ring, the corners of their overlaps cut off by each link's bend (from 0.017, rigid links, on 4 December 2026).
+  'rainbow-chain': 0.0047,
   'masu-shallow-lid': 0.0022, // Raising and locking the walls: at the inside corners, flaps run out to the corner's line, into the other wall's inner layers.
 };
 

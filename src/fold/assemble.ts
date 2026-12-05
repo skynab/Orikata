@@ -1,5 +1,6 @@
 import { FoldError, toFlat } from './fold';
 import { facePositions } from './frames';
+import { cross, dot, normal, normalize, scale, sub } from './geometry3d';
 import { settle } from './settle';
 import { shape, type Bend } from './shape';
 import type { FoldFrame, Vec2, Vec3 } from './types';
@@ -30,7 +31,8 @@ export interface Pose {
 
 /**
  * `settled`: the flat state was pressed flat first (`settle`), so its faces start from those heights, each part only
- * as thick as the paper there, rather than stacked by layer. Pieces can't be bent then.
+ * as thick as the paper there, rather than stacked by layer. A piece bent then is turned from where its paper lies
+ * pressed (a rainbow chain's links, each bent across its middle to curl the chain round into a ring).
  */
 export function assemble(base: FoldFrame, pieces: Piece[], { settled = false } = {}): FoldFrame {
   const flat = base.vertices_coords.every((p) => Math.abs(p[1]) <= 1e-6);
@@ -41,9 +43,9 @@ export function assemble(base: FoldFrame, pieces: Piece[], { settled = false } =
   const bends = pieces.flatMap((p, i) =>
     held.has(i) ? (p.bends ?? []).map((b): Bend => ({ ...b, only: (paper) => pieceOf(paper) === i && (!b.only || b.only(paper)) })) : [],
   );
-  if (settled && bends.length) throw new FoldError('flatCantBend');
-  const shaped = bends.length ? shape(base, bends) : base;
-  const placed = facePositions(settled ? settle(base) : shaped);
+  const pressed = settled ? settle(base) : null;
+  const shaped = bends.length ? shape(base, bends, pressed ? { lying: lyingOf(base, pressed) } : {}) : base;
+  const placed = facePositions(pressed && !bends.length ? pressed : shaped);
   const moves = pieces.map((p) => p.pose && rigidMove(p.pose));
 
   // Faces meeting at the same point of the sheet in the same place share a vertex, which keeps files small.
@@ -71,6 +73,31 @@ export function assemble(base: FoldFrame, pieces: Piece[], { settled = false } =
     faces_vertices,
     // Shaping cuts faces along the bends, each piece keeping its face of the flat state as its parent.
     faces_parent: bends.length && shaped.faces_parent ? shaped.faces_parent : shaped.faces_vertices.map((_, f) => f),
+  };
+}
+
+/**
+ * Where a point of the table on each face of `base` lies once pressed flat (`pressed`, as settle.ts makes it): each
+ * face is put down rigidly there, so it's moved as the face was, from its corners.
+ */
+function lyingOf(base: FoldFrame, pressed: FoldFrame): (face: number, at: Vec2) => Vec3 {
+  const flat = toFlat(base);
+  const moves = facePositions(pressed).map((to, f) => {
+    const from = flat[f].world.map(([x, z]): Vec3 => [x, 0, z]);
+    // A frame on each: along its first edge, across it, and its way up, the same way round on both.
+    const frameOf = (pts: Vec3[]) => {
+      const n = normal(pts);
+      const u = sub(pts[1], pts[0]);
+      const along = normalize(sub(u, scale(n, dot(u, n))));
+      return { o: pts[0], along, across: cross(n, along), n };
+    };
+    return [frameOf(from), frameOf(to)] as const;
+  });
+  return (f, [x, z]) => {
+    const [a, b] = moves[f];
+    const d = sub([x, 0, z], a.o);
+    const [s, t, h] = [dot(d, a.along), dot(d, a.across), dot(d, a.n)];
+    return [0, 1, 2].map((i) => b.o[i] + s * b.along[i] + t * b.across[i] + h * b.n[i]) as Vec3;
   };
 }
 

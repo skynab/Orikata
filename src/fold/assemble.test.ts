@@ -155,6 +155,17 @@ describe('pressing paper flat', () => {
     expect(Math.max(...ys)).toBeLessThan(1 + 4 * 0.0007);
     expect(problems(raised)).toEqual([]);
     expect(replayLast(raised).vertices_coords.length).toBe(raised.steps.at(-1)!.frame.vertices_coords.length);
+
+    // Bent as it's put together, a strip turns from where it lies pressed: the last one's far end, past x = 0.95,
+    // stood straight up, the rest of it as thin as before, and nothing stretched.
+    const bent = r.assemble({ title: 'Stand its end up' }, [{ sheet: 2, bends: [{ through: [table(0.95, -1), table(0.95, 1)], moving: table(1, 0), degrees: 90 }] }]).build();
+    const last = bent.steps.at(-1)!.frame;
+    const lastStrip = last.faces_vertices.filter((face) => face.every((v) => last.vertices_paper[v][0] > 15));
+    const tops = lastStrip.map((face) => Math.max(...face.map((v) => last.vertices_coords[v][1])));
+    expect(Math.max(...tops)).toBeGreaterThan(0.09);
+    expect(Math.min(...tops)).toBeLessThan(4 * 0.0007);
+    expect(problems(bent)).toEqual([]);
+    replayLast(bent).vertices_coords.forEach((p, i) => near(p, last.vertices_coords[i]));
   });
 
   it('moves a flat sheet onto a popped-up one, but bends nothing after a pop-up', () => {

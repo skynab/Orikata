@@ -16,7 +16,6 @@ export const ja: Messages = {
     cutMissesPaper: 'その切り線は紙を通っていません。',
     nothingCutAway: 'その部分はまだほかの紙とつながっているので、取りのぞけません。',
     edgeOnLine: 'その辺はすでにその線の上にあります。',
-    flatCantBend: '平らに押さえた紙は、組み合わせながら曲げられません。',
     foldsStretch: 'それらの折り目は、紙を伸ばさずに同時に開けません。',
     layersJoined: 'その層は下の層とつながっているので、それだけを折ると紙が破れます。もっと多くの層を折ってみてください。',
     linesNeedFlat: '折る線は机の上にあるので、紙が平らでなければなりません。',

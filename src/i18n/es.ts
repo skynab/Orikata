@@ -16,7 +16,6 @@ export const es: Messages = {
     cutMissesPaper: 'Ese corte no cruza el papel.',
     nothingCutAway: 'Esa pieza sigue unida al resto del papel, así que no se puede quitar.',
     edgeOnLine: 'Ese borde ya está sobre esa línea.',
-    flatCantBend: 'El papel aplanado no se puede curvar mientras se ensambla.',
     foldsStretch: 'Esos pliegues no se pueden abrir a la vez sin estirar el papel.',
     layersJoined: 'Esas capas están unidas a las de debajo, así que plegar solo esas rompería el papel. Prueba con más capas.',
     linesNeedFlat: 'Las líneas por las que plegar están sobre la mesa: el papel tiene que estar plano.',

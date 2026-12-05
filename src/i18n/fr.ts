@@ -16,7 +16,6 @@ export const fr: Messages = {
     cutMissesPaper: 'Cette coupe ne traverse pas le papier.',
     nothingCutAway: 'Ce morceau tient encore au reste du papier : on ne peut pas l’enlever.',
     edgeOnLine: 'Ce bord est déjà sur cette ligne.',
-    flatCantBend: 'Le papier aplati ne peut pas être courbé pendant l’assemblage.',
     foldsStretch: 'Ces plis ne peuvent pas s’ouvrir ensemble sans étirer le papier.',
     layersJoined: 'Ces couches sont reliées à celles du dessous : ne plier qu’elles déchirerait le papier. Essayez avec plus de couches.',
     linesNeedFlat: 'Les lignes de pliage sont sur la table : le papier doit être à plat.',

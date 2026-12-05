@@ -19,7 +19,6 @@ export const FOLD_MESSAGES = {
   cutMissesPaper: 'That cut doesn’t cross any paper.',
   nothingCutAway: 'That piece is still joined to the rest of the paper, so it can’t be taken away.',
   edgeOnLine: 'That edge is already on that line.',
-  flatCantBend: 'Paper pressed flat can’t be bent as it’s put together.',
   foldsStretch: 'Those folds can’t all open together without stretching the paper.',
   layersJoined: 'Those layers are joined to the ones below, so folding only them would tear the paper. Try more layers.',
   linesNeedFlat: 'Lines to fold along are on the table: the paper has to lie flat.',
