@@ -35,6 +35,14 @@ export function clearanceDepth(a: Vec3[], b: Vec3[]): number {
   return Math.max(edgesThrough(a, b, true), edgesThrough(b, a, true));
 }
 
+/**
+ * As `clearanceDepth`, with each polygon's unit normal (`normalOf`, or null for one with no area) worked out once
+ * beforehand: for comparing many faces with one another at once, each in many pairs.
+ */
+export function clearanceDepthWith(a: Vec3[], na: Vec3 | null, b: Vec3[], nb: Vec3 | null): number {
+  return Math.max(nb ? deepestThrough(a, b, true, nb).depth : 0, na ? deepestThrough(b, a, true, na).depth : 0);
+}
+
 /** As `clearanceDepth`, with where the deepest edge passes through the other polygon; null if they don't cross. */
 export function clearanceAt(a: Vec3[], b: Vec3[]): { depth: number; at: Vec3 } | null {
   const [one, other] = [deepestThrough(a, b, true), deepestThrough(b, a, true)];
@@ -46,8 +54,8 @@ function edgesThrough(edges: Vec3[], face: Vec3[], rim: boolean): number {
   return deepestThrough(edges, face, rim).depth;
 }
 
-function deepestThrough(edges: Vec3[], face: Vec3[], rim: boolean): { depth: number; at?: Vec3 } {
-  const n = normalOf(face);
+function deepestThrough(edges: Vec3[], face: Vec3[], rim: boolean, known?: Vec3): { depth: number; at?: Vec3 } {
+  const n = known ?? normalOf(face);
   if (!n) return { depth: 0 };
   let deepest = 0;
   let at: Vec3 | undefined;

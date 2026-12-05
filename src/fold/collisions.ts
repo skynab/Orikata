@@ -1,6 +1,6 @@
 import { partedBy, poseAt, stepTransition, together, type Transition } from './animate';
 import { facePositions, framesOf, LAYER_GAP } from './frames';
-import { box, clearanceAt, clearanceDepth, cornerKeys, normalOf, overlapping } from './cross3d';
+import { box, clearanceAt, clearanceDepthWith, cornerKeys, normalOf, overlapping } from './cross3d';
 import { bentOnTheWay } from './ops';
 import { sheetOf } from './sheets';
 import type { FoldFrame, OrigamiModel, Vec2, Vec3 } from './types';
@@ -200,18 +200,31 @@ export function partings(model: OrigamiModel, samples = PART_SAMPLES): { step: n
 /** Pairs of faces that cross `s` of the way through a step. */
 export function crossingAt(t: Transition, s: number, joined: Joined = 'point'): { faces: [number, number]; depth: number }[] {
   const pose = poseAt(t, s);
-  const keys = t.faces.map((f) => cornerKeys(f.paper));
+  let keys = keysOf.get(t);
+  if (!keys) keysOf.set(t, (keys = t.faces.map((f) => cornerKeys(f.paper))));
   const boxes = pose.map(box);
+  // Each face's normal, worked out once, when it's first compared.
+  const normals: (Vec3 | null | undefined)[] = new Array(pose.length);
+  const normalAt = (f: number) => (normals[f] === undefined ? (normals[f] = normalOf(pose[f])) : normals[f]);
   const out: { faces: [number, number]; depth: number }[] = [];
-  for (let a = 0; a < pose.length; a++) {
-    for (let b = a + 1; b < pose.length; b++) {
+  // Faces in order along the way the paper spreads furthest, each compared only with those whose boxes start before
+  // its own ends that way: a bent fold's 1,700 small triangles were otherwise every one compared with every other at
+  // each point looked at (the frog's three bent leg lifts, 25 of its 56 s, December 2026).
+  const c = spread(boxes);
+  const along = pose.map((_, i) => i).sort((i, j) => boxes[i][0][c] - boxes[j][0][c]);
+  for (let i = 0; i < along.length; i++) {
+    const end = boxes[along[i]][1][c] + OVERLAP_EPS;
+    for (let j = i + 1; j < along.length; j++) {
+      if (boxes[along[j]][0][c] > end) break;
+      const a = Math.min(along[i], along[j]);
+      const b = Math.max(along[i], along[j]);
       if (together(t, a, b)) continue;
       if (!overlapping(boxes[a], boxes[b])) continue;
       let shared = 0;
       for (const key of keys[a]) if (keys[b].has(key)) shared++;
       if (shared >= (joined === 'point' ? 1 : 2)) continue;
       if (!shared) {
-        const depth = clearanceDepth(pose[a], pose[b]);
+        const depth = clearanceDepthWith(pose[a], normalAt(a), pose[b], normalAt(b));
         if (depth > 0) out.push({ faces: [a, b], depth });
         continue;
       }
@@ -220,5 +233,28 @@ export function crossingAt(t: Transition, s: number, joined: Joined = 'point'): 
       if (hit && !nearJoin(hit.at, [pose[a], pose[b]], [t.faces[a].paper, t.faces[b].paper], keys[b])) out.push({ faces: [a, b], depth: hit.depth });
     }
   }
-  return out;
+  // In the order every pair was once compared in, face by face.
+  return out.sort((p, q) => p.faces[0] - q.faces[0] || p.faces[1] - q.faces[1]);
+}
+
+/** Each transition's faces' corners on the sheet, as keys: the same at every point a step is looked at. */
+const keysOf = new WeakMap<Transition, Set<string>[]>();
+/** How far apart boxes may be and still count as overlapping (as `overlapping` has it). */
+const OVERLAP_EPS = 1e-6;
+
+/** The axis (0 x, 1 y, 2 z) boxes' middles spread furthest along. */
+function spread(boxes: [Vec3, Vec3][]): number {
+  let best = 0;
+  let most = -1;
+  for (let c = 0; c < 3; c++) {
+    let lo = Infinity;
+    let hi = -Infinity;
+    for (const [min, max] of boxes) {
+      const m = (min[c] + max[c]) / 2;
+      if (m < lo) lo = m;
+      if (m > hi) hi = m;
+    }
+    if (hi - lo > most) [best, most] = [c, hi - lo];
+  }
+  return best;
 }
