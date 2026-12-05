@@ -5,7 +5,7 @@ import { roundCoord } from './fold-format';
 import { inside, locate } from './select';
 export { locate } from './select';
 import { copyUnit } from './copy';
-import { assemble, type Piece } from './assemble';
+import { assemble, curling, type Piece } from './assemble';
 import { place } from './place';
 import { settle } from './settle';
 import { radial, reparent, shape, type Bend, type Ray } from './shape';
@@ -457,7 +457,7 @@ export class Recipe {
    * their places together (a chain curled round into a ring) rather than each coming in from outside.
    */
   assemble(
-    step: { title: string; text?: string; glue?: boolean; straight?: boolean },
+    step: { title: string; text?: string; glue?: boolean; straight?: boolean; curl?: number },
     pieces: { sheet?: number; only?: (centre: Vec2) => boolean; bends?: ShapeBend[]; pose?: { from: At; to: Vec3; x: Vec3; up: Vec3 } }[],
   ): this {
     const pressed = !this.assembling && this.steps.at(-1)?.op?.op === 'settle';
@@ -494,8 +494,10 @@ export class Recipe {
         })),
         ...(step.glue && { glue: true }),
         ...(step.straight && { straight: true }),
+        ...(step.curl && { curl: step.curl }),
       };
       this.push({ title: step.title, text: step.text, kind: 'assemble' }, this.assembling ? reparent(this.current, frame) : frame, op);
+      if (step.curl && !this.assembling) this.steps.at(-1)!.via = curling(base, all, { settled }, step.curl);
     } catch (e) {
       if (e instanceof FoldError) e.message = `${this.info.id}, step ${this.steps.length + 1} (${step.title}): ${e.message}`;
       throw e;

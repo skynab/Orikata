@@ -268,6 +268,18 @@ function separately(from: FoldFrame, to: FoldFrame): Transition {
   return { faces, motions };
 }
 
+/**
+ * Paper pressed flat (`settle`): each face making its own rigid move (a screw) from where it lay to where it's pressed,
+ * nearly straight down, drawn as it is. A chain of links each slid into the last, stacked up as they were put
+ * together, comes down from up to 400 layers high, and the joins took the gaps the stack started with (layers folded
+ * round each other a hundred layers apart) for tears and pulled them together, tilting the links 17° and through each
+ * other by 32 layers (the rainbow chain, December 2026). Pressed each face its own way, paper joined at both ends
+ * stays joined to within a layer, and layers in order stay in order.
+ */
+export function pressed(from: FoldFrame, to: FoldFrame): Transition {
+  return { ...separately(from, to), asIs: true };
+}
+
 /** Whether a step only folds more units like one already made. */
 export const copies = (op: Op): boolean => op.op === 'copy' || (op.op === 'together' && op.ops.every(copies));
 

@@ -3,7 +3,7 @@ import { cut } from './cut';
 import { fold, FoldError, unplaceLike, rotate, toFlat, turnOver, unfoldStep, unfoldTo, FOLD_KINDS, type FoldKind } from './fold';
 import { flipLine, lineEdgeOnto, lineOnto, lineThrough, sideOf, type Line } from './geometry2d';
 import { copyUnit } from './copy';
-import { assemble } from './assemble';
+import { assemble, curling } from './assemble';
 import { place } from './place';
 import { settle } from './settle';
 import { anchorFor, centre, inside, locate, smallerSideMoves, topLayers } from './select';
@@ -122,9 +122,11 @@ export type Op =
    * steps, each adding to the run's pieces; a face goes with the last piece that picks it. `glue`: the pieces are
    * glued as they go together (not drawn), so the model needs glue. After paper pressed flat (`settle`), they start
    * from where it lies pressed flat. `straight`: the pieces go straight to their places together, as a chain curled
-   * round into a ring, rather than each coming in from outside its place.
+   * round into a ring, rather than each coming in from outside its place. `curl`: they get there through that many
+   * stretches, each piece bending that far and following the piece before it, so a chain curls up along its length
+   * (see `curling` in assemble.ts).
    */
-  | { op: 'assemble'; pieces: AssemblyPiece[]; glue?: boolean; straight?: boolean }
+  | { op: 'assemble'; pieces: AssemblyPiece[]; glue?: boolean; straight?: boolean; curl?: number }
   /** Bends in 3D. Lines are found on the flat state before a run of shaping steps; each adds to the run's bends. */
   /** `corners`: bends whose lines cross are walls rising together, their corners pinching into ears. */
   /** `chained`: the bends open folds along the paper from the face at this point of the sheet (stacked pleats). */
@@ -228,6 +230,7 @@ export function parseOp(x: unknown, path = 'op', depth = 0): Op {
         }),
         ...opt(o, 'glue', bool, path),
         ...opt(o, 'straight', bool, path),
+        ...opt(o, 'curl', (v, p) => between(count(v, p), p, 2, 32), path),
       };
     case 'copy':
       return {
@@ -781,7 +784,9 @@ function runOp(op: Op, ctx: Context): { frame: FoldFrame; via?: FoldFrame[]; fla
         pose: p.pose && { ...p.pose, from: where(p.pose.from, base) },
       }));
       const made = assemble(base, pieces, { settled });
-      return { frame: first < ctx.steps.length ? reparent(frame, made) : made };
+      // Curling a new run in: through frames each a piece of the one before (a run added to keeps its own way).
+      const via = op.curl && first === ctx.steps.length ? curling(base, pieces, { settled }, op.curl) : undefined;
+      return { frame: first < ctx.steps.length ? reparent(frame, made) : made, ...(via && { via }) };
     }
     case 'newSheet': {
       const { start } = ctx.model;

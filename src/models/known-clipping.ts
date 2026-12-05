@@ -51,7 +51,11 @@ export const GRAZES: Record<string, Record<number, number>> = {
   // round (0.0497 until 4 December 2026, when each link came to bend across its middle on the ring, so links lie flat
   // on each other where they overlap; but for the corners a bend line at 45° across a link cuts off its overlaps).
   // (Adding the last links, step 13, came off on 28 November 2026, joined up as it plays now that `joinFixes` can.)
-  'rainbow-chain': { 14: 0.024, 15: 0.033 },
+  // Pressing it flat went 0.0223 deep until 5 December 2026, when it came to play straight down (`pressed` in
+  // animate/transition.ts), and joining the ends 0.0317 until the chain came to curl up along its length (`curl`,
+  // `curling` in assemble.ts): what's left is where each comes to rest, links pressed through each other (`RESTS`),
+  // and the first link meeting the last as the ring closes.
+  'rainbow-chain': { 14: 0.0042, 15: 0.0062 },
   // The first squash, tucking one end of the strip under the other: the back end reaches past the diagonal the
   // back triangle turns about, which runs through where the ends overlap (docs/clipping-plan.md, Progress); bent on
   // the way since 4 December 2026, from 0.0114 to 0.0054. The second squash, its twelve layers grazing as they turn

@@ -33,7 +33,7 @@ export function poseAt(t: Transition, s: number): Vec3[][] {
 export function fixedPose(t: Transition, s: number): Vec3[][] {
   const pose = rawPose(t, s);
   // Not at the very start, where the paper is as the step before left it; at the end, with layers held apart.
-  const fixes = s > 0 ? fixesFor(t) : null;
+  const fixes = s > 0 && !t.asIs ? fixesFor(t) : null;
   if (!fixes) return pose;
   const x = Math.min(1, s) * JOIN_SAMPLES;
   const i = Math.min(JOIN_SAMPLES - 1, Math.floor(x));

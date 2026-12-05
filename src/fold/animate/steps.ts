@@ -1,7 +1,7 @@
 import { framesOf } from '../frames';
 import { applyOp, bentOnTheWay, lastFold, reopened } from '../ops';
 import type { FoldFrame, OrigamiModel } from '../types';
-import { comingIn, copies, foldedLikeTheFirst, transition, transitionBetween } from './transition';
+import { comingIn, copies, foldedLikeTheFirst, pressed, transition, transitionBetween } from './transition';
 import type { Transition } from './types';
 
 /**
@@ -15,6 +15,7 @@ export function stepTransition(model: OrigamiModel, k: number): Transition {
   const op = model.steps[k - 1].op;
   if (op && copies(op)) return foldedLikeTheFirst(model, k, op);
   if (op?.op === 'assemble' && !op.straight && op.pieces.some((p) => p.pose)) return comingIn(model, k, op);
+  if (op?.op === 'settle') return pressed(frames[k - 1], frames[k]);
   const over = tuckedOver(model, k);
   if (over) return transitionVia([frames[k - 1], over, { ...frames[k], faces_parent: sameFaces(over, frames[k]) }]);
   if (!model.steps[k - 1].via?.length) return transitionBetween(frames[k - 1], frames[k]);

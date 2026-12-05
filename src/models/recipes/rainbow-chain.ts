@@ -135,8 +135,13 @@ export function rainbowChain() {
       pose: { from: { table: m }, to, x, up: inward },
     };
   });
+  // Curled up along its length through three frames on the way (`curl`), each joint bending a little further and each
+  // link following the one before: each link flying to its place on its own, the links went 45 layers through each
+  // other and the joins between them tore (December 2026). Through 7, 15 or 31 frames on the way it goes about as deep
+  // (9 to 9.6 layers, as the ends meet, against 8.5), and through two it parts further as it plays (0.0066, against
+  // 0.0022), each frame making the file bigger by about 200 KB.
   return r
     .settle({ title: 'Press it flat', text: 'Press the chain flat, so the links lie snug in each other.' })
-    .assemble({ title: 'Join the ends', text: 'Curl the chain round and slide the first link into the last one’s sleeves, to wear it as a bracelet.', straight: true }, ring)
+    .assemble({ title: 'Join the ends', text: 'Curl the chain round and slide the first link into the last one’s sleeves, to wear it as a bracelet.', straight: true, curl: 4 }, ring)
     .build();
 }

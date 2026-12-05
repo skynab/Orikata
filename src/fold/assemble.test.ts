@@ -168,6 +168,46 @@ describe('pressing paper flat', () => {
     replayLast(bent).vertices_coords.forEach((p, i) => near(p, last.vertices_coords[i]));
   });
 
+  it('curls a chain up along its length, each piece following the one before', () => {
+    // Three strips folded in half, laid end to end, pressed flat and curled round a circle on the table: strip n
+    // turned by n·α about an upright axis through C, its middle where strip 0's is, turned so.
+    const r = new Recipe({
+      id: 'curl',
+      title: 'Curl',
+      sheets: [0, 1, 2].map((n) => ({ size: [1, 0.2] as Vec2, front: '#111111', back: '#222222', origin: [10 * n, 0] as Vec2, at: [0.5 * n, 1] as Vec2 })),
+    });
+    const strip = (n: number) => ([u]: Vec2) => Math.abs(u - 10 * n) < 5;
+    for (const n of [0, 1, 2]) r.onto(paper(10 * n + 0.5, 0), paper(10 * n - 0.5, 0), { title: 'Fold', only: strip(n) });
+    const middles = [0, 1, 2].map((n) => r.where(paper(10 * n - 0.25, 0)));
+    const middle = (n: number) => middles[n];
+    r.settle({ title: 'Press it flat' });
+    const alpha = Math.PI / 6;
+    const C: Vec3 = [middle(0)[0], 0, middle(0)[1] - 0.5];
+    const turned = (v: Vec3, a: number): Vec3 => [v[0] * Math.cos(a) + v[2] * Math.sin(a), v[1], -v[0] * Math.sin(a) + v[2] * Math.cos(a)];
+    const pieces = [0, 1, 2].map((n) => {
+      const round = turned([0, 0, 0.5], n * alpha);
+      return { sheet: n, pose: { from: table(...middle(n)), to: [C[0] + round[0], 0, C[2] + round[2]] as Vec3, x: turned([1, 0, 0], n * alpha), up: [0, 1, 0] as Vec3 } };
+    });
+    const model = r.assemble({ title: 'Curl it round', straight: true, curl: 4 }, pieces).build();
+    const step = model.steps.at(-1)!;
+    expect(step.via?.length).toBe(3);
+    expect(problems(model)).toEqual([]);
+    // Folded again from its file, it passes through the same frames.
+    const read = fromFoldFile(JSON.parse(JSON.stringify(toFoldFile(model))));
+    const again = applyOp({ ...read, steps: read.steps.slice(0, -1) }, read.steps.at(-1)!.op!);
+    expect(again.via?.length).toBe(3);
+    again.via![1].vertices_coords.forEach((p, i) => near(p, read.steps.at(-1)!.via![1].vertices_coords[i]));
+    // Half way, each strip has turned half as far from the one before it: the last one by α, not 2α, from the first.
+    const half = step.via![1];
+    const along = (n: number) => {
+      const [a, b] = [pointAt(half, [10 * n - 0.5, -0.1]), pointAt(half, [10 * n, -0.1])];
+      const d = [b[0] - a[0], b[2] - a[2]];
+      return Math.atan2(-d[1], d[0]);
+    };
+    expect(along(2) - along(0)).toBeCloseTo(alpha, 5);
+    expect(along(1) - along(0)).toBeCloseTo(alpha / 2, 5);
+  });
+
   it('moves a flat sheet onto a popped-up one, but bends nothing after a pop-up', () => {
     const rising = pyramidRays(-SLOPE);
     const r = two().popUp({ title: 'Pop' }, paper(0, 0), rising, undefined, ([u]) => u < 5);
