@@ -53,6 +53,9 @@ export default defineConfig(({ mode }) => {
     ],
     // The 3D viewer chunk (three.js + drei) is ~1 MB before gzip. It's lazy-loaded, so the gallery never pays for it.
     build: { chunkSizeWarningLimit: 1200 },
+    // The apps' native projects hold a copy of the built site, and Android Studio's and Xcode's builds write thousands
+    // of files there. The dev server has no use for any of it.
+    server: { watch: { ignored: ['**/android/**', '**/ios/**'] } },
     test: {
       environment: 'node',
       // Worktrees of other sessions live under .claude/worktrees, with their own copies of everything. android/ and
