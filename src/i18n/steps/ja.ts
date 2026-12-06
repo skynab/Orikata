@@ -2839,10 +2839,6 @@ export const ja: Record<string, string> = {
     "それぞれのひし形の左の角を、右の角に合わせて折ります。",
   "Open them back up, leaving a crease down the middle of each.":
     "開いて、それぞれの真ん中に折り筋をつけます。",
-  "Fold them into kites":
-    "たこの形に折る",
-  "Fold each diamond’s lower edges to its middle crease.":
-    "それぞれのひし形の下の二辺を、真ん中の折り筋に合わせて折ります。",
   "Outside-reverse-fold the head":
     "頭をかぶせ折りする",
   "Draw the other eye":
@@ -2851,16 +2847,10 @@ export const ja: Record<string, string> = {
     "こちら側にも目をかきます。",
   "Take the big square, light side up, the middle-sized one and the little dark one, and turn each so a corner points towards you.":
     "大きい正方形を明るい面を上にして、中くらいの一枚と小さい濃い色の一枚も用意し、それぞれ角が手前を向くように回します。",
-  "Fold the body’s top behind":
-    "胴の上を後ろに折る",
-  "Fold the big kite’s top corner behind, along a line between its side corners. This edge is what it stands on.":
-    "大きいたこの形の上の角を、左右の角を結ぶ線で後ろに折ります。この辺で立ちます。",
   "Fold them in half":
     "半分に折る",
   "Fold the left half of the body, the tail and the arms behind, along their middle creases.":
     "胴、しっぽ、腕の左半分を、真ん中の折り筋で後ろに折ります。",
-  "Open the body’s point a little and wrap it round the outside, so it points the other way: forwards, and a little down once it stands. This is the head.":
-    "胴の先を少し開いて外側にかぶせ、向きを変えます。立てたときに前の少し下を向くようにします。これが頭です。",
   "Draw a fierce eye on the head.":
     "頭にこわい目をかきます。",
   "Turn the body over":
@@ -2869,24 +2859,56 @@ export const ja: Record<string, string> = {
     "胴を元どおりに裏返します。",
   "Start the plates":
     "背中の板を用意する",
-  "Take the three little squares, pale side up, and turn each so a corner points towards you.":
-    "小さい正方形三枚を、うすい色の面を上にして、それぞれ角が手前を向くように回します。",
   "Fold the plates in half":
     "板を半分に折る",
   "Fold each little diamond in half, top corner down to the bottom one, into a triangle.":
     "小さいひし形をそれぞれ、上の角を下の角に合わせて半分に折り、三角にします。",
-  "Stand the body up on its straight edge, its back upright and the head looking ahead.":
-    "胴をまっすぐな辺で立て、背中をまっすぐにして、頭が前を向くようにします。",
-  "Lay the tail behind, its fold on top, rising from the table to the back of the body.":
-    "しっぽを折り目を上にして後ろに置き、机から胴の背中へ上っていくようにします。",
   "Put the arms on":
     "腕をつける",
-  "Set the arms on the chest, halfway up, pointing forwards and down.":
-    "腕を胸の真ん中の高さにつけ、前の下を向くようにします。",
   "Put the plates on":
     "背中の板をつける",
-  "Stand the plates up the back, their folds against it and their points out behind, the biggest in the middle. Roar!":
-    "板を背中に沿って立て、折り目を背中につけて、とがったほうを後ろに向けます。いちばん大きい板が真ん中です。ガオー！",
+  "Fold the big diamond into a kite":
+    "大きいひし形をたこの形に折る",
+  "Fold the big diamond’s bottom corner up to its top corner, and unfold. Then fold its lower edges to the middle crease.":
+    "大きいひし形の下の角を上の角に合わせて折り、開きます。次に下の二辺を真ん中の折り筋に合わせて折ります。",
+  "Open it back up, leaving the creases.":
+    "開いて、折り筋を残します。",
+  "Fold its upper edges in":
+    "上の二辺を折る",
+  "Now fold its upper edges to the middle crease.":
+    "今度は上の二辺を真ん中の折り筋に合わせて折ります。",
+  "Push the big diamond’s left and right corners in along the creases, so the edges meet in the middle and each corner pinches up into a little flap. Lay both flaps down.":
+    "折り筋にそって大きいひし形の左右の角を内側に押しこみ、ふちを真ん中で合わせます。それぞれの角は小さなひだになって立ち上がるので、両方とも下向きにたおします。",
+  "Fold the others into kites":
+    "ほかの二枚をたこの形に折る",
+  "Fold the lower edges of the other two diamonds to their middle creases.":
+    "ほかの二枚のひし形の下の二辺を、それぞれ真ん中の折り筋に合わせて折ります。",
+  "Blunt the top point":
+    "上の角を平らにする",
+  "Fold the tip of the big diamond’s top point behind, a little way down: the end of the snout.":
+    "大きいひし形の上の角の先を、少しだけ後ろに折ります。ここが鼻先になります。",
+  "Open the blunt top a little and wrap it round the outside, so it points forwards and a little down: the head.":
+    "平らにした上の先を少し開いて外側にかぶせ、前の少し下を向くようにします。これが頭です。",
+  "Outside-reverse-fold the feet":
+    "足をかぶせ折りする",
+  "Open the bottom point a little and wrap it round the outside, so it points forwards, its tip level with the corner behind it: the feet.":
+    "下の角を少し開いて外側にかぶせ、前を向くようにします。先がうしろの角と同じ高さになるようにします。これが足です。",
+  "Draw a fierce eye and a row of sharp teeth on the head.":
+    "頭にこわい目と、とがった歯をかきます。",
+  "Draw the other side of the face":
+    "反対側の顔をかく",
+  "And an eye and teeth on this side.":
+    "こちら側にも目と歯をかきます。",
+  "Take the five little squares, pale side up, and turn each so a corner points towards you.":
+    "小さい正方形五枚を、うすい色の面を上にして、それぞれ角が手前を向くように回します。",
+  "Stand the body up on its feet, its back upright and the head looking ahead.":
+    "胴を足で立て、背中をまっすぐにして、頭が前を向くようにします。",
+  "Lay the tail behind, its fold on top, rising from the table to the back of the body, and open its sides a little.":
+    "しっぽを折り目を上にして後ろに置き、机から胴の背中へ上っていくようにします。両側を少し開きます。",
+  "Set the arms on the front of the chest, pointing forwards and down, and open them out, one to each side.":
+    "腕を胸の前につけ、前の下を向くようにします。左右に一本ずつ開きます。",
+  "Stand three plates up the back, their folds against it and their points out behind, the biggest in the middle, and two along the top of the tail. Roar!":
+    "板を三枚、背中に沿って立て、折り目を背中につけて、とがったほうを後ろに向けます。いちばん大きい板が真ん中です。残りの二枚はしっぽの上に立てます。ガオー！",
   "Outside-reverse-fold the neck":
     "首を外側に中割り折りする",
   "Open the left point a little and wrap it round the outside of the body, so it points up and forwards. This is the neck.":

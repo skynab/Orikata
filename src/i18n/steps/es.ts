@@ -2839,10 +2839,6 @@ export const es: Record<string, string> = {
     "Dobla la esquina izquierda de cada rombo sobre su esquina derecha.",
   "Open them back up, leaving a crease down the middle of each.":
     "Vuelve a abrirlos; queda un pliegue en el centro de cada uno.",
-  "Fold them into kites":
-    "Dóblalos en forma de cometa",
-  "Fold each diamond’s lower edges to its middle crease.":
-    "Dobla los bordes de abajo de cada rombo hasta su pliegue central.",
   "Outside-reverse-fold the head":
     "Haz un pliegue invertido exterior para la cabeza",
   "Draw the other eye":
@@ -2851,16 +2847,10 @@ export const es: Record<string, string> = {
     "Y un ojo en este lado.",
   "Take the big square, light side up, the middle-sized one and the little dark one, and turn each so a corner points towards you.":
     "Toma el cuadrado grande, con el lado claro hacia arriba, el mediano y el pequeño oscuro, y gira cada uno para que una esquina apunte hacia ti.",
-  "Fold the body’s top behind":
-    "Dobla la parte de arriba del cuerpo hacia atrás",
-  "Fold the big kite’s top corner behind, along a line between its side corners. This edge is what it stands on.":
-    "Dobla la esquina de arriba de la cometa grande hacia atrás, por la línea que une sus esquinas de los lados. Se sostiene de pie sobre este borde.",
   "Fold them in half":
     "Dóblalos por la mitad",
   "Fold the left half of the body, the tail and the arms behind, along their middle creases.":
     "Dobla hacia atrás la mitad izquierda del cuerpo, de la cola y de los brazos, por sus pliegues centrales.",
-  "Open the body’s point a little and wrap it round the outside, so it points the other way: forwards, and a little down once it stands. This is the head.":
-    "Abre un poco la punta del cuerpo y envuélvela por fuera, para que apunte hacia el otro lado: hacia delante, y un poco hacia abajo cuando esté de pie. Es la cabeza.",
   "Draw a fierce eye on the head.":
     "Dibuja un ojo feroz en la cabeza.",
   "Turn the body over":
@@ -2869,24 +2859,56 @@ export const es: Record<string, string> = {
     "Vuelve a dar la vuelta al cuerpo.",
   "Start the plates":
     "Prepara las placas",
-  "Take the three little squares, pale side up, and turn each so a corner points towards you.":
-    "Toma los tres cuadrados pequeños, con el lado pálido hacia arriba, y gira cada uno para que una esquina apunte hacia ti.",
   "Fold the plates in half":
     "Dobla las placas por la mitad",
   "Fold each little diamond in half, top corner down to the bottom one, into a triangle.":
     "Dobla cada rombo pequeño por la mitad, la esquina de arriba sobre la de abajo, en un triángulo.",
-  "Stand the body up on its straight edge, its back upright and the head looking ahead.":
-    "Pon el cuerpo de pie sobre su borde recto, con la espalda erguida y la cabeza mirando al frente.",
-  "Lay the tail behind, its fold on top, rising from the table to the back of the body.":
-    "Pon la cola detrás, con el doblez arriba, subiendo desde la mesa hasta la espalda del cuerpo.",
   "Put the arms on":
     "Pon los brazos",
-  "Set the arms on the chest, halfway up, pointing forwards and down.":
-    "Pon los brazos en el pecho, a media altura, apuntando hacia delante y hacia abajo.",
   "Put the plates on":
     "Pon las placas",
-  "Stand the plates up the back, their folds against it and their points out behind, the biggest in the middle. Roar!":
-    "Pon las placas de pie a lo largo de la espalda, con el doblez contra ella y las puntas hacia atrás, la más grande en el centro. ¡Grrr!",
+  "Fold the big diamond into a kite":
+    "Dobla el rombo grande en forma de cometa",
+  "Fold the big diamond’s bottom corner up to its top corner, and unfold. Then fold its lower edges to the middle crease.":
+    "Lleva la esquina de abajo del rombo grande hasta la de arriba y desdobla. Luego dobla sus bordes de abajo hasta el pliegue central.",
+  "Open it back up, leaving the creases.":
+    "Vuelve a abrirlo, dejando los pliegues marcados.",
+  "Fold its upper edges in":
+    "Dobla sus bordes de arriba",
+  "Now fold its upper edges to the middle crease.":
+    "Ahora dobla sus bordes de arriba hasta el pliegue central.",
+  "Push the big diamond’s left and right corners in along the creases, so the edges meet in the middle and each corner pinches up into a little flap. Lay both flaps down.":
+    "Empuja las esquinas izquierda y derecha del rombo grande hacia dentro por los pliegues, para que los bordes se junten en el centro y cada esquina forme una pequeña solapa. Tumba las dos solapas hacia abajo.",
+  "Fold the others into kites":
+    "Dobla los otros en forma de cometa",
+  "Fold the lower edges of the other two diamonds to their middle creases.":
+    "Dobla los bordes de abajo de los otros dos rombos hasta sus pliegues centrales.",
+  "Blunt the top point":
+    "Achata la punta de arriba",
+  "Fold the tip of the big diamond’s top point behind, a little way down: the end of the snout.":
+    "Dobla hacia atrás la puntita de la esquina de arriba del rombo grande, solo un poco: es la punta del hocico.",
+  "Open the blunt top a little and wrap it round the outside, so it points forwards and a little down: the head.":
+    "Abre un poco la punta achatada y envuélvela por fuera, para que apunte hacia delante y un poco hacia abajo: es la cabeza.",
+  "Outside-reverse-fold the feet":
+    "Haz un pliegue invertido exterior para los pies",
+  "Open the bottom point a little and wrap it round the outside, so it points forwards, its tip level with the corner behind it: the feet.":
+    "Abre un poco la punta de abajo y envuélvela por fuera, para que apunte hacia delante, con la punta a la misma altura que la esquina de detrás: son los pies.",
+  "Draw a fierce eye and a row of sharp teeth on the head.":
+    "Dibuja un ojo feroz y una fila de dientes afilados en la cabeza.",
+  "Draw the other side of the face":
+    "Dibuja el otro lado de la cara",
+  "And an eye and teeth on this side.":
+    "Y un ojo y dientes en este lado.",
+  "Take the five little squares, pale side up, and turn each so a corner points towards you.":
+    "Toma los cinco cuadrados pequeños, con el lado pálido hacia arriba, y gira cada uno para que una esquina apunte hacia ti.",
+  "Stand the body up on its feet, its back upright and the head looking ahead.":
+    "Pon el cuerpo de pie sobre sus pies, con la espalda erguida y la cabeza mirando al frente.",
+  "Lay the tail behind, its fold on top, rising from the table to the back of the body, and open its sides a little.":
+    "Pon la cola detrás, con el doblez arriba, subiendo desde la mesa hasta la espalda del cuerpo, y abre un poco sus lados.",
+  "Set the arms on the front of the chest, pointing forwards and down, and open them out, one to each side.":
+    "Pon los brazos en la parte delantera del pecho, apuntando hacia delante y hacia abajo, y ábrelos, uno a cada lado.",
+  "Stand three plates up the back, their folds against it and their points out behind, the biggest in the middle, and two along the top of the tail. Roar!":
+    "Pon tres placas de pie a lo largo de la espalda, con el doblez contra ella y las puntas hacia atrás, la más grande en el centro, y dos a lo largo de la parte de arriba de la cola. ¡Grrr!",
   "Outside-reverse-fold the neck":
     "Haz un pliegue invertido exterior para el cuello",
   "Open the left point a little and wrap it round the outside of the body, so it points up and forwards. This is the neck.":

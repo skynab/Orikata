@@ -247,7 +247,7 @@ export const fr: Messages = {
     'cute-whale': { title: 'Petite baleine', blurb: 'Une petite baleine trapue, la queue en l’air. Retournez-la, c’est une boîte : la boîte masu traditionnelle, posée à l’envers.' },
     'pot-plant': { title: 'Plante en pot', blurb: 'Trois longues feuilles dressées dans un petit pot de terre, en 3D. Cinq carrés, sans ciseaux ni colle.' },
     'unicorn': { title: 'Licorne', blurb: 'Une licorne debout sur quatre pattes, en 3D, d’après le cheval traditionnel : une corne pliée dans la pointe de la tête et coloriée en doré, une crinière et une queue lilas. Un carré avec deux coups de ciseaux.' },
-    'kaiju': { title: 'Kaiju', blurb: 'Un monstre géant debout, bien droit, en 3D, avec de petits bras, une longue queue et une rangée de plaques sur le dos. Six carrés, sans ciseaux ni colle.' },
+    'kaiju': { title: 'Kaiju', blurb: 'Un monstre géant debout, bien droit, en 3D sur ses grands pieds, avec une tête carrée pleine de dents, de petits bras, une longue queue et des plaques sur le dos et la queue. Huit carrés, sans ciseaux ni colle.' },
     'dragon': { title: 'Dragon', blurb: 'Un dragon ailé en 3D, posé sur le ventre, la queue levée : un long cou en S, une corne qui part de la tête vers l’arrière et de grandes ailes nervurées déployées. Un carré, sans ciseaux ni colle.' },
     'necktie': { title: 'Cravate', blurb: 'Une cravate rayée au nœud uni, dans un seul carré. Les rayures se dessinent au feutre avant de plier le nœud.' },
     'kimono': { title: 'Kimono', blurb: 'Un kimono au col blanc et à l’obi doré, avec les manches qui sortent aux épaules, dans un seul carré.' },
