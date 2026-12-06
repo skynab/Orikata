@@ -1,8 +1,11 @@
 import { paper, Recipe, table } from '../../fold/recipe';
 import type { FoldFrame, Vec2, Vec3 } from '../../fold/types';
 
-/** How far each pocket's inner corner is pulled out, towards its beak, once it's popped open. */
-export const PULL = 0.12;
+/**
+ * How far each pocket's inner corner is led out, towards its beak, once it's popped open: it comes out nearly as far
+ * as the beak's tip. Led further (0.24), the pocket stretches; over more stages (16) it stretches at 0.22 too.
+ */
+export const PULL = 0.22;
 /** How far across a pocket, from its inner corner on the sheet, the paper follows the corner out, less the further. */
 const REACH = 0.3;
 
@@ -61,7 +64,7 @@ export function fortuneTeller() {
     .build();
 }
 
-const STAGES = 8;
+const STAGES = 12;
 /** A pocket: a corner square of the sheet, a quarter of its side across. */
 const pocket = ([u, v]: Vec2) => Math.abs(u) > 0.25 && Math.abs(v) > 0.25;
 
