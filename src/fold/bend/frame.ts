@@ -27,10 +27,15 @@ export interface FrameMesh {
 /**
  * Meshes a frame: the faces in `flex` into triangles no longer than `size` on the sheet, the rest into triangles
  * no longer than `rigidSize`, but those in `whole` (paper joined to none that bends) into as few as they make.
- * Triangles meet edge to edge, within faces and across creases where faces are joined (not across cuts).
+ * Triangles meet edge to edge, within faces and across creases where faces are joined (not across cuts), but those
+ * in `alone` are meshed on their own, joined to nothing: paper held where it is keeps its own place exactly, rather
+ * than meeting its neighbours halfway across a gap between layers.
  */
-export function meshFrame(frame: FoldFrame, flex: number[], size: number, rigidSize = 3 * size, whole: ReadonlySet<number> = new Set()): FrameMesh {
+export function meshFrame(frame: FoldFrame, flex: number[], size: number, rigidSize = 3 * size, whole: ReadonlySet<number> = new Set(), alone: ReadonlySet<number> = new Set()): FrameMesh {
   const corners = facePositions(frame);
+  // Paper posed in 3D already (popped up, say), not lying stacked flat: its layers' heights are where the paper is,
+  // not a stack to wrap folds round.
+  const inSpace = posed(frame);
   const polys = frame.faces_vertices.map((face) => face.map((v) => frame.vertices_paper[v]));
 
   // Each face's outline, with every vertex of the frame that lies along its edges (where a neighbour was split
@@ -112,6 +117,7 @@ export function meshFrame(frame: FoldFrame, flex: number[], size: number, rigidS
   const along: (Vec3 | undefined)[] = [];
   for (let f = 0; f < polys.length; f++) {
     for (let g = f + 1; g < polys.length; g++) {
+      if (alone.has(f) || alone.has(g)) continue;
       const shared = sharedSegment(polys[f], polys[g]);
       if (!shared) continue;
       // Along the shared stretch, in order, joining both ends of each piece that isn't cut.
@@ -176,7 +182,7 @@ export function meshFrame(frame: FoldFrame, flex: number[], size: number, rigidS
     const ys = from[k].map((x) => x.at[1]);
     const spread = Math.max(...ys) - Math.min(...ys);
     const c = crease[k];
-    if (spread < 1.5 * LAYER_GAP || !c) return q;
+    if (inSpace || spread < 1.5 * LAYER_GAP || !c) return q;
     // Square to the crease, away from the faces.
     const cl = Math.hypot(c[0], c[2]);
     const across: Vec3 = [-c[2] / cl, 0, c[0] / cl];
@@ -374,6 +380,13 @@ export interface BendOptions {
   /** Not held up by the table as it bends, so it can bend both ways from the middle; each frame is set down on it. */
   free?: boolean;
   /**
+   * The paper that doesn't bend stays where it is, rather than turning at its creases: paper posed in 3D (a fortune
+   * teller popped open) keeps its shape while only the faces in `flex` move.
+   */
+  hold?: boolean;
+  /** Paper never passes through paper on the way (see swept.ts): guided bends only. */
+  swept?: boolean;
+  /**
    * Creases (between two points on the sheet, along edges of faces) taken to a fold angle: valley folds positive
    * (the front sides turning towards each other), mountain folds negative, 0 flat.
    */
@@ -420,7 +433,10 @@ function bendAfresh(given: FoldFrame, options: BendOptions): { via: FoldFrame[];
   const { frame, origin } = options.lines?.length ? cutAlong(given, options.lines) : { frame: given, origin: given.faces_vertices.map((_, f) => f) };
   const flex = frame.faces_vertices.flatMap((_, f) => (options.flex.includes(origin[f]) ? [f] : []));
   const size = options.mesh ?? sheetSize(frame) / 12;
-  const mesh = meshFrame(frame, flex, size);
+  // Held, the paper that doesn't bend is meshed on its own, each face where it is: joined to its neighbours, points
+  // where layers meet a gap apart would be pulled halfway, and the layers through each other.
+  const heldFaces = new Set(options.hold ? frame.faces_vertices.flatMap((_, f) => (flex.includes(f) ? [] : [f])) : []);
+  const mesh = meshFrame(frame, flex, size, 3 * size, heldFaces, heldFaces);
   const { paper, points, triangles, parent } = mesh;
   const flexible = new Set(flex);
 
@@ -445,6 +461,11 @@ function bendAfresh(given: FoldFrame, options: BendOptions): { via: FoldFrame[];
   // curves through it.
   const pinned = new Set(guides.length ? [] : triangles[held]);
   if (!guides.length && !flexible.has(parent[held])) triangles.forEach((t, k) => parent[k] === parent[held] && t.forEach((v) => pinned.add(v)));
+  // Held: every point of the paper that doesn't bend stays where it starts (the anchor's face's, placed below, too),
+  // and so does the bending paper where it meets it.
+  const heldOutlines = [...heldFaces].map((f) => frame.faces_vertices[f].map((v) => frame.vertices_paper[v]));
+  const onHeld = (q: Vec2) => heldOutlines.some((poly) => poly.some((a, i) => onSegment(q, a, poly[(i + 1) % poly.length], true) !== null));
+  const holding = options.hold ? triangles.flatMap((t, k) => (flexible.has(parent[k]) ? t.filter((v) => onHeld(paper[v])) : t)) : [];
   // Held where its face is, not out past a fold it's on (see meshFrame): held there, the paper beside it couldn't
   // take its shape back.
   const face = frame.faces_vertices[parent[held]];
@@ -485,9 +506,12 @@ function bendAfresh(given: FoldFrame, options: BendOptions): { via: FoldFrame[];
 
   const { frames, strain } = solve({
     points,
-    sheet: paper,
+    // Paper posed in 3D (popped up) keeps the lengths it starts with: drawn with its layers a gap apart, where layers
+    // meet its edges are a hair off the sheet's, and held to the sheet's it would shift through the paper under it
+    // before anything asked it to move.
+    ...(!posed(frame) && { sheet: paper }),
     triangles,
-    pinned: [...pinned],
+    pinned: [...new Set([...pinned, ...holding])],
     goals,
     ...(guides.length && { guides }),
     creases,
@@ -500,6 +524,7 @@ function bendAfresh(given: FoldFrame, options: BendOptions): { via: FoldFrame[];
     ...(options.inflate && { inflate: inflation(frame, points, triangles, parent, options.inflate) }),
     ...(options.stages && { stages: options.stages }),
     ...(options.crumple?.length && { crumple: crumpling(points, triangles, options.crumple) }),
+    ...(options.swept && { swept: true }),
   });
   const write = (coords: Vec3[], first: boolean): FoldFrame => ({
     vertices_coords: coords,
@@ -574,6 +599,8 @@ export function crumpleOf(before: FoldFrame, first: FoldFrame, regions: Vec2[][]
   });
 }
 
+/** Whether a frame's paper is posed in 3D (popped up, say) rather than lying flat on the table. */
+const posed = (frame: FoldFrame) => frame.vertices_coords.some((q) => Math.abs(q[1]) > 1e-9);
 /** Whether a frame lies flat, its faces in layers. */
 const stacked = (frame: FoldFrame) => !!frame.faces_layer && frame.vertices_coords.every((q) => Math.abs(q[1]) < 1e-9);
 

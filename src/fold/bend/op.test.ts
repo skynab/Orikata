@@ -101,6 +101,11 @@ describe('the bend operation', () => {
     expect(() => parseOp({ ...guided, goals: [{ guide: { table: [0.1, 0.2] }, path: [[0, 0, 0]] }] })).toThrow();
     expect(() => parseOp({ ...guided, stages: 0 })).toThrow();
     expect(() => parseOp({ ...guided, stages: 1000 })).toThrow();
+    // Holding the paper that doesn't bend, and never passing paper through paper.
+    const held: Op = { ...guided, hold: true, swept: true };
+    expect(parseOp(JSON.parse(JSON.stringify(held)))).toEqual(held);
+    expect(() => parseOp({ ...guided, hold: 'yes' })).toThrow();
+    expect(() => parseOp({ ...guided, swept: 1 })).toThrow();
     // Lines to fold along, as segments on the table.
     const lined: Op = { ...guided, lines: [[[-1, 0.25], [1, 0.25]]] };
     expect(parseOp(JSON.parse(JSON.stringify(lined)))).toEqual(lined);
