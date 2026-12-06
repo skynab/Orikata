@@ -272,76 +272,68 @@ export const es: Record<string, string> = {
     "Dobla un poco hacia abajo las dos puntas de arriba. Queda bien en cualquier punto.",
   "Turn it over. Done!":
     "Dale la vuelta. ¡Listo!",
-  "Fold a top corner across":
-    "Dobla una esquina de arriba al otro lado",
-  "Bring the top-right corner down to the left edge, making a diagonal crease across the top square. Unfold.":
-    "Lleva la esquina de arriba a la derecha hasta el borde izquierdo, marcando un pliegue diagonal en el cuadrado de arriba. Desdobla.",
-  "Fold the other corner across":
-    "Dobla la otra esquina al otro lado",
-  "Do the same with the top-left corner. The creases make an X.":
-    "Haz lo mismo con la esquina de arriba a la izquierda. Los pliegues forman una X.",
-  "Fold the top edge down to the bottom of the X, so the crease runs through its middle. Unfold.":
-    "Dobla el borde de arriba hasta la parte de abajo de la X, de modo que el pliegue pase por su centro. Desdobla.",
+  "Start white side up. Fold the right edge over to the left edge, making a strip twice as tall as it is wide.":
+    "Empieza con la cara blanca hacia arriba. Dobla el borde derecho sobre el izquierdo, formando una tira el doble de alta que de ancha.",
+  "Crease a diagonal":
+    "Marca una diagonal",
+  "Fold the top right corner down to the left edge, creasing the top square from corner to corner.":
+    "Dobla la esquina de arriba a la derecha hasta el borde izquierdo, marcando el cuadrado de arriba de esquina a esquina.",
+  "Crease the other diagonal":
+    "Marca la otra diagonal",
+  "Do the same with the top left corner. The creases cross in an X.":
+    "Haz lo mismo con la esquina de arriba a la izquierda. Los pliegues se cruzan en forma de X.",
+  "Turn the strip over.":
+    "Dale la vuelta a la tira.",
+  "Crease across the X":
+    "Marca un pliegue a través de la X",
+  "Fold the top edge down to the bottom of the X, so the crease runs through its middle.":
+    "Dobla el borde de arriba hasta la parte de abajo de la X, de modo que el pliegue pase por su centro.",
+  "Push the sides in along the middle crease and bring the top down flat. The top square becomes a triangle, with the rest of the strip below it.":
+    "Empuja los lados hacia dentro por el pliegue del medio y baja la parte de arriba en plano. El cuadrado de arriba se convierte en un triángulo, con el resto de la tira debajo.",
+  "Fold up the front legs":
+    "Dobla las patas delanteras hacia arriba",
+  "Fold the triangle’s two bottom corners up, folding from the middle of its bottom edge, so each stands up beside its top point.":
+    "Dobla hacia arriba las dos esquinas de abajo del triángulo, desde el centro de su borde de abajo, de modo que cada una quede de pie junto a la punta de arriba.",
+  "Fold the bottom edge up to the bottom of the triangle.":
+    "Dobla el borde de abajo hacia arriba hasta la base del triángulo.",
+  "Fold the left and right edges in to meet down the middle. They tuck in under the front legs, whose outer corners stick out past them.":
+    "Dobla los bordes izquierdo y derecho hacia dentro hasta que se junten en el centro. Quedan debajo de las patas delanteras, cuyas esquinas de fuera sobresalen.",
+  "Crease the body":
+    "Marca el cuerpo",
+  "Fold the bottom of the body up to its top, creasing it across the middle.":
+    "Dobla la parte de abajo del cuerpo hasta arriba, marcando un pliegue por su centro.",
+  "Open out the bottom":
+    "Abre la parte de abajo",
+  "Pull the two sides of the bottom half apart at the slit between them, folding it up along the crease. It flattens into a wide shape, with points out to the sides.":
+    "Separa los dos lados de la mitad de abajo por la ranura que hay entre ellos, doblándola hacia arriba por el pliegue. Se aplana en una forma ancha, con puntas hacia los lados.",
+  "Fold down the back legs":
+    "Dobla las patas traseras hacia abajo",
+  "Fold the two side points down, along lines from the middle of the top edge to the bottom corners. They meet below the body.":
+    "Dobla hacia abajo las dos puntas de los lados, por las líneas que van del centro del borde de arriba a las esquinas de abajo. Se juntan debajo del cuerpo.",
+  "Fold the back legs out":
+    "Saca las patas traseras",
+  "Fold each back leg out to its side, along a line from the top of the slit, so the feet splay out.":
+    "Dobla cada pata trasera hacia su lado, por una línea que sale de lo alto de la ranura, para que los pies se abran.",
+  "Fold the body up":
+    "Dobla el cuerpo hacia arriba",
+  "Fold the body up along the bottom of the head, so the back legs point up over it.":
+    "Dobla el cuerpo hacia arriba por la base de la cabeza, de modo que las patas traseras apunten hacia arriba sobre ella.",
+  "Fold the top half back down again, making a zigzag pleat. This is the spring.":
+    "Vuelve a doblar la mitad de arriba hacia abajo, haciendo un pliegue en zigzag. Es el muelle.",
+  "Turn the frog over. Press down on its back and slide your finger off behind it, and it jumps!":
+    "Dale la vuelta a la rana. Presiona su espalda y desliza el dedo hacia atrás hasta soltarla: ¡salta!",
   "Collapse into a triangle":
     "Pliégalo en un triángulo",
-  "Push the sides in along the horizontal crease and bring the top down flat. The top becomes a triangle: a waterbomb base.":
-    "Empuja los lados hacia dentro por el pliegue horizontal y baja la parte de arriba en plano. Arriba queda un triángulo: una base de bomba de agua.",
-  "Fold up a front leg":
-    "Dobla una pata delantera hacia arriba",
-  "Fold the triangle’s bottom-left corner up to its top point.":
-    "Dobla la esquina de abajo a la izquierda del triángulo hasta su punta.",
-  "Fold up the other front leg":
-    "Dobla la otra pata delantera hacia arriba",
   "Fold the left side in":
     "Dobla el lado izquierdo hacia dentro",
-  "Fold the left edge of the card in to the middle. It tucks under the front legs.":
-    "Dobla el borde izquierdo de la tarjeta hasta el centro. Queda debajo de las patas delanteras.",
   "Fold the right side in":
     "Dobla el lado derecho hacia dentro",
   "And the right edge.":
     "Y el borde derecho.",
   "Fold the bottom up":
     "Dobla la parte de abajo hacia arriba",
-  "Fold the bottom edge up, a quarter of the card’s width.":
-    "Dobla el borde de abajo hacia arriba, un cuarto del ancho de la tarjeta.",
-  "Crease a corner":
-    "Marca una esquina",
-  "Fold the flap’s bottom left corner up along the line from its top left corner to the middle of the fold, and unfold.":
-    "Dobla la esquina de abajo a la izquierda de la solapa por la línea que va de su esquina de arriba a la izquierda al centro del doblez, y desdobla.",
-  "Open it, leaving the crease.":
-    "Ábrelo, dejando el pliegue.",
-  "Crease the other corner":
-    "Marca la otra esquina",
   "The same on the right.":
     "Lo mismo en la derecha.",
-  "Open the corner and the bottom flap out again, leaving the creases.":
-    "Abre otra vez la esquina y la solapa de abajo, dejando los pliegues.",
-  "Push the bottom up":
-    "Empuja la parte de abajo hacia arriba",
-  "Push the sides of the bottom square in along the creases, bringing the bottom edge up to the fold. It collapses into a small triangle, like the head.":
-    "Empuja los lados del cuadrado de abajo hacia dentro por los pliegues, subiendo el borde de abajo hasta el doblez. Se pliega en un triangulito, como la cabeza.",
-  "Fold down a back leg":
-    "Dobla una pata trasera hacia abajo",
-  "Fold the small triangle’s top left corner down to its bottom point.":
-    "Dobla la esquina de arriba a la izquierda del triangulito hasta su punta de abajo.",
-  "Fold down the other back leg":
-    "Dobla la otra pata trasera hacia abajo",
-  "Fold the front legs out":
-    "Saca las patas delanteras",
-  "Fold the tip of each front leg out, so it points forwards and outwards.":
-    "Dobla la punta de cada pata delantera hacia fuera, para que apunte hacia delante y hacia fuera.",
-  "Fold the back end up":
-    "Dobla la parte de atrás hacia arriba",
-  "Fold the back half up across the middle of the body.":
-    "Dobla la mitad de atrás hacia arriba por el centro del cuerpo.",
-  "Fold half of it back down":
-    "Dobla la mitad de vuelta hacia abajo",
-  "Fold the top part back down again, making a zig-zag pleat. This is the spring.":
-    "Vuelve a doblar la parte de arriba hacia abajo, haciendo un pliegue en zigzag. Es el muelle.",
-  "Turn the frog over.":
-    "Dale la vuelta a la rana.",
-  "Draw two eyes on the head. Press down on its back, slide your finger off, and it jumps!":
-    "Dibuja dos ojos en la cabeza. Presiona su espalda, desliza el dedo y ¡salta!",
   "Fold both in half":
     "Dobla los dos por la mitad",
   "Start white side up. Fold each square in half side to side.":

@@ -1,152 +1,153 @@
-import { paper, Recipe, table } from '../../fold/recipe';
+import { paper, Recipe, table, type At } from '../../fold/recipe';
 import type { Vec2 } from '../../fold/types';
 
 /**
- * The jumping frog, from a rectangle twice as long as it is wide (as origami.me/jumping-frog folds it):
- * a waterbomb base at the top makes the head and front legs, another upside down at the bottom the back
- * legs, and a pleat across the body the spring. Press down on its back and let go to make it jump.
+ * The jumping frog, from a square folded in half (as Web Japan's Kids Web Japan folds it): a waterbomb base at the
+ * top of the strip makes the head, its bottom corners folded up the front legs; the bottom folded up and the sides
+ * folded in make the body, whose lower half opens out and folds up into points for the back legs; a pleat across
+ * the body is the spring. Press down on its back and slide your finger off to make it jump.
  */
-/** A round mark: a dozen points on a circle. */
-const round = (c: Vec2, radius: number): Vec2[] => Array.from({ length: 12 }, (_, k) => [c[0] + radius * Math.cos((k * Math.PI) / 6), c[1] + radius * Math.sin((k * Math.PI) / 6)]);
-
-/** Whether a point is inside a convex polygon (or on its edge). */
-function inside(poly: Vec2[], p: Vec2): boolean {
-  const s = poly.map((a, i) => {
-    const b = poly[(i + 1) % poly.length];
-    return (b[0] - a[0]) * (p[1] - a[1]) - (b[1] - a[1]) * (p[0] - a[0]);
-  });
-  return s.every((x) => x >= -1e-9) || s.every((x) => x <= 1e-9);
-}
-
 export function jumpingFrog() {
+  // Folded in half, the sheet is a strip w wide, its middle at x = c: the left half of the sheet lies where it was
+  // (the back layer), the right half over it, turned over (the front layer).
   const w = 0.5;
+  const c = -w / 2;
   const top = -0.5;
-  // The top of the card is a w × w square: its diagonals cross at `centre`, and its bottom edge is `base`.
+  // The strip's top square: its diagonals cross at `centre`, and its bottom edge (`base`) becomes the head's.
   const base = top + w;
   const centre = top + w / 2;
-  const quarter = w / 4;
-  // The back legs: an upside-down waterbomb at the bottom of the strip. The strip is `2 * quarter` wide, so
-  // the bottom `2 * quarter` of it is a square; `legs` runs across its middle.
-  const legs = 0.5 - quarter;
+  const q = w / 4;
+  const line = (a: Vec2, b: Vec2): [At, At] => [table(...a), table(...b)];
 
-  const r = new Recipe({ id: 'jumping-frog', title: 'Jumping frog', sheet: { size: [w, 1], front: '#f6f3ec', back: '#3f9b4f' } })
-      .crease(paper(w / 2, top), table(-w / 2, base), {
-        title: 'Fold a top corner across',
-        text: 'Bring the top-right corner down to the left edge, making a diagonal crease across the top square. Unfold.',
-      })
-      .crease(paper(-w / 2, top), table(w / 2, base), {
-        title: 'Fold the other corner across',
-        text: 'Do the same with the top-left corner. The creases make an X.',
-      })
-      .crease(paper(0, top), table(0, base), {
-        title: 'Fold the top down',
-        text: 'Fold the top edge down to the bottom of the X, so the crease runs through its middle. Unfold.',
-      })
-      .collapse(
-        {
-          title: 'Collapse into a triangle',
-          text: 'Push the sides in along the horizontal crease and bring the top down flat. The top becomes a triangle: a waterbomb base.',
-        },
-        [
-          { through: [table(0, centre), table(-w / 2, top)], kind: 'valley' },
-          { through: [table(0, centre), table(w / 2, top)], kind: 'valley' },
-          { through: [table(-w / 2, centre), table(w / 2, centre)], kind: 'mountain' },
-        ],
-        paper(0, 0.4),
-      )
-      .onto(table(-w / 2, base), table(0, centre), {
-        title: 'Fold up a front leg',
-        text: 'Fold the triangle’s bottom-left corner up to its top point.',
-        layers: 2,
-      })
-      .onto(table(w / 2, base), table(0, centre), { title: 'Fold up the other front leg', text: 'Match it on the right.', layers: 2 });
-  // Each front leg as pieces of the sheet: the two layers just folded up, over the middle of its half of the head.
-  const frontLegs = [-1, 1].map((side) => {
-    const spot: Vec2 = [(side * w) / 12, (2 * centre + base) / 3];
-    const [a, b] = r.stackAt(spot);
-    return r.pieces((c) => [a, b].some((p) => Math.hypot(p[0] - c[0], p[1] - c[1]) < 1e-9));
-  });
-  r
-      .along(table(-quarter, -1), table(-quarter, 1), table(-w / 2 + 0.01, 0.3), {
-        title: 'Fold the left side in',
-        text: 'Fold the left edge of the card in to the middle. It tucks under the front legs.',
-      })
-      .along(table(quarter, -1), table(quarter, 1), table(w / 2 - 0.01, 0.3), { title: 'Fold the right side in', text: 'And the right edge.' });
+  // Where a bit of paper came from, by its point (u, v) on the sheet: how far it lies across the strip from its
+  // middle, the same for both layers (negative on the left), and how far it is along the body from its nearer end.
+  // The body runs from the head's base (v = 0) to the sheet's bottom edge (v = w), folded up to meet it.
+  const across = ([u]: Vec2) => w / 2 - Math.abs(u);
+  const off = (p: Vec2) => Math.abs(across(p));
+  const fromEnd = ([, v]: Vec2) => Math.min(v, w - v);
+  const onSide = (side: number) => (p: Vec2) => side * across(p) > 1e-6;
+  // The waterbomb's front flap: its top half, folded down in front, which the front legs are made from.
+  const flap = ([, v]: Vec2) => v < centre;
 
-  const beforeLegs = r.mark();
-  r      .along(table(-1, legs), table(1, legs), table(0, 0.5), {
-        title: 'Fold the bottom up',
-        text: 'Fold the bottom edge up, a quarter of the card’s width.',
-      })
-      // Each crease runs from a top corner of the flap to the middle of its fold.
-      .along(table(-quarter, legs - quarter), table(0, legs), table(-quarter + 0.01, legs - 0.01), {
-        title: 'Crease a corner',
-        text: 'Fold the flap’s bottom left corner up along the line from its top left corner to the middle of the fold, and unfold.',
-      })
-      .unfold({ title: 'Unfold', text: 'Open it, leaving the crease.' })
-      .along(table(quarter, legs - quarter), table(0, legs), table(quarter - 0.01, legs - 0.01), {
-        title: 'Crease the other corner',
-        text: 'The same on the right.',
-      })
-      .unfold({ title: 'Unfold', text: 'Open the corner and the bottom flap out again, leaving the creases.', to: beforeLegs });
+  const r = new Recipe({ id: 'jumping-frog', title: 'Jumping frog', sheet: { size: [1, 1], front: '#f6f3ec', back: '#3f9b4f' } })
+    .onto(paper(0.5, top), table(-0.5, top), {
+      title: 'Fold in half',
+      text: 'Start white side up. Fold the right edge over to the left edge, making a strip twice as tall as it is wide.',
+    })
+    .crease(paper(0, top), table(c - w / 2, base), {
+      title: 'Crease a diagonal',
+      text: 'Fold the top right corner down to the left edge, creasing the top square from corner to corner.',
+    })
+    .crease(paper(0.5, top), table(c + w / 2, base), {
+      title: 'Crease the other diagonal',
+      text: 'Do the same with the top left corner. The creases cross in an X.',
+    })
+    .turnOver('Turn the strip over.')
+    .crease(paper(0, top), table(0, base), {
+      title: 'Crease across the X',
+      text: 'Fold the top edge down to the bottom of the X, so the crease runs through its middle.',
+    })
+    .turnOver('Turn it back over.')
+    .collapse(
+      {
+        title: 'Collapse into a triangle',
+        text: 'Push the sides in along the middle crease and bring the top down flat. The top square becomes a triangle, with the rest of the strip below it.',
+      },
+      [
+        { through: line([c, centre], [c - w / 2, top]), kind: 'valley' },
+        { through: line([c, centre], [c + w / 2, top]), kind: 'valley' },
+        { through: line([c - w / 2, centre], [c + w / 2, centre]), kind: 'mountain' },
+      ],
+      paper(-0.25, 0.4),
+    )
+    // Each front leg: the front flap's bottom corner, four layers, folded up about a line rising from the middle of
+    // the triangle's base at 30°, so its tip stands beside the top point, halfway out to the side.
+    .together({ title: 'Fold up the front legs', text: 'Fold the triangle’s two bottom corners up, folding from the middle of its bottom edge, so each stands up beside its top point.' }, (r) => {
+      const rise = Math.PI / 6;
+      for (const side of [-1, 1])
+        r.along(table(c, base), table(c + side * 0.2 * Math.cos(rise), base - 0.2 * Math.sin(rise)), table(c + side * (w / 2 - 0.01), base - 0.004), { title: '', layers: 4 });
+    })
+    .along(table(-1, base + w / 2), table(1, base + w / 2), table(c, base + w - 0.05), {
+      title: 'Fold the bottom up',
+      text: 'Fold the bottom edge up to the bottom of the triangle.',
+    })
+    // The sides, and the head's bottom corners with them, fold in to the middle under the front flap: the front legs'
+    // outer corners reach past the folds, so the paper folding in tucks in under them.
+    .collapse(
+      {
+        title: 'Fold the sides to the middle',
+        text: 'Fold the left and right edges in to meet down the middle. They tuck in under the front legs, whose outer corners stick out past them.',
+      },
+      [-1, 1].map((side) => ({ through: line([c + side * q, -1], [c + side * q, 1]), kind: 'valley' as const, only: (p: Vec2) => !flap(p) })),
+      paper(-0.25, 0.1),
+      flap,
+    )
+    .crease(paper(-0.25, base + w / 2), table(c, base), {
+      title: 'Crease the body',
+      text: 'Fold the bottom of the body up to its top, creasing it across the middle.',
+    });
 
-  // The bottom square collapses like the head, upside down: the fold across its middle and its diagonals (the
-  // corner creases, in every layer) make a waterbomb base, the sides folding in and the bottom edge coming up.
+  // The body is now 2q tall below the head, with the bottom edge folded up to the top, and its sides folded in to
+  // meet: the side flaps. Opening out its lower half: the middle folds up along the crease, and each side flap's lower
+  // half opens out flat to the side (`lower`), the paper between turning on two diagonals: from the top of the slit
+  // out to the side, and from there back in to the bottom of the slit.
+  const lower = (p: Vec2) => fromEnd(p) > q && p[1] > 0;
+  const middle = (p: Vec2) => p[1] > centre && off(p) < q;
   r.collapse(
     {
-      title: 'Push the bottom up',
-      text: 'Push the sides of the bottom square in along the creases, bringing the bottom edge up to the fold. It collapses into a small triangle, like the head.',
+      title: 'Open out the bottom',
+      text: 'Pull the two sides of the bottom half apart at the slit between them, folding it up along the crease. It flattens into a wide shape, with points out to the sides.',
     },
     [
-      { through: [table(-1, legs), table(1, legs)], kind: 'mountain' },
-      { through: [table(-quarter, 0.5), table(quarter, legs - quarter)], kind: 'valley' },
-      { through: [table(quarter, 0.5), table(-quarter, legs - quarter)], kind: 'valley' },
+      { through: line([-1, q], [1, q]), kind: 'valley', only: middle },
+      ...[-1, 1].flatMap((side) => {
+        const sideFlap = (p: Vec2) => p[1] > centre && side * across(p) > q;
+        return [
+          { through: line([c + side * q, -1], [c + side * q, 1]), kind: 'flat' as const, only: lower },
+          { through: line([c, base], [c + side * q, q]), kind: 'valley' as const, only: (p: Vec2) => sideFlap(p) && !lower(p) },
+          { through: line([c + side * q, q], [c, 2 * q]), kind: 'mountain' as const, only: (p: Vec2) => sideFlap(p) && lower(p) },
+        ];
+      }),
     ],
-    paper(0, -0.4),
+    paper(-0.25, 0.05),
   );
 
-  // The back legs, like the front ones: the small triangle's top corners fold down to its point.
-  const hip = legs - quarter;
-  // The legs are the bottom half of the square (on the sheet), which the push brought up on top.
-  const flaps = ([, v]: Vec2) => v > legs;
-  // The spring: a zig-zag pleat across the middle of the body, between the head and the back legs.
-  const fold1 = (base + hip) / 2;
-  const fold2 = fold1 - (hip - base) / 4;
+  // The paper that came up in front: the middle's lower half, and the parts of the side flaps that opened out
+  // (beyond the diagonal from the top of the slit). The rest of the side flaps stays folded in behind.
+  const opened = (p: Vec2) => p[1] > 0 && (off(p) < q ? fromEnd(p) > q : fromEnd(p) > w / 2 - off(p));
+  const keptIn = (p: Vec2) => p[1] > centre && off(p) > q && fromEnd(p) < off(p);
+  // Each back leg folds down about the line from the top of the slit to a bottom corner, where the paper opened out
+  // folds back flat onto what stayed in.
+  r.collapse(
+    {
+      title: 'Fold down the back legs',
+      text: 'Fold the two side points down, along lines from the middle of the top edge to the bottom corners. They meet below the body.',
+    },
+    [-1, 1].flatMap((side) => [
+      { through: line([c, base], [c + side * q, q]), kind: 'valley' as const, only: (p: Vec2) => opened(p) && (off(p) < q || onSide(side)(p)) },
+      { through: line([c, base], [c + side * q, q]), kind: 'flat' as const, only: (p: Vec2) => keptIn(p) && onSide(side)(p) },
+    ]),
+    paper(-0.25, 0.05),
+  );
+
+  // The spring: a pleat across the body, folded up along the head's base and back down halfway.
   return r
-    .onto(table(-quarter, hip), table(0, legs), {
-      title: 'Fold down a back leg',
-      text: 'Fold the small triangle’s top left corner down to its bottom point.',
-      only: flaps,
-    })
-    .onto(table(quarter, hip), table(0, legs), { title: 'Fold down the other back leg', text: 'Match it on the right.', only: flaps })
-    // Each front leg's tip (at the head's point) folds back out, about the leg's inner corner, to point
-    // forward at 45°: past the sides of the body, which is narrower than the head now.
-    .together({ title: 'Fold the front legs out', text: 'Fold the tip of each front leg out, so it points forwards and outwards.' }, (r) => {
+    .together({ title: 'Fold the back legs out', text: 'Fold each back leg out to its side, along a line from the top of the slit, so the feet splay out.' }, (r) => {
+      const turn = Math.PI / 8;
       for (const side of [-1, 1]) {
-        const turn = Math.PI / 8;
-        const leg = frontLegs[(side + 1) / 2];
-        r.along(table(0, base), table(side * Math.sin(turn) * w, base - Math.cos(turn) * w), table(0, centre), {
-          title: '',
-          only: (c) => leg.some((poly) => inside(poly, c)),
-        });
+        const leg = (p: Vec2) => opened(p) && onSide(side)(p);
+        r.along(table(c, base), table(c + side * 0.3 * Math.sin(turn), base + 0.3 * Math.cos(turn)), table(c + side * 0.004, 2 * q - 0.01), { title: '', only: leg });
       }
     })
-    .along(table(-1, fold1), table(1, fold1), table(0, legs), {
-      title: 'Fold the back end up',
-      text: 'Fold the back half up across the middle of the body.',
+    .along(table(-1, base), table(1, base), table(c, q / 2), {
+      title: 'Fold the body up',
+      text: 'Fold the body up along the bottom of the head, so the back legs point up over it.',
     })
-    .along(table(-1, fold2), table(1, fold2), table(0, fold2 - 0.01), {
-      title: 'Fold half of it back down',
-      text: 'Fold the top part back down again, making a zig-zag pleat. This is the spring.',
-      only: ([, v]) => v > fold1,
+    .along(table(-1, base - q / 2), table(1, base - q / 2), table(c, base - q / 2 - 0.01), {
+      title: 'Fold it back down',
+      text: 'Fold the top half back down again, making a zigzag pleat. This is the spring.',
+      only: ([, v]) => v > 0,
     })
-    .turnOver('Turn the frog over.')
-    // Its head is at the front (−z), the legs out either side of it: the eyes go on top, near the point.
-    .draw({ title: 'Draw the eyes', text: 'Draw two eyes on the head. Press down on its back, slide your finger off, and it jumps!' }, [
-      ...[-1, 1].flatMap((s) => [
-        { fill: round([s * 0.042, -0.135], 0.024), colour: '#ffffff' },
-        { fill: round([s * 0.042, -0.14], 0.012) },
-      ]),
-    ])
+    .turnOver('Turn the frog over. Press down on its back and slide your finger off behind it, and it jumps!')
     .build();
 }

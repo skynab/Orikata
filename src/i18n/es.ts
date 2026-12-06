@@ -196,7 +196,7 @@ export const es: Messages = {
     'christmas-tree': { title: 'Árbol de Navidad', blurb: 'Un abeto en una maceta blanca, bonito en una tarjeta.' },
     heart: { title: 'Corazón', blurb: 'Un corazón sencillo, ideal para tarjetas.' },
     cicada: { title: 'Cigarra', blurb: 'Una cigarra tradicional japonesa, con las alas dobladas desde un rombo.' },
-    'jumping-frog': { title: 'Rana saltarina', blurb: 'Con medio cuadrado de papel. Pulsa su lomo y verás cómo salta.' },
+    'jumping-frog': { title: 'Rana saltarina', blurb: 'Con un cuadrado doblado por la mitad y un muelle debajo. Pulsa su lomo y verás cómo salta.' },
     'ninja-star': { title: 'Estrella ninja', blurb: 'Dos hojas encajadas en un shuriken giratorio.' },
     tulip: { title: 'Tulipán', blurb: 'Una flor y un tallo con dos cuadrados.' },
     fox: { title: 'Zorro', blurb: 'Un zorro sentado, de orejas grandes y cola espesa.' },

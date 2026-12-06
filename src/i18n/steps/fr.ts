@@ -272,76 +272,68 @@ export const fr: Record<string, string> = {
     "Abaissez un peu les deux pointes du haut. N’importe où, c’est joli.",
   "Turn it over. Done!":
     "Retournez-le. C’est fini !",
-  "Fold a top corner across":
-    "Rabattre un coin du haut",
-  "Bring the top-right corner down to the left edge, making a diagonal crease across the top square. Unfold.":
-    "Amenez le coin en haut à droite sur le bord gauche, en marquant un pli en diagonale dans le carré du haut. Dépliez.",
-  "Fold the other corner across":
-    "Rabattre l’autre coin",
-  "Do the same with the top-left corner. The creases make an X.":
-    "Faites de même avec le coin en haut à gauche. Les plis forment un X.",
-  "Fold the top edge down to the bottom of the X, so the crease runs through its middle. Unfold.":
-    "Abaissez le bord du haut jusqu’au bas du X, pour que le pli passe par son milieu. Dépliez.",
+  "Start white side up. Fold the right edge over to the left edge, making a strip twice as tall as it is wide.":
+    "Commencez face blanche vers le haut. Rabattez le bord droit sur le bord gauche, pour obtenir une bande deux fois plus haute que large.",
+  "Crease a diagonal":
+    "Marquer une diagonale",
+  "Fold the top right corner down to the left edge, creasing the top square from corner to corner.":
+    "Rabattez le coin en haut à droite sur le bord gauche, en marquant le carré du haut d’un coin à l’autre.",
+  "Crease the other diagonal":
+    "Marquer l’autre diagonale",
+  "Do the same with the top left corner. The creases cross in an X.":
+    "Faites de même avec le coin en haut à gauche. Les plis se croisent en X.",
+  "Turn the strip over.":
+    "Retournez la bande.",
+  "Crease across the X":
+    "Marquer un pli en travers du X",
+  "Fold the top edge down to the bottom of the X, so the crease runs through its middle.":
+    "Abaissez le bord du haut jusqu’au bas du X, pour que le pli passe par son milieu.",
+  "Push the sides in along the middle crease and bring the top down flat. The top square becomes a triangle, with the rest of the strip below it.":
+    "Poussez les côtés vers l’intérieur le long du pli du milieu et abaissez le haut à plat. Le carré du haut devient un triangle, avec le reste de la bande en dessous.",
+  "Fold up the front legs":
+    "Relever les pattes avant",
+  "Fold the triangle’s two bottom corners up, folding from the middle of its bottom edge, so each stands up beside its top point.":
+    "Relevez les deux coins du bas du triangle, en pliant depuis le milieu de son bord du bas, pour que chacun se dresse à côté de sa pointe.",
+  "Fold the bottom edge up to the bottom of the triangle.":
+    "Relevez le bord du bas jusqu’à la base du triangle.",
+  "Fold the left and right edges in to meet down the middle. They tuck in under the front legs, whose outer corners stick out past them.":
+    "Pliez les bords gauche et droit vers l’intérieur jusqu’à ce qu’ils se rejoignent au milieu. Ils passent sous les pattes avant, dont les coins extérieurs dépassent.",
+  "Crease the body":
+    "Marquer le corps",
+  "Fold the bottom of the body up to its top, creasing it across the middle.":
+    "Relevez le bas du corps jusqu’en haut, pour marquer un pli en son milieu.",
+  "Open out the bottom":
+    "Ouvrir le bas",
+  "Pull the two sides of the bottom half apart at the slit between them, folding it up along the crease. It flattens into a wide shape, with points out to the sides.":
+    "Écartez les deux côtés de la moitié du bas au niveau de la fente qui les sépare, en la relevant le long du pli. Elle s’aplatit en une forme large, avec des pointes sur les côtés.",
+  "Fold down the back legs":
+    "Abaisser les pattes arrière",
+  "Fold the two side points down, along lines from the middle of the top edge to the bottom corners. They meet below the body.":
+    "Abaissez les deux pointes des côtés, le long des lignes qui vont du milieu du bord du haut aux coins du bas. Elles se rejoignent sous le corps.",
+  "Fold the back legs out":
+    "Écarter les pattes arrière",
+  "Fold each back leg out to its side, along a line from the top of the slit, so the feet splay out.":
+    "Pliez chaque patte arrière vers son côté, le long d’une ligne qui part du haut de la fente, pour que les pieds s’écartent.",
+  "Fold the body up":
+    "Relever le corps",
+  "Fold the body up along the bottom of the head, so the back legs point up over it.":
+    "Relevez le corps le long du bas de la tête, pour que les pattes arrière pointent vers le haut par-dessus.",
+  "Fold the top half back down again, making a zigzag pleat. This is the spring.":
+    "Rabattez de nouveau la moitié du haut vers le bas, en faisant un pli en zigzag. C’est le ressort.",
+  "Turn the frog over. Press down on its back and slide your finger off behind it, and it jumps!":
+    "Retournez la grenouille. Appuyez sur son dos et faites glisser le doigt vers l’arrière pour la lâcher : elle saute !",
   "Collapse into a triangle":
     "Replier en triangle",
-  "Push the sides in along the horizontal crease and bring the top down flat. The top becomes a triangle: a waterbomb base.":
-    "Poussez les côtés vers l’intérieur le long du pli horizontal et abaissez le haut à plat. Le haut devient un triangle : une base de la bombe à eau.",
-  "Fold up a front leg":
-    "Relever une patte avant",
-  "Fold the triangle’s bottom-left corner up to its top point.":
-    "Relevez le coin en bas à gauche du triangle jusqu’à sa pointe.",
-  "Fold up the other front leg":
-    "Relever l’autre patte avant",
   "Fold the left side in":
     "Plier le côté gauche vers l’intérieur",
-  "Fold the left edge of the card in to the middle. It tucks under the front legs.":
-    "Pliez le bord gauche de la carte jusqu’au milieu. Il passe sous les pattes avant.",
   "Fold the right side in":
     "Plier le côté droit vers l’intérieur",
   "And the right edge.":
     "Et le bord droit.",
   "Fold the bottom up":
     "Relever le bas",
-  "Fold the bottom edge up, a quarter of the card’s width.":
-    "Relevez le bord du bas, d’un quart de la largeur de la carte.",
-  "Crease a corner":
-    "Marquer un coin",
-  "Fold the flap’s bottom left corner up along the line from its top left corner to the middle of the fold, and unfold.":
-    "Relevez le coin en bas à gauche du rabat le long de la ligne qui va de son coin en haut à gauche au milieu du pli, puis dépliez.",
-  "Open it, leaving the crease.":
-    "Ouvrez-le en gardant le pli.",
-  "Crease the other corner":
-    "Marquer l’autre coin",
   "The same on the right.":
     "Pareil à droite.",
-  "Open the corner and the bottom flap out again, leaving the creases.":
-    "Rouvrez le coin et le rabat du bas, en gardant les plis.",
-  "Push the bottom up":
-    "Remonter le bas",
-  "Push the sides of the bottom square in along the creases, bringing the bottom edge up to the fold. It collapses into a small triangle, like the head.":
-    "Poussez les côtés du carré du bas vers l’intérieur le long des plis, en remontant le bord du bas jusqu’au pli. Il se replie en un petit triangle, comme la tête.",
-  "Fold down a back leg":
-    "Abaisser une patte arrière",
-  "Fold the small triangle’s top left corner down to its bottom point.":
-    "Abaissez le coin en haut à gauche du petit triangle jusqu’à sa pointe du bas.",
-  "Fold down the other back leg":
-    "Abaisser l’autre patte arrière",
-  "Fold the front legs out":
-    "Sortir les pattes avant",
-  "Fold the tip of each front leg out, so it points forwards and outwards.":
-    "Pliez la pointe de chaque patte avant vers l’extérieur, pour qu’elle pointe vers l’avant et vers l’extérieur.",
-  "Fold the back end up":
-    "Relever l’arrière",
-  "Fold the back half up across the middle of the body.":
-    "Relevez la moitié arrière au milieu du corps.",
-  "Fold half of it back down":
-    "En rabattre la moitié",
-  "Fold the top part back down again, making a zig-zag pleat. This is the spring.":
-    "Rabattez de nouveau la partie du haut vers le bas, en faisant un pli en zigzag. C’est le ressort.",
-  "Turn the frog over.":
-    "Retournez la grenouille.",
-  "Draw two eyes on the head. Press down on its back, slide your finger off, and it jumps!":
-    "Dessinez deux yeux sur la tête. Appuyez sur son dos, faites glisser le doigt, et elle saute !",
   "Fold both in half":
     "Plier les deux en deux",
   "Start white side up. Fold each square in half side to side.":

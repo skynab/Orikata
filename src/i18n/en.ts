@@ -138,7 +138,7 @@ export const en = {
     'christmas-tree': { title: 'Christmas tree', blurb: 'A fir tree in a white pot, nice on a card.' },
     heart: { title: 'Heart', blurb: 'A simple heart, nice for cards.' },
     cicada: { title: 'Cicada', blurb: 'A traditional Japanese cicada, its wings folded out from a diamond.' },
-    'jumping-frog': { title: 'Jumping frog', blurb: 'From half a square of paper. Press its back and watch it hop.' },
+    'jumping-frog': { title: 'Jumping frog', blurb: 'From a square folded in half, with a spring underneath. Press its back and watch it hop.' },
     'ninja-star': { title: 'Ninja star', blurb: 'Two sheets locked into a spinning shuriken.' },
     tulip: { title: 'Tulip', blurb: 'A blossom and a stem from two squares.' },
     fox: { title: 'Fox', blurb: 'A sitting fox with big ears and a bushy tail.' },

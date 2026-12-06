@@ -272,76 +272,68 @@ export const ja: Record<string, string> = {
     "上の二つの先を少しだけ折り下げます。どこで折ってもきれいです。",
   "Turn it over. Done!":
     "裏返して、できあがり！",
-  "Fold a top corner across":
-    "上の角を折り渡す",
-  "Bring the top-right corner down to the left edge, making a diagonal crease across the top square. Unfold.":
-    "右上の角を左の辺まで折り下げ、上の正方形に斜めの折り目をつけます。開きます。",
-  "Fold the other corner across":
-    "もう一方の角を折り渡す",
-  "Do the same with the top-left corner. The creases make an X.":
-    "左上の角でも同じようにします。折り目がX字になります。",
-  "Fold the top edge down to the bottom of the X, so the crease runs through its middle. Unfold.":
-    "上の辺をXの下まで折り下げ、折り目がXの真ん中を通るようにします。開きます。",
+  "Start white side up. Fold the right edge over to the left edge, making a strip twice as tall as it is wide.":
+    "白い面を上にして始めます。右の辺を左の辺まで折り重ね、縦が横の二倍の細長い形にします。",
+  "Crease a diagonal":
+    "対角線に折り目をつける",
+  "Fold the top right corner down to the left edge, creasing the top square from corner to corner.":
+    "右上の角を左の辺まで折り下げ、上の正方形に角から角への折り目をつけます。",
+  "Crease the other diagonal":
+    "もう一方の対角線に折り目をつける",
+  "Do the same with the top left corner. The creases cross in an X.":
+    "左上の角でも同じようにします。折り目がX字に交わります。",
+  "Turn the strip over.":
+    "細長い紙を裏返します。",
+  "Crease across the X":
+    "Xを横切る折り目をつける",
+  "Fold the top edge down to the bottom of the X, so the crease runs through its middle.":
+    "上の辺をXの下まで折り下げ、折り目がXの真ん中を通るようにします。",
+  "Push the sides in along the middle crease and bring the top down flat. The top square becomes a triangle, with the rest of the strip below it.":
+    "真ん中の折り目に沿って両側を押し込み、上を平らに折り下げます。上の正方形が三角形になり、その下に残りの部分が続きます。",
+  "Fold up the front legs":
+    "前足を折り上げる",
+  "Fold the triangle’s two bottom corners up, folding from the middle of its bottom edge, so each stands up beside its top point.":
+    "三角形の下の二つの角を、下の辺の真ん中から折り上げ、それぞれ上の先の横に立つようにします。",
+  "Fold the bottom edge up to the bottom of the triangle.":
+    "下の辺を三角形の下まで折り上げます。",
+  "Fold the left and right edges in to meet down the middle. They tuck in under the front legs, whose outer corners stick out past them.":
+    "左右の辺を真ん中で合わさるように折ります。前足の下に入り、前足の外側の角ははみ出したままです。",
+  "Crease the body":
+    "胴に折り目をつける",
+  "Fold the bottom of the body up to its top, creasing it across the middle.":
+    "胴の下を上まで折り上げ、真ん中に横の折り目をつけます。",
+  "Open out the bottom":
+    "下を開いてつぶす",
+  "Pull the two sides of the bottom half apart at the slit between them, folding it up along the crease. It flattens into a wide shape, with points out to the sides.":
+    "下半分の両側を、間のすき間から左右に引き開きながら、折り目に沿って折り上げます。横にとがった先のある、幅の広い形に平らになります。",
+  "Fold down the back legs":
+    "後ろ足を折り下げる",
+  "Fold the two side points down, along lines from the middle of the top edge to the bottom corners. They meet below the body.":
+    "左右のとがった先を、上の辺の真ん中から下の角へ向かう線で折り下げます。胴の下で合わさります。",
+  "Fold the back legs out":
+    "後ろ足を外へ折る",
+  "Fold each back leg out to its side, along a line from the top of the slit, so the feet splay out.":
+    "すき間の上から引いた線で、後ろ足をそれぞれ外側へ折り、足先が開くようにします。",
+  "Fold the body up":
+    "胴を折り上げる",
+  "Fold the body up along the bottom of the head, so the back legs point up over it.":
+    "頭の下の線で胴を折り上げ、後ろ足が上を向くようにします。",
+  "Fold the top half back down again, making a zigzag pleat. This is the spring.":
+    "上半分をもう一度折り返して、段折りにします。これがばねです。",
+  "Turn the frog over. Press down on its back and slide your finger off behind it, and it jumps!":
+    "カエルを裏返します。背中を押して、指を後ろへすべらせて離すと、跳びます！",
   "Collapse into a triangle":
     "たたんで三角形にする",
-  "Push the sides in along the horizontal crease and bring the top down flat. The top becomes a triangle: a waterbomb base.":
-    "横の折り目に沿って両側を押し込み、上を平らに折り下げます。上が三角形になります。風船の基本形です。",
-  "Fold up a front leg":
-    "前足を折り上げる",
-  "Fold the triangle’s bottom-left corner up to its top point.":
-    "三角形の左下の角を上の先まで折り上げます。",
-  "Fold up the other front leg":
-    "もう一方の前足を折り上げる",
   "Fold the left side in":
     "左側を内側へ折る",
-  "Fold the left edge of the card in to the middle. It tucks under the front legs.":
-    "カードの左の辺を真ん中まで折ります。前足の下に入ります。",
   "Fold the right side in":
     "右側を内側へ折る",
   "And the right edge.":
     "右の辺も。",
   "Fold the bottom up":
     "下を折り上げる",
-  "Fold the bottom edge up, a quarter of the card’s width.":
-    "下の辺を、カードの幅の四分の一だけ折り上げます。",
-  "Crease a corner":
-    "角に折り目をつける",
-  "Fold the flap’s bottom left corner up along the line from its top left corner to the middle of the fold, and unfold.":
-    "フラップの左下の角を、左上の角から折り山の真ん中を結ぶ線で折り上げ、開きます。",
-  "Open it, leaving the crease.":
-    "開いて、折り目を残します。",
-  "Crease the other corner":
-    "もう一方の角に折り目をつける",
   "The same on the right.":
     "右も同じように。",
-  "Open the corner and the bottom flap out again, leaving the creases.":
-    "角と下のフラップを開き、折り目を残します。",
-  "Push the bottom up":
-    "下を押し上げる",
-  "Push the sides of the bottom square in along the creases, bringing the bottom edge up to the fold. It collapses into a small triangle, like the head.":
-    "下の正方形の両側を折り目に沿って押し込み、下の辺を折り山まで上げます。頭と同じような小さな三角形になります。",
-  "Fold down a back leg":
-    "後ろ足を折り下げる",
-  "Fold the small triangle’s top left corner down to its bottom point.":
-    "小さな三角形の左上の角を、下の先まで折り下げます。",
-  "Fold down the other back leg":
-    "もう一方の後ろ足を折り下げる",
-  "Fold the front legs out":
-    "前足を外へ折る",
-  "Fold the tip of each front leg out, so it points forwards and outwards.":
-    "前足の先をそれぞれ外へ折り、前方の外側を向くようにします。",
-  "Fold the back end up":
-    "後ろを折り上げる",
-  "Fold the back half up across the middle of the body.":
-    "後ろ半分を、体の真ん中で折り上げます。",
-  "Fold half of it back down":
-    "その半分を折り返す",
-  "Fold the top part back down again, making a zig-zag pleat. This is the spring.":
-    "上の部分をもう一度折り返して、段折りにします。これがばねです。",
-  "Turn the frog over.":
-    "カエルを裏返します。",
-  "Draw two eyes on the head. Press down on its back, slide your finger off, and it jumps!":
-    "頭に目を二つかきます。背中を押して指をすべらせると、跳びます！",
   "Fold both in half":
     "両方を半分に折る",
   "Start white side up. Fold each square in half side to side.":

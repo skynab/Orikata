@@ -196,7 +196,7 @@ export const fr: Messages = {
     'christmas-tree': { title: 'Sapin de Noël', blurb: 'Un sapin dans un pot blanc, joli sur une carte.' },
     heart: { title: 'Cœur', blurb: 'Un cœur tout simple, idéal pour les cartes.' },
     cicada: { title: 'Cigale', blurb: 'Une cigale traditionnelle japonaise, ses ailes pliées à partir d’un losange.' },
-    'jumping-frog': { title: 'Grenouille sauteuse', blurb: 'Avec une demi-feuille carrée. Appuyez sur son dos pour la faire sauter.' },
+    'jumping-frog': { title: 'Grenouille sauteuse', blurb: 'Avec un carré plié en deux et un ressort dessous. Appuyez sur son dos pour la faire sauter.' },
     'ninja-star': { title: 'Étoile ninja', blurb: 'Deux feuilles emboîtées en un shuriken qui tourne.' },
     tulip: { title: 'Tulipe', blurb: 'Une fleur et une tige avec deux carrés.' },
     fox: { title: 'Renard', blurb: 'Un renard assis, aux grandes oreilles et à la queue touffue.' },

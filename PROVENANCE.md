@@ -56,7 +56,7 @@ noted when it was written, and the model was folded from the common traditional 
 | `fortune-teller` | Traditional | None needed: nobody owns it | none recorded | Clear | 16 Oct 2026 |
 | `heart` | Unknown: origami.me lists the designer as "Unknown", folded for years without a known source | Unknown: no designer found | [origami.me/heart](https://origami.me/heart/) | Unattributed | 16 Oct 2026 |
 | `cicada` | Traditional (Japanese semi) | None needed: nobody owns it | none recorded | Clear | 18 Oct 2026 |
-| `jumping-frog` | Traditional (origami.me: "Traditional"; often linked to Lillian Oppenheimer and Shari Lewis, origin unclear) | None needed: nobody owns it | [origami.me/jumping-frog](https://origami.me/jumping-frog/) | Clear | 16 Oct 2026 |
+| `jumping-frog` | Traditional (Gilad's database lists jumping frogs from a square as "Traditional", e.g. "Frog - jumping" in Makoto Yamaguchi's *Fun Origami World*; Kids Web Japan names no designer) | None needed: nobody owns it | [Kids Web Japan: Jumping Frog](https://web-japan.org/kidsweb/virtual/origami/exploring02i.html) | Clear | 16 Oct 2026 |
 | `ninja-star` | Traditional (origami.me: "Traditional") | None needed: nobody owns it | [origami.me/ninja-star](https://origami.me/ninja-star/) | Clear | 16 Oct 2026 |
 | `tulip` | Traditional (the flat two-square tulip) | None needed: nobody owns it | none recorded | Clear | 17 Oct 2026 |
 | `fox` | **Mitsuo Okuda** (origami.me: "a simple variation of the model designed by Mitsuo Okuda") | All rights reserved (Mitsuo Okuda) | [origami.me/fox](https://origami.me/fox/) | Kept by decision | 16 Oct 2026 |
@@ -329,6 +329,15 @@ noted when it was written, and the model was folded from the common traditional 
   nothing. Designs with a named designer belong to that designer: origami.me's permission to publish the
   fox doesn't pass on to Orikata. "Designer unknown" models (the heart) get credited if a designer comes
   forward.
+- **Jumping frog.** Until 6 December 2026 it was the American index-card frog, from a 1:2 rectangle after
+  [origami.me/jumping-frog](https://origami.me/jumping-frog/) (origami.me: "Traditional"; often linked to Lillian
+  Oppenheimer and Shari Lewis, origin unclear). The owner asked for the frog Kids Web Japan teaches instead, from a
+  square folded in half, its back legs opened out from the body. Gilad's database (checked 6 December 2026) lists
+  jumping frogs from a square as "Traditional", among them "Frog - jumping" in Makoto Yamaguchi's *Fun Origami World*
+  and "American jumping frog" in Eric Kenneway's *Complete Origami*, but gives no folding method, so it can't say
+  which is this one. Kids Web Japan's page credits no designer; its "All rights reserved" covers its own pages and
+  pictures. Orikata follows only its order of folds, in its own words and pictures (the front legs' angle, which its
+  diagrams leave to the eye, is Orikata's: 30° from the head's base).
 - **Folding geometry.** Mathematical facts and methods aren't anyone's to own; the lesson's text is Orikata's.
 - **Fold'N Fly planes, overall** (owner's decision, 27 November 2026). Seven planes follow Fold'N Fly's order of
   folds: the navy plane, king bee, sprinter, fun flyer, Wilson, fast glider and boomerang. They're treated as free

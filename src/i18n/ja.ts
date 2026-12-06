@@ -196,7 +196,7 @@ export const ja: Messages = {
     'christmas-tree': { title: 'クリスマスツリー', blurb: '白い植木ばちに入ったもみの木。カードにぴったり。' },
     heart: { title: 'ハート', blurb: 'カードに添えたい、シンプルなハート。' },
     cicada: { title: 'せみ', blurb: 'ひし形から羽を折り出す、日本の伝統的なせみ。' },
-    'jumping-frog': { title: 'ぴょんぴょんガエル', blurb: '長方形の紙で。背中を押すと跳びはねます。' },
+    'jumping-frog': { title: 'ぴょんぴょんガエル', blurb: '正方形を半分に折って作り、おなかの下にばねがあります。背中を押すと跳びはねます。' },
     'ninja-star': { title: '手裏剣', blurb: '2枚の紙を組み合わせる手裏剣。' },
     tulip: { title: 'チューリップ', blurb: '2枚の紙で花と茎を作ります。' },
     fox: { title: 'キツネ', blurb: '大きな耳とふさふさのしっぽ、おすわりしたキツネ。' },
