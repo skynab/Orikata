@@ -401,7 +401,8 @@ export interface BendOptions {
   lines?: [Vec2, Vec2][];
   /**
    * Regions on the table (polygons), for paper lying flat, where it may crumple on the way, every layer of it: in the
-   * frames in between, it may draw in shorter than the paper, never stretch (see BendProblem.crumple).
+   * frames in between, it may draw in shorter than the paper, never stretch (see BendProblem.crumple). For paper posed
+   * in 3D, which lies over no one place on the table, regions of the sheet.
    */
   crumple?: Vec2[][];
   /**
@@ -523,7 +524,7 @@ function bendAfresh(given: FoldFrame, options: BendOptions): { via: FoldFrame[];
     ...(stacked(frame) && { side: sidesByLayer(frame, points, triangles, parent) }),
     ...(options.inflate && { inflate: inflation(frame, points, triangles, parent, options.inflate) }),
     ...(options.stages && { stages: options.stages }),
-    ...(options.crumple?.length && { crumple: crumpling(points, triangles, options.crumple) }),
+    ...(options.crumple?.length && { crumple: crumpling(posed(frame) ? paper.map(([u, v]): Vec3 => [u, 0, v]) : points, triangles, options.crumple) }),
     ...(options.swept && { swept: true }),
   });
   const write = (coords: Vec3[], first: boolean): FoldFrame => ({
@@ -576,7 +577,10 @@ function within(q: Vec2, poly: Vec2[]): boolean {
   return odd;
 }
 
-/** Which triangles lie in the regions on the table where paper may crumple (see BendOptions.crumple), by their middles. */
+/**
+ * Which triangles lie in the regions where paper may crumple (see BendOptions.crumple), by their middles: on the table,
+ * as `points` has them, or on the sheet for paper posed in 3D (given as `points` [u, 0, v]).
+ */
 function crumpling(points: Vec3[], triangles: Tri[], regions: Vec2[][]): boolean[] {
   return triangles.map((t) => {
     const mid: Vec2 = [t.reduce((s, v) => s + points[v][0], 0) / 3, t.reduce((s, v) => s + points[v][2], 0) / 3];
@@ -591,7 +595,15 @@ function crumpling(points: Vec3[], triangles: Tri[], regions: Vec2[][]): boolean
  */
 export function crumpleOf(before: FoldFrame, first: FoldFrame, regions: Vec2[][] | undefined): boolean[] | null {
   const parent = first.faces_parent;
-  if (!regions?.length || !parent || !stacked(before)) return null;
+  if (!regions?.length || !parent) return null;
+  // Paper posed in 3D: regions of the sheet.
+  if (posed(before)) {
+    return first.faces_vertices.map((t) => {
+      const mid = t.reduce<Vec2>((m, v) => [m[0] + first.vertices_paper[v][0] / t.length, m[1] + first.vertices_paper[v][1] / t.length], [0, 0]);
+      return regions.some((poly) => within(mid, poly));
+    });
+  }
+  if (!stacked(before)) return null;
   const place = toFlat(before).map(placeLike);
   return first.faces_vertices.map((t, k) => {
     const mid = t.reduce<Vec2>((m, v) => [m[0] + first.vertices_paper[v][0] / t.length, m[1] + first.vertices_paper[v][1] / t.length], [0, 0]);

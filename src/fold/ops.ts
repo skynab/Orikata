@@ -140,7 +140,7 @@ export type Op =
    * where it is (paper posed in 3D, a fortune teller popped open, whose pockets bend). `swept`: paper never passes
    * through paper on the way (guided bends; see bend/swept.ts). `stages`: how many frames it passes
    * through. `lines`: lines on the table it folds along; `crumple`: regions on the table where it may crumple on the
-   * way (paper lying flat, both).
+   * way (paper lying flat, both; for paper posed in 3D, `crumple` is regions of the sheet).
    */
   | { op: 'bend'; flex: Faces; anchor: { paper: Vec2 }; goals: BendGoal[]; mesh?: number; lines?: [Vec2, Vec2][]; crumple?: Vec2[][]; inflate?: number; free?: boolean; hold?: boolean; swept?: boolean; stages?: number }
   /** `via`: the rays of shapes it passes through on the way, from flat, so it rises as one rather than each piece its own way. */

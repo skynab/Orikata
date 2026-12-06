@@ -392,6 +392,18 @@ describe('bending paper posed in 3D', () => {
     expect(bent.strain).toBeLessThan(1e-9);
   });
 
+  it('lets it crumple where regions of the sheet say, as it lies over no one place on the table', { timeout: 20000 }, () => {
+    // The top layer turned right over onto the far side of the fold, straight there: drawn in halfway, exact at the end.
+    const region: Vec2[][] = [[[0, 0.5], [0.5, 0.5], [0.5, -0.5], [0, -0.5]]];
+    const path = (p: Vec2): Vec3[] => Array.from({ length: 6 }, (_, k) => at(1, p, (Math.PI * (k + 1)) / 6));
+    const guides = [0.25, 0.5].flatMap((u) => [-0.5, 0, 0.5].map((v) => ({ paper: [u, v] as Vec2, path: path([u, v]) })));
+    const bent = bendFrame(posed, { flex: [1], anchor: [-0.25, 0], goals: [], guides, crumple: region, hold: true, mesh: 0.1, stages: 6 });
+    const flags = crumpleOf(posed, bent.via[0], region)!;
+    const parent = bent.via[0].faces_parent!;
+    expect(flags).toEqual(parent.map((f) => f === 1));
+    expect(bent.strain).toBeLessThan(1e-3);
+  });
+
   it('moves only the paper that bends, the rest held exactly', { timeout: 20000 }, () => {
     // The top layer turned up off the bottom one about the fold, by its far corners.
     const up = Math.PI / 6;
