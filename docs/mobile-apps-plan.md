@@ -23,9 +23,22 @@ items close.
     ignored, even if they're set.
   - the Studio always off, and sign-in always off. An emailed sign-in link comes back to a web address, which can't
     reach the app (see "Later").
-- **App ID `com.zarosoftware.orikata`** (in `capacitor.config.ts`). Both stores tie the app to it for good once the
+- **App ID `com.zarosoftware.orikata`** (in `capacitor.config.js`). Both stores tie the app to it for good once the
   first build is uploaded, so confirm it before then. Changing it before then means renaming the Android package
   folders and the iOS bundle ID.
+
+## Building the apps
+
+1. `npm run build:app`: type-checks, builds `dist/` in the `app` mode and copies it into `android/` and `ios/`
+   (`cap sync`). The copies aren't in git, so run it after every change and before opening a native project.
+2. `npm run android` opens `android/` in Android Studio, which builds the app and runs it on a phone or an emulator.
+   `npm run ios` opens `ios/` in Xcode, on a Mac only.
+
+The first time Capacitor's command runs, it may ask whether to send its makers anonymous usage data. Set
+`CAP_TELEMETRY_DISABLED=1`, or run `npx cap telemetry off` once, to keep it off.
+
+`capacitor.config.js` is JavaScript, not TypeScript: Capacitor reads a `.ts` config with TypeScript's JavaScript API,
+which TypeScript 7 doesn't have. The iOS project uses Swift Package Manager, so it needs no CocoaPods.
 
 ## What only the owner can do
 
@@ -46,8 +59,8 @@ items close.
 
 | # | Item | Status |
 |---|---|---|
-| 1 | Capacitor, and the `android/` and `ios/` projects | Open |
-| 2 | The `app` mode and `npm run build:app` | Open |
+| 1 | Capacitor, and the `android/` and `ios/` projects | Done 6 December 2026: Capacitor 9.1, made on Windows; neither has been built yet (no Android Studio here, no Mac). They still have Capacitor's own icon and splash screen (items 4 and 8) and version 1.0 (item 9). |
+| 2 | The `app` mode and `npm run build:app` | Done 6 December 2026. Checked in Chromium at desktop and phone sizes, loading `dist/` from disk: the gallery and a deep link to the crane work with no errors, and with Donate links, a Supabase project and `VITE_STUDIO=on` all set there's still no Donate, Studio, sign-in, manifest or service worker (the website's build with the same settings shows them all). The settings' values can still sit unused in the bundle, since `src/config.ts` reads the whole of `import.meta.env`, so leave them unset for app builds anyway. |
 | 3 | Safe areas: the top bar (`.topbar` in `src/app/app.css`) has no `env(safe-area-inset-top)` padding, so it sits under the iPhone's notch and Android's status bar (Android 15 and later draw apps edge to edge). The sides need left and right insets for landscape. Only the bottom bar has its inset. | Open |
 | 4 | Status bar and splash screen: native apps ignore the `theme-color` tags, so colour the status bar with `@capacitor/status-bar`, light and dark, and add a splash screen (`@capacitor/splash-screen`) in the paper's colours. | Open |
 | 5 | Android's Back button: check it walks back through pages and leaves the app from the gallery. Capacitor does this by itself unless something listens for it (`@capacitor/app`). | Open |
@@ -90,7 +103,7 @@ items close.
 ## Order of work
 
 1. **Owner, now:** ask for the D-U-N-S number, since it takes longest; then the two developer accounts.
-2. **Code:** items 1 to 11 above.
+2. **Code:** items 3 to 11 above.
 3. **Android first**, since it builds on this PC: install Android Studio, run the app on a phone, then upload to
    Google Play's internal testing track.
 4. **iOS** once a Mac is to hand: open `ios/` in Xcode, run it on an iPhone, then TestFlight.
@@ -98,4 +111,5 @@ items close.
 
 ## Progress
 
-- 6 December 2026: plan written.
+- 6 December 2026: plan written. Capacitor added, with the `android/` and `ios/` projects, the `app` mode and
+  `npm run build:app` (code items 1 and 2).

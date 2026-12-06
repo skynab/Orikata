@@ -1,5 +1,6 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { create } from 'zustand';
+import { IS_APP } from '../config';
 
 export type Role = 'learner' | 'creator' | 'admin';
 export type RequestStatus = 'pending' | 'approved' | 'declined';
@@ -26,8 +27,11 @@ interface AuthState {
   refresh(): Promise<void>;
 }
 
-/** Whether this build was given a Supabase project. Without one, learning works and accounts are hidden. */
-export const accountsEnabled = Boolean(import.meta.env.VITE_SUPABASE_URL && import.meta.env.VITE_SUPABASE_ANON_KEY);
+/**
+ * Whether this build was given a Supabase project. Without one, learning works and accounts are hidden. Never in the
+ * apps: an emailed sign-in link opens a web address, which can't reach the app (docs/mobile-apps-plan.md, "Later").
+ */
+export const accountsEnabled = !IS_APP && Boolean(import.meta.env.VITE_SUPABASE_URL && import.meta.env.VITE_SUPABASE_ANON_KEY);
 
 let client: Promise<SupabaseClient> | null = null;
 /** The Supabase client, downloaded on first use. */

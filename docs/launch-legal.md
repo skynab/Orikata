@@ -17,7 +17,9 @@ designs, CC BY 4.0), `docs/name-choice.md` (the name), `docs/privacy-policy-hist
   of designs kept on the device. It still shows under `npm run dev`, or set `VITE_STUDIO=off` to see a launch build.
 - **Donate on the website only.** Apple and Google don't allow outside payment links like Stripe in apps. The
   button shows only when `VITE_DONATE_LINK_*` are set, so set them for the website's build and never for an app
-  build. When Donate is on, the privacy policy adds its Donations and Your choices sections by itself.
+  build. Since 6 December 2026 the app build (`npm run build:app`) leaves Donate out even if they're set, as it does
+  the Studio and sign-in (`docs/mobile-apps-plan.md`). When Donate is on, the privacy policy adds its Donations and
+  Your choices sections by itself.
 - **Credits stay internal for now.** Each model's designer and licence is in `PROVENANCE.md`, not shown in the
   app. Showing "Traditional" or "Design: Orikata, CC BY 4.0" on model pages can come later.
 - **The fox stays.** The owner compared it with Mitsuo Okuda's design and judges it a different, much simpler

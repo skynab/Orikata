@@ -1,2 +1,4 @@
 # Keep LF everywhere: generated model files are compared byte for byte in tests.
 * text=auto eol=lf
+# But Windows batch files, such as the Android app's gradlew.bat, need CRLF to run.
+*.bat text eol=crlf
