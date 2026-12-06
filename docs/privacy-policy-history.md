@@ -20,6 +20,15 @@ Without `VITE_CONTACT_EMAIL`, Contact points to the store page or website instea
 
 ## Versions
 
+### 1.1 (6 December 2026)
+
+What stays on your device no longer says that what Orikata remembers never leaves the device, or that
+uninstalling the app removes it. The Android app's data can go into Android's backup to the person's Google account
+(`android:allowBackup` in `android/app/src/main/AndroidManifest.xml`) and come back when the app is installed again,
+and the apps also keep a copy in the phone's own app settings (`src/app/native.ts`). In their place, as the owner asked:
+"It keeps only what it needs to work well, and nothing that identifies you." The browser's "clear the
+site's data" was dropped with the uninstall line.
+
 ### 1.0 (27 November 2026)
 
 The first version, written before launch.

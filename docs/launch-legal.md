@@ -26,7 +26,7 @@ designs, CC BY 4.0), `docs/name-choice.md` (the name), `docs/privacy-policy-hist
   model, at most loosely based on his. See the Fox note in `PROVENANCE.md`.
 - **Fold'N Fly planes are treated as free to use.** They're unattributed, with only the order of folds used.
   See the note in `PROVENANCE.md`, which also says what that does and doesn't mean.
-- **The privacy policy has a version and a date** (1.0, 27 Nov 2026). Your choices shows only where something is
+- **The privacy policy has a version and a date** (1.1 since 6 Dec 2026; 1.0 was 27 Nov 2026). Your choices shows only where something is
   held, so it's left out of the store apps.
 - **The code is Zaro Software LLC's, not open source** (decided 5 December 2026). `LICENSE` says "Copyright ©
   2026 Zaro Software LLC. All rights reserved." and grants no licence, `package.json` says `UNLICENSED`, and the
@@ -71,7 +71,7 @@ The full reasoning is in `docs/name-choice.md`.
 ## Zaro Software LLC as owner
 
 - **Privacy policy:** name Zaro Software LLC as the operator ("Orikata is made by Zaro Software LLC"), with the
-  contact email. Move the policy to version 1.1 when it changes.
+  contact email. Move the policy to its next version (1.2) when it changes.
 - **Copyright line:** "© 2026 Zaro Software LLC" in the app's footer and on the website. Done 5 December 2026
   (the website is the app's own build, so one footer covers both).
 - **Store developer accounts** in the LLC's name, as an organisation. Both Apple and Google need a **D-U-N-S
