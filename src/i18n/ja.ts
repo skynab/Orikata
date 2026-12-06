@@ -90,6 +90,7 @@ export const ja: Messages = {
     title: '折り紙を折ってみよう',
     intro: '作品を選んで、ひと折りずつ3Dで確認できます。回したり拡大したりしながら、自分のペースで進めましょう。',
     searchLabel: '作品を検索',
+    clearSearch: '検索をクリア',
     search: '検索',
     difficulty: '難易度',
     all: 'すべて',

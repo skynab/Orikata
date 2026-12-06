@@ -32,6 +32,7 @@ export const en = {
     title: 'Learn to fold',
     intro: 'Pick a model and follow every fold in 3D. Turn it, zoom in, go at your own pace.',
     searchLabel: 'Search models',
+    clearSearch: 'Clear search',
     search: 'Search',
     difficulty: 'Difficulty',
     all: 'All',

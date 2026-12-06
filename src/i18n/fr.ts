@@ -90,6 +90,7 @@ export const fr: Messages = {
     title: 'Apprendre à plier',
     intro: 'Choisissez un modèle et suivez chaque pli en 3D. Tournez-le, zoomez, avancez à votre rythme.',
     searchLabel: 'Rechercher un modèle',
+    clearSearch: 'Effacer la recherche',
     search: 'Rechercher',
     difficulty: 'Difficulté',
     all: 'Tous',

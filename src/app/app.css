@@ -1077,6 +1077,14 @@ kbd {
   color: var(--muted);
 }
 
+.search label {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
 .search input {
   flex: 1;
   min-width: 0;
@@ -1084,6 +1092,31 @@ kbd {
   border: 0;
   outline: 0;
   background: transparent;
+  color: var(--fg);
+}
+
+/* The browser's own X shows only on hover or focus; ours (.search-clear) shows whenever there's a search. */
+.search input::-webkit-search-cancel-button {
+  display: none;
+  appearance: none;
+}
+
+.search-clear {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  margin-right: -6px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--muted);
+}
+
+.search-clear:hover {
+  background: var(--surface-hover);
   color: var(--fg);
 }
 

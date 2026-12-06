@@ -90,6 +90,7 @@ export const es: Messages = {
     title: 'Aprende a plegar',
     intro: 'Elige un modelo y sigue cada pliegue en 3D. Gíralo, acércate y ve a tu ritmo.',
     searchLabel: 'Buscar modelos',
+    clearSearch: 'Borrar búsqueda',
     search: 'Buscar',
     difficulty: 'Dificultad',
     all: 'Todos',
