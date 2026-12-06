@@ -1,0 +1,101 @@
+# Plan: Orikata on Android and iOS
+
+Orikata is to go on sale as a cheap paid app on Google Play and the App Store, with the website alongside
+(`docs/launch-legal.md`). This plan covers getting the website ready to be those apps: how they're built, what the
+code still needs, what only the owner can do, and the store listings. Written 6 December 2026; kept up to date as
+items close.
+
+## Approach (decided 6 December 2026)
+
+- **Capacitor wraps the built site.** `npm run build:app` builds the site in the `app` mode and copies `dist/` into
+  two native projects, `android/` (opened in Android Studio) and `ios/` (opened in Xcode on a Mac). The apps carry
+  every file, so they work offline from the first launch and don't depend on the website being up. One codebase
+  serves the website and both apps.
+- **Not a Trusted Web Activity** (Google's way of putting a website in the Play Store): it's Android only, and it
+  loads the live website, so the app would only be as available as GitHub Pages.
+- **Not a rewrite in React Native or native code**: the 3D viewer, the fold engine and the gallery would all have
+  to be rebuilt, for no gain a learner would notice.
+- **The `app` mode** (`vite build --mode app`, see `vite.config.ts` and `src/config.ts`) is the website's build with:
+  - no service worker or web manifest. The files are already on the phone, iOS doesn't run service workers in a
+    Capacitor app, and a cache could keep showing an old version after a store update.
+  - the base path always `/`, whatever `BASE_PATH` says.
+  - Donate always off. Apple and Google don't allow outside payment links, so the `VITE_DONATE_LINK_*` settings are
+    ignored, even if they're set.
+  - the Studio always off, and sign-in always off. An emailed sign-in link comes back to a web address, which can't
+    reach the app (see "Later").
+- **App ID `com.zarosoftware.orikata`** (in `capacitor.config.ts`). Both stores tie the app to it for good once the
+  first build is uploaded, so confirm it before then. Changing it before then means renaming the Android package
+  folders and the iOS bundle ID.
+
+## What only the owner can do
+
+| Item | Status | Notes |
+|---|---|---|
+| D-U-N-S number for Zaro Software LLC | Open | Both stores need one for an organisation account. Free from Dun & Bradstreet, but can take a couple of weeks: ask first. |
+| Apple Developer Program, as an organisation | Open | $99 a year. Then sign the Paid Apps agreement and fill in banking and tax in App Store Connect. |
+| Google Play Console, as an organisation | Open | $25 once. Then set up a payments profile. An organisation account skips the rule that new personal accounts must run a 14-day closed test with 12 testers. |
+| Android Studio on this PC | Open | Not installed (checked 6 December 2026: no Java, no Android SDK). It brings both. Needed to build and run the Android app. |
+| A Mac for iOS | Open | iOS apps are built and uploaded only with Xcode on macOS. A used Mac mini, a rented cloud Mac, or a build service with macOS machines (Codemagic, GitHub Actions). |
+| Confirm the app ID | Open | `com.zarosoftware.orikata`, set 6 December 2026. Permanent once uploaded. |
+| Price in each store | Open | Both stores collect sales tax and VAT themselves. |
+| The website: full app or landing page? | Open | The website on GitHub Pages is the whole app, free. With paid apps, it could stay as it is, or become a landing page with a demo and links to the stores. Nothing technical waits on this. |
+| Contact email (`VITE_CONTACT_EMAIL`) | Open | Set for the website and every app build: both stores expect the privacy policy to say how to reach you. Also in `docs/launch-legal.md`. |
+| A domain in the LLC's name | Open | For the store listings' support and privacy policy addresses. Candidates are in `docs/launch-legal.md`. The GitHub Pages address works until then. |
+
+## Code
+
+| # | Item | Status |
+|---|---|---|
+| 1 | Capacitor, and the `android/` and `ios/` projects | Open |
+| 2 | The `app` mode and `npm run build:app` | Open |
+| 3 | Safe areas: the top bar (`.topbar` in `src/app/app.css`) has no `env(safe-area-inset-top)` padding, so it sits under the iPhone's notch and Android's status bar (Android 15 and later draw apps edge to edge). The sides need left and right insets for landscape. Only the bottom bar has its inset. | Open |
+| 4 | Status bar and splash screen: native apps ignore the `theme-color` tags, so colour the status bar with `@capacitor/status-bar`, light and dark, and add a splash screen (`@capacitor/splash-screen`) in the paper's colours. | Open |
+| 5 | Android's Back button: check it walks back through pages and leaves the app from the gallery. Capacitor does this by itself unless something listens for it (`@capacitor/app`). | Open |
+| 6 | Outside links (the homepages on the Licences page, a model's licence) must open in the phone's browser, not inside the app with no way back. `@capacitor/browser` if they don't. | Open |
+| 7 | Saved things on the phone: progress, favourites, settings, theme and language are in `localStorage` (`src/state/*.ts`, `src/app/theme.ts`, `src/i18n/index.ts`). iOS may clear a web view's storage when the phone runs short of space. Keep them in `@capacitor/preferences` in the apps, copying over what's there on first launch. | Open |
+| 8 | Icons: the App Store needs a 1024 × 1024 icon with no transparency, and `scripts/build-icons.ts` makes 512 at most. Add a 1024 render, then make every native size, and Android's adaptive icon, with `@capacitor/assets`. | Open |
+| 9 | Version numbers: each upload needs a higher build number (Android's `versionCode`, iOS's build number) as well as the version people see. Take both from `package.json`, which the update-version skill already changes. | Open |
+| 10 | Release signing: an Android upload key, kept out of the repository and backed up (Play App Signing holds the real key); Xcode's automatic signing for iOS. | Open |
+| 11 | Wording that says "browser" or "website" where the app is meant: the privacy policy's hosting paragraph (the apps load nothing from the internet) and anything else found on a read through the app. | Open |
+| 12 | CI: a job that runs `npm run build:app` and builds the Android app, so a change that breaks the app build shows up. | Open |
+| 13 | Real phones: the 3D viewer on a cheap, older Android phone (WebGL is where a slow phone shows), an iPhone, an iPad if iPads are offered, and landscape. | Open |
+
+## Store listings and review
+
+- **Listings:** Orikata™ as the name; a description in English, Spanish, French and Japanese (the app already
+  speaks all four); screenshots at each size the stores ask for (and iPad's, if offered); Google Play's 1024 × 500
+  feature graphic; category Education.
+- **Addresses:** a privacy policy URL (the website's `/privacy` page) and a support URL, which Apple requires.
+- **Forms:** Google Play's Data safety and Apple's App Privacy say "no data collected" and "no tracking"; the age
+  rating is 4+ on Apple and Everyone on Google (`docs/launch-legal.md`).
+- **Apple's privacy manifest:** the iOS app declares why it uses the APIs Apple asks about (`PrivacyInfo.xcprivacy`
+  in the Xcode project). Capacitor's own is included; check Xcode's privacy report before the first upload.
+- **Apple's minimum functionality rule (4.2)** turns down apps that are only a website in a frame. An offline,
+  interactive 3D folding guide should pass. Keep website-only things, like Donate, out of the app.
+- **Up-to-date tools:** Google Play only accepts apps that target a recent Android version (it moves up each August),
+  and Apple only accepts builds from a recent Xcode. Keep Capacitor, Android Studio and Xcode current.
+- **Proof of first use:** note the date the app first goes on sale in each store, with screenshots of the listing
+  (see "The name" in `docs/launch-legal.md`).
+
+## Later: when sign-in or the Studio come back
+
+- **Sign-in:** the emailed link comes back to `location.href` (`src/auth/store.ts`), which in an app is an address
+  only the app can see. It needs the link to open the app (Android App Links and iOS Universal Links, on a domain the
+  LLC owns) and those addresses in Supabase's redirect list. Apple also requires an app that makes accounts to let
+  people delete theirs inside the app.
+- **The Studio's export:** saving a `.fold` file uses a browser download (`download` in `src/routes/Studio.tsx`),
+  which a web view ignores. It needs the share sheet (`@capacitor/share`) or `@capacitor/filesystem`. Its notes about
+  designs being "kept in this browser" would need app wording too.
+
+## Order of work
+
+1. **Owner, now:** ask for the D-U-N-S number, since it takes longest; then the two developer accounts.
+2. **Code:** items 1 to 11 above.
+3. **Android first**, since it builds on this PC: install Android Studio, run the app on a phone, then upload to
+   Google Play's internal testing track.
+4. **iOS** once a Mac is to hand: open `ios/` in Xcode, run it on an iPhone, then TestFlight.
+5. **Listings, review and launch**, with the open items in `docs/launch-legal.md` closed first.
+
+## Progress
+
+- 6 December 2026: plan written.

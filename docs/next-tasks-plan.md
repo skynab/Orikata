@@ -336,6 +336,12 @@ What the five left out, and the engine features that would bring it back (detail
 
 Also: the chicken stood up with `assemble`, and the wallet opened part way with a `bend`.
 
+### 6. The Android and iOS apps (`docs/mobile-apps-plan.md`)
+
+Planned 6 December 2026: Capacitor wraps the built site into the two store apps. That plan lists what the code still
+needs (safe areas, the status bar, icons, version numbers, saving on the phone), what only the owner can do (the
+D-U-N-S number, the developer accounts, a Mac for iOS) and the store listings.
+
 ## Progress
 
 | Item | Status |

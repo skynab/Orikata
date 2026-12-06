@@ -5,7 +5,8 @@ Google Play and the App Store, with a website. The owner is **Zaro Software LLC*
 and what's still open. They aren't legal advice. Last reviewed 5 December 2026.
 
 Related records: `PROVENANCE.md` (every model's designer and licence), `DESIGNS-LICENSE.md` (Orikata's own
-designs, CC BY 4.0), `docs/name-choice.md` (the name), `docs/privacy-policy-history.md` (the policy's versions).
+designs, CC BY 4.0), `docs/name-choice.md` (the name), `docs/privacy-policy-history.md` (the policy's versions),
+`docs/mobile-apps-plan.md` (building the store apps).
 
 ## Decided
 
