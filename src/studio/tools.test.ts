@@ -14,10 +14,11 @@ import { bendsFrom } from './steps';
 const before = (m: OrigamiModel, i: number): OrigamiModel => ({ ...m, steps: m.steps.slice(0, i) });
 
 describe('loading a step into the tools', () => {
-  it('sets a pop-up from its creases', () => {
+  // Making the fortune teller bends its pockets open at the end: a few seconds.
+  it('sets a pop-up from its creases', { timeout: 30_000 }, () => {
     const m = fortuneTeller();
-    const last = m.steps.length - 1;
-    const tools = toolsFor(m.steps[last].op, before(m, last));
+    const pop = m.steps.findIndex((s) => s.op?.op === 'popUp');
+    const tools = toolsFor(m.steps[pop].op, before(m, pop));
     expect(tools).toMatchObject({ action: 'popUp', rays: 8, steep: 60 });
     expect(tools.picks).toHaveLength(2);
   });

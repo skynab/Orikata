@@ -212,12 +212,8 @@ export const ja: Record<string, string> = {
     "もう一方の向きで半分に折る",
   "Crease this way too.":
     "こちらの向きにも折り目をつけます。",
-  "Turn it over, so the four square pockets are on top.":
-    "裏返して、四つの四角いポケットを上にします。",
   "Pop it open":
     "ぱっと開く",
-  "Push the pockets up and together with your fingers and thumbs, and it’s ready to play.":
-    "指でポケットを押し上げて寄せれば、遊べます。",
   "Start white side up. Fold in half side to side, then unfold.":
     "白い面を上にして、左右半分に折ってから開きます。",
   "Fold in half top to bottom, then unfold.":
@@ -3287,4 +3283,10 @@ export const ja: Record<string, string> = {
     "こちら側の角とたてがみとしっぽもぬって、もう片方の目をかきます。",
   "Stand the unicorn up on its four legs, the near ones and the far ones a little apart. Your unicorn is ready!":
     "ユニコーンを四本の足で立たせ、手前の足とおくの足を少しはなします。ユニコーンのできあがり！",
+  "Hold it with the four square pockets underneath. Push them up and together with your fingers and thumbs, and it pops open.":
+    "四つの四角いポケットを下にして持ちます。指でポケットを押し上げて寄せると、ぱっと開きます。",
+  "Open the pockets":
+    "ポケットを開く",
+  "Pull each pocket’s inner corner out from underneath, so your fingers and thumbs fit in. It’s ready to play!":
+    "下から、それぞれのポケットの内側の角を外へ引き出して、指が入るようにします。これで遊べます！",
 };

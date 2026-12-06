@@ -160,8 +160,9 @@ describe('Studio tools for drawing, picking faces and popping up', () => {
     expect(toggleFace(folded, [], [3, 3])).toEqual([]);
   });
 
-  it('pops up as the fortune teller does, and reads its settings back', () => {
-    const made = fortuneTeller().steps.at(-1)!.op as Extract<Op, { op: 'popUp' }>;
+  // Making the fortune teller bends its pockets open at the end: a few seconds.
+  it('pops up as the fortune teller does, and reads its settings back', { timeout: 30_000 }, () => {
+    const made = fortuneTeller().steps.find((s) => s.op?.op === 'popUp')!.op as Extract<Op, { op: 'popUp' }>;
     const s = popSettings(made.rays)!;
     expect(s.count).toBe(8);
     const again = popRays(s.count, s.azimuth, s.steep)!;

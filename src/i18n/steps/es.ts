@@ -212,12 +212,8 @@ export const es: Record<string, string> = {
     "Dobla por la mitad en el otro sentido",
   "Crease this way too.":
     "Marca también este pliegue.",
-  "Turn it over, so the four square pockets are on top.":
-    "Dale la vuelta, para que los cuatro bolsillos cuadrados queden arriba.",
   "Pop it open":
     "Ábrelo para jugar",
-  "Push the pockets up and together with your fingers and thumbs, and it’s ready to play.":
-    "Empuja los bolsillos hacia arriba y hacia el centro con los dedos, y ya puedes jugar.",
   "Start white side up. Fold in half side to side, then unfold.":
     "Empieza con la cara blanca hacia arriba. Dobla por la mitad de lado a lado y desdobla.",
   "Fold in half top to bottom, then unfold.":
@@ -3287,4 +3283,10 @@ export const es: Record<string, string> = {
     "Colorea también el cuerno, la crin y la cola por este lado y dibuja el otro ojo.",
   "Stand the unicorn up on its four legs, the near ones and the far ones a little apart. Your unicorn is ready!":
     "Pon el unicornio de pie sobre sus cuatro patas, con las de este lado un poco separadas de las del otro. ¡Tu unicornio está listo!",
+  "Hold it with the four square pockets underneath. Push them up and together with your fingers and thumbs, and it pops open.":
+    "Sujétalo con los cuatro bolsillos cuadrados por debajo. Empújalos hacia arriba y hacia el centro con los dedos, y se abre.",
+  "Open the pockets":
+    "Abre los bolsillos",
+  "Pull each pocket’s inner corner out from underneath, so your fingers and thumbs fit in. It’s ready to play!":
+    "Tira hacia fuera, desde abajo, de la esquina interior de cada bolsillo, para que te quepan los dedos. ¡Ya puedes jugar!",
 };
