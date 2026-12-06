@@ -38,6 +38,10 @@ items close.
 The first time Capacitor's command runs, it may ask whether to send its makers anonymous usage data. Set
 `CAP_TELEMETRY_DISABLED=1`, or run `npx cap telemetry off` once, to keep it off.
 
+The dev server doesn't watch `android/` or `ios/` (`server.watch` in `vite.config.ts`). Until it was told not to, on
+6 December 2026, each dev server running in the folder took most of a processor core watching them, which slowed the
+unit tests twelvefold and timed some out.
+
 `capacitor.config.js` is JavaScript, not TypeScript: Capacitor reads a `.ts` config with TypeScript's JavaScript API,
 which TypeScript 7 doesn't have. The iOS project uses Swift Package Manager, so it needs no CocoaPods.
 
