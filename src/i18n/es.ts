@@ -207,7 +207,7 @@ export const es: Messages = {
     lily: { title: 'Lirio', blurb: 'Cuatro pétalos rizados a partir de la base de rana.' },
     crown: { title: 'Corona', blurb: 'Tres puntas y una banda, a partir de un triángulo. Un primer plegado digno de un rey.' },
     sailboat: { title: 'Velero', blurb: 'Una vela blanca sobre un casco rojo, en cinco pliegues.' },
-    lotus: { title: 'Loto', blurb: 'Las esquinas dobladas al centro tres veces, y luego abiertas en cuatro pétalos curvados.' },
+    lotus: { title: 'Loto', blurb: 'Las esquinas dobladas al centro tres veces, y luego abiertas en dos coronas de pétalos curvados.' },
     'tulip-bloom': { title: 'Tulipán en 3D', blurb: 'La flor tradicional en 3D: una base de bomba de agua envuelta y estrecha, que luego se infla como un capullo.' },
     peacock: { title: 'Pavo real', blurb: 'Un pájaro azul delante de su cola verde en abanico, con dos cuadrados.' },
     cactus: { title: 'Cactus', blurb: 'Un cactus con costillas en una maceta, con una flor encima. Tres cuadrados, sin pegamento.' },

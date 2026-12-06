@@ -1891,8 +1891,12 @@ export const fr: Record<string, string> = {
     "Et une fois de plus",
   "Fold the corners to the middle a third time, and crease hard.":
     "Pliez les coins au centre une troisième fois, et marquez bien les plis.",
-  "Lift each corner’s flaps from the middle and curl them outwards, into four petals. Your lotus is done!":
-    "Soulevez depuis le centre les rabats de chaque coin et recourbez-les vers l’extérieur, en quatre pétales. Votre lotus est fini !",
+  "Lift each corner’s flaps from the middle and fold them right back, curling outwards, into four petals.":
+    "Soulevez depuis le centre les rabats de chaque coin et rabattez-les bien en arrière, en les recourbant vers l’extérieur, en quatre pétales.",
+  "Open the inner petals":
+    "Ouvrir les pétales intérieurs",
+  "Lift the tips of the four flaps now showing in the middle and curl them outwards, between the first petals. Your lotus is done!":
+    "Soulevez les pointes des quatre rabats qui apparaissent maintenant au centre et recourbez-les vers l’extérieur, entre les premiers pétales. Votre lotus est fini !",
   "Fold the right corner over":
     "Rabattez le coin droit",
   "Fold the diamond’s right corner over to the left, past the middle.":

@@ -207,7 +207,7 @@ export const fr: Messages = {
     lily: { title: 'Lys', blurb: 'Quatre pétales recourbés à partir de la base de la grenouille.' },
     crown: { title: 'Couronne', blurb: 'Trois pointes et un bandeau, à partir d’un triangle. Un premier pliage digne d’un roi.' },
     sailboat: { title: 'Voilier', blurb: 'Une voile blanche sur une coque rouge, en cinq plis.' },
-    lotus: { title: 'Lotus', blurb: 'Les coins pliés au centre trois fois, puis ouverts en quatre pétales recourbés.' },
+    lotus: { title: 'Lotus', blurb: 'Les coins pliés au centre trois fois, puis ouverts en deux couronnes de pétales recourbés.' },
     'tulip-bloom': { title: 'Tulipe en 3D', blurb: 'La fleur traditionnelle en 3D : une base de la bombe à eau enroulée et affinée, puis gonflée en bouton.' },
     peacock: { title: 'Paon', blurb: 'Un oiseau bleu devant sa queue verte en éventail, avec deux carrés.' },
     cactus: { title: 'Cactus', blurb: 'Un cactus à côtes dans un pot, avec une fleur dessus. Trois carrés, sans colle.' },

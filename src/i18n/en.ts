@@ -149,7 +149,7 @@ export const en = {
     lily: { title: 'Lily', blurb: 'Four curled petals from the frog base.' },
     crown: { title: 'Crown', blurb: 'Three points and a band, from a triangle. A first fold fit for a king.' },
     sailboat: { title: 'Sailboat', blurb: 'A white sail on a red hull, in five folds.' },
-    lotus: { title: 'Lotus', blurb: 'The corners folded to the middle three times, then opened into four curling petals.' },
+    lotus: { title: 'Lotus', blurb: 'The corners folded to the middle three times, then opened into two rings of curling petals.' },
     'tulip-bloom': { title: 'Tulip in 3D', blurb: 'The traditional 3D blossom: a water bomb base wrapped narrow, then blown up into a bud.' },
     peacock: { title: 'Peacock', blurb: 'A blue bird in front of its green fan of a tail, from two squares.' },
     cactus: { title: 'Cactus', blurb: 'A ribbed cactus in a pot, with a flower on top. Three squares, no glue.' },

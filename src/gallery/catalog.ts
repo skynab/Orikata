@@ -86,7 +86,7 @@ export const MODELS: ModelInfo[] = [
   { id: 'fortune-teller', title: 'Fortune teller', blurb: 'Pick a colour, pick a number.', difficulty: 2, category: 'toy', form: '3d', steps: 19, minutes: 8, sheets: 1, added: '2026-10-16' },
   { id: 'samurai-helmet', title: 'Samurai helmet', blurb: 'A kabuto with horns. Fold a big one to wear.', difficulty: 2, category: 'object', form: '3d', steps: 18, minutes: 8, sheets: 1, added: '2026-10-16' },
   { id: 'crane', title: 'Crane', blurb: 'The traditional symbol of peace and luck.', difficulty: 4, category: 'animal', form: '3d', steps: 34, minutes: 20, sheets: 1, added: '2026-10-16' },
-  { id: 'lotus', title: 'Lotus', blurb: 'The corners folded to the middle three times, then opened into four curling petals.', difficulty: 2, category: 'flower', form: '3d', steps: 4, minutes: 8, sheets: 1, added: '2026-10-28' },
+  { id: 'lotus', title: 'Lotus', blurb: 'The corners folded to the middle three times, then opened into two rings of curling petals.', difficulty: 2, category: 'flower', form: '3d', steps: 5, minutes: 9, sheets: 1, added: '2026-10-28' },
   { id: 'ninja-star', title: 'Ninja star', blurb: 'Two sheets locked into a spinning shuriken.', difficulty: 2, category: 'modular', steps: 17, minutes: 10, sheets: 2, added: '2026-10-16' },
   { id: 'heart', title: 'Heart', blurb: 'A simple heart, nice for cards.', difficulty: 2, category: 'object', steps: 20, minutes: 5, sheets: 1, added: '2026-10-16' },
   { id: 'fox', title: 'Fox', blurb: 'A sitting fox with big ears and a bushy tail.', difficulty: 2, category: 'animal', steps: 15, minutes: 5, sheets: 1, needs: ['pen'], added: '2026-10-16' },

@@ -1891,8 +1891,12 @@ export const ja: Record<string, string> = {
     "さらにもう一度",
   "Fold the corners to the middle a third time, and crease hard.":
     "三回めも角を中心に折り、しっかり折り目をつけます。",
-  "Lift each corner’s flaps from the middle and curl them outwards, into four petals. Your lotus is done!":
-    "それぞれの角で折りこんだ部分を中心から起こし、外側に反らせて四枚の花びらにします。はすの完成です！",
+  "Lift each corner’s flaps from the middle and fold them right back, curling outwards, into four petals.":
+    "それぞれの角で折りこんだ部分を中心から起こし、外側に反らせながら後ろまで大きく開いて、四枚の花びらにします。",
+  "Open the inner petals":
+    "内側の花びらを開く",
+  "Lift the tips of the four flaps now showing in the middle and curl them outwards, between the first petals. Your lotus is done!":
+    "中心に見えている四つの折りこみの先を起こし、最初の花びらのあいだで外側に反らせます。はすの完成です！",
   "Fold the right corner over":
     "右の角を折りかぶせる",
   "Fold the diamond’s right corner over to the left, past the middle.":
