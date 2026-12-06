@@ -29,8 +29,9 @@ items close.
 
 ## Building the apps
 
-1. `npm run build:app`: type-checks, builds `dist/` in the `app` mode and copies it into `android/` and `ios/`
-   (`cap sync`). The copies aren't in git, so run it after every change and before opening a native project.
+1. `npm run build:app`: type-checks, writes the version into both projects (item 9), builds `dist/` in the `app`
+   mode and copies it into `android/` and `ios/` (`cap sync`). The copies aren't in git, so run it after every change
+   and before opening a native project.
 2. `npm run android` opens `android/` in Android Studio, which builds the app and runs it on a phone or an emulator.
    `npm run ios` opens `ios/` in Xcode, on a Mac only.
 
@@ -103,7 +104,7 @@ which TypeScript 7 doesn't have. The iOS project uses Swift Package Manager, so 
 ## Order of work
 
 1. **Owner, now:** ask for the D-U-N-S number, since it takes longest; then the two developer accounts.
-2. **Code:** items 3 to 11 above.
+2. **Code:** items 5, 6, 7, 10 and 11 above (12 and 13 come with the phones).
 3. **Android first**, since it builds on this PC: install Android Studio, run the app on a phone, then upload to
    Google Play's internal testing track.
 4. **iOS** once a Mac is to hand: open `ios/` in Xcode, run it on an iPhone, then TestFlight.
@@ -112,4 +113,5 @@ which TypeScript 7 doesn't have. The iOS project uses Swift Package Manager, so 
 ## Progress
 
 - 6 December 2026: plan written. Capacitor added, with the `android/` and `ios/` projects, the `app` mode and
-  `npm run build:app` (code items 1 and 2).
+  `npm run build:app` (code items 1 and 2). Later the same day: safe areas (3), the status bar and splash screen (4),
+  icons and splash images (8) and version numbers (9). None of it has run on a phone yet.

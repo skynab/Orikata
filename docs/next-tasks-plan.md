@@ -340,7 +340,8 @@ Also: the chicken stood up with `assemble`, and the wallet opened part way with 
 
 Planned 6 December 2026: Capacitor wraps the built site into the two store apps. That plan lists what the code still
 needs (safe areas, the status bar, icons, version numbers, saving on the phone), what only the owner can do (the
-D-U-N-S number, the developer accounts, a Mac for iOS) and the store listings.
+D-U-N-S number, the developer accounts, a Mac for iOS) and the store listings. The same day: Capacitor and
+`npm run build:app`, safe areas, the status bar and splash screen, the icons and the version numbers.
 
 ## Progress
 
