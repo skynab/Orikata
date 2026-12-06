@@ -148,6 +148,17 @@ export function jumpingFrog() {
       text: 'Fold the top half back down again, making a zigzag pleat. This is the spring.',
       only: ([, v]) => v > 0,
     })
-    .turnOver('Turn the frog over. Press down on its back and slide your finger off behind it, and it jumps!')
+    .turnOver('Turn the frog over.')
+    // Its head points away from you, its tip where the waterbomb's middle was: two little black eyes a little way
+    // back from the tip, either side of the middle.
+    .draw({ title: 'Draw the eyes', text: 'Draw two little black eyes on the head. Press down on its back and slide your finger off behind it, and it jumps!' }, [
+      { fill: round([c - 0.045, centre + 0.095], 0.014) },
+      { fill: round([c + 0.045, centre + 0.095], 0.014) },
+    ])
     .build();
+}
+
+/** A round mark: a dozen points on a circle. */
+function round(at: Vec2, radius: number): Vec2[] {
+  return Array.from({ length: 12 }, (_, k) => [at[0] + radius * Math.cos((k * Math.PI) / 6), at[1] + radius * Math.sin((k * Math.PI) / 6)]);
 }

@@ -320,8 +320,10 @@ export const es: Record<string, string> = {
     "Dobla el cuerpo hacia arriba por la base de la cabeza, de modo que las patas traseras apunten hacia arriba sobre ella.",
   "Fold the top half back down again, making a zigzag pleat. This is the spring.":
     "Vuelve a doblar la mitad de arriba hacia abajo, haciendo un pliegue en zigzag. Es el muelle.",
-  "Turn the frog over. Press down on its back and slide your finger off behind it, and it jumps!":
-    "Dale la vuelta a la rana. Presiona su espalda y desliza el dedo hacia atrás hasta soltarla: ¡salta!",
+  "Turn the frog over.":
+    "Dale la vuelta a la rana.",
+  "Draw two little black eyes on the head. Press down on its back and slide your finger off behind it, and it jumps!":
+    "Dibuja dos ojitos negros en la cabeza. Presiona su espalda y desliza el dedo hacia atrás hasta soltarla: ¡salta!",
   "Collapse into a triangle":
     "Pliégalo en un triángulo",
   "Fold the left side in":

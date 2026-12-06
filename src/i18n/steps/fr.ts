@@ -320,8 +320,10 @@ export const fr: Record<string, string> = {
     "Relevez le corps le long du bas de la tête, pour que les pattes arrière pointent vers le haut par-dessus.",
   "Fold the top half back down again, making a zigzag pleat. This is the spring.":
     "Rabattez de nouveau la moitié du haut vers le bas, en faisant un pli en zigzag. C’est le ressort.",
-  "Turn the frog over. Press down on its back and slide your finger off behind it, and it jumps!":
-    "Retournez la grenouille. Appuyez sur son dos et faites glisser le doigt vers l’arrière pour la lâcher : elle saute !",
+  "Turn the frog over.":
+    "Retournez la grenouille.",
+  "Draw two little black eyes on the head. Press down on its back and slide your finger off behind it, and it jumps!":
+    "Dessinez deux petits yeux noirs sur la tête. Appuyez sur son dos et faites glisser le doigt vers l’arrière pour la lâcher : elle saute !",
   "Collapse into a triangle":
     "Replier en triangle",
   "Fold the left side in":
