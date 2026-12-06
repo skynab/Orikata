@@ -782,7 +782,7 @@ folded flat in a stack), a rolled fold. In order:
 | 9 | A mesh that fits the bend: solved coarsely, refined where any frame bends sharply, coarsened where none does | Medium | Fixed folds ✅ November 2026: `lines` (below); refining where it bends, not yet |
 | 10 | Creases that form: a hinge bent past a limit takes its new angle as its rest | Medium | |
 | 11 | Paper that crumples for a while: regions where it may draw in, never stretch, exact again by the end | Small–medium | ✅ November 2026: `crumple` (below) |
-| 12 | Bending paper posed in 3D (popped up), only some of it bending | Medium | ✅ December 2026, for the fortune teller's pockets (below) |
+| 12 | Bending paper posed in 3D (popped up), only some of it bending | Medium | ✅ December 2026, for the fortune teller's pockets, turned out (below) |
 
 The balloon's snapping wants 3, 4 and 5; crossings (the cup, the 3D tulip, the balloon) 7; the iris 10.
 
@@ -801,10 +801,16 @@ only. Without `hold`, the beaks hinged at their creases and sagged by up to 0.17
 
 A pocket can't open with rigid paper: its two halves are joined along its diagonal and each is held along the edge it's
 folded round, so its corner can't move at all, and a few guides couldn't pull it (each stage's lengths set it back).
-The pocket is guided whole instead, a grid of points each led out after the corner, less the further from it. It was
-also popped the wrong way up: turned over first, its pockets were inside, opening upwards, and their four corners,
-peeled up, could only crowd into each other in the middle. Popped as it lies, the pockets are underneath, as it's held,
-and each corner pulled out across the table goes its own way, down as it goes, so the model settles onto them (`free`).
+It was also popped the wrong way up: turned over first, its pockets were inside, opening upwards, and their four
+corners, peeled up, could only crowd into each other in the middle. Popped as it lies, the pockets are underneath, as
+it's held. Pulling each corner part way out, guiding the pocket after it, stretched past 0.22 of the sheet and didn't
+look like a fortune teller: in a real one each pocket turns right out round the finger, its inner corner at the bottom
+outside of the point. That shape is rigid: each pocket is the mirror image, in the plane of its two folded edges, of the
+paper it lay against, so each point is a closed shell round a finger. The way there isn't (turned each about its own
+edge, a pocket's halves part by 0.07 halfway), so each pocket is guided straight to its mirror image, every point of a
+grid over it, and may crumple on the way (`crumple`, for posed paper regions of the sheet rather than the table): exact
+at the end, nothing through paper, the model settling onto the turned-out corners (`free`). The pop's ridges rise 54°:
+with the pockets turned out, steeper ones spread the points lower and flatter, gentler ones lean them out like a crown.
 
 **Row 3, tried** (November 2026, on the balloon's exact guides). Leading the paper to its guides at each stage's
 start (their moves spread over the mesh by its edges, so layers lying over each other aren't dragged along) put it

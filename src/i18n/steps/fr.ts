@@ -3287,6 +3287,6 @@ export const fr: Record<string, string> = {
     "Tenez-le, les quatre poches carrées en dessous. Poussez-les vers le haut et vers le centre avec les doigts : il s’ouvre.",
   "Open the pockets":
     "Ouvrir les poches",
-  "Pull each pocket’s inner corner out from underneath, so your fingers and thumbs fit in. It’s ready to play!":
-    "Tirez vers l’extérieur, par-dessous, le coin intérieur de chaque poche, pour que vos doigts y entrent. Il est prêt à jouer !",
+  "Push a finger or thumb up into each pocket from underneath, so its inner corner comes right out to the bottom of the point and the pocket turns out round it. It’s ready to play!":
+    "Glissez un doigt par-dessous dans chaque poche, pour que son coin intérieur ressorte jusqu’au bas de la pointe et que la poche se retourne autour du doigt. Il est prêt à jouer !",
 };

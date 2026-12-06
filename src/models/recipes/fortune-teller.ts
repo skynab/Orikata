@@ -2,17 +2,16 @@ import { paper, Recipe, table } from '../../fold/recipe';
 import type { FoldFrame, Vec2, Vec3 } from '../../fold/types';
 
 /**
- * How far each pocket's inner corner is led out, towards its beak, once it's popped open: it comes out nearly as far
- * as the beak's tip. Led further (0.24), the pocket stretches; over more stages (16) it stretches at 0.22 too.
+ * How steeply the creases along the pockets' diagonals rise as it pops open, in degrees. With the pockets turned out
+ * after, the beaks stand tall at this angle, as a real one's do: steeper (60°, 72°), they spread lower and flatter;
+ * gentler (48°), they lean out like a crown.
  */
-export const PULL = 0.22;
-/** How far across a pocket, from its inner corner on the sheet, the paper follows the corner out, less the further. */
-const REACH = 0.3;
+export const STEEP = 54;
 
 /**
  * The fortune teller (cootie catcher): two rounds of folding the corners to the centre, folded in half both ways,
- * then popped open with the four square pockets underneath, as it's held, and the pockets' inner corners pulled out
- * so fingers and thumbs fit in.
+ * then popped open with the four square pockets underneath, as it's held, and the pockets turned out round the
+ * fingers and thumbs pushed into them, each pocket's inner corner coming right out to the bottom of its point.
  */
 export function fortuneTeller() {
   const centre = table(0, 0);
@@ -50,16 +49,20 @@ export function fortuneTeller() {
     .popUp(
       { title: 'Pop it open', text: 'Hold it with the four square pockets underneath. Push them up and together with your fingers and thumbs, and it pops open.' },
       centre,
-      popped(Math.PI / 3),
+      popped((STEEP * Math.PI) / 180),
       // Rising steadily from flat, so the paper opens as one rather than each piece swinging its own way.
-      [1, 2, 3, 4, 5].map((k) => popped((Math.PI / 3) * (k / 6))),
+      [1, 2, 3, 4, 5].map((k) => popped(((STEEP * Math.PI) / 180) * (k / 6))),
     );
   return r
     .bend(
-      { title: 'Open the pockets', text: 'Pull each pocket’s inner corner out from underneath, so your fingers and thumbs fit in. It’s ready to play!' },
-      // Only the pockets bend; the rest holds its shape. Paper never passes through paper, and the fortune teller
-      // settles onto the corners pulled out beneath it.
-      { flex: pocket, anchor: [0.12, 0.05], goals: pulled(r.current), hold: true, swept: true, free: true, stages: STAGES },
+      {
+        title: 'Open the pockets',
+        text: 'Push a finger or thumb up into each pocket from underneath, so its inner corner comes right out to the bottom of the point and the pocket turns out round it. It’s ready to play!',
+      },
+      // Only the pockets move; the rest holds its shape. They crumple a little on the way, as paper does turning
+      // inside out, and are exact again at the end. Paper never passes through paper, and the fortune teller settles
+      // onto the corners turned out beneath it.
+      { flex: pocket, anchor: [0.12, 0.05], goals: turned(r.current), crumple: POCKETS, hold: true, swept: true, free: true, stages: STAGES },
     )
     .build();
 }
@@ -67,31 +70,38 @@ export function fortuneTeller() {
 const STAGES = 12;
 /** A pocket: a corner square of the sheet, a quarter of its side across. */
 const pocket = ([u, v]: Vec2) => Math.abs(u) > 0.25 && Math.abs(v) > 0.25;
+const SIDES = [[-1, -1], [1, -1], [1, 1], [-1, 1]];
+const POCKETS: Vec2[][] = SIDES.map(([su, sv]) => [[0.25 * su, 0.25 * sv], [0.5 * su, 0.25 * sv], [0.5 * su, 0.5 * sv], [0.25 * su, 0.5 * sv]]);
 
 /**
- * Guides pulling each pocket's inner corner (the sheet's corner, at the bottom middle) out across the table towards
- * its beak, and the paper of the pocket after it, less the further it is from the corner on the sheet, so the pocket
- * bends open. Held along the two edges it's folded round, a pocket can't open without bending: its two halves are
- * joined along its diagonal and each held along its edge, so with rigid paper its corner can't move.
+ * Guides turning each pocket right out about the two edges it's folded round, as a finger pushed into it does: every
+ * point of it to its mirror image in the plane of those edges. Popped, the pocket lies against the paper inside it
+ * (the middle of the sheet), its inner corner at the bottom middle; turned out, it's that paper's mirror image, so each
+ * point is a closed shell round a finger, the pocket's corner at the bottom outside. Both are rigid, but the way
+ * between isn't: turned each about its own edge, a pocket's halves part by 0.07 halfway, so the pocket crumples
+ * a little on the way (straight there, it's drawn into the plane of its edges halfway) and is exact again at the end.
  */
-function pulled(frame: FoldFrame) {
+function turned(frame: FoldFrame) {
   const faces = frame.faces_vertices.map((f) => ({ paper: f.map((v) => frame.vertices_paper[v]), world: f.map((v) => frame.vertices_coords[v]) }));
-  const steps = 6;
-  return [[-1, -1], [1, -1], [1, 1], [-1, 1]].flatMap(([su, sv]) => {
-    const inner = placeIn(faces, [0.5 * su, 0.5 * sv]);
-    const tip = placeIn(faces, [0.25 * su, 0.25 * sv]);
-    const across = Math.hypot(tip[0] - inner[0], tip[2] - inner[2]);
-    const out: Vec3 = [(PULL * (tip[0] - inner[0])) / across, 0, (PULL * (tip[2] - inner[2])) / across];
-    // A grid over the pocket, but its edges along its folds, which are held.
-    return Array.from({ length: steps * steps }, (_, n) => {
-      const [i, j] = [1 + (n % steps), 1 + Math.floor(n / steps)];
-      const at: Vec2 = [su * (0.25 + (0.25 * i) / steps), sv * (0.25 + (0.25 * j) / steps)];
-      const share = Math.max(0, 1 - Math.hypot(at[0] - 0.5 * su, at[1] - 0.5 * sv) / REACH) ** 2;
-      if (!share) return [];
-      const from = placeIn(faces, at);
-      const path = Array.from({ length: STAGES }, (_, k): Vec3 => [0, 1, 2].map((c) => from[c] + ((k + 1) / STAGES) * share * out[c]) as Vec3);
-      return [{ guide: { paper: at }, path }];
-    }).flat();
+  const steps = 8;
+  return SIDES.flatMap(([su, sv]) => {
+    const [a, b, tip] = [placeIn(faces, [0.25 * su, 0.5 * sv]), placeIn(faces, [0.5 * su, 0.25 * sv]), placeIn(faces, [0.25 * su, 0.25 * sv])];
+    const across: Vec3 = [
+      (b[1] - a[1]) * (tip[2] - a[2]) - (b[2] - a[2]) * (tip[1] - a[1]),
+      (b[2] - a[2]) * (tip[0] - a[0]) - (b[0] - a[0]) * (tip[2] - a[2]),
+      (b[0] - a[0]) * (tip[1] - a[1]) - (b[1] - a[1]) * (tip[0] - a[0]),
+    ];
+    const n = across.map((x) => x / Math.hypot(...across)) as Vec3;
+    const mirror = (q: Vec3): Vec3 => {
+      const d = 2 * ((q[0] - a[0]) * n[0] + (q[1] - a[1]) * n[1] + (q[2] - a[2]) * n[2]);
+      return [q[0] - d * n[0], q[1] - d * n[1], q[2] - d * n[2]];
+    };
+    // A grid over the pocket, but for its edges along its folds, which are held.
+    return Array.from({ length: steps * steps }, (_, k) => {
+      const at: Vec2 = [su * (0.25 + (0.25 * (1 + (k % steps))) / steps), sv * (0.25 + (0.25 * (1 + Math.floor(k / steps))) / steps)];
+      // Straight there: a path of its end alone is followed evenly over the stages.
+      return { guide: { paper: at }, path: [mirror(placeIn(faces, at))] };
+    });
   });
 }
 

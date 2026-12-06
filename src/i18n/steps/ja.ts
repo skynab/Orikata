@@ -3287,6 +3287,6 @@ export const ja: Record<string, string> = {
     "四つの四角いポケットを下にして持ちます。指でポケットを押し上げて寄せると、ぱっと開きます。",
   "Open the pockets":
     "ポケットを開く",
-  "Pull each pocket’s inner corner out from underneath, so your fingers and thumbs fit in. It’s ready to play!":
-    "下から、それぞれのポケットの内側の角を外へ引き出して、指が入るようにします。これで遊べます！",
+  "Push a finger or thumb up into each pocket from underneath, so its inner corner comes right out to the bottom of the point and the pocket turns out round it. It’s ready to play!":
+    "下から各ポケットに指を一本ずつ差しこみます。ポケットの内側の角が先のいちばん下まで出てきて、ポケットが指のまわりで外にひっくり返ります。これで遊べます！",
 };

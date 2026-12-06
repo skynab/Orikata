@@ -3287,6 +3287,6 @@ export const es: Record<string, string> = {
     "Sujétalo con los cuatro bolsillos cuadrados por debajo. Empújalos hacia arriba y hacia el centro con los dedos, y se abre.",
   "Open the pockets":
     "Abre los bolsillos",
-  "Pull each pocket’s inner corner out from underneath, so your fingers and thumbs fit in. It’s ready to play!":
-    "Tira hacia fuera, desde abajo, de la esquina interior de cada bolsillo, para que te quepan los dedos. ¡Ya puedes jugar!",
+  "Push a finger or thumb up into each pocket from underneath, so its inner corner comes right out to the bottom of the point and the pocket turns out round it. It’s ready to play!":
+    "Mete un dedo desde abajo en cada bolsillo, de modo que su esquina interior salga del todo hasta la base de la punta y el bolsillo se dé la vuelta alrededor del dedo. ¡Ya puedes jugar!",
 };

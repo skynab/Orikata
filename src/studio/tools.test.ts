@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import type { TFunction } from 'i18next';
 import type { Op } from '../fold/ops';
 import type { OrigamiModel } from '../fold/types';
-import { fortuneTeller } from '../models/recipes/fortune-teller';
+import { fortuneTeller, STEEP } from '../models/recipes/fortune-teller';
 import { masuBox } from '../models/recipes/masu-box';
 import { basics } from '../models/basics';
 import { TAPE_WIDTH } from '../fold/tape';
@@ -19,7 +19,7 @@ describe('loading a step into the tools', () => {
     const m = fortuneTeller();
     const pop = m.steps.findIndex((s) => s.op?.op === 'popUp');
     const tools = toolsFor(m.steps[pop].op, before(m, pop));
-    expect(tools).toMatchObject({ action: 'popUp', rays: 8, steep: 60 });
+    expect(tools).toMatchObject({ action: 'popUp', rays: 8, steep: STEEP });
     expect(tools.picks).toHaveLength(2);
   });
 
