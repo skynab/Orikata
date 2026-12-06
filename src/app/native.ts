@@ -1,8 +1,10 @@
 /**
  * What the Android and iOS apps do that the website doesn't, loaded only in their build (see main.tsx and
- * docs/mobile-apps-plan.md): what Orikata remembers is kept where the phone won't clear it, the status bar's text and
- * icons follow Orikata's light or dark theme, and the splash screen stays up until the first page has been drawn.
+ * docs/mobile-apps-plan.md): what Orikata remembers is kept where the phone won't clear it, Android's Back button goes
+ * back, the status bar's text and icons follow Orikata's light or dark theme, and the splash screen stays up until the
+ * first page has been drawn.
  */
+import { App } from '@capacitor/app';
 import { Capacitor, SystemBars, SystemBarsStyle } from '@capacitor/core';
 import { Preferences } from '@capacitor/preferences';
 import { SplashScreen } from '@capacitor/splash-screen';
@@ -62,6 +64,21 @@ async function keepCopies() {
   localStorage.setItem(KEPT, '1');
 }
 
+/**
+ * Android's Back button (or gesture): closes an open dialog, as Escape does (Modal.tsx); otherwise goes back a page;
+ * from the first page, puts the app in the background, as Android does with one that doesn't listen. Without this,
+ * Capacitor's App plugin goes back while it can and then does nothing. Steps change the address without adding to
+ * the history (ModelViewer.tsx), so from a model it's straight back to where it was opened from.
+ */
+function listenForBack() {
+  void App.addListener('backButton', ({ canGoBack }) => {
+    const dialog = document.querySelector<HTMLDialogElement>('dialog[open]');
+    if (dialog) dialog.close();
+    else if (canGoBack) history.back();
+    else void App.minimizeApp();
+  });
+}
+
 const deviceDark = matchMedia('(prefers-color-scheme: dark)');
 
 /** Light text and icons over the dark theme, dark over the light; the theme chosen in Orikata's menu, or the device's. */
@@ -77,6 +94,7 @@ export async function startNative() {
   // Reloading with what was kept: the splash screen stays up until the page starts again.
   if (await restoreIfCleared()) return;
   void keepCopies();
+  listenForBack();
   styleStatusBar();
   deviceDark.addEventListener('change', styleStatusBar);
   window.addEventListener(THEME_CHANGE, styleStatusBar);
