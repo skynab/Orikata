@@ -26,6 +26,7 @@
     "@capacitor/android": "^9.1.0",
     "@capacitor/core": "^9.1.0",
     "@capacitor/ios": "^9.1.0",
+    "@capacitor/splash-screen": "^9.0.2",
     "@react-three/drei": "^10.7.9",
     "@react-three/fiber": "^9.8.2",
     "@supabase/supabase-js": "^2.118.0",

@@ -10,4 +10,16 @@ export default {
   appId: 'com.zarosoftware.orikata',
   appName: 'Orikata',
   webDir: 'dist',
+  plugins: {
+    // Orikata's icon on the page's colour, light or dark: on Android the app icon on the launch theme's colour
+    // (android/app/src/main/res/values*/colors.xml), on iOS the launch screen's Splash image. src/app/native.ts hides
+    // it once the first page is drawn; the duration is only in case that never happens.
+    SplashScreen: {
+      launchShowDuration: 3000,
+      launchAutoHide: true,
+      showSpinner: false,
+      // Where Android's own splash screen can't be used: the splash image fills the screen without being stretched.
+      androidScaleType: 'CENTER_CROP',
+    },
+  },
 };

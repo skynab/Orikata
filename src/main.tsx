@@ -70,3 +70,7 @@ createRoot(document.getElementById('root')!).render(
     </BrowserRouter>
   </StrictMode>,
 );
+
+// The Android and iOS apps' status bar and splash screen. IS_APP, spelt out, so the website's build leaves it out
+// altogether rather than making a file its offline cache would download.
+if (import.meta.env.MODE === 'app') void import('./app/native').then((native) => native.startNative());
