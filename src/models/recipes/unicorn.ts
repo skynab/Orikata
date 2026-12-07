@@ -1,246 +1,264 @@
+import { toFlat } from '../../fold/fold';
 import { paper, Recipe, table, type ShapeBend } from '../../fold/recipe';
-import type { Vec2, Vec3 } from '../../fold/types';
+import type { Vec2 } from '../../fold/types';
+import { horseBody } from './horse';
 
-/** How far the neck leans forwards from upright, and the head points below level, in degrees. */
-const NECK_LEAN = 40;
-const HEAD_DOWN = 45;
-/** How much of the neck's long point turns out for the head, and where an eye goes on it before it turns. */
-const TIP = 0.34;
-const EYE: Vec2 = [0.065, 0.14];
 /**
- * Where the bottom of the neck's fold sits: this far inside the front of the body and below its back, between the
- * body's sides, which open apart below the back. Leaning forwards, the neck's fold comes out through the front of the
- * body well below the back, clear of it. (Until 28 November 2026 it stood just in front of the body, above its back,
- * and looked like a piece set beside it.)
+ * How far up the neck from its tip the head turns out, and how far below level it points once standing (degrees). The
+ * head is as wide as the neck where it turns, so it's short and deep: pointing further down (45°) it reads as a
+ * diamond; at 50° the eye misses the paper.
  */
-const NECK_IN = 0.02;
-const NECK_DOWN = 0.05;
-/** The mane's fold, this far behind the neck's, from this far above the body's back; its ripples, and the tail's. */
-const MANE_GAP = 0.006;
-const MANE_ABOVE = 0.004;
-/** The top of the tail's fold: this far inside the back of the body and below its back, between its sides. */
-const TAIL_IN = 0.015;
-const TAIL_DOWN = 0.035;
-/** How far the tail hangs from upright. */
-const RIPPLES = 8;
-const RIPPLE_DEG = 25;
-const TAIL_DROP = 45;
-/** How much of the back of the neck is inside the body, below where the mane starts. */
-const NECK_HIDDEN = (NECK_DOWN + MANE_ABOVE) / Math.cos((NECK_LEAN * Math.PI) / 180);
+export const POLL = 0.32;
+export const HEAD_DOWN = 30;
+/** How far from the poll the head's tip folds back (the nose), and how far back from there it turns up (the forehead). */
+export const NOSE = 0.11;
+export const FOREHEAD = 0.05;
+/** How far above level the horn points, forwards, once standing. */
+export const HORN_UP = 60;
+/**
+ * How much of the tail, from its tip, hangs down, and how far below level, once standing. Wrapped round the outside it
+ * passes nothing from 65° to 80° (at 60°, 7.5 layers); 0.25 of it grazes 8 to 13 layers at any angle.
+ */
+export const TAIL_DROP = 0.2;
+export const TAIL_DOWN = 70;
+/** How far the legs turn out below the belly as it stands, each side's away from the other's (degrees). */
+export const SPLAY = 15;
+/** The pen colours: the horn, and the mane and tail. And the eye's size, and the mane's width. */
+const GOLD = '#e2b23c';
+const HAIR = '#9d82db';
+const EYE_SIZE = 0.009;
+const MANE = 0.04;
+
+const rad = (a: number) => (a * Math.PI) / 180;
+const add = (a: Vec2, b: Vec2, k = 1): Vec2 => [a[0] + k * b[0], a[1] + k * b[1]];
 
 /**
- * A unicorn standing on four legs, in 3D, Orikata's own, with the look of OrigamiOK's (Imai Yudai's, collapsed from
- * one square) but built as the standing fox is, from several sheets. A rectangle for the body, snipped for four
- * long legs, its belly strips folded inside and folded in half along the back; a kite with its top corner folded
- * behind and folded in half for the neck, its tip turned out forwards with an outside reverse fold for the head; a
- * small kite folded in half for the horn; and two long, narrow leaves (a diamond with all four edges folded to the
- * middle, as the palm leaf starts), folded in half and rippled, for the mane and the tail.
+ * A unicorn from one square, Orikata's own, with the look of OrigamiOK's (Imai Yudai's) but folded another way: the
+ * traditional horse's body (`horseBody`, after origami.me/horse), with its tail and head turned out round the
+ * outside, a horn from the head's own tip, and stood up on its legs.
  *
- * Everything but the body lies in the body's middle plane, between its sides: the neck and the tail go in between
- * them, below the back (a fold with no room inside it), as they slot into a real one, and the mane's fold runs along
- * the neck's, from where it comes out of the body.
+ * The tail and head wrap round the outside rather than tucking in between the flap's layers as the horse's do:
+ * tucked, rigid paper passes through the stack as the point swings in (the horse's tail and head, 11 layers, over
+ * `GRAZE`); wrapped round, it passes nothing. The tail's end is turned down again, round the outside, so it hangs
+ * behind. The head is the neck's tip turned out forwards, `POLL` from the tip. Its tip folds back along it at the nose
+ * and turns up again at the forehead, so the last of the neck's point stands up out of the top of the head as the
+ * horn. Each fold wraps round the outside: with the fold-back tucked in, the horn's turn grazes 8 layers.
+ *
+ * The horn is coloured gold with a pen, and a mane down the back of the neck and the hanging tail lilac, on both
+ * sides, with an eye drawn on each side of the head. Lying flat (until 5 December 2026, uncoloured but for the horn)
+ * it read as a cut-out horse; stood up, its legs splayed below the belly, it reads as a unicorn.
  */
 export function unicorn() {
-  // Half of each sheet's side: the body (a rectangle), the neck, the horn, the mane and the tail.
-  const [bw, bh] = [0.4, 0.6];
-  const k = 0.42;
-  const c = 0.07;
-  // The mane is as long as the back of the neck that shows: from where it comes out of the body to where the head turns.
-  const m = (k * Math.SQRT2 * Math.SQRT2 - TIP - 0.02 - NECK_HIDDEN) / (2 * Math.SQRT2);
-  const t = 0.2;
-  const white = { front: '#f8f5fb', back: '#dccbf0' };
-  // The neck, horn, mane and tail show their backs once folded into kites.
-  const neckColours = { front: '#dccbf0', back: '#f8f5fb' };
-  const hair = { front: '#9d82db', back: '#e98fc3' };
-  const gold = { front: '#e2b23c', back: '#f3d36b' };
   const r = new Recipe({
     id: 'unicorn',
     title: 'Unicorn',
-    // Its card shows it finished, standing, as a sheet's flat state is only its pieces laid out.
-    card: 'finished',
-    cardTurn: 30,
-    sheets: [
-      { size: [2 * bw, 2 * bh], ...white, origin: [0, 0], at: [0, 0] },
-      { size: [2 * k, 2 * k], ...neckColours, origin: [10, 0], at: [1.05, -0.1] },
-      { size: [2 * c, 2 * c], ...gold, origin: [20, 0], at: [1.05, 0.8] },
-      { size: [2 * m, 2 * m], ...hair, origin: [30, 0], at: [-0.95, -0.35] },
-      { size: [2 * t, 2 * t], ...hair, origin: [40, 0], at: [-0.95, 0.4] },
-    ],
+    // Its card shows its last flat step, lying on its side, coloured: stood up on edge, a slanted view from above
+    // squashes it.
+    sheet: { size: [1, 1], front: '#f8f5fb', back: '#dccbf0' },
   });
-  const body = ([u]: Vec2) => u < 5;
-  const neck = ([u]: Vec2) => u > 5 && u < 15;
-  const horn = ([u]: Vec2) => u > 15 && u < 25;
-  const mane = ([u]: Vec2) => u > 25 && u < 35;
-  const tail = ([u]: Vec2) => u > 35;
-  // The body: snipped in from the long edges, the strips between the snips folded behind, then folded in half, top
-  // behind, so its fold is the back and the strips are inside: four long legs.
-  const [bx, bz] = r.where(paper(0, 0));
-  const leg = 0.36;
-  const gap = bw - 0.12;
-  r.together({ title: 'Snip the legs', text: 'White side up, the rectangle standing tall, cut two snips up from the bottom edge and two down from the top edge, a little in from each side.' }, (q) => {
-    for (const s of [-1, 1])
-      for (const e of [-1, 1]) q.cut(table(bx + s * gap, bz + e * (bh + 0.01)), table(bx + s * gap, bz + e * (bh - leg - 0.01)), { title: '', only: body });
-  });
-  const middle = r.lying(([x]) => Math.abs(x - bx) < gap);
-  r.together({ title: 'Fold the bellies behind', text: 'Fold the strips between the snips behind, at the top and at the bottom.' }, (q) => {
-    for (const e of [-1, 1]) q.along(table(bx - 1, bz + e * (bh - leg)), table(bx + 1, bz + e * (bh - leg)), table(bx, bz + e * (bh - 0.02)), { title: '', kind: 'mountain', only: (c) => body(c) && middle(c) });
-  });
-  r.along(table(bx - 1, bz), table(bx + 1, bz), table(bx, bz - 0.3), { title: 'Fold the body in half', text: 'Fold the top half behind, so the strips are inside and four legs hang down.', kind: 'mountain', only: body });
+  const { B, Pc, onLeft } = horseBody(r);
+  const rightHalf = r.lying((p) => p[0] > B[0]);
+  const leftHalf = onLeft();
+  // Held by the body, between the legs.
+  const body = r.sheetAt([B[0] + 0.18, Pc[1] - 0.1]);
 
-  // The four squares, turned to diamonds, each creased down the middle and folded into a kite together.
-  const squares = [neck, horn, mane, tail];
-  r.together({ title: 'Start with four diamonds', text: 'Take the four squares, coloured side up: a big one for the neck, a little one for the horn and two for the mane and tail. Turn each so a corner points towards you.' }, (q) => {
-    for (const only of squares) q.move({ title: '' }, only, { degrees: 45 });
-  });
-  const centres = [10, 20, 30, 40].map((u) => r.where(paper(u, 0)));
-  const halves = [k, c, m, t].map((s) => s * Math.SQRT2);
-  r.together({ title: 'Fold the diamonds in half', text: 'Fold each diamond’s left corner over to its right corner.' }, (q) => {
-    squares.forEach((only, i) => {
-      const [x, z] = centres[i];
-      q.onto(table(x - halves[i], z), table(x + halves[i], z), { title: '', only });
-    });
-  });
-  r.unfold({ title: 'Unfold', text: 'Open them back up, leaving a crease down the middle of each.' });
-  r.together({ title: 'Fold them into kites', text: 'Fold each diamond’s lower edges to its middle crease.' }, (q) => {
-    squares.forEach((only, i) => {
-      const [x, z] = centres[i];
-      const d = halves[i];
-      for (const s of [-1, 1]) q.edgeOnto([table(x, z + d), table(x + s * d, z)], [table(x, z + d), table(x, z - d)], { title: '', only });
-    });
-  });
-
-  // The neck: the kite's top corner folded behind, so the neck stands on a straight edge, then folded in half, its
-  // fold the back of the neck, its long point the head.
-  const [hx, hz] = centres[0];
-  const d = halves[0];
-  const sideZ = hz + d * (1 - Math.SQRT2);
-  r.along(table(hx - 1, sideZ), table(hx + 1, sideZ), table(hx, hz - d), {
-    title: 'Fold the neck’s top behind',
-    text: 'Fold the neck’s top corner behind, along a line between its side corners.',
-    kind: 'mountain',
-    only: neck,
-  });
-  r.along(table(hx, hz - 2), table(hx, hz + 2), table(hx - 0.1, hz), { title: 'Fold the neck in half', text: 'Fold its left half behind, along its middle crease.', kind: 'mountain', only: neck });
-  // The head: the point turned out forwards round the outside, along a line bisecting straight on (down the table)
-  // and where the head ends up pointing (`head`, on the table).
-  const tipLength = TIP;
-  const root: Vec2 = [hx, hz + d - tipLength];
-  // Where the head points, on the table: once the neck leans `NECK_LEAN` forwards, `HEAD_DOWN` below level.
-  const turn = ((HEAD_DOWN - NECK_LEAN) * Math.PI) / 180;
-  const head: Vec2 = [Math.cos(turn), -Math.sin(turn)];
+  // The tail: the right inner flap's point swung out level, as the horse's, but round the outside.
+  const tailDir: Vec2 = [Math.SQRT1_2, Math.SQRT1_2];
   r.collapse(
-    {
-      title: 'Outside-reverse-fold the head',
-      text: 'Open the neck’s point a little and wrap it round the outside, so it points the other way, forwards and a little down. This is the head.',
-      kind: 'reverse',
-    },
-    [{ through: [table(...root), table(root[0] + head[0], root[1] + 1 + head[1])], kind: 'outside', only: neck }],
-    r.sheetAt([hx + 0.05, sideZ + 0.05], neck),
+    { title: 'Make the tail', text: 'Open the bottom right point a little and wrap it round the outside, so it sticks out level to the right: the tail.', kind: 'reverse' },
+    [{ through: [table(...Pc), table(...add(Pc, tailDir))], kind: 'outside', only: rightHalf }],
+    r.sheetAt([B[0] - 0.18, Pc[1] - 0.1]),
   );
 
-  // An eye on each side of the head, near its top and back. Where a point of the point lands once it's turned out:
-  // reflected in the line it turned about.
-  const uLen = Math.hypot(head[0], 1 + head[1]);
-  const u: Vec2 = [head[0] / uLen, (1 + head[1]) / uLen];
-  const turned = ([x, z]: Vec2): Vec2 => {
-    const [vx, vz] = [x - root[0], z - root[1]];
-    const dot = vx * u[0] + vz * u[1];
-    return [root[0] + 2 * dot * u[0] - vx, root[1] + 2 * dot * u[1] - vz];
-  };
-  const ring = ([x, z]: Vec2, radius: number): Vec2[] => Array.from({ length: 12 }, (_, i) => [x + radius * Math.cos((i * Math.PI) / 6), z + radius * Math.sin((i * Math.PI) / 6)]);
-  const eye = turned([hx + EYE[0], root[1] + EYE[1]]);
-  const eyePaper = r.sheetAt(eye, neck);
-  r.draw({ title: 'Draw an eye', text: 'Draw an eye on the head, near the top.' }, [{ fill: ring(eye, 0.014) }]);
-  r.move({ title: 'Turn the neck over', text: 'Turn the neck over, left to right.' }, neck, { flip: true });
-  r.draw({ title: 'Draw the other eye', text: 'And an eye on this side.' }, [{ fill: ring(r.where(eyePaper), 0.014) }]);
-  r.move({ title: 'Turn it back', text: 'Turn the neck back over.' }, neck, { flip: true });
+  // Its end turned down, round the outside: the tail lies along the line across through the top of the cut, its tip
+  // (the corner (0.5, 0.5)) 0.5 to the right, and its end turns up (down, once the unicorn is turned round). All the
+  // tail's paper creases, past its first fold: the right inner flap's quarter, less than 0.5 along from the tip.
+  const tail = ([u, v]: Vec2) => u > 0 && v > 0 && (1 - u - v) / Math.SQRT2 < 0.495;
+  const drop = add(r.where(paper(0.5, 0.5)), [-1, 0], TAIL_DROP);
+  const dropLine = add(drop, [1 + Math.cos(rad(TAIL_DOWN)), -Math.sin(rad(TAIL_DOWN))]);
+  const beforeDrop = r.current;
+  r.collapse(
+    { title: 'Turn the tail down', text: 'Wrap the end of the tail round the outside, so it hangs down behind.', kind: 'reverse' },
+    [{ through: [table(...drop), table(...dropLine)], kind: 'outside', only: tail }],
+    body,
+  );
+  // The tail's hair: the end that hangs down. The rest lies along the back, the rump.
+  const tailPaper = moved(toFlat(beforeDrop), toFlat(r.current));
 
-  // The horn: the small kite folded in half, a thin spike.
-  const [cx, cz] = centres[1];
-  const dc = halves[1];
-  r.along(table(cx, cz - 2), table(cx, cz + 2), table(cx - 0.05, cz), { title: 'Fold the horn in half', text: 'Fold the horn’s left half behind, so it’s a thin spike.', kind: 'mountain', only: horn });
+  // The neck is the left inner flap, the quarter of the sheet round the corner (−0.5, −0.5), its tip pointing down
+  // until the unicorn stands. How far along it from the tip a point of it is, on the sheet:
+  const neck = ([u, v]: Vec2) => u < 0 && v < 0;
+  const fromTip = ([u, v]: Vec2) => (u + v + 1) / Math.SQRT2;
+  const corner = paper(-0.5, -0.5);
+  const poll: Vec2 = add(r.where(corner), [0, -1], POLL);
+  // Where the head points: left (forwards, once turned round) and up (down, once turned round).
+  const head: Vec2 = [-Math.cos(rad(HEAD_DOWN)), -Math.sin(rad(HEAD_DOWN))];
+  r.collapse(
+    { title: 'Make the head', text: 'Open the tip of the bottom left point and wrap it round the outside, out to the left, for the head. The rest of that point is the neck.', kind: 'reverse' },
+    [{ through: [table(...poll), table(...add(poll, add(head, [0, 1])))], kind: 'outside', only: leftHalf }],
+    body,
+  );
 
-  // The mane and the tail: their kites' upper edges to the middle too, into long, narrow leaves; then both folded in half
-  // along their length, so their folds are their top edges.
-  r.together({ title: 'Narrow the mane and tail', text: 'Fold the mane’s and tail’s upper edges to the middle crease too, so each is a long, narrow leaf.' }, (q) => {
-    for (const i of [2, 3]) {
-      const [x, z] = centres[i];
-      const dd = halves[i];
-      const kc = (s: number) => table(x + s * (Math.SQRT2 - 1) * dd, z + dd * (1 - Math.SQRT2));
-      for (const s of [-1, 1]) q.edgeOnto([table(x, z - dd), kc(s)], [table(x, z - dd), table(x, z + dd)], { title: '', only: squares[i] });
-    }
-  });
-  const [mx, mz] = centres[2];
-  const [tx, tz] = centres[3];
-  r.together({ title: 'Fold the mane and tail in half', text: 'Fold each leaf in half along its length, its left half behind.' }, (q) => {
-    for (const [x, z, only] of [[mx, mz, mane], [tx, tz, tail]] as const) q.along(table(x, z - 2), table(x, z + 2), table(x - 0.05, z), { title: '', kind: 'mountain', only });
-  });
+  // The head's tip folded back along it at the nose, round the outside: all the paper past the poll creases.
+  const nose = add(poll, head, NOSE);
+  const across: Vec2 = [-head[1], head[0]];
+  r.collapse(
+    { title: 'Fold the tip back', text: 'Open the tip of the head and wrap it back round the outside at the nose, so it lies back along the head.', kind: 'reverse' },
+    [{ through: [table(...nose), table(...add(nose, across))], kind: 'outside', only: (c) => neck(c) && fromTip(c) < POLL - 0.005 }],
+    body,
+  );
 
-  // Standing it up. The body's halves open by `open` either side of the back, which runs along +x at height `high`,
-  // its feet just touching the table. The table's +z (down the body) goes down, its up towards the viewer.
-  const open = 12;
-  const high = bh * Math.cos((open * Math.PI) / 180) + 0.004;
-  const bodyBends: ShapeBend[] = [-1, 1].map((s) => ({
-    through: [table(bx - 1, bz), table(bx + 1, bz)],
-    moving: table(bx, bz + 0.3),
-    degrees: s * open,
-    only: (c: Vec2) => body(c) && s * c[1] > 0,
-  }));
-  r.assemble({ title: 'Stand the body up', text: 'Open the body’s two sides a little and stand it on its four legs.' }, [
-    { only: body, bends: bodyBends, pose: { from: table(bx, bz), to: [0, high, 0], x: [1, 0, 0], up: [0, 0, 1] } },
-  ]);
+  // Turned up at the forehead, round the outside again: only the paper folded back, not the head it lies on.
+  const back: Vec2 = [-head[0], -head[1]];
+  const forehead = add(nose, back, FOREHEAD);
+  const horn: Vec2 = [-Math.cos(rad(HORN_UP)), Math.sin(rad(HORN_UP))];
+  const beforeHorn = r.current;
+  r.collapse(
+    { title: 'Make the horn', text: 'Wrap the tip round the outside once more, at the forehead, so it stands up and forwards out of the top of the head: the horn.', kind: 'reverse' },
+    [{ through: [table(...forehead), table(...add(forehead, add(back, horn)))], kind: 'outside', only: (c) => neck(c) && fromTip(c) < POLL - NOSE - 0.005 }],
+    body,
+  );
+  const hornPaper = moved(toFlat(beforeHorn), toFlat(r.current));
+  // The eye: on the head, just behind the forehead and a little below the head's middle line (above it until the
+  // unicorn is turned round), on the paper there. The mane runs down the back of the neck, from just below the poll to
+  // the top of the cut, where the neck meets the back.
+  const eyeAt = r.sheetAt(add(add(forehead, back, (NOSE - FOREHEAD) * 0.45), across, 0.012));
+  const maneTop = r.sheetAt(add(poll, [0, -1], 0.02));
+  const withers = r.sheetAt(Pc);
+  r.rotate(180, { title: 'Turn it round', text: 'Turn the unicorn round so its legs point down.' });
 
-  // The neck rises from the front of the back, leaning forwards `lean`: its fold (the table's x = hx) the back of
-  // the neck, its straight bottom edge sloping down to the front, over the chest. On the table, +z (towards the
-  // head) goes up the neck, +x forwards.
-  const lean = (NECK_LEAN * Math.PI) / 180;
-  const up3: Vec3 = [Math.sin(lean), Math.cos(lean), 0];
-  const front3: Vec3 = [Math.cos(lean), -Math.sin(lean), 0];
-  const base: Vec2 = [hx, sideZ];
-  const neckAt: Vec3 = [bw - NECK_IN, high - NECK_DOWN, 0];
-  const onNeck = ([x, z]: Vec2): Vec3 => [0, 1, 2].map((i) => neckAt[i] + (x - base[0]) * front3[i] + (z - base[1]) * up3[i]) as Vec3;
-  r.assemble({ title: 'Put the neck on', text: 'Slide the bottom of the neck in between the front of the body’s two sides, leaning forwards, its fold at the back and the head looking ahead.' }, [
-    { only: neck, pose: { from: table(...base), to: neckAt, x: front3, up: [0, 0, -1] } },
-  ]);
-
-  // The horn on the forehead, where the head turns from the neck, pointing up and forwards.
-  const poll = onNeck(root);
-  const hornLean = (30 * Math.PI) / 180;
-  const hornFront: Vec3 = [Math.cos(hornLean), -Math.sin(hornLean), 0];
-  r.assemble({ title: 'Put the horn on', text: 'Set the horn on the forehead, pointing up and forwards.' }, [
-    { only: horn, pose: { from: table(cx, cz - dc), to: [poll[0], poll[1] + 0.005, 0], x: hornFront, up: [0, 0, -1] } },
-  ]);
-
-  // Ripples: lines across a leaf, bending it back and forth, the first by half as much so it zigzags either side of
-  // where it lay.
-  const ripples = (only: (c: Vec2) => boolean, [x, z]: Vec2, dd: number, n: number, degrees: number): ShapeBend[] =>
-    Array.from({ length: n - 1 }, (_, i) => {
-      const at = z - dd + ((i + 1) * 2 * dd) / n;
-      return { through: [table(x - 1, at), table(x + 1, at)], moving: table(x, z + dd), degrees: i === 0 ? degrees / 2 : i % 2 ? -degrees : degrees, only };
+  // The horn coloured gold on the side facing up, the mane and tail lilac, and an eye drawn on the head.
+  const marks = () => {
+    const faces = toFlat(r.current).sort((a, b) => b.layer - a.layer);
+    const whole = (patches: Vec2[][], colour: string) =>
+      faces
+        .filter((f) => patches.some((poly) => inside(poly, centre(f.paper))))
+        .flatMap((f) => {
+          const outline = topOutline(faces, f, f.world);
+          return outline ? [{ fill: outline, colour }] : [];
+        });
+    // The mane: a strip down the back of the neck, on the side of it the neck lies.
+    const [top, foot] = [r.where(maneTop), r.where(withers)];
+    const along: Vec2 = [foot[0] - top[0], foot[1] - top[1]];
+    const len = Math.hypot(...along);
+    let out: Vec2 = [-along[1] / len, along[0] / len];
+    const mid = add(top, along, 0.5);
+    if (!faces.some((f) => inside(f.world, add(mid, out, MANE / 2)))) out = [-out[0], -out[1]];
+    const strip: Vec2[] = [top, foot, add(foot, out, MANE), add(top, out, MANE)];
+    const mane = faces.flatMap((f) => {
+      const piece = clip(strip, f.world);
+      const outline = piece.length > 2 && Math.abs(area(piece)) > 1e-7 ? topOutline(faces, f, piece) : undefined;
+      return outline ? [{ fill: outline, colour: HAIR }] : [];
     });
+    const eye = r.where(eyeAt);
+    const ring = Array.from({ length: 12 }, (_, i): Vec2 => [eye[0] + EYE_SIZE * Math.cos((i * Math.PI) / 6), eye[1] + EYE_SIZE * Math.sin((i * Math.PI) / 6)]);
+    return [...whole(hornPaper, GOLD), ...whole(tailPaper, HAIR), ...mane, { fill: ring }];
+  };
+  r.draw({ title: 'Colour the horn, mane and tail', text: 'With a gold pen, colour in the horn. With a lilac one, colour a mane down the back of the neck, and the tail. Then draw an eye on the head.' }, marks());
+  r.turnOver('Turn the unicorn over, left to right.');
+  r.draw({ title: 'Colour the other side', text: 'Colour the horn, mane and tail on this side too, and draw the other eye.' }, marks());
+  r.turnOver('Turn it back over.');
 
-  // The mane along the back of the neck, its fold against it, rippled. The back of the neck is the neck's fold, from just
-  // above the body's back to where the head turns.
-  const neckBottom = onNeck([base[0], base[1] + NECK_HIDDEN]);
-  const N: Vec3 = [-up3[1], up3[0], 0];
-  const mid: Vec3 = [(neckBottom[0] + poll[0]) / 2 + N[0] * MANE_GAP, (neckBottom[1] + poll[1]) / 2 + N[1] * MANE_GAP, 0];
-  // The mane's fold (x = mx on the table) along the neck, its open edges, at +x, away from it, along N.
-  r.assemble({ title: 'Put the mane on', text: 'Ripple the mane back and forth across its length and stand it along the back of the neck, from the body up, its fold against the neck.' }, [
-    { only: mane, bends: ripples(mane, [mx, mz], halves[2], RIPPLES, RIPPLE_DEG), pose: { from: table(mx, mz), to: mid, x: N, up: [0, 0, 1] } },
-  ]);
-
-  // The tail out behind, from the top of the back, hanging down and back, rippled.
-  const dt = halves[3];
-  const drop = (TAIL_DROP * Math.PI) / 180;
-  const T: Vec3 = [-Math.sin(drop), -Math.cos(drop), 0];
-  const tailTop: Vec3 = [-bw + TAIL_IN, high - TAIL_DOWN, 0];
+  // Stood up on its legs, in the body's plane: the table's x stays x, its z (down the table) goes down.
+  const faces = toFlat(r.current);
+  const feet = Math.max(...faces.flatMap((f) => f.world.map((p) => p[1])));
+  const [wx, wz] = r.where(withers);
+  // The legs splayed: below the belly's lowest point (the sheet's centre), where nothing joins the near legs to the far
+  // ones, each side's legs turn out, the near ones towards you, the far ones away. Its two sides can't open about its
+  // back, as the bull's do: they're joined along the inner flaps' folds, which run up the middle from the belly's point
+  // into the neck.
+  const [, belly] = r.where(paper(0, 0));
+  const knee = belly + 0.01;
+  // A side: the front or back flap of the square base, and the halves of the inner flaps folded with it.
+  const near = ([u, v]: Vec2) => (u > 0 && v < 0) || (u > 0 && v > 0 && u > v) || (u < 0 && v < 0 && u > v);
+  const legs: ShapeBend[] = [1, -1].map((s) => ({
+    through: [table(wx - 1, knee), table(wx + 1, knee)],
+    moving: table(wx, knee + 0.05),
+    degrees: s * SPLAY,
+    only: (c: Vec2) => s > 0 === near(c),
+  }));
+  const high = knee - wz + (feet - knee) * Math.cos(rad(SPLAY)) + 0.002;
   return r
-    .assemble({ title: 'Put the tail on', text: 'Ripple the tail the same way and slide its top in between the back of the body’s two sides, hanging out behind, its fold on top. Your unicorn is ready!' }, [
-      {
-        only: tail,
-        bends: ripples(tail, [tx, tz], dt, RIPPLES, RIPPLE_DEG),
-        pose: { from: table(tx, tz - dt), to: tailTop, x: [-T[1], T[0], 0], up: [0, 0, 1] },
-      },
+    .assemble({ title: 'Stand it up', text: 'Stand the unicorn up on its four legs, the near ones and the far ones a little apart. Your unicorn is ready!' }, [
+      { only: () => true, bends: legs, pose: { from: table(wx, wz), to: [0, high, 0], x: [1, 0, 0], up: [0, 0, 1] } },
     ])
     .build();
+}
+
+/** The sheet patches (faces' outlines on the sheet) that moved from one frame to the next. */
+function moved(before: ReturnType<typeof toFlat>, after: ReturnType<typeof toFlat>): Vec2[][] {
+  return after
+    .filter((f) => {
+      const c = centre(f.paper);
+      const was = before.find((g) => inside(g.paper, c));
+      if (!was) return false;
+      const [p, q] = [placeOn(was)(c), placeOn(f)(c)];
+      return Math.hypot(p[0] - q[0], p[1] - q[1]) > 1e-6;
+    })
+    .map((f) => f.paper);
+}
+
+/** Where a point of the sheet lies on the table, as part of face `f`. */
+function placeOn(f: { world: Vec2[]; paper: Vec2[] }): (p: Vec2) => Vec2 {
+  const [a, b, c] = [0, 1, 2].map((i) => f.paper[i]);
+  const [A, B, C] = [0, 1, 2].map((i) => f.world[i]);
+  const det = (b[0] - a[0]) * (c[1] - a[1]) - (c[0] - a[0]) * (b[1] - a[1]);
+  return (p) => {
+    const s = ((p[0] - a[0]) * (c[1] - a[1]) - (c[0] - a[0]) * (p[1] - a[1])) / det;
+    const t = ((b[0] - a[0]) * (p[1] - a[1]) - (p[0] - a[0]) * (b[1] - a[1])) / det;
+    return [A[0] + s * (B[0] - A[0]) + t * (C[0] - A[0]), A[1] + s * (B[1] - A[1]) + t * (C[1] - A[1])];
+  };
+}
+
+const centre = (poly: Vec2[]): Vec2 => [poly.reduce((s, p) => s + p[0], 0) / poly.length, poly.reduce((s, p) => s + p[1], 0) / poly.length];
+const area = (poly: Vec2[]) => poly.reduce((s, p, i) => s + p[0] * poly[(i + 1) % poly.length][1] - poly[(i + 1) % poly.length][0] * p[1], 0) / 2;
+
+/** Whether `p` is inside the convex outline `poly`, either way round. */
+function inside(poly: Vec2[], p: Vec2): boolean {
+  let sign = 0;
+  for (let i = 0; i < poly.length; i++) {
+    const [a, b] = [poly[i], poly[(i + 1) % poly.length]];
+    const cross = (b[0] - a[0]) * (p[1] - a[1]) - (b[1] - a[1]) * (p[0] - a[0]);
+    if (Math.abs(cross) < 1e-12) continue;
+    if (sign === 0) sign = Math.sign(cross);
+    else if (Math.sign(cross) !== sign) return false;
+  }
+  return true;
+}
+
+/** The part of the convex outline `subject` inside the convex outline `by`, either way round. */
+function clip(subject: Vec2[], by: Vec2[]): Vec2[] {
+  const sense = Math.sign(area(by));
+  let out = subject;
+  for (let i = 0; i < by.length && out.length; i++) {
+    const [a, b] = [by[i], by[(i + 1) % by.length]];
+    const side = (p: Vec2) => sense * ((b[0] - a[0]) * (p[1] - a[1]) - (b[1] - a[1]) * (p[0] - a[0]));
+    const next: Vec2[] = [];
+    out.forEach((p, k) => {
+      const q = out[(k + 1) % out.length];
+      const [sp, sq] = [side(p), side(q)];
+      if (sp >= 0) next.push(p);
+      if (sp >= 0 !== sq >= 0) {
+        const t = sp / (sp - sq);
+        next.push([p[0] + t * (q[0] - p[0]), p[1] + t * (q[1] - p[1])]);
+      }
+    });
+    out = next;
+  }
+  return out;
+}
+
+/**
+ * The outline `poly` (inside face `f`), starting from a point just inside one of its edges where `f` is the top face
+ * (`faces` top first), so a pen mark drawn round it lands on `f`; or none, if paper above covers it along every edge.
+ */
+function topOutline(faces: ReturnType<typeof toFlat>, f: ReturnType<typeof toFlat>[number], poly: Vec2[]): Vec2[] | undefined {
+  const c = centre(poly);
+  for (let i = 0; i < poly.length; i++) {
+    const [a, b] = [poly[i], poly[(i + 1) % poly.length]];
+    const m: Vec2 = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
+    const p: Vec2 = [m[0] + (c[0] - m[0]) * 1e-3, m[1] + (c[1] - m[1]) * 1e-3];
+    if (faces.find((g) => inside(g.world, p)) === f) return [p, ...poly.slice(i + 1), ...poly.slice(0, i + 1)];
+  }
+  return undefined;
 }

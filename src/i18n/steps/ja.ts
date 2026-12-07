@@ -212,12 +212,8 @@ export const ja: Record<string, string> = {
     "もう一方の向きで半分に折る",
   "Crease this way too.":
     "こちらの向きにも折り目をつけます。",
-  "Turn it over, so the four square pockets are on top.":
-    "裏返して、四つの四角いポケットを上にします。",
   "Pop it open":
     "ぱっと開く",
-  "Push the pockets up and together with your fingers and thumbs, and it’s ready to play.":
-    "指でポケットを押し上げて寄せれば、遊べます。",
   "Start white side up. Fold in half side to side, then unfold.":
     "白い面を上にして、左右半分に折ってから開きます。",
   "Fold in half top to bottom, then unfold.":
@@ -276,76 +272,70 @@ export const ja: Record<string, string> = {
     "上の二つの先を少しだけ折り下げます。どこで折ってもきれいです。",
   "Turn it over. Done!":
     "裏返して、できあがり！",
-  "Fold a top corner across":
-    "上の角を折り渡す",
-  "Bring the top-right corner down to the left edge, making a diagonal crease across the top square. Unfold.":
-    "右上の角を左の辺まで折り下げ、上の正方形に斜めの折り目をつけます。開きます。",
-  "Fold the other corner across":
-    "もう一方の角を折り渡す",
-  "Do the same with the top-left corner. The creases make an X.":
-    "左上の角でも同じようにします。折り目がX字になります。",
-  "Fold the top edge down to the bottom of the X, so the crease runs through its middle. Unfold.":
-    "上の辺をXの下まで折り下げ、折り目がXの真ん中を通るようにします。開きます。",
+  "Start white side up. Fold the right edge over to the left edge, making a strip twice as tall as it is wide.":
+    "白い面を上にして始めます。右の辺を左の辺まで折り重ね、縦が横の二倍の細長い形にします。",
+  "Crease a diagonal":
+    "対角線に折り目をつける",
+  "Fold the top right corner down to the left edge, creasing the top square from corner to corner.":
+    "右上の角を左の辺まで折り下げ、上の正方形に角から角への折り目をつけます。",
+  "Crease the other diagonal":
+    "もう一方の対角線に折り目をつける",
+  "Do the same with the top left corner. The creases cross in an X.":
+    "左上の角でも同じようにします。折り目がX字に交わります。",
+  "Turn the strip over.":
+    "細長い紙を裏返します。",
+  "Crease across the X":
+    "Xを横切る折り目をつける",
+  "Fold the top edge down to the bottom of the X, so the crease runs through its middle.":
+    "上の辺をXの下まで折り下げ、折り目がXの真ん中を通るようにします。",
+  "Push the sides in along the middle crease and bring the top down flat. The top square becomes a triangle, with the rest of the strip below it.":
+    "真ん中の折り目に沿って両側を押し込み、上を平らに折り下げます。上の正方形が三角形になり、その下に残りの部分が続きます。",
+  "Fold up the front legs":
+    "前足を折り上げる",
+  "Fold the triangle’s two bottom corners up, folding from the middle of its bottom edge, so each stands up beside its top point.":
+    "三角形の下の二つの角を、下の辺の真ん中から折り上げ、それぞれ上の先の横に立つようにします。",
+  "Fold the bottom edge up to the bottom of the triangle.":
+    "下の辺を三角形の下まで折り上げます。",
+  "Fold the left and right edges in to meet down the middle. They tuck in under the front legs, whose outer corners stick out past them.":
+    "左右の辺を真ん中で合わさるように折ります。前足の下に入り、前足の外側の角ははみ出したままです。",
+  "Crease the body":
+    "胴に折り目をつける",
+  "Fold the bottom of the body up to its top, creasing it across the middle.":
+    "胴の下を上まで折り上げ、真ん中に横の折り目をつけます。",
+  "Open out the bottom":
+    "下を開いてつぶす",
+  "Pull the two sides of the bottom half apart at the slit between them, folding it up along the crease. It flattens into a wide shape, with points out to the sides.":
+    "下半分の両側を、間のすき間から左右に引き開きながら、折り目に沿って折り上げます。横にとがった先のある、幅の広い形に平らになります。",
+  "Fold down the back legs":
+    "後ろ足を折り下げる",
+  "Fold the two side points down, along lines from the middle of the top edge to the bottom corners. They meet below the body.":
+    "左右のとがった先を、上の辺の真ん中から下の角へ向かう線で折り下げます。胴の下で合わさります。",
+  "Fold the back legs out":
+    "後ろ足を外へ折る",
+  "Fold each back leg out to its side, along a line from the top of the slit, so the feet splay out.":
+    "すき間の上から引いた線で、後ろ足をそれぞれ外側へ折り、足先が開くようにします。",
+  "Fold the body up":
+    "胴を折り上げる",
+  "Fold the body up along the bottom of the head, so the back legs point up over it.":
+    "頭の下の線で胴を折り上げ、後ろ足が上を向くようにします。",
+  "Fold the top half back down again, making a zigzag pleat. This is the spring.":
+    "上半分をもう一度折り返して、段折りにします。これがばねです。",
+  "Turn the frog over.":
+    "カエルを裏返します。",
+  "Draw two little black eyes on the head. Press down on its back and slide your finger off behind it, and it jumps!":
+    "頭に小さな黒い目を二つかきます。背中を押して、指を後ろへすべらせて離すと、跳びます！",
   "Collapse into a triangle":
     "たたんで三角形にする",
-  "Push the sides in along the horizontal crease and bring the top down flat. The top becomes a triangle: a waterbomb base.":
-    "横の折り目に沿って両側を押し込み、上を平らに折り下げます。上が三角形になります。風船の基本形です。",
-  "Fold up a front leg":
-    "前足を折り上げる",
-  "Fold the triangle’s bottom-left corner up to its top point.":
-    "三角形の左下の角を上の先まで折り上げます。",
-  "Fold up the other front leg":
-    "もう一方の前足を折り上げる",
   "Fold the left side in":
     "左側を内側へ折る",
-  "Fold the left edge of the card in to the middle. It tucks under the front legs.":
-    "カードの左の辺を真ん中まで折ります。前足の下に入ります。",
   "Fold the right side in":
     "右側を内側へ折る",
   "And the right edge.":
     "右の辺も。",
   "Fold the bottom up":
     "下を折り上げる",
-  "Fold the bottom edge up, a quarter of the card’s width.":
-    "下の辺を、カードの幅の四分の一だけ折り上げます。",
-  "Crease a corner":
-    "角に折り目をつける",
-  "Fold the flap’s bottom left corner up along the line from its top left corner to the middle of the fold, and unfold.":
-    "フラップの左下の角を、左上の角から折り山の真ん中を結ぶ線で折り上げ、開きます。",
-  "Open it, leaving the crease.":
-    "開いて、折り目を残します。",
-  "Crease the other corner":
-    "もう一方の角に折り目をつける",
   "The same on the right.":
     "右も同じように。",
-  "Open the corner and the bottom flap out again, leaving the creases.":
-    "角と下のフラップを開き、折り目を残します。",
-  "Push the bottom up":
-    "下を押し上げる",
-  "Push the sides of the bottom square in along the creases, bringing the bottom edge up to the fold. It collapses into a small triangle, like the head.":
-    "下の正方形の両側を折り目に沿って押し込み、下の辺を折り山まで上げます。頭と同じような小さな三角形になります。",
-  "Fold down a back leg":
-    "後ろ足を折り下げる",
-  "Fold the small triangle’s top left corner down to its bottom point.":
-    "小さな三角形の左上の角を、下の先まで折り下げます。",
-  "Fold down the other back leg":
-    "もう一方の後ろ足を折り下げる",
-  "Fold the front legs out":
-    "前足を外へ折る",
-  "Fold the tip of each front leg out, so it points forwards and outwards.":
-    "前足の先をそれぞれ外へ折り、前方の外側を向くようにします。",
-  "Fold the back end up":
-    "後ろを折り上げる",
-  "Fold the back half up across the middle of the body.":
-    "後ろ半分を、体の真ん中で折り上げます。",
-  "Fold half of it back down":
-    "その半分を折り返す",
-  "Fold the top part back down again, making a zig-zag pleat. This is the spring.":
-    "上の部分をもう一度折り返して、段折りにします。これがばねです。",
-  "Turn the frog over.":
-    "カエルを裏返します。",
-  "Draw two eyes on the head. Press down on its back, slide your finger off, and it jumps!":
-    "頭に目を二つかきます。背中を押して指をすべらせると、跳びます！",
   "Fold both in half":
     "両方を半分に折る",
   "Start white side up. Fold each square in half side to side.":
@@ -1895,8 +1885,12 @@ export const ja: Record<string, string> = {
     "さらにもう一度",
   "Fold the corners to the middle a third time, and crease hard.":
     "三回めも角を中心に折り、しっかり折り目をつけます。",
-  "Lift each corner’s flaps from the middle and curl them outwards, into four petals. Your lotus is done!":
-    "それぞれの角で折りこんだ部分を中心から起こし、外側に反らせて四枚の花びらにします。はすの完成です！",
+  "Lift each corner’s flaps from the middle and fold them right back, curling outwards, into four petals.":
+    "それぞれの角で折りこんだ部分を中心から起こし、外側に反らせながら後ろまで大きく開いて、四枚の花びらにします。",
+  "Open the inner petals":
+    "内側の花びらを開く",
+  "Lift the tips of the four flaps now showing in the middle and curl them outwards, between the first petals. Your lotus is done!":
+    "中心に見えている四つの折りこみの先を起こし、最初の花びらのあいだで外側に反らせます。はすの完成です！",
   "Fold the right corner over":
     "右の角を折りかぶせる",
   "Fold the diamond’s right corner over to the left, past the middle.":
@@ -2839,84 +2833,24 @@ export const ja: Record<string, string> = {
     "葉を植える",
   "Stand the three leaves on the soil on their thin points, in a fan: the middle one upright, the others leaning out. Done!":
     "三枚の葉を細い先で土の上に立て、扇のように広げます。真ん中はまっすぐ、両側は外に傾けます。できあがり！",
-  "White side up, the rectangle standing tall, cut two snips up from the bottom edge and two down from the top edge, a little in from each side.":
-    "白い面を上にして長方形を縦長に置き、左右の端から少し内側に、下の辺から上へ二か所、上の辺から下へ二か所、切り込みを入れます。",
-  "Start with four diamonds":
-    "ひし形を四つ用意する",
-  "Take the four squares, coloured side up: a big one for the neck, a little one for the horn and two for the mane and tail. Turn each so a corner points towards you.":
-    "四枚の正方形を、色の面を上にして用意します。大きい一枚は首、小さい一枚は角、二枚はたてがみとしっぽです。それぞれ角が手前を向くように回します。",
   "Fold the diamonds in half":
     "ひし形を半分に折る",
   "Fold each diamond’s left corner over to its right corner.":
     "それぞれのひし形の左の角を、右の角に合わせて折ります。",
   "Open them back up, leaving a crease down the middle of each.":
     "開いて、それぞれの真ん中に折り筋をつけます。",
-  "Fold them into kites":
-    "たこの形に折る",
-  "Fold each diamond’s lower edges to its middle crease.":
-    "それぞれのひし形の下の二辺を、真ん中の折り筋に合わせて折ります。",
-  "Fold the neck’s top behind":
-    "首の上を後ろに折る",
-  "Fold the neck’s top corner behind, along a line between its side corners.":
-    "首の上の角を、左右の角を結ぶ線で後ろに折ります。",
-  "Fold the neck in half":
-    "首を半分に折る",
-  "Fold its left half behind, along its middle crease.":
-    "左半分を、真ん中の折り筋で後ろに折ります。",
   "Outside-reverse-fold the head":
     "頭をかぶせ折りする",
-  "Open the neck’s point a little and wrap it round the outside, so it points the other way, forwards and a little down. This is the head.":
-    "首の先を少し開いて外側にかぶせ、向きを変えて前の少し下を向くようにします。これが頭です。",
-  "Draw an eye on the head, near the top.":
-    "頭の上のほうに目をかきます。",
-  "Turn the neck over":
-    "首を裏返す",
-  "Turn the neck over, left to right.":
-    "首を左から右へ裏返します。",
   "Draw the other eye":
     "もう片方の目をかく",
   "And an eye on this side.":
     "こちら側にも目をかきます。",
-  "Turn the neck back over.":
-    "首を元どおりに裏返します。",
-  "Fold the horn in half":
-    "角を半分に折る",
-  "Fold the horn’s left half behind, so it’s a thin spike.":
-    "角の左半分を後ろに折り、細くとがった形にします。",
-  "Narrow the mane and tail":
-    "たてがみとしっぽを細くする",
-  "Fold the mane’s and tail’s upper edges to the middle crease too, so each is a long, narrow leaf.":
-    "たてがみとしっぽの上の二辺も真ん中の折り筋に合わせて折り、それぞれ細長い葉の形にします。",
-  "Fold the mane and tail in half":
-    "たてがみとしっぽを半分に折る",
-  "Fold each leaf in half along its length, its left half behind.":
-    "それぞれの葉を縦に半分に、左半分を後ろに折ります。",
-  "Put the neck on":
-    "首をつける",
-  "Slide the bottom of the neck in between the front of the body’s two sides, leaning forwards, its fold at the back and the head looking ahead.":
-    "首の下を胴の前の両側のあいだに差しこみ、前に傾けます。折り目が後ろ、頭は前を向くようにします。",
-  "Put the horn on":
-    "角をつける",
-  "Set the horn on the forehead, pointing up and forwards.":
-    "角をおでこにつけ、上の少し前を向くようにします。",
-  "Put the mane on":
-    "たてがみをつける",
-  "Ripple the mane back and forth across its length and stand it along the back of the neck, from the body up, its fold against the neck.":
-    "たてがみを長さにそって交互に波打たせ、折り目を首に沿わせて、胴から上の首の後ろに立てます。",
-  "Ripple the tail the same way and slide its top in between the back of the body’s two sides, hanging out behind, its fold on top. Your unicorn is ready!":
-    "しっぽも同じように波打たせ、上の端を胴の後ろの両側のあいだに差しこんで後ろに垂らし、折り目を上にします。ユニコーンのできあがり！",
   "Take the big square, light side up, the middle-sized one and the little dark one, and turn each so a corner points towards you.":
     "大きい正方形を明るい面を上にして、中くらいの一枚と小さい濃い色の一枚も用意し、それぞれ角が手前を向くように回します。",
-  "Fold the body’s top behind":
-    "胴の上を後ろに折る",
-  "Fold the big kite’s top corner behind, along a line between its side corners. This edge is what it stands on.":
-    "大きいたこの形の上の角を、左右の角を結ぶ線で後ろに折ります。この辺で立ちます。",
   "Fold them in half":
     "半分に折る",
   "Fold the left half of the body, the tail and the arms behind, along their middle creases.":
     "胴、しっぽ、腕の左半分を、真ん中の折り筋で後ろに折ります。",
-  "Open the body’s point a little and wrap it round the outside, so it points the other way: forwards, and a little down once it stands. This is the head.":
-    "胴の先を少し開いて外側にかぶせ、向きを変えます。立てたときに前の少し下を向くようにします。これが頭です。",
   "Draw a fierce eye on the head.":
     "頭にこわい目をかきます。",
   "Turn the body over":
@@ -2925,30 +2859,60 @@ export const ja: Record<string, string> = {
     "胴を元どおりに裏返します。",
   "Start the plates":
     "背中の板を用意する",
-  "Take the three little squares, pale side up, and turn each so a corner points towards you.":
-    "小さい正方形三枚を、うすい色の面を上にして、それぞれ角が手前を向くように回します。",
   "Fold the plates in half":
     "板を半分に折る",
   "Fold each little diamond in half, top corner down to the bottom one, into a triangle.":
     "小さいひし形をそれぞれ、上の角を下の角に合わせて半分に折り、三角にします。",
-  "Stand the body up on its straight edge, its back upright and the head looking ahead.":
-    "胴をまっすぐな辺で立て、背中をまっすぐにして、頭が前を向くようにします。",
-  "Lay the tail behind, its fold on top, rising from the table to the back of the body.":
-    "しっぽを折り目を上にして後ろに置き、机から胴の背中へ上っていくようにします。",
   "Put the arms on":
     "腕をつける",
-  "Set the arms on the chest, halfway up, pointing forwards and down.":
-    "腕を胸の真ん中の高さにつけ、前の下を向くようにします。",
   "Put the plates on":
     "背中の板をつける",
-  "Stand the plates up the back, their folds against it and their points out behind, the biggest in the middle. Roar!":
-    "板を背中に沿って立て、折り目を背中につけて、とがったほうを後ろに向けます。いちばん大きい板が真ん中です。ガオー！",
+  "Fold the big diamond into a kite":
+    "大きいひし形をたこの形に折る",
+  "Fold the big diamond’s bottom corner up to its top corner, and unfold. Then fold its lower edges to the middle crease.":
+    "大きいひし形の下の角を上の角に合わせて折り、開きます。次に下の二辺を真ん中の折り筋に合わせて折ります。",
+  "Open it back up, leaving the creases.":
+    "開いて、折り筋を残します。",
+  "Fold its upper edges in":
+    "上の二辺を折る",
+  "Now fold its upper edges to the middle crease.":
+    "今度は上の二辺を真ん中の折り筋に合わせて折ります。",
+  "Push the big diamond’s left and right corners in along the creases, so the edges meet in the middle and each corner pinches up into a little flap. Lay both flaps down.":
+    "折り筋にそって大きいひし形の左右の角を内側に押しこみ、ふちを真ん中で合わせます。それぞれの角は小さなひだになって立ち上がるので、両方とも下向きにたおします。",
+  "Fold the others into kites":
+    "ほかの二枚をたこの形に折る",
+  "Fold the lower edges of the other two diamonds to their middle creases.":
+    "ほかの二枚のひし形の下の二辺を、それぞれ真ん中の折り筋に合わせて折ります。",
+  "Blunt the top point":
+    "上の角を平らにする",
+  "Fold the tip of the big diamond’s top point behind, a little way down: the end of the snout.":
+    "大きいひし形の上の角の先を、少しだけ後ろに折ります。ここが鼻先になります。",
+  "Open the blunt top a little and wrap it round the outside, so it points forwards and a little down: the head.":
+    "平らにした上の先を少し開いて外側にかぶせ、前の少し下を向くようにします。これが頭です。",
+  "Outside-reverse-fold the feet":
+    "足をかぶせ折りする",
+  "Open the bottom point a little and wrap it round the outside, so it points forwards, its tip level with the corner behind it: the feet.":
+    "下の角を少し開いて外側にかぶせ、前を向くようにします。先がうしろの角と同じ高さになるようにします。これが足です。",
+  "Draw a fierce eye and a row of sharp teeth on the head.":
+    "頭にこわい目と、とがった歯をかきます。",
+  "Draw the other side of the face":
+    "反対側の顔をかく",
+  "And an eye and teeth on this side.":
+    "こちら側にも目と歯をかきます。",
+  "Take the five little squares, pale side up, and turn each so a corner points towards you.":
+    "小さい正方形五枚を、うすい色の面を上にして、それぞれ角が手前を向くように回します。",
+  "Stand the body up on its feet, its back upright and the head looking ahead.":
+    "胴を足で立て、背中をまっすぐにして、頭が前を向くようにします。",
+  "Lay the tail behind, its fold on top, rising from the table to the back of the body, and open its sides a little.":
+    "しっぽを折り目を上にして後ろに置き、机から胴の背中へ上っていくようにします。両側を少し開きます。",
+  "Set the arms on the front of the chest, pointing forwards and down, and open them out, one to each side.":
+    "腕を胸の前につけ、前の下を向くようにします。左右に一本ずつ開きます。",
+  "Stand three plates up the back, their folds against it and their points out behind, the biggest in the middle, and two along the top of the tail. Roar!":
+    "板を三枚、背中に沿って立て、折り目を背中につけて、とがったほうを後ろに向けます。いちばん大きい板が真ん中です。残りの二枚はしっぽの上に立てます。ガオー！",
   "Outside-reverse-fold the neck":
     "首を外側に中割り折りする",
   "Open the left point a little and wrap it round the outside of the body, so it points up and forwards. This is the neck.":
     "左の先を少し開いて胴の外側にかぶせ、上の前を向くようにします。これが首です。",
-  "Wrap the right point round the outside the same way, so it points back and a little down. This is the tail.":
-    "右の先も同じように外側にかぶせ、後ろの少し下を向くようにします。これがしっぽです。",
   "Outside-reverse-fold the upper neck":
     "首の上を外側に中割り折りする",
   "Wrap the top of the neck round the outside the same way, so it stands straight up.":
@@ -2963,26 +2927,6 @@ export const ja: Record<string, string> = {
     "ドラゴンを左から右へ裏返します。",
   "Turn the dragon back over.":
     "ドラゴンを元どおりに裏返します。",
-  "Turn the little squares":
-    "小さい正方形の向きを変える",
-  "Fold the little diamonds in half":
-    "小さいひし形を半分に折る",
-  "Take the little pale square and the little green one and turn each so a corner points towards you.":
-    "小さいうすい色の正方形と小さい緑の正方形を、それぞれ角が手前を向くように回します。",
-  "Fold each one’s lower edges to its middle crease.":
-    "それぞれ下の二辺を真ん中の折り筋に合わせて折ります。",
-  "Fold each kite’s left half behind, along its middle crease. The pale one is the horns, the green one the legs.":
-    "たこの形の左半分を、それぞれ真ん中の折り筋で後ろに折ります。うすい色のものが角、緑のものが脚です。",
-  "Open the wings out to the sides, and stand the dragon up.":
-    "つばさを左右に広げ、ドラゴンを立てます。",
-  "Put the legs on":
-    "脚をつける",
-  "Stand the dragon on its legs: the green kite under its belly, where the neck and tail part, leaning forwards a little.":
-    "ドラゴンを脚で立たせます。緑のたこの形を、首としっぽが分かれるおなかの下に、少し前に傾けて置きます。",
-  "Put the horns on":
-    "角をつける",
-  "Set the horns on the back of the head, sweeping back. Done!":
-    "角を頭の後ろに、後ろへなびくようにつけます。できあがり！",
   "Start with the plain side up and a corner pointing towards you.":
     "無地の面を上にして、角が手前を向くように置きます。",
   "Fold the long upper edges to the middle again, so the top is narrow: the part that goes round the neck.":
@@ -3325,4 +3269,44 @@ export const ja: Record<string, string> = {
     "それぞれの足の先を、半分くらいのところで、下の外側に折ります。",
   "Turn the crab over. It’s finished!":
     "かにを裏返します。できあがり！",
+  "Wrap the right point round the outside the same way, so it points back and a little up. This is the tail.":
+    "右の先も同じように外側にかぶせ、後ろの少し上を向くようにします。これがしっぽです。",
+  "Make the horn":
+    "角を作る",
+  "Push the tip of the head back in between its layers at the nose, so it sticks out behind the head: the horn.":
+    "頭の先を、鼻のところで重なりのあいだに押しこんでうしろへ折り返し、頭のうしろからつき出すようにします。これが角です。",
+  "Open the wings out to the sides, and set the dragon down on its belly and tail. Done!":
+    "つばさを左右に広げ、ドラゴンをおなかとしっぽで置きます。できあがり！",
+  "Open the bottom right point a little and wrap it round the outside, so it sticks out level to the right: the tail.":
+    "右下の角を少し開いて外側にかぶせ、右へまっすぐよこにのばします。これがしっぽです。",
+  "Open the tip of the bottom left point and wrap it round the outside, out to the left, for the head. The rest of that point is the neck.":
+    "左下の角の先を開いて外側にかぶせ、左へ出して頭にします。残りの部分が首です。",
+  "Fold the tip back":
+    "先を折り返す",
+  "Open the tip of the head and wrap it back round the outside at the nose, so it lies back along the head.":
+    "頭の先を開き、鼻のところで外側にかぶせてうしろへ折り返し、頭にそわせます。",
+  "Wrap the tip round the outside once more, at the forehead, so it stands up and forwards out of the top of the head: the horn.":
+    "おでこのところで先をもう一度外側にかぶせ、頭の上から上の少し前に向かって立つようにします。これが角です。",
+  "Turn the unicorn over, left to right.":
+    "ユニコーンを左から右へ裏返します。",
+  "Turn the tail down":
+    "しっぽを下げる",
+  "Wrap the end of the tail round the outside, so it hangs down behind.":
+    "しっぽの先を外側にかぶせ、うしろに垂れ下がるようにします。",
+  "Turn the unicorn round so its legs point down.":
+    "ユニコーンの向きを変えて、足が下を向くようにします。",
+  "Colour the horn, mane and tail":
+    "角とたてがみとしっぽをぬる",
+  "With a gold pen, colour in the horn. With a lilac one, colour a mane down the back of the neck, and the tail. Then draw an eye on the head.":
+    "金色のペンで角をぬります。うす紫のペンで首のうしろにたてがみを、それからしっぽをぬります。最後に頭に目をかきます。",
+  "Colour the horn, mane and tail on this side too, and draw the other eye.":
+    "こちら側の角とたてがみとしっぽもぬって、もう片方の目をかきます。",
+  "Stand the unicorn up on its four legs, the near ones and the far ones a little apart. Your unicorn is ready!":
+    "ユニコーンを四本の足で立たせ、手前の足とおくの足を少しはなします。ユニコーンのできあがり！",
+  "Hold it with the four square pockets underneath. Push them up and together with your fingers and thumbs, and it pops open.":
+    "四つの四角いポケットを下にして持ちます。指でポケットを押し上げて寄せると、ぱっと開きます。",
+  "Open the pockets":
+    "ポケットを開く",
+  "Push a finger or thumb up into each pocket from underneath, so its inner corner comes right out to the bottom of the point and the pocket turns out round it. It’s ready to play!":
+    "下から各ポケットに指を一本ずつ差しこみます。ポケットの内側の角が先のいちばん下まで出てきて、ポケットが指のまわりで外にひっくり返ります。これで遊べます！",
 };

@@ -5,7 +5,8 @@ Google Play and the App Store, with a website. The owner is **Zaro Software LLC*
 and what's still open. They aren't legal advice. Last reviewed 5 December 2026.
 
 Related records: `PROVENANCE.md` (every model's designer and licence), `DESIGNS-LICENSE.md` (Orikata's own
-designs, CC BY 4.0), `docs/name-choice.md` (the name), `docs/privacy-policy-history.md` (the policy's versions).
+designs, CC BY 4.0), `docs/name-choice.md` (the name), `docs/privacy-policy-history.md` (the policy's versions),
+`docs/mobile-apps-plan.md` (building the store apps).
 
 ## Decided
 
@@ -16,14 +17,16 @@ designs, CC BY 4.0), `docs/name-choice.md` (the name), `docs/privacy-policy-hist
   of designs kept on the device. It still shows under `npm run dev`, or set `VITE_STUDIO=off` to see a launch build.
 - **Donate on the website only.** Apple and Google don't allow outside payment links like Stripe in apps. The
   button shows only when `VITE_DONATE_LINK_*` are set, so set them for the website's build and never for an app
-  build. When Donate is on, the privacy policy adds its Donations and Your choices sections by itself.
+  build. Since 6 December 2026 the app build (`npm run build:app`) leaves Donate out even if they're set, as it does
+  the Studio and sign-in (`docs/mobile-apps-plan.md`). When Donate is on, the privacy policy adds its Donations and
+  Your choices sections by itself.
 - **Credits stay internal for now.** Each model's designer and licence is in `PROVENANCE.md`, not shown in the
   app. Showing "Traditional" or "Design: Orikata, CC BY 4.0" on model pages can come later.
 - **The fox stays.** The owner compared it with Mitsuo Okuda's design and judges it a different, much simpler
   model, at most loosely based on his. See the Fox note in `PROVENANCE.md`.
 - **Fold'N Fly planes are treated as free to use.** They're unattributed, with only the order of folds used.
   See the note in `PROVENANCE.md`, which also says what that does and doesn't mean.
-- **The privacy policy has a version and a date** (1.0, 27 Nov 2026). Your choices shows only where something is
+- **The privacy policy has a version and a date** (1.1 since 6 Dec 2026; 1.0 was 27 Nov 2026). Your choices shows only where something is
   held, so it's left out of the store apps.
 - **The code is Zaro Software LLC's, not open source** (decided 5 December 2026). `LICENSE` says "Copyright ©
   2026 Zaro Software LLC. All rights reserved." and grants no licence, `package.json` says `UNLICENSED`, and the
@@ -68,7 +71,7 @@ The full reasoning is in `docs/name-choice.md`.
 ## Zaro Software LLC as owner
 
 - **Privacy policy:** name Zaro Software LLC as the operator ("Orikata is made by Zaro Software LLC"), with the
-  contact email. Move the policy to version 1.1 when it changes.
+  contact email. Move the policy to its next version (1.2) when it changes.
 - **Copyright line:** "© 2026 Zaro Software LLC" in the app's footer and on the website. Done 5 December 2026
   (the website is the app's own build, so one footer covers both).
 - **Store developer accounts** in the LLC's name, as an organisation. Both Apple and Google need a **D-U-N-S

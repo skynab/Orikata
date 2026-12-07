@@ -56,7 +56,7 @@ noted when it was written, and the model was folded from the common traditional 
 | `fortune-teller` | Traditional | None needed: nobody owns it | none recorded | Clear | 16 Oct 2026 |
 | `heart` | Unknown: origami.me lists the designer as "Unknown", folded for years without a known source | Unknown: no designer found | [origami.me/heart](https://origami.me/heart/) | Unattributed | 16 Oct 2026 |
 | `cicada` | Traditional (Japanese semi) | None needed: nobody owns it | none recorded | Clear | 18 Oct 2026 |
-| `jumping-frog` | Traditional (origami.me: "Traditional"; often linked to Lillian Oppenheimer and Shari Lewis, origin unclear) | None needed: nobody owns it | [origami.me/jumping-frog](https://origami.me/jumping-frog/) | Clear | 16 Oct 2026 |
+| `jumping-frog` | Traditional (Gilad's database lists jumping frogs from a square as "Traditional", e.g. "Frog - jumping" in Makoto Yamaguchi's *Fun Origami World*; Kids Web Japan names no designer) | None needed: nobody owns it | [Kids Web Japan: Jumping Frog](https://web-japan.org/kidsweb/virtual/origami/exploring02i.html) | Clear | 16 Oct 2026 |
 | `ninja-star` | Traditional (origami.me: "Traditional") | None needed: nobody owns it | [origami.me/ninja-star](https://origami.me/ninja-star/) | Clear | 16 Oct 2026 |
 | `tulip` | Traditional (the flat two-square tulip) | None needed: nobody owns it | none recorded | Clear | 17 Oct 2026 |
 | `fox` | **Mitsuo Okuda** (origami.me: "a simple variation of the model designed by Mitsuo Okuda") | All rights reserved (Mitsuo Okuda) | [origami.me/fox](https://origami.me/fox/) | Kept by decision | 16 Oct 2026 |
@@ -129,9 +129,9 @@ noted when it was written, and the model was folded from the common traditional 
 | `skull` | **Orikata**, licensed CC BY 4.0 (`DESIGNS-LICENSE.md`): a skull face, the corners folded to the middle and the side flaps' tips turned back out for dark eye sockets, after the look of OrigamiOK's skull, which names no designer; Gilad's database lists no Traditional skull (see the notes) | CC BY 4.0 (Orikata) | none: designed for Orikata | Clear | 21 Nov 2026 |
 | `cute-whale` | **Orikata**, licensed CC BY 4.0 (`DESIGNS-LICENSE.md`): a box whale, the traditional masu box worn upside down with one end flap folded out over its wall for a tail, after the look of OrigamiOK's cute whale, which names no designer; Gilad's database lists no Traditional whale in what could be read (see the notes) | CC BY 4.0 (Orikata) | none: designed for Orikata; the box's folds follow `masu-box` ([origami.me/box](https://origami.me/box/)) | Clear | 21 Nov 2026 |
 | `pot-plant` | **Orikata**, licensed CC BY 4.0 (`DESIGNS-LICENSE.md`): a plant standing in a pot, from five squares: the traditional masu box for the pot, a blintzed square for the soil and three leaves folded as the flat tulip's traditional leafy stem starts, after the look of OrigamiOK's pot plant, which names no designer (see the notes) | CC BY 4.0 (Orikata) | none: designed for Orikata; the pot's folds follow `masu-box` ([origami.me/box](https://origami.me/box/)), the stems' `tulip` | Clear | 21 Nov 2026 |
-| `unicorn` | **Orikata**, licensed CC BY 4.0 (`DESIGNS-LICENSE.md`): a unicorn standing in 3D from five sheets, built as Orikata's standing fox is, after the look of OrigamiOK's unicorn, whose page credits **Imai Yudai** (see the notes) | CC BY 4.0 (Orikata) | none: designed for Orikata; the body's folds follow `fox-3d`, the mane's and tail's leaves `palm-leaf` | Clear | 21 Nov 2026 |
-| `kaiju` | **Orikata**, licensed CC BY 4.0 (`DESIGNS-LICENSE.md`): a generic monster standing upright in 3D from six squares, in place of OrigamiOK's Godzilla, which is Toho's character (see the notes) | CC BY 4.0 (Orikata) | none: designed for Orikata; the body's folds follow the `unicorn`'s neck, the arms' its horn | Clear | 21 Nov 2026 |
-| `dragon` | **Orikata**, licensed CC BY 4.0 (`DESIGNS-LICENSE.md`): a winged dragon standing in 3D from the traditional bird base and two little squares, after the look of OrigamiOK's "Easy Origami Dragon", which names no designer; Gilad's database lists no Traditional dragon in what could be read (see the notes) | CC BY 4.0 (Orikata) | none: designed for Orikata; the bird base's folds follow `crane`, the horns' and legs' the `kaiju`'s arms | Clear | 22 Nov 2026 |
+| `unicorn` | **Orikata**, licensed CC BY 4.0 (`DESIGNS-LICENSE.md`): a unicorn standing in 3D from one square, the traditional horse's body with Orikata's own head, tail and horn, after the look of OrigamiOK's unicorn, whose page credits **Imai Yudai** (see the notes) | CC BY 4.0 (Orikata) | [origami.me/horse](https://origami.me/horse/) (the body's order of folds, shared with `horse`); the rest designed for Orikata | Clear | 21 Nov 2026 |
+| `kaiju` | **Orikata**, licensed CC BY 4.0 (`DESIGNS-LICENSE.md`): a generic monster standing upright in 3D from eight squares, the traditional fish base for its body, in place of OrigamiOK's Godzilla, which is Toho's character (see the notes) | CC BY 4.0 (Orikata) | the body's fish base as `whale` folds it ([origami.me/whale](https://origami.me/whale/)); the rest designed for Orikata. Until 6 December 2026 the body followed the `unicorn`'s neck as the unicorn was then | Clear | 21 Nov 2026 |
+| `dragon` | **Orikata**, licensed CC BY 4.0 (`DESIGNS-LICENSE.md`): a winged dragon in 3D from one square, the traditional bird base, after the look of OrigamiOK's "Easy Origami Dragon", which names no designer; Gilad's database lists no Traditional dragon in what could be read (see the notes) | CC BY 4.0 (Orikata) | none: designed for Orikata; the bird base's folds follow `crane` | Clear | 22 Nov 2026 |
 | `necktie` | **Orikata**, licensed CC BY 4.0 (`DESIGNS-LICENSE.md`): a striped necktie from a kite narrowed at the top, its point folded down and back up for the knot, as Orikata's easy sword makes its crossguard; origami.me credits its necktie as Traditional, but Gilad's database lists only neckties by named designers (see the notes) | CC BY 4.0 (Orikata) | none: designed for Orikata | Clear | 22 Nov 2026 |
 | `kimono` | **Orikata**, licensed CC BY 4.0 (`DESIGNS-LICENSE.md`): a kimono from the sides folded to the middle, their edges turned back for a white collar and their bottom corners folded out and carried up behind for the sleeves, as a dollar-bill shirt's are; Gilad's database lists traditional kimonos, but Orikata's follows neither them nor origami.me's (see the notes) | CC BY 4.0 (Orikata) | none: designed for Orikata | Clear | 22 Nov 2026 |
 | `wallet` | Traditional (origami.me credits it as a traditional design; Gilad's database lists six Traditional wallets, among them Robinson's *World's Best Origami* and Palacios's *Beginning Origami*) | None needed: nobody owns it | [origami.me/wallet](https://origami.me/wallet/) (order of folds only) | Clear | 22 Nov 2026 |
@@ -168,19 +168,27 @@ noted when it was written, and the model was folded from the common traditional 
   the middle as the soil, and three leaves standing on it, each narrowed into a long kite as the tulip's stem starts. OrigamiOK's uses eight sheets, cuts
   its leaves and stems, rolls the stems and glues them into a rolled filler.
   Orikata's unicorn takes nothing from Imai Yudai's, which collapses one square from a full crease grid and makes the
-  horn, head, legs and tail from its layers. Orikata's is five sheets put together in 3D, as its standing fox is: a
-  rectangle snipped for legs and folded in half along the back; a kite with its top folded behind and folded in half
-  for the neck, the head turned out with an outside reverse fold and eyes drawn; a kite folded in half for the horn;
-  and two long leaves, folded in half and rippled, for the mane and tail. Only the subject is shared.
+  horn, head, legs and tail from its layers. Orikata's starts from the traditional horse (origami.me's order of folds,
+  as `horse`): a square base cut up the middle front and back for four legs, the hooves folded in and the sides folded
+  in. From there it's its own: the tail and head turned out with outside reverse folds rather than the horse's inside
+  ones, the tail's end turned down to hang, the head's tip folded back round the outside at the nose and turned up
+  again at the forehead for the horn, the horn coloured gold, a mane and the tail coloured lilac, eyes drawn, and the
+  model stood up on its legs, splayed a little below the belly. Only the subject is shared. Until December 2026 it was five sheets put
+  together in 3D, as the standing fox is (a snipped rectangle for the body, kites for the neck and horn, rippled
+  leaves for the mane and tail).
   Orikata's kaiju is a generic upright monster with plates down its back, named only "Kaiju": nothing in its title,
   blurb or steps names Godzilla, and it takes no detail from Toho's character or from OrigamiOK's model (a crease
-  grid collapsed into a body, with fins glued into a slot). Orikata's is six squares put together in 3D: a kite with its
-  top folded behind and folded in half for the body, its point turned out with an outside reverse fold for the head;
-  a kite folded in half for the tail and a small one for the arms; three squares folded into triangles for the plates.
+  grid collapsed into a body, with fins glued into a slot). Orikata's is eight squares put together in 3D: the traditional
+  fish base folded in half for the body, its top point blunted and turned out with an outside reverse fold for the
+  head, its bottom point turned out round the outside for the feet; a kite folded in half for the tail and a small one
+  for the arms; five squares folded into triangles for the plates, three up the back and two along the tail. Until 6
+  December 2026 it was six squares, the body a kite with its top folded behind and folded in half, as the unicorn's
+  neck was.
   Orikata's dragon starts from the traditional bird base and narrows its lower points as the crane does; from there
   it's its own: the points turned out with outside reverse folds for the neck and tail, the neck's top turned out
-  again to stand up and its tip pushed in for the head (an S), the tail crimped, the wings spread out sideways and rippled, eyes drawn, and two little squares
-  folded into kites and folded in half for horns and legs. OrigamiOK's collapses a square into a small square,
+  again to stand up and its tip pushed in for the head (an S), the head's tip folded back inside it for a horn sweeping
+  back, the tail crimped, the wings spread out sideways and rippled, and eyes drawn. Until December 2026 two little
+  squares folded into kites gave it horns and legs. OrigamiOK's collapses a square into a small square,
   zigzags the tail, makes the head and horn from the top flaps and spreads zigzag wings.
 - **More from origami.me** (checked 22 November 2026; the plan is `docs/origami-me-more-plan.md`). origami.me credits
   its necktie as Traditional, but all ten neckties in Gilad's database have named designers (Yamaguchi, Takagi,
@@ -324,6 +332,15 @@ noted when it was written, and the model was folded from the common traditional 
   nothing. Designs with a named designer belong to that designer: origami.me's permission to publish the
   fox doesn't pass on to Orikata. "Designer unknown" models (the heart) get credited if a designer comes
   forward.
+- **Jumping frog.** Until 6 December 2026 it was the American index-card frog, from a 1:2 rectangle after
+  [origami.me/jumping-frog](https://origami.me/jumping-frog/) (origami.me: "Traditional"; often linked to Lillian
+  Oppenheimer and Shari Lewis, origin unclear). The owner asked for the frog Kids Web Japan teaches instead, from a
+  square folded in half, its back legs opened out from the body. Gilad's database (checked 6 December 2026) lists
+  jumping frogs from a square as "Traditional", among them "Frog - jumping" in Makoto Yamaguchi's *Fun Origami World*
+  and "American jumping frog" in Eric Kenneway's *Complete Origami*, but gives no folding method, so it can't say
+  which is this one. Kids Web Japan's page credits no designer; its "All rights reserved" covers its own pages and
+  pictures. Orikata follows only its order of folds, in its own words and pictures (the front legs' angle, which its
+  diagrams leave to the eye, is Orikata's: 30° from the head's base).
 - **Folding geometry.** Mathematical facts and methods aren't anyone's to own; the lesson's text is Orikata's.
 - **Fold'N Fly planes, overall** (owner's decision, 27 November 2026). Seven planes follow Fold'N Fly's order of
   folds: the navy plane, king bee, sprinter, fun flyer, Wilson, fast glider and boomerang. They're treated as free

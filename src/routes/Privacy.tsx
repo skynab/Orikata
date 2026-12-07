@@ -10,8 +10,8 @@ import { CONTACT_EMAIL, DONATE_OPTIONS, STUDIO_ENABLED } from '../config';
  * The policy's version and the day it last changed in substance, shown at its top for the record. Move both on with
  * any change to what it says, and add the change to docs/privacy-policy-history.md.
  */
-export const PRIVACY_VERSION = '1.0';
-export const PRIVACY_UPDATED = '2026-11-27';
+export const PRIVACY_VERSION = '1.1';
+export const PRIVACY_UPDATED = '2026-12-06';
 
 /**
  * The privacy policy. It describes this build: the sections on accounts, reports and donations show only where

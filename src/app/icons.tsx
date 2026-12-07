@@ -28,6 +28,7 @@ export const SearchIcon = icon(
     <path d="M20 20l-4.2-4.2" />
   </>,
 );
+export const CloseIcon = icon(<path d="M6 6l12 12M18 6L6 18" />);
 export const FirstIcon = icon(<path d="M6 5v14M18 6l-8 6 8 6z" />);
 export const PrevIcon = icon(<path d="M15 6l-6 6 6 6" />);
 export const NextIcon = icon(<path d="M9 6l6 6-6 6" />);

@@ -10,7 +10,15 @@ test.describe('gallery', () => {
     await expect(page.getByRole('link', { name: /Jumping frog/ })).toBeVisible();
     await expect(page.getByRole('link', { name: /Crane/ })).toHaveCount(0);
 
-    await page.getByRole('searchbox', { name: 'Search models' }).fill('');
+    // The X shows whenever there's a search, not only while the box is hovered or focused.
+    await page.getByRole('searchbox', { name: 'Search models' }).blur();
+    await page.mouse.move(0, 0);
+    await page.getByRole('button', { name: 'Clear search' }).click();
+    await expect(page.getByRole('searchbox', { name: 'Search models' })).toHaveValue('');
+    await expect(page.getByRole('searchbox', { name: 'Search models' })).toBeFocused();
+    await expect(page.getByRole('button', { name: 'Clear search' })).toHaveCount(0);
+    await expect(page.getByRole('link', { name: /Crane/ })).toBeVisible();
+
     await page.getByRole('button', { name: 'Lessons', exact: true }).click();
     await expect(page.getByRole('link', { name: /^Lesson Basics/ })).toBeVisible();
     await expect(page.getByRole('link', { name: /Geometry by folding/ })).toBeVisible();

@@ -136,11 +136,13 @@ export type Op =
    * Bends the paper of the faces `flex` picks, the rest staying rigid, holding the paper at `anchor` still (unless
    * guides place it) and taking it to its goals. `mesh`: the longest edge of the triangles the bending paper is cut
    * into, on the sheet. `inflate`: air blown in, the volume the paper encloses by the end (a balloon puffed up).
-   * `free`: not held up by the table as it bends, and set down on it after. `stages`: how many frames it passes
+   * `free`: not held up by the table as it bends, and set down on it after. `hold`: the paper that doesn't bend stays
+   * where it is (paper posed in 3D, a fortune teller popped open, whose pockets bend). `swept`: paper never passes
+   * through paper on the way (guided bends; see bend/swept.ts). `stages`: how many frames it passes
    * through. `lines`: lines on the table it folds along; `crumple`: regions on the table where it may crumple on the
-   * way (paper lying flat, both).
+   * way (paper lying flat, both; for paper posed in 3D, `crumple` is regions of the sheet).
    */
-  | { op: 'bend'; flex: Faces; anchor: { paper: Vec2 }; goals: BendGoal[]; mesh?: number; lines?: [Vec2, Vec2][]; crumple?: Vec2[][]; inflate?: number; free?: boolean; stages?: number }
+  | { op: 'bend'; flex: Faces; anchor: { paper: Vec2 }; goals: BendGoal[]; mesh?: number; lines?: [Vec2, Vec2][]; crumple?: Vec2[][]; inflate?: number; free?: boolean; hold?: boolean; swept?: boolean; stages?: number }
   /** `via`: the rays of shapes it passes through on the way, from flat, so it rises as one rather than each piece its own way. */
   | { op: 'popUp'; centre: At; rays: Ray[]; via?: Ray[][]; only?: Faces }
   /** Draws on the paper, leaving it where it is: a face, say. */
@@ -274,6 +276,8 @@ export function parseOp(x: unknown, path = 'op', depth = 0): Op {
         ...opt(o, 'crumple', (v, p) => list(v, p, (poly, q) => list(poly, q, vec2, LIMITS.outline), LIMITS.list), path),
         ...opt(o, 'inflate', (v, p) => between(num(v, p), p, 0, 10), path),
         ...opt(o, 'free', bool, path),
+        ...opt(o, 'hold', bool, path),
+        ...opt(o, 'swept', bool, path),
         ...opt(o, 'stages', (v, p) => between(count(v, p), p, 1, LIMITS.stages), path),
       };
     case 'popUp': {
@@ -840,6 +844,8 @@ function runOp(op: Op, ctx: Context): { frame: FoldFrame; via?: FoldFrame[]; fla
         ...(op.crumple?.length && { crumple: op.crumple }),
         ...(op.inflate && { inflate: op.inflate }),
         ...(op.free && { free: true }),
+        ...(op.hold && { hold: true }),
+        ...(op.swept && { swept: true }),
         ...(op.stages && { stages: op.stages }),
       });
       return { frame: bent, via };

@@ -212,12 +212,8 @@ export const fr: Record<string, string> = {
     "Plier en deux dans l’autre sens",
   "Crease this way too.":
     "Marquez aussi ce pli.",
-  "Turn it over, so the four square pockets are on top.":
-    "Retournez-le, les quatre poches carrées vers le haut.",
   "Pop it open":
     "L’ouvrir pour jouer",
-  "Push the pockets up and together with your fingers and thumbs, and it’s ready to play.":
-    "Poussez les poches vers le haut et vers le centre avec les doigts : il est prêt à jouer.",
   "Start white side up. Fold in half side to side, then unfold.":
     "Face blanche vers le haut. Pliez en deux d’un côté à l’autre, puis dépliez.",
   "Fold in half top to bottom, then unfold.":
@@ -276,76 +272,70 @@ export const fr: Record<string, string> = {
     "Abaissez un peu les deux pointes du haut. N’importe où, c’est joli.",
   "Turn it over. Done!":
     "Retournez-le. C’est fini !",
-  "Fold a top corner across":
-    "Rabattre un coin du haut",
-  "Bring the top-right corner down to the left edge, making a diagonal crease across the top square. Unfold.":
-    "Amenez le coin en haut à droite sur le bord gauche, en marquant un pli en diagonale dans le carré du haut. Dépliez.",
-  "Fold the other corner across":
-    "Rabattre l’autre coin",
-  "Do the same with the top-left corner. The creases make an X.":
-    "Faites de même avec le coin en haut à gauche. Les plis forment un X.",
-  "Fold the top edge down to the bottom of the X, so the crease runs through its middle. Unfold.":
-    "Abaissez le bord du haut jusqu’au bas du X, pour que le pli passe par son milieu. Dépliez.",
+  "Start white side up. Fold the right edge over to the left edge, making a strip twice as tall as it is wide.":
+    "Commencez face blanche vers le haut. Rabattez le bord droit sur le bord gauche, pour obtenir une bande deux fois plus haute que large.",
+  "Crease a diagonal":
+    "Marquer une diagonale",
+  "Fold the top right corner down to the left edge, creasing the top square from corner to corner.":
+    "Rabattez le coin en haut à droite sur le bord gauche, en marquant le carré du haut d’un coin à l’autre.",
+  "Crease the other diagonal":
+    "Marquer l’autre diagonale",
+  "Do the same with the top left corner. The creases cross in an X.":
+    "Faites de même avec le coin en haut à gauche. Les plis se croisent en X.",
+  "Turn the strip over.":
+    "Retournez la bande.",
+  "Crease across the X":
+    "Marquer un pli en travers du X",
+  "Fold the top edge down to the bottom of the X, so the crease runs through its middle.":
+    "Abaissez le bord du haut jusqu’au bas du X, pour que le pli passe par son milieu.",
+  "Push the sides in along the middle crease and bring the top down flat. The top square becomes a triangle, with the rest of the strip below it.":
+    "Poussez les côtés vers l’intérieur le long du pli du milieu et abaissez le haut à plat. Le carré du haut devient un triangle, avec le reste de la bande en dessous.",
+  "Fold up the front legs":
+    "Relever les pattes avant",
+  "Fold the triangle’s two bottom corners up, folding from the middle of its bottom edge, so each stands up beside its top point.":
+    "Relevez les deux coins du bas du triangle, en pliant depuis le milieu de son bord du bas, pour que chacun se dresse à côté de sa pointe.",
+  "Fold the bottom edge up to the bottom of the triangle.":
+    "Relevez le bord du bas jusqu’à la base du triangle.",
+  "Fold the left and right edges in to meet down the middle. They tuck in under the front legs, whose outer corners stick out past them.":
+    "Pliez les bords gauche et droit vers l’intérieur jusqu’à ce qu’ils se rejoignent au milieu. Ils passent sous les pattes avant, dont les coins extérieurs dépassent.",
+  "Crease the body":
+    "Marquer le corps",
+  "Fold the bottom of the body up to its top, creasing it across the middle.":
+    "Relevez le bas du corps jusqu’en haut, pour marquer un pli en son milieu.",
+  "Open out the bottom":
+    "Ouvrir le bas",
+  "Pull the two sides of the bottom half apart at the slit between them, folding it up along the crease. It flattens into a wide shape, with points out to the sides.":
+    "Écartez les deux côtés de la moitié du bas au niveau de la fente qui les sépare, en la relevant le long du pli. Elle s’aplatit en une forme large, avec des pointes sur les côtés.",
+  "Fold down the back legs":
+    "Abaisser les pattes arrière",
+  "Fold the two side points down, along lines from the middle of the top edge to the bottom corners. They meet below the body.":
+    "Abaissez les deux pointes des côtés, le long des lignes qui vont du milieu du bord du haut aux coins du bas. Elles se rejoignent sous le corps.",
+  "Fold the back legs out":
+    "Écarter les pattes arrière",
+  "Fold each back leg out to its side, along a line from the top of the slit, so the feet splay out.":
+    "Pliez chaque patte arrière vers son côté, le long d’une ligne qui part du haut de la fente, pour que les pieds s’écartent.",
+  "Fold the body up":
+    "Relever le corps",
+  "Fold the body up along the bottom of the head, so the back legs point up over it.":
+    "Relevez le corps le long du bas de la tête, pour que les pattes arrière pointent vers le haut par-dessus.",
+  "Fold the top half back down again, making a zigzag pleat. This is the spring.":
+    "Rabattez de nouveau la moitié du haut vers le bas, en faisant un pli en zigzag. C’est le ressort.",
+  "Turn the frog over.":
+    "Retournez la grenouille.",
+  "Draw two little black eyes on the head. Press down on its back and slide your finger off behind it, and it jumps!":
+    "Dessinez deux petits yeux noirs sur la tête. Appuyez sur son dos et faites glisser le doigt vers l’arrière pour la lâcher : elle saute !",
   "Collapse into a triangle":
     "Replier en triangle",
-  "Push the sides in along the horizontal crease and bring the top down flat. The top becomes a triangle: a waterbomb base.":
-    "Poussez les côtés vers l’intérieur le long du pli horizontal et abaissez le haut à plat. Le haut devient un triangle : une base de la bombe à eau.",
-  "Fold up a front leg":
-    "Relever une patte avant",
-  "Fold the triangle’s bottom-left corner up to its top point.":
-    "Relevez le coin en bas à gauche du triangle jusqu’à sa pointe.",
-  "Fold up the other front leg":
-    "Relever l’autre patte avant",
   "Fold the left side in":
     "Plier le côté gauche vers l’intérieur",
-  "Fold the left edge of the card in to the middle. It tucks under the front legs.":
-    "Pliez le bord gauche de la carte jusqu’au milieu. Il passe sous les pattes avant.",
   "Fold the right side in":
     "Plier le côté droit vers l’intérieur",
   "And the right edge.":
     "Et le bord droit.",
   "Fold the bottom up":
     "Relever le bas",
-  "Fold the bottom edge up, a quarter of the card’s width.":
-    "Relevez le bord du bas, d’un quart de la largeur de la carte.",
-  "Crease a corner":
-    "Marquer un coin",
-  "Fold the flap’s bottom left corner up along the line from its top left corner to the middle of the fold, and unfold.":
-    "Relevez le coin en bas à gauche du rabat le long de la ligne qui va de son coin en haut à gauche au milieu du pli, puis dépliez.",
-  "Open it, leaving the crease.":
-    "Ouvrez-le en gardant le pli.",
-  "Crease the other corner":
-    "Marquer l’autre coin",
   "The same on the right.":
     "Pareil à droite.",
-  "Open the corner and the bottom flap out again, leaving the creases.":
-    "Rouvrez le coin et le rabat du bas, en gardant les plis.",
-  "Push the bottom up":
-    "Remonter le bas",
-  "Push the sides of the bottom square in along the creases, bringing the bottom edge up to the fold. It collapses into a small triangle, like the head.":
-    "Poussez les côtés du carré du bas vers l’intérieur le long des plis, en remontant le bord du bas jusqu’au pli. Il se replie en un petit triangle, comme la tête.",
-  "Fold down a back leg":
-    "Abaisser une patte arrière",
-  "Fold the small triangle’s top left corner down to its bottom point.":
-    "Abaissez le coin en haut à gauche du petit triangle jusqu’à sa pointe du bas.",
-  "Fold down the other back leg":
-    "Abaisser l’autre patte arrière",
-  "Fold the front legs out":
-    "Sortir les pattes avant",
-  "Fold the tip of each front leg out, so it points forwards and outwards.":
-    "Pliez la pointe de chaque patte avant vers l’extérieur, pour qu’elle pointe vers l’avant et vers l’extérieur.",
-  "Fold the back end up":
-    "Relever l’arrière",
-  "Fold the back half up across the middle of the body.":
-    "Relevez la moitié arrière au milieu du corps.",
-  "Fold half of it back down":
-    "En rabattre la moitié",
-  "Fold the top part back down again, making a zig-zag pleat. This is the spring.":
-    "Rabattez de nouveau la partie du haut vers le bas, en faisant un pli en zigzag. C’est le ressort.",
-  "Turn the frog over.":
-    "Retournez la grenouille.",
-  "Draw two eyes on the head. Press down on its back, slide your finger off, and it jumps!":
-    "Dessinez deux yeux sur la tête. Appuyez sur son dos, faites glisser le doigt, et elle saute !",
   "Fold both in half":
     "Plier les deux en deux",
   "Start white side up. Fold each square in half side to side.":
@@ -1895,8 +1885,12 @@ export const fr: Record<string, string> = {
     "Et une fois de plus",
   "Fold the corners to the middle a third time, and crease hard.":
     "Pliez les coins au centre une troisième fois, et marquez bien les plis.",
-  "Lift each corner’s flaps from the middle and curl them outwards, into four petals. Your lotus is done!":
-    "Soulevez depuis le centre les rabats de chaque coin et recourbez-les vers l’extérieur, en quatre pétales. Votre lotus est fini !",
+  "Lift each corner’s flaps from the middle and fold them right back, curling outwards, into four petals.":
+    "Soulevez depuis le centre les rabats de chaque coin et rabattez-les bien en arrière, en les recourbant vers l’extérieur, en quatre pétales.",
+  "Open the inner petals":
+    "Ouvrir les pétales intérieurs",
+  "Lift the tips of the four flaps now showing in the middle and curl them outwards, between the first petals. Your lotus is done!":
+    "Soulevez les pointes des quatre rabats qui apparaissent maintenant au centre et recourbez-les vers l’extérieur, entre les premiers pétales. Votre lotus est fini !",
   "Fold the right corner over":
     "Rabattez le coin droit",
   "Fold the diamond’s right corner over to the left, past the middle.":
@@ -2839,84 +2833,24 @@ export const fr: Record<string, string> = {
     "Planter les feuilles",
   "Stand the three leaves on the soil on their thin points, in a fan: the middle one upright, the others leaning out. Done!":
     "Dressez les trois feuilles sur la terre, sur leurs pointes fines, en éventail : celle du milieu droite, les autres penchées vers l’extérieur. C’est fini !",
-  "White side up, the rectangle standing tall, cut two snips up from the bottom edge and two down from the top edge, a little in from each side.":
-    "Face blanche vers le haut, le rectangle dans la hauteur, faites deux entailles vers le haut depuis le bord du bas et deux vers le bas depuis le bord du haut, un peu à l’intérieur de chaque côté.",
-  "Start with four diamonds":
-    "Commencer avec quatre losanges",
-  "Take the four squares, coloured side up: a big one for the neck, a little one for the horn and two for the mane and tail. Turn each so a corner points towards you.":
-    "Prenez les quatre carrés, face colorée vers le haut : un grand pour le cou, un petit pour la corne et deux pour la crinière et la queue. Tournez-les pour qu’un coin pointe vers vous.",
   "Fold the diamonds in half":
     "Plier les losanges en deux",
   "Fold each diamond’s left corner over to its right corner.":
     "Pliez le coin gauche de chaque losange sur son coin droit.",
   "Open them back up, leaving a crease down the middle of each.":
     "Dépliez-les : il reste un pli au milieu de chacun.",
-  "Fold them into kites":
-    "Les plier en cerfs-volants",
-  "Fold each diamond’s lower edges to its middle crease.":
-    "Pliez les bords du bas de chaque losange sur son pli du milieu.",
-  "Fold the neck’s top behind":
-    "Plier le haut du cou derrière",
-  "Fold the neck’s top corner behind, along a line between its side corners.":
-    "Pliez le coin du haut du cou derrière, le long d’une ligne entre ses coins latéraux.",
-  "Fold the neck in half":
-    "Plier le cou en deux",
-  "Fold its left half behind, along its middle crease.":
-    "Pliez sa moitié gauche derrière, le long du pli du milieu.",
   "Outside-reverse-fold the head":
     "Plier la tête en pli inversé extérieur",
-  "Open the neck’s point a little and wrap it round the outside, so it points the other way, forwards and a little down. This is the head.":
-    "Ouvrez un peu la pointe du cou et rabattez-la par-dessus l’extérieur, pour qu’elle pointe dans l’autre sens, vers l’avant et un peu vers le bas. C’est la tête.",
-  "Draw an eye on the head, near the top.":
-    "Dessinez un œil sur la tête, vers le haut.",
-  "Turn the neck over":
-    "Retourner le cou",
-  "Turn the neck over, left to right.":
-    "Retournez le cou, de gauche à droite.",
   "Draw the other eye":
     "Dessiner l’autre œil",
   "And an eye on this side.":
     "Et un œil de ce côté.",
-  "Turn the neck back over.":
-    "Retournez le cou à nouveau.",
-  "Fold the horn in half":
-    "Plier la corne en deux",
-  "Fold the horn’s left half behind, so it’s a thin spike.":
-    "Pliez la moitié gauche de la corne derrière : c’est une fine pointe.",
-  "Narrow the mane and tail":
-    "Affiner la crinière et la queue",
-  "Fold the mane’s and tail’s upper edges to the middle crease too, so each is a long, narrow leaf.":
-    "Pliez aussi les bords du haut de la crinière et de la queue sur le pli du milieu : chacune devient une longue feuille étroite.",
-  "Fold the mane and tail in half":
-    "Plier la crinière et la queue en deux",
-  "Fold each leaf in half along its length, its left half behind.":
-    "Pliez chaque feuille en deux dans la longueur, la moitié gauche derrière.",
-  "Put the neck on":
-    "Poser le cou",
-  "Slide the bottom of the neck in between the front of the body’s two sides, leaning forwards, its fold at the back and the head looking ahead.":
-    "Glissez le bas du cou entre les deux côtés du corps, à l’avant, penché vers l’avant, le pli derrière et la tête tournée vers l’avant.",
-  "Put the horn on":
-    "Poser la corne",
-  "Set the horn on the forehead, pointing up and forwards.":
-    "Posez la corne sur le front, pointée vers le haut et l’avant.",
-  "Put the mane on":
-    "Poser la crinière",
-  "Ripple the mane back and forth across its length and stand it along the back of the neck, from the body up, its fold against the neck.":
-    "Ondulez la crinière d’un côté puis de l’autre sur toute sa longueur et dressez-la le long de l’arrière du cou, à partir du corps, le pli contre le cou.",
-  "Ripple the tail the same way and slide its top in between the back of the body’s two sides, hanging out behind, its fold on top. Your unicorn is ready!":
-    "Ondulez la queue de la même façon et glissez son haut entre les deux côtés du corps, à l’arrière, pendant derrière, le pli au-dessus. Votre licorne est prête !",
   "Take the big square, light side up, the middle-sized one and the little dark one, and turn each so a corner points towards you.":
     "Prenez le grand carré, face claire vers le haut, le moyen et le petit foncé, et tournez-les pour qu’un coin pointe vers vous.",
-  "Fold the body’s top behind":
-    "Plier le haut du corps derrière",
-  "Fold the big kite’s top corner behind, along a line between its side corners. This edge is what it stands on.":
-    "Pliez le coin du haut du grand cerf-volant derrière, le long d’une ligne entre ses coins latéraux. C’est sur ce bord qu’il tient debout.",
   "Fold them in half":
     "Les plier en deux",
   "Fold the left half of the body, the tail and the arms behind, along their middle creases.":
     "Pliez derrière la moitié gauche du corps, de la queue et des bras, le long de leur pli du milieu.",
-  "Open the body’s point a little and wrap it round the outside, so it points the other way: forwards, and a little down once it stands. This is the head.":
-    "Ouvrez un peu la pointe du corps et rabattez-la par-dessus l’extérieur, pour qu’elle pointe dans l’autre sens : vers l’avant, et un peu vers le bas une fois debout. C’est la tête.",
   "Draw a fierce eye on the head.":
     "Dessinez un œil féroce sur la tête.",
   "Turn the body over":
@@ -2925,30 +2859,60 @@ export const fr: Record<string, string> = {
     "Retournez le corps à nouveau.",
   "Start the plates":
     "Préparer les plaques",
-  "Take the three little squares, pale side up, and turn each so a corner points towards you.":
-    "Prenez les trois petits carrés, face pâle vers le haut, et tournez-les pour qu’un coin pointe vers vous.",
   "Fold the plates in half":
     "Plier les plaques en deux",
   "Fold each little diamond in half, top corner down to the bottom one, into a triangle.":
     "Pliez chaque petit losange en deux, le coin du haut sur celui du bas : c’est un triangle.",
-  "Stand the body up on its straight edge, its back upright and the head looking ahead.":
-    "Dressez le corps sur son bord droit, le dos bien droit et la tête tournée vers l’avant.",
-  "Lay the tail behind, its fold on top, rising from the table to the back of the body.":
-    "Posez la queue derrière, le pli au-dessus, qui monte de la table jusqu’au dos du corps.",
   "Put the arms on":
     "Poser les bras",
-  "Set the arms on the chest, halfway up, pointing forwards and down.":
-    "Posez les bras sur la poitrine, à mi-hauteur, pointés vers l’avant et vers le bas.",
   "Put the plates on":
     "Poser les plaques",
-  "Stand the plates up the back, their folds against it and their points out behind, the biggest in the middle. Roar!":
-    "Dressez les plaques le long du dos, le pli contre lui et les pointes vers l’arrière, la plus grande au milieu. Grrr !",
+  "Fold the big diamond into a kite":
+    "Plier le grand losange en cerf-volant",
+  "Fold the big diamond’s bottom corner up to its top corner, and unfold. Then fold its lower edges to the middle crease.":
+    "Pliez le coin du bas du grand losange sur son coin du haut, puis dépliez. Pliez ensuite ses bords du bas sur le pli du milieu.",
+  "Open it back up, leaving the creases.":
+    "Rouvrez-le, en gardant les plis marqués.",
+  "Fold its upper edges in":
+    "Plier ses bords du haut",
+  "Now fold its upper edges to the middle crease.":
+    "Pliez maintenant ses bords du haut sur le pli du milieu.",
+  "Push the big diamond’s left and right corners in along the creases, so the edges meet in the middle and each corner pinches up into a little flap. Lay both flaps down.":
+    "Poussez les coins gauche et droit du grand losange vers l’intérieur le long des plis, pour que les bords se rejoignent au milieu et que chaque coin se pince en un petit rabat. Couchez les deux rabats vers le bas.",
+  "Fold the others into kites":
+    "Plier les autres en cerfs-volants",
+  "Fold the lower edges of the other two diamonds to their middle creases.":
+    "Pliez les bords du bas des deux autres losanges sur leurs plis du milieu.",
+  "Blunt the top point":
+    "Émousser la pointe du haut",
+  "Fold the tip of the big diamond’s top point behind, a little way down: the end of the snout.":
+    "Pliez le bout de la pointe du haut du grand losange derrière, un tout petit peu : c’est le bout du museau.",
+  "Open the blunt top a little and wrap it round the outside, so it points forwards and a little down: the head.":
+    "Ouvrez un peu le haut émoussé et rabattez-le par-dessus l’extérieur, pour qu’il pointe vers l’avant et un peu vers le bas : c’est la tête.",
+  "Outside-reverse-fold the feet":
+    "Plier les pieds en pli inversé extérieur",
+  "Open the bottom point a little and wrap it round the outside, so it points forwards, its tip level with the corner behind it: the feet.":
+    "Ouvrez un peu la pointe du bas et rabattez-la par-dessus l’extérieur, pour qu’elle pointe vers l’avant, son bout au même niveau que le coin derrière elle : ce sont les pieds.",
+  "Draw a fierce eye and a row of sharp teeth on the head.":
+    "Dessinez un œil féroce et une rangée de dents pointues sur la tête.",
+  "Draw the other side of the face":
+    "Dessiner l’autre côté du visage",
+  "And an eye and teeth on this side.":
+    "Et un œil et des dents de ce côté.",
+  "Take the five little squares, pale side up, and turn each so a corner points towards you.":
+    "Prenez les cinq petits carrés, face pâle vers le haut, et tournez-les pour qu’un coin pointe vers vous.",
+  "Stand the body up on its feet, its back upright and the head looking ahead.":
+    "Dressez le corps sur ses pieds, le dos bien droit et la tête tournée vers l’avant.",
+  "Lay the tail behind, its fold on top, rising from the table to the back of the body, and open its sides a little.":
+    "Posez la queue derrière, le pli au-dessus, qui monte de la table jusqu’au dos du corps, et ouvrez un peu ses côtés.",
+  "Set the arms on the front of the chest, pointing forwards and down, and open them out, one to each side.":
+    "Posez les bras sur le devant de la poitrine, pointés vers l’avant et vers le bas, et écartez-les, un de chaque côté.",
+  "Stand three plates up the back, their folds against it and their points out behind, the biggest in the middle, and two along the top of the tail. Roar!":
+    "Dressez trois plaques le long du dos, le pli contre lui et les pointes vers l’arrière, la plus grande au milieu, et deux le long du dessus de la queue. Grrr !",
   "Outside-reverse-fold the neck":
     "Faire un pli inversé extérieur pour le cou",
   "Open the left point a little and wrap it round the outside of the body, so it points up and forwards. This is the neck.":
     "Ouvrez un peu la pointe gauche et rabattez-la par-dessus l’extérieur du corps, pour qu’elle pointe vers le haut et vers l’avant. C’est le cou.",
-  "Wrap the right point round the outside the same way, so it points back and a little down. This is the tail.":
-    "Rabattez la pointe droite par-dessus l’extérieur de la même façon, pour qu’elle pointe vers l’arrière et un peu vers le bas. C’est la queue.",
   "Outside-reverse-fold the upper neck":
     "Faire un pli inversé extérieur en haut du cou",
   "Wrap the top of the neck round the outside the same way, so it stands straight up.":
@@ -2963,26 +2927,6 @@ export const fr: Record<string, string> = {
     "Retournez le dragon, de gauche à droite.",
   "Turn the dragon back over.":
     "Retournez le dragon à nouveau.",
-  "Turn the little squares":
-    "Tourner les petits carrés",
-  "Fold the little diamonds in half":
-    "Plier les petits losanges en deux",
-  "Take the little pale square and the little green one and turn each so a corner points towards you.":
-    "Prenez le petit carré pâle et le petit vert, et tournez chacun pour qu’un coin pointe vers vous.",
-  "Fold each one’s lower edges to its middle crease.":
-    "Pliez les bords du bas de chacun sur son pli du milieu.",
-  "Fold each kite’s left half behind, along its middle crease. The pale one is the horns, the green one the legs.":
-    "Pliez derrière la moitié gauche de chaque cerf-volant, le long de son pli du milieu. Le pâle, ce sont les cornes ; le vert, les pattes.",
-  "Open the wings out to the sides, and stand the dragon up.":
-    "Ouvrez les ailes sur les côtés et mettez le dragon debout.",
-  "Put the legs on":
-    "Mettre les pattes",
-  "Stand the dragon on its legs: the green kite under its belly, where the neck and tail part, leaning forwards a little.":
-    "Mettez le dragon debout sur ses pattes : le cerf-volant vert sous le ventre, là où le cou et la queue se séparent, un peu penché vers l’avant.",
-  "Put the horns on":
-    "Mettre les cornes",
-  "Set the horns on the back of the head, sweeping back. Done!":
-    "Posez les cornes à l’arrière de la tête, tournées vers l’arrière. C’est fini !",
   "Start with the plain side up and a corner pointing towards you.":
     "Commencez face unie vers le haut, un coin pointant vers vous.",
   "Fold the long upper edges to the middle again, so the top is narrow: the part that goes round the neck.":
@@ -3325,4 +3269,44 @@ export const fr: Record<string, string> = {
     "Rabattez la pointe de chaque patte vers le bas et l’extérieur, à peu près à mi-longueur.",
   "Turn the crab over. It’s finished!":
     "Retournez le crabe. Il est terminé !",
+  "Wrap the right point round the outside the same way, so it points back and a little up. This is the tail.":
+    "Rabattez la pointe droite par-dessus l’extérieur de la même façon, pour qu’elle pointe vers l’arrière et un peu vers le haut. C’est la queue.",
+  "Make the horn":
+    "Former la corne",
+  "Push the tip of the head back in between its layers at the nose, so it sticks out behind the head: the horn.":
+    "Repoussez le bout de la tête vers l’arrière entre ses épaisseurs, au niveau du museau, pour qu’il dépasse derrière la tête : la corne.",
+  "Open the wings out to the sides, and set the dragon down on its belly and tail. Done!":
+    "Ouvrez les ailes sur les côtés et posez le dragon sur le ventre et la queue. C’est fini !",
+  "Open the bottom right point a little and wrap it round the outside, so it sticks out level to the right: the tail.":
+    "Ouvrez un peu la pointe en bas à droite et rabattez-la par-dessus l’extérieur, pour qu’elle sorte bien à l’horizontale vers la droite : la queue.",
+  "Open the tip of the bottom left point and wrap it round the outside, out to the left, for the head. The rest of that point is the neck.":
+    "Ouvrez le bout de la pointe en bas à gauche et rabattez-le par-dessus l’extérieur, vers la gauche, pour la tête. Le reste de cette pointe est l’encolure.",
+  "Fold the tip back":
+    "Replier la pointe",
+  "Open the tip of the head and wrap it back round the outside at the nose, so it lies back along the head.":
+    "Ouvrez le bout de la tête et rabattez-le vers l’arrière par-dessus l’extérieur, au niveau du museau, pour qu’il se couche le long de la tête.",
+  "Wrap the tip round the outside once more, at the forehead, so it stands up and forwards out of the top of the head: the horn.":
+    "Rabattez encore une fois la pointe par-dessus l’extérieur, au niveau du front, pour qu’elle se dresse vers le haut et l’avant au sommet de la tête : la corne.",
+  "Turn the unicorn over, left to right.":
+    "Retournez la licorne, de gauche à droite.",
+  "Turn the tail down":
+    "Rabattre la queue vers le bas",
+  "Wrap the end of the tail round the outside, so it hangs down behind.":
+    "Rabattez le bout de la queue par-dessus l’extérieur, pour qu’elle pende derrière.",
+  "Turn the unicorn round so its legs point down.":
+    "Faites pivoter la licorne pour que ses pattes pointent vers le bas.",
+  "Colour the horn, mane and tail":
+    "Colorier la corne, la crinière et la queue",
+  "With a gold pen, colour in the horn. With a lilac one, colour a mane down the back of the neck, and the tail. Then draw an eye on the head.":
+    "Avec un stylo doré, coloriez la corne. Avec un stylo lilas, coloriez une crinière le long de l’arrière du cou, puis la queue. Ensuite, dessinez un œil sur la tête.",
+  "Colour the horn, mane and tail on this side too, and draw the other eye.":
+    "Coloriez aussi la corne, la crinière et la queue de ce côté et dessinez l’autre œil.",
+  "Stand the unicorn up on its four legs, the near ones and the far ones a little apart. Your unicorn is ready!":
+    "Mettez la licorne debout sur ses quatre pattes, celles de ce côté un peu écartées de celles de l’autre. Votre licorne est prête !",
+  "Hold it with the four square pockets underneath. Push them up and together with your fingers and thumbs, and it pops open.":
+    "Tenez-le, les quatre poches carrées en dessous. Poussez-les vers le haut et vers le centre avec les doigts : il s’ouvre.",
+  "Open the pockets":
+    "Ouvrir les poches",
+  "Push a finger or thumb up into each pocket from underneath, so its inner corner comes right out to the bottom of the point and the pocket turns out round it. It’s ready to play!":
+    "Glissez un doigt par-dessous dans chaque poche, pour que son coin intérieur ressorte jusqu’au bas de la pointe et que la poche se retourne autour du doigt. Il est prêt à jouer !",
 };

@@ -7,8 +7,9 @@ description: Change Orikata's version number (shown small in the site's footer).
 
 Orikata has one version number: `"version"` in `package.json`. `vite.config.ts` reads it into `__APP_VERSION__`
 at build time, and `src/app/Footer.tsx` shows it at the bottom of the gallery and the other scrolling pages as
-"Version 0.8.0" (translated by `footer.version` in `src/i18n/*.ts`). Nothing else holds the number, so never
-type it into the code.
+"Version 0.8.0" (translated by `footer.version` in `src/i18n/*.ts`). The Android and iOS projects hold copies, with
+a build number worked out from it (0.8.0 → 800), which only `scripts/app-version.ts` writes (step 2). Never type the
+number in anywhere else.
 
 The privacy policy has its own, separate version (see `docs/privacy-policy-history.md`). Don't change it here.
 
@@ -34,9 +35,19 @@ If the user names a number, use it. If not, suggest one from the commits since t
 
    Don't edit the files by hand. That can leave the lockfile out of step with `package.json`.
 
-2. Check it shows up. `define` values are read when the server starts, so restart the dev server (with
+   MINOR and PATCH must stay under 100: the apps' build number is MAJOR × 10000 + MINOR × 100 + PATCH, and must
+   go up with every upload to a store. To upload the same app again, bump the patch.
+
+2. Copy it into the Android and iOS projects (`android/app/build.gradle`, `ios/App/App.xcodeproj/project.pbxproj`).
+   `scripts/app-version.test.ts` fails until this is done:
+
+   ```bash
+   npx tsx scripts/app-version.ts
+   ```
+
+3. Check it shows up. `define` values are read when the server starts, so restart the dev server (with
    `preview_stop` then `preview_start` `{ name: "dev" }`, see the `start-site` skill) and open the gallery. The
    footer should read "Version 0.9.0". Running `npm run typecheck` is enough if no server is needed.
 
-3. Commit `package.json` and `package-lock.json` together, e.g. `Version 0.9.0`, along with any change that
-   goes with it. Tag (`git tag v0.9.0`) or push only if the user asks.
+4. Commit `package.json`, `package-lock.json` and the two app files together, e.g. `Version 0.9.0`, along with any
+   change that goes with it. Tag (`git tag v0.9.0`) or push only if the user asks.

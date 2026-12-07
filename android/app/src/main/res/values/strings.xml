@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Orikata</string>
+    <string name="title_activity_main">Orikata</string>
+    <string name="package_name">com.zarosoftware.orikata</string>
+    <string name="custom_url_scheme">com.zarosoftware.orikata</string>
+</resources>

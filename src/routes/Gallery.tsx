@@ -1,7 +1,7 @@
-import { lazy, Suspense, useEffect, useLayoutEffect, useState } from 'react';
+import { lazy, Suspense, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
-import { FiltersIcon, NotIcon, OrigamiHeartIcon, OrigamiStarIcon, SearchIcon, SortIcon, StudioIcon } from '../app/icons';
+import { CloseIcon, FiltersIcon, NotIcon, OrigamiHeartIcon, OrigamiStarIcon, SearchIcon, SortIcon, StudioIcon } from '../app/icons';
 import { Footer } from '../app/Footer';
 import { TopBar } from '../app/TopBar';
 import { AccountButton } from '../auth/AccountButton';
@@ -74,6 +74,7 @@ export function Gallery() {
   const { t, i18n } = useTranslation();
   const [place] = useState(readPlace);
   const [query, setQuery] = useState(place.query ?? '');
+  const searchInput = useRef<HTMLInputElement>(null);
   const [level, setLevel] = useState<Level | null>(place.level ?? null);
   const [category, setCategory] = useState<Category | null>(place.category ?? null);
   // Categories left out, each by the small ⊘ at the end of its chip. Picking one category to show clears them.
@@ -137,11 +138,28 @@ export function Gallery() {
         <p className="muted">{t('gallery.intro')}</p>
 
         <div className="filters">
-          <label className="search">
-            <SearchIcon width={18} height={18} />
-            <span className="sr-only">{t('gallery.searchLabel')}</span>
-            <input type="search" placeholder={t('gallery.search')} value={query} onChange={(e) => setQuery(e.target.value)} />
-          </label>
+          <div className="search">
+            <label>
+              <SearchIcon width={18} height={18} />
+              <span className="sr-only">{t('gallery.searchLabel')}</span>
+              <input ref={searchInput} type="search" placeholder={t('gallery.search')} value={query} onChange={(e) => setQuery(e.target.value)} />
+            </label>
+            {/* Our own X, shown whenever there's a search: the browser's own shows only on hover or focus. */}
+            {query && (
+              <button
+                type="button"
+                className="search-clear"
+                title={t('gallery.clearSearch')}
+                aria-label={t('gallery.clearSearch')}
+                onClick={() => {
+                  setQuery('');
+                  searchInput.current?.focus();
+                }}
+              >
+                <CloseIcon width={16} height={16} />
+              </button>
+            )}
+          </div>
           <button
             type="button"
             className="filters-toggle"

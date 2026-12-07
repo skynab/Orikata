@@ -5,7 +5,8 @@ import { ninjaStar } from '../models/recipes/ninja-star';
 import { openShared, ShareError, shareText } from './share';
 
 describe('sharing a design by link', () => {
-  it('folds the design again from the link, exactly as it was', async () => {
+  // Opening a link solves its bends again: the fortune teller's pockets pulled open take a few seconds.
+  it('folds the design again from the link, exactly as it was', { timeout: 60_000 }, async () => {
     for (const make of [fortuneTeller, ninjaStar]) {
       const model = make();
       const text = await shareText(model);

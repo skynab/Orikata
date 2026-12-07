@@ -82,6 +82,12 @@ body {
   color: var(--fg);
   font: 15px/1.45 system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   -webkit-font-smoothing: antialiased;
+  /* The page reaches under the notch, the status bar and the home indicator (viewport-fit=cover in index.html). In a
+     browser's own window they cover nothing, so these are 0; in the Android and iOS apps, on a phone turned sideways
+     and from an iPhone's home screen they're what's covered. The sides are kept clear here; the top bar grows by the
+     top's, and the bottom bar and footer by the bottom's. */
+  padding-left: env(safe-area-inset-left);
+  padding-right: env(safe-area-inset-right);
 }
 
 button,
@@ -152,8 +158,10 @@ a {
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  height: 52px;
+  /* Taller by what the status bar or notch covers above it (see body), so its buttons sit below them. */
+  height: calc(52px + env(safe-area-inset-top));
   padding-inline: 16px;
+  padding-block-start: env(safe-area-inset-top);
   border-block-end: 1px solid var(--line);
 }
 
@@ -1077,6 +1085,14 @@ kbd {
   color: var(--muted);
 }
 
+.search label {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
 .search input {
   flex: 1;
   min-width: 0;
@@ -1084,6 +1100,31 @@ kbd {
   border: 0;
   outline: 0;
   background: transparent;
+  color: var(--fg);
+}
+
+/* The browser's own X shows only on hover or focus; ours (.search-clear) shows whenever there's a search. */
+.search input::-webkit-search-cancel-button {
+  display: none;
+  appearance: none;
+}
+
+.search-clear {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  margin-right: -6px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--muted);
+}
+
+.search-clear:hover {
+  background: var(--surface-hover);
   color: var(--fg);
 }
 
@@ -1626,7 +1667,8 @@ kbd {
 .footer {
   max-width: 1120px;
   margin-inline: auto;
-  padding: 20px 16px 32px;
+  /* Clear of the home indicator (see body). */
+  padding: 20px 16px calc(32px + env(safe-area-inset-bottom));
   border-top: 1px solid var(--line);
   /* The links on the left, the copyright and version on the right, on one line. */
   display: flex;

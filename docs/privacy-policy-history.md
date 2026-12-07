@@ -12,13 +12,30 @@ The policy describes the build it's in, so one version has a few forms:
 
 | Build | Sections shown |
 |---|---|
-| Store apps (no sign-in, no Donate) | Device, Loading Orikata, Children (no data collected), Contact, Changes |
+| Store apps (no sign-in, no Donate) | Device, The website and the apps, Children (no data collected), Contact, Changes |
 | Website with Donate | Adds Donations and Your choices |
 | Website with sign-in (not planned for launch) | Adds If you sign in, Reporting a model and Your choices, plus the 13+ age rule under Children |
 
 Without `VITE_CONTACT_EMAIL`, Contact points to the store page or website instead of an email address.
 
 ## Versions
+
+### 1.1 (6 December 2026)
+
+What stays on your device no longer says that what Orikata remembers never leaves the device, or that
+uninstalling the app removes it. The Android app's data can go into Android's backup to the person's Google account
+(`android:allowBackup` in `android/app/src/main/AndroidManifest.xml`) and come back when the app is installed again,
+and the apps also keep a copy in the phone's own app settings (`src/app/native.ts`). In their place, as the owner asked:
+"It keeps only what it needs to work well, and nothing that identifies you." The browser's "clear the
+site's data" was dropped with the uninstall line.
+
+Loading Orikata became **The website and the apps**, since the hosting it described is only the website's. The
+store apps carry every file and load nothing from the internet while they're used (checked in the app build: 234
+requests across the gallery, four 3D models and the Licences, Privacy and FAQ pages, none leaving the app). The
+policy the stores link to is the website's page, so one paragraph covers both: the host's request logs on the
+website, nothing loaded by the apps, the stores' handling of downloads and payments, and links to other sites
+(the libraries' homepages) opening sites with policies of their own. Both changes were made the same day, before 1.1
+was published, so they share the version. Written for the owner to review.
 
 ### 1.0 (27 November 2026)
 

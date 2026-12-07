@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import type { TFunction } from 'i18next';
 import type { Op } from '../fold/ops';
 import type { OrigamiModel } from '../fold/types';
-import { fortuneTeller } from '../models/recipes/fortune-teller';
+import { fortuneTeller, STEEP } from '../models/recipes/fortune-teller';
 import { masuBox } from '../models/recipes/masu-box';
 import { basics } from '../models/basics';
 import { TAPE_WIDTH } from '../fold/tape';
@@ -14,11 +14,12 @@ import { bendsFrom } from './steps';
 const before = (m: OrigamiModel, i: number): OrigamiModel => ({ ...m, steps: m.steps.slice(0, i) });
 
 describe('loading a step into the tools', () => {
-  it('sets a pop-up from its creases', () => {
+  // Making the fortune teller bends its pockets open at the end: a few seconds.
+  it('sets a pop-up from its creases', { timeout: 30_000 }, () => {
     const m = fortuneTeller();
-    const last = m.steps.length - 1;
-    const tools = toolsFor(m.steps[last].op, before(m, last));
-    expect(tools).toMatchObject({ action: 'popUp', rays: 8, steep: 60 });
+    const pop = m.steps.findIndex((s) => s.op?.op === 'popUp');
+    const tools = toolsFor(m.steps[pop].op, before(m, pop));
+    expect(tools).toMatchObject({ action: 'popUp', rays: 8, steep: STEEP });
     expect(tools.picks).toHaveLength(2);
   });
 

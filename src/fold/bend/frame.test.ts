@@ -346,3 +346,76 @@ describe('bending a frame', () => {
     back.steps[0].via!.forEach((f, k) => close(f, bent.via[k]));
   });
 });
+
+describe('bending paper posed in 3D', () => {
+  // A sheet folded in half, its right half lying on its left a layer's gap above, then tipped up off the table: along
+  // the fold its two layers meet a gap apart, as paper popped up (a fortune teller) has its layers.
+  const turn = Math.PI / 6;
+  const tip = ([x, y, z]: Vec3): Vec3 => [x, 0.6 + y * Math.cos(turn) - z * Math.sin(turn), y * Math.sin(turn) + z * Math.cos(turn)];
+  const left: Vec2[] = [[-0.5, 0.5], [0, 0.5], [0, -0.5], [-0.5, -0.5]];
+  const right: Vec2[] = [[0, 0.5], [0.5, 0.5], [0.5, -0.5], [0, -0.5]];
+  /** Where a point of the sheet is, on the bottom layer (face 0) or the top one (face 1), the top turned up by `up`. */
+  const at = (f: number, [u, v]: Vec2, up = 0): Vec3 =>
+    f === 0 ? tip([u, 0, v]) : tip([-u * Math.cos(up), LAYER_GAP + u * Math.sin(up), v]);
+  const posed: FoldFrame = {
+    vertices_paper: [...left, ...right],
+    vertices_coords: [...left.map((p) => at(0, p)), ...right.map((p) => at(1, p))],
+    faces_vertices: [
+      [0, 1, 2, 3],
+      [4, 5, 6, 7],
+    ],
+  };
+  /** Each point of a bent frame against where its face (from the first frame on the way) puts it. */
+  const offBy = (bent: { via: FoldFrame[]; frame: FoldFrame }, where: (f: number, p: Vec2) => Vec3 | null) => {
+    const parent = bent.via[0].faces_parent!;
+    let worst = 0;
+    bent.frame.faces_vertices.forEach((t, k) =>
+      t.forEach((v) => {
+        const want = where(parent[k], bent.frame.vertices_paper[v]);
+        if (want) worst = Math.max(worst, dist(bent.frame.vertices_coords[v], want));
+      }),
+    );
+    return worst;
+  };
+
+  it('meshes faces kept alone apart, each where it is', () => {
+    const mesh = meshFrame(posed, [1], 0.1, 0.3, new Set([0]), new Set([0]));
+    const of = (f: number) => new Set(mesh.triangles.flatMap((t, k) => (mesh.parent[k] === f ? t : [])));
+    const [bottom, top] = [of(0), of(1)];
+    expect([...bottom].some((v) => top.has(v))).toBe(false);
+    mesh.triangles.forEach((t, k) => t.forEach((v) => expect(dist(mesh.points[v], at(mesh.parent[k], mesh.paper[v]))).toBeLessThan(1e-9)));
+  });
+
+  it('stays exactly where it is when nothing moves, held', { timeout: 20000 }, () => {
+    const bent = bendFrame(posed, { flex: [1], anchor: [-0.25, 0], goals: [], hold: true, mesh: 0.1 });
+    expect(offBy(bent, (f, p) => at(f, p))).toBeLessThan(1e-9);
+    expect(bent.strain).toBeLessThan(1e-9);
+  });
+
+  it('lets it crumple where regions of the sheet say, as it lies over no one place on the table', { timeout: 20000 }, () => {
+    // The top layer turned right over onto the far side of the fold, straight there: drawn in halfway, exact at the end.
+    const region: Vec2[][] = [[[0, 0.5], [0.5, 0.5], [0.5, -0.5], [0, -0.5]]];
+    const path = (p: Vec2): Vec3[] => Array.from({ length: 6 }, (_, k) => at(1, p, (Math.PI * (k + 1)) / 6));
+    const guides = [0.25, 0.5].flatMap((u) => [-0.5, 0, 0.5].map((v) => ({ paper: [u, v] as Vec2, path: path([u, v]) })));
+    const bent = bendFrame(posed, { flex: [1], anchor: [-0.25, 0], goals: [], guides, crumple: region, hold: true, mesh: 0.1, stages: 6 });
+    const flags = crumpleOf(posed, bent.via[0], region)!;
+    const parent = bent.via[0].faces_parent!;
+    expect(flags).toEqual(parent.map((f) => f === 1));
+    expect(bent.strain).toBeLessThan(1e-3);
+  });
+
+  it('moves only the paper that bends, the rest held exactly', { timeout: 20000 }, () => {
+    // The top layer turned up off the bottom one about the fold, by its far corners.
+    const up = Math.PI / 6;
+    const goals = [[0.5, 0.5], [0.5, -0.5]].map((p) => ({ paper: p as Vec2, to: at(1, p as Vec2, up) }));
+    const bent = bendFrame(posed, { flex: [1], anchor: [-0.25, 0], goals, hold: true, mesh: 0.1 });
+    // The bottom layer, and the top one along the fold, where they were.
+    expect(offBy(bent, (f, p) => (f === 0 || Math.abs(p[0]) < 1e-9 ? at(f, p) : null))).toBeLessThan(1e-9);
+    // The top layer's corners where they were taken, its paper keeping its shape.
+    for (const g of goals) {
+      const v = bent.frame.vertices_paper.findIndex((p) => dist(p, g.paper) < 1e-9);
+      expect(dist(bent.frame.vertices_coords[v], g.to)).toBeLessThan(1e-3);
+    }
+    expect(bent.strain).toBeLessThan(1e-3);
+  });
+});

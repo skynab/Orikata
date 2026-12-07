@@ -1,12 +1,12 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { DONATE_CURRENCY, DONATE_OPTIONS } from '../config';
+import { DONATE_CURRENCY, DONATE_OPTIONS, IS_APP } from '../config';
 import { HeartIcon } from './icons';
 import { Modal } from './Modal';
 
-/** Whether donations are set up. Without payment links the button stays hidden, except while developing. */
+/** Whether donations are set up. Without payment links the button stays hidden, except while developing the website. */
 const canDonate = DONATE_OPTIONS.length > 0;
-const showDonate = canDonate || import.meta.env.DEV;
+const showDonate = canDonate || (import.meta.env.DEV && !IS_APP);
 
 /** Supporters come back from Stripe to /?thanks: take it out of the address bar and say thank you. */
 function cameBackFromStripe() {
