@@ -189,7 +189,7 @@ export const en = {
     'cute-whale': { title: 'Cute whale', blurb: 'A chunky little whale with its tail in the air. Turn it over and it’s a box: the traditional masu box, worn upside down.' },
     'pot-plant': { title: 'Pot plant', blurb: 'Three long leaves standing in a little pot of soil, in 3D. Five squares, no scissors or glue.' },
     'unicorn': { title: 'Unicorn', blurb: 'A unicorn standing on four legs in 3D, from the traditional horse: a horn folded from the tip of its head and coloured gold, and a lilac mane and tail. One square with two snips.' },
-    'kaiju': { title: 'Kaiju', blurb: 'A giant monster standing upright in 3D on big feet, with a blunt, toothy head, short arms, a long tail and plates up its back and tail. Eight squares, no scissors or glue.' },
+    'kaiju': { title: 'Kaiju', blurb: 'A giant monster standing in 3D on its legs and thick tail, with a blunt, toothy head, short arms and plates up its back. One square with four snips.' },
     'dragon': { title: 'Dragon', blurb: 'A winged dragon in 3D, resting on its belly with its tail raised: a long neck curved in an S, a horn sweeping back from its head, and ribbed wings spread wide. One square, no scissors or glue.' },
     'necktie': { title: 'Necktie', blurb: 'A striped necktie with a plain knot, from one square. The stripes are drawn with a pen before the knot is folded.' },
     'kimono': { title: 'Kimono', blurb: 'A kimono with a white collar, a gold obi and its sleeves out at the shoulders, from one square.' },

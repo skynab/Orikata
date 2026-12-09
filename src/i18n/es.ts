@@ -247,7 +247,7 @@ export const es: Messages = {
     'cute-whale': { title: 'Ballena mona', blurb: 'Una ballenita rechoncha con la cola en alto. Dale la vuelta y es una caja: la caja masu tradicional, puesta del revés.' },
     'pot-plant': { title: 'Planta en maceta', blurb: 'Tres hojas largas de pie en una macetita con tierra, en 3D. Cinco cuadrados, sin tijeras ni pegamento.' },
     'unicorn': { title: 'Unicornio', blurb: 'Un unicornio de pie sobre cuatro patas, en 3D, a partir del caballo tradicional: un cuerno doblado con la punta de la cabeza y coloreado de dorado, y la crin y la cola lilas. Un cuadrado con dos cortes.' },
-    'kaiju': { title: 'Kaiju', blurb: 'Un monstruo gigante de pie, erguido, en 3D sobre sus grandes pies, con una cabeza chata llena de dientes, brazos cortos, una cola larga y placas en el lomo y la cola. Ocho cuadrados, sin tijeras ni pegamento.' },
+    'kaiju': { title: 'Kaiju', blurb: 'Un monstruo gigante de pie en 3D sobre sus patas y su gruesa cola, con una cabeza chata llena de dientes, brazos cortos y placas en el lomo. Un cuadrado con cuatro cortes.' },
     'dragon': { title: 'Dragón', blurb: 'Un dragón alado en 3D, apoyado sobre el vientre con la cola levantada: un cuello largo curvado en S, un cuerno que sale de la cabeza hacia atrás y alas con nervios bien abiertas. Un cuadrado, sin tijeras ni pegamento.' },
     'necktie': { title: 'Corbata', blurb: 'Una corbata de rayas con el nudo liso, de un solo cuadrado. Las rayas se dibujan con un rotulador antes de doblar el nudo.' },
     'kimono': { title: 'Kimono', blurb: 'Un kimono con el cuello blanco, un obi dorado y las mangas saliendo de los hombros, de un solo cuadrado.' },

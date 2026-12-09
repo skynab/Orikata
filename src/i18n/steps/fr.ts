@@ -2833,82 +2833,74 @@ export const fr: Record<string, string> = {
     "Planter les feuilles",
   "Stand the three leaves on the soil on their thin points, in a fan: the middle one upright, the others leaning out. Done!":
     "Dressez les trois feuilles sur la terre, sur leurs pointes fines, en éventail : celle du milieu droite, les autres penchées vers l’extérieur. C’est fini !",
-  "Fold the diamonds in half":
-    "Plier les losanges en deux",
-  "Fold each diamond’s left corner over to its right corner.":
-    "Pliez le coin gauche de chaque losange sur son coin droit.",
-  "Open them back up, leaving a crease down the middle of each.":
-    "Dépliez-les : il reste un pli au milieu de chacun.",
+  "Start with the square light side up, a corner pointing towards you.":
+    "Commencez avec le carré face claire vers le haut, un coin pointé vers vous.",
+  "Fold the left corner to the right corner.":
+    "Pliez le coin gauche sur le coin droit.",
+  "Fold the bottom corner up to the top corner, and unfold. Then fold the lower edges to the middle crease.":
+    "Pliez le coin du bas sur le coin du haut, puis dépliez. Pliez ensuite les bords du bas sur le pli du milieu.",
+  "Now fold the upper edges to the middle crease.":
+    "Pliez maintenant les bords du haut sur le pli du milieu.",
+  "Fold the tip of the top point behind, a little way down: the end of the snout.":
+    "Pliez le bout de la pointe du haut derrière, un tout petit peu : c’est le bout du museau.",
+  "Snip across the chest":
+    "Couper sous la poitrine",
+  "With scissors, snip through every layer from the front, just below the flaps, down almost to the back. Leave a little uncut at the back.":
+    "Avec des ciseaux, coupez toutes les épaisseurs depuis l’avant, juste sous les rabats, jusque presque au dos. Laissez un peu de papier sans le couper au dos.",
+  "Push the bottom point back between the layers, on the line carrying the snip on to the back, so it sticks out behind: the tail.":
+    "Poussez la pointe du bas vers l’arrière entre les épaisseurs, sur la ligne qui prolonge l’entaille jusqu’au dos, pour qu’elle ressorte derrière : la queue.",
+  "Reverse-fold a plate":
+    "Pli inversé pour une plaque",
+  "Push the strip behind the upper snip out backwards between the layers, on a line from the end of the snip back up to the back, so it stands up behind: a plate.":
+    "Poussez la bande derrière l’entaille du haut vers l’arrière entre les épaisseurs, sur une ligne allant du bout de l’entaille jusqu’au dos, pour qu’elle se dresse derrière : une plaque.",
+  "Reverse-fold the other plate":
+    "Pli inversé pour l’autre plaque",
+  "And the strip behind the lower snip, the same way.":
+    "Et la bande derrière l’entaille du bas, de la même façon.",
+  "Stand the kaiju up on its legs, a little apart, its tail out behind. Roar!":
+    "Dressez le kaiju sur ses pattes, un peu écartées, la queue tendue derrière. Grrr !",
+  "Fold the legs down":
+    "Plier les pattes vers le bas",
+  "Fold the flap on this side down on the line straight across the middle, so it hangs down: a leg. Fold the flap behind down the same way.":
+    "Pliez le rabat de ce côté vers le bas, sur la ligne qui traverse le milieu, pour qu’il pende : une patte. Pliez de même le rabat de derrière.",
+  "Snip the arms":
+    "Entailler les bras",
+  "Snip through every layer from the front edge of the neck down into the shoulder, nearly parallel to the edge.":
+    "Coupez toutes les épaisseurs depuis le bord avant du cou jusqu’à l’épaule, presque parallèlement au bord.",
+  "Fold the arms forward":
+    "Plier les bras vers l’avant",
+  "Fold the strip in front of the snip forwards and down, on a line from the end of the snip up to the front edge: an arm. Fold the strip behind the same way.":
+    "Pliez la bande devant l’entaille vers l’avant et vers le bas, sur une ligne allant du bout de l’entaille jusqu’au bord avant : un bras. Pliez de même la bande de derrière.",
+  "Open the blunt top a little and wrap it round the outside, so it points forwards: the head.":
+    "Ouvrez un peu le haut émoussé et rabattez-le par-dessus l’extérieur, pour qu’il pointe vers l’avant : c’est la tête.",
+  "Snip the plates":
+    "Entailler les plaques",
+  "Snip through every layer from the back edge below the head down and a little forwards, twice, the second lower down.":
+    "Coupez toutes les épaisseurs depuis le bord du dos, sous la tête, vers le bas et un peu vers l’avant, deux fois, la seconde plus bas.",
+  "Turn the kaiju over":
+    "Retourner le kaiju",
+  "Turn the kaiju over, left to right.":
+    "Retournez le kaiju, de gauche à droite.",
+  "Turn the kaiju back over.":
+    "Retournez le kaiju à nouveau.",
   "Outside-reverse-fold the head":
     "Plier la tête en pli inversé extérieur",
   "Draw the other eye":
     "Dessiner l’autre œil",
   "And an eye on this side.":
     "Et un œil de ce côté.",
-  "Take the big square, light side up, the middle-sized one and the little dark one, and turn each so a corner points towards you.":
-    "Prenez le grand carré, face claire vers le haut, le moyen et le petit foncé, et tournez-les pour qu’un coin pointe vers vous.",
-  "Fold them in half":
-    "Les plier en deux",
-  "Fold the left half of the body, the tail and the arms behind, along their middle creases.":
-    "Pliez derrière la moitié gauche du corps, de la queue et des bras, le long de leur pli du milieu.",
   "Draw a fierce eye on the head.":
     "Dessinez un œil féroce sur la tête.",
-  "Turn the body over":
-    "Retourner le corps",
-  "Turn the body back over.":
-    "Retournez le corps à nouveau.",
-  "Start the plates":
-    "Préparer les plaques",
-  "Fold the plates in half":
-    "Plier les plaques en deux",
-  "Fold each little diamond in half, top corner down to the bottom one, into a triangle.":
-    "Pliez chaque petit losange en deux, le coin du haut sur celui du bas : c’est un triangle.",
-  "Put the arms on":
-    "Poser les bras",
-  "Put the plates on":
-    "Poser les plaques",
-  "Fold the big diamond into a kite":
-    "Plier le grand losange en cerf-volant",
-  "Fold the big diamond’s bottom corner up to its top corner, and unfold. Then fold its lower edges to the middle crease.":
-    "Pliez le coin du bas du grand losange sur son coin du haut, puis dépliez. Pliez ensuite ses bords du bas sur le pli du milieu.",
   "Open it back up, leaving the creases.":
     "Rouvrez-le, en gardant les plis marqués.",
-  "Fold its upper edges in":
-    "Plier ses bords du haut",
-  "Now fold its upper edges to the middle crease.":
-    "Pliez maintenant ses bords du haut sur le pli du milieu.",
-  "Push the big diamond’s left and right corners in along the creases, so the edges meet in the middle and each corner pinches up into a little flap. Lay both flaps down.":
-    "Poussez les coins gauche et droit du grand losange vers l’intérieur le long des plis, pour que les bords se rejoignent au milieu et que chaque coin se pince en un petit rabat. Couchez les deux rabats vers le bas.",
-  "Fold the others into kites":
-    "Plier les autres en cerfs-volants",
-  "Fold the lower edges of the other two diamonds to their middle creases.":
-    "Pliez les bords du bas des deux autres losanges sur leurs plis du milieu.",
   "Blunt the top point":
     "Émousser la pointe du haut",
-  "Fold the tip of the big diamond’s top point behind, a little way down: the end of the snout.":
-    "Pliez le bout de la pointe du haut du grand losange derrière, un tout petit peu : c’est le bout du museau.",
-  "Open the blunt top a little and wrap it round the outside, so it points forwards and a little down: the head.":
-    "Ouvrez un peu le haut émoussé et rabattez-le par-dessus l’extérieur, pour qu’il pointe vers l’avant et un peu vers le bas : c’est la tête.",
-  "Outside-reverse-fold the feet":
-    "Plier les pieds en pli inversé extérieur",
-  "Open the bottom point a little and wrap it round the outside, so it points forwards, its tip level with the corner behind it: the feet.":
-    "Ouvrez un peu la pointe du bas et rabattez-la par-dessus l’extérieur, pour qu’elle pointe vers l’avant, son bout au même niveau que le coin derrière elle : ce sont les pieds.",
   "Draw a fierce eye and a row of sharp teeth on the head.":
     "Dessinez un œil féroce et une rangée de dents pointues sur la tête.",
   "Draw the other side of the face":
     "Dessiner l’autre côté du visage",
   "And an eye and teeth on this side.":
     "Et un œil et des dents de ce côté.",
-  "Take the five little squares, pale side up, and turn each so a corner points towards you.":
-    "Prenez les cinq petits carrés, face pâle vers le haut, et tournez-les pour qu’un coin pointe vers vous.",
-  "Stand the body up on its feet, its back upright and the head looking ahead.":
-    "Dressez le corps sur ses pieds, le dos bien droit et la tête tournée vers l’avant.",
-  "Lay the tail behind, its fold on top, rising from the table to the back of the body, and open its sides a little.":
-    "Posez la queue derrière, le pli au-dessus, qui monte de la table jusqu’au dos du corps, et ouvrez un peu ses côtés.",
-  "Set the arms on the front of the chest, pointing forwards and down, and open them out, one to each side.":
-    "Posez les bras sur le devant de la poitrine, pointés vers l’avant et vers le bas, et écartez-les, un de chaque côté.",
-  "Stand three plates up the back, their folds against it and their points out behind, the biggest in the middle, and two along the top of the tail. Roar!":
-    "Dressez trois plaques le long du dos, le pli contre lui et les pointes vers l’arrière, la plus grande au milieu, et deux le long du dessus de la queue. Grrr !",
   "Outside-reverse-fold the neck":
     "Faire un pli inversé extérieur pour le cou",
   "Open the left point a little and wrap it round the outside of the body, so it points up and forwards. This is the neck.":
