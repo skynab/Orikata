@@ -49,7 +49,10 @@ export function butterfly() {
   }
   r.along(table(0, -1), table(0, 1), table(-0.2, 0.1), { title: 'Fold in half', text: 'Fold the left half over onto the right.' });
   // The wings: the top half folds back out on a slanted line just beside the body (the fold), so the wings
-  // spread both ways; then it's lifted a little, for a butterfly in flight.
+  // spread both ways; then it's lifted a little, for a butterfly in flight. origami.me (redrawn February 2026)
+  // turns it over in between and folds the sliver of this wing that crosses the body line over along it. Folded
+  // this way the sliver lies under the other half's square (the top section folded behind), joined to both halves,
+  // so it can't turn on its own; its drawing shows the sliver on top (docs/origami-me-plan.md).
   const wing = 0.06;
   r.along(table(wing, 0), table(0, 0.35), table(0.3, 0.1), {
     title: 'Fold out the wings',
