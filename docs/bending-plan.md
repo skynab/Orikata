@@ -773,6 +773,37 @@ is behind its guides stage by stage, how deep paper goes through paper, and its 
      so a triangle counts as covered only where most of it is (three of the four points looked at). Its back then
      shows over 0.29% (0.73% without, 4.3% drawn the old way), nothing drawn from over a centimetre behind; the
      balloon 0.05%, the fan's far-off paper 0.03%.
+10. **The lily's and iris's petals, opened at their hinge** (tried 10 December 2026; not done). Both still open
+   their petals as a flat fan, curled beyond a line short of their tips. origami.me folds them out about 90° where
+   they're hinged, one to each side (lily step 20, iris step 18), and the body opens round them.
+   - **Why rigid paper can't.** The lily: the narrowing folds catch slivers that lie over each petal past its hinge,
+     creased at another angle, and every page of the body is pleated between the centre line and its edge, all
+     the quarters joined along that line; four petals spread four ways need their bases a petal's width apart, so
+     the pleats must open at the hinge yet stay shut at the stem's point, as the fan's do. Past the hinge the
+     body's short end is a ring too, its quarters joined along the sheet's midlines. The iris: its neighbouring
+     petals are joined along the midlines out to 0.5 from the point, a closed cup, so they part only beyond it.
+   - **Tried: a `bend` led by guides** (labs `scripts/lab/petal-open.ts`, `lily-bend2.ts`, `iris-bend.ts`). Petal
+     paper turned out about its hinge (75° there, curling to about 130° at the tip), the petals folded in half
+     (the middle two) spread first; the body left free, held near the point, or turned as a star of pages about
+     the centre line (four ridges, each page ±15–20° about its ridge). About 35 runs. Every one bends within
+     0.2–0.5% in its frames and looks like the flower (four petals round a trumpet; the iris a cup, petals out
+     past 0.5), but none passes the check as it plays (`BENT_PLAY_STRAIN`, 5%): 8% at best for the lily, 11% for
+     the iris, with triangles turning 60–180° between stages.
+   - **What that comes from.** (1) All 32 layers meet at the stem's point. Swinging the bottom petal below the
+     table lifts the whole flower as each frame is set down (`free`), and the viewer blends each triangle's own
+     screw motion (`blendedPose`), so the tiny triangles there, tilting differently, come apart by up to 40% of
+     their 8 mm edges. Leaving the bottom petal on the table, the ridges fanned over the upper half only, took it
+     away (the lily from 20–50% to 8%), the flower lying on that petal with the others up. (2) Paper no guide
+     reaches snaps from stage to stage: the body past the hinge, and the narrow strips tucked under each petal.
+     A finer lattice (0.015), sixteen stages, or a staggered order (top and bottom petals first) didn't stop it;
+     guiding each quarter's short end out with its petal tore the ring (up to 180° turns). Keeping the long
+     wedges from the point rigid (only petals and paper past the hinge bending) helped while the body was free
+     (9 triangles over 45°), not once it was guided. (3) Each solves in 3 to 4½ minutes (2800 triangles at 0.045),
+     against half a minute for the cup or tulip bloom: too slow for the model checks' budgets.
+   - **Next, if tried again.** Work the body's shape out rather than leave it to the solver: the pleats opening
+     page by page round the point, as the fan's `spread` does strip by strip, so the petals' bases sit a petal's
+     width apart; guide the tucked strips with their petals; and cut the mesh, or bend only the paper past the
+     hinge, to bring the solve under a minute.
 
 ## Improving the solver
 
