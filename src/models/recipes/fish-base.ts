@@ -6,7 +6,16 @@ import type { Vec2 } from '../../fold/types';
  * the middle crease, then collapsed so each side corner's edges meet in the middle and the corner stands up as
  * a flap, laid upwards. Shared by the whale and the dolphin. Returns the diamond's measurements.
  */
-export function fishBase(r: Recipe, start = 'Start white side up, with a corner pointing towards you.') {
+export function fishBase(
+  r: Recipe,
+  start = 'Start white side up, with a corner pointing towards you.',
+  /**
+   * `flapsOver`: each flap lies on top of the edge folded in above it, as on real paper: its middle crease a valley and
+   * its root a mountain, as the sheet lies before the collapse. The other way round (the whale's, which doesn't mind),
+   * the edge, turned over by its own fold, lies over the flap, which is tucked under it.
+   */
+  { flapsOver = false }: { flapsOver?: boolean } = {},
+) {
   // Turned to a diamond, the sheet's corners sit this far from the centre: top (½, −½), bottom (−½, ½),
   // left (−½, −½), right (½, ½).
   const h = Math.SQRT1_2;
@@ -16,6 +25,12 @@ export function fishBase(r: Recipe, start = 'Start white side up, with a corner 
   const sheet = (x: number, z: number): Vec2 => [(x - z) / Math.SQRT2, (x + z) / Math.SQRT2];
   const onDiamond = ([u, v]: Vec2): Vec2 => [(u + v) / Math.SQRT2, (v - u) / Math.SQRT2];
   const T = (x: number, z: number) => table(x, z);
+  /** Either flap (both, without `s`): the side corner beyond its root, laid up from the crease from P. */
+  const flap = (c: Vec2, s?: number) => (s === undefined ? [-1, 1] : [s]).some((side) => {
+    const [x0, z] = onDiamond(c);
+    const x = side * x0;
+    return x > k - 1e-9 && z > -(x - k) - 1e-9;
+  });
 
   r.rotate(45, { title: 'Start as a diamond', text: start })
     .crease(T(0, -h), T(0, h), { title: 'Crease down the middle', text: 'Fold the left corner to the right corner, then unfold.' })
@@ -35,8 +50,8 @@ export function fishBase(r: Recipe, start = 'Start white side up, with a corner 
     creases.push(
       { through: [T(0, -h), P], kind: 'valley', only: (c) => side(c) && onDiamond(c)[1] < 0 },
       { through: [T(0, h), P], kind: 'valley', only: (c) => side(c) && onDiamond(c)[1] > 0 },
-      { through: [P, T(s * h, 0)], kind: 'mountain', only: outer },
-      { through: [P, T(s * (k + 0.1), -0.1)], kind: 'valley', only: (c) => outer(c) && onDiamond(c)[1] < 0 },
+      { through: [P, T(s * h, 0)], kind: flapsOver ? 'valley' : 'mountain', only: outer },
+      { through: [P, T(s * (k + 0.1), -0.1)], kind: flapsOver ? 'mountain' : 'valley', only: (c) => outer(c) && onDiamond(c)[1] < 0 },
     );
   }
   r.collapse(
@@ -47,5 +62,5 @@ export function fishBase(r: Recipe, start = 'Start white side up, with a corner 
     creases,
     paper(0, 0),
   );
-  return { h, k, sheet, onDiamond, T };
+  return { h, k, sheet, onDiamond, T, flap };
 }

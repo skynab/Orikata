@@ -956,8 +956,8 @@ export const fr: Record<string, string> = {
     "Relève la queue",
   "Open the thin end a little and turn it up round the outside, for the tail.":
     "Ouvre un peu le bout fin et relève-le par-dessus l’extérieur, pour la queue.",
-  "Open the fins":
-    "Ouvre les nageoires",
+  "Lift the other fin":
+    "Soulève l’autre nageoire",
   "Fold a fin down":
     "Rabattez une nageoire",
   "Fold the flap on this side down, on a line from the top of its crease, so its tip hangs below the belly: a fin.":
@@ -1112,8 +1112,8 @@ export const fr: Record<string, string> = {
     "Abaisse l’autre lobe de la queue",
   "Fold the other half of the tail down on a slant, inside the cut.":
     "Abaisse en biais l’autre moitié de la queue, à l’intérieur de la coupe.",
-  "Open the two flaps out from the sides, one up and one down, for the fins. Your dolphin is done!":
-    "Écarte les deux rabats des côtés, l’un vers le haut et l’autre vers le bas, pour les nageoires. Ton dauphin est fini !",
+  "Lift the flap on this side out from the body, for the other fin. Your dolphin is done!":
+    "Écarte le rabat de ce côté du corps, pour l’autre nageoire. Ton dauphin est fini !",
   "Turn it a quarter turn, so the flaps point to the left.":
     "Tourne-le d’un quart de tour, les rabats vers la gauche.",
   "Raise the neck":
