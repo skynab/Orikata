@@ -1,5 +1,6 @@
 # Checks every push and pull request: types, the unit tests (every fold of every model, the .fold files, the
-# translations, the security rules) and the end-to-end tests in a real browser. Nothing is deployed.
+# translations, the security rules), the end-to-end tests in a real browser, and that the Android app builds.
+# Nothing is deployed.
 name: Tests
 
 on:
@@ -52,3 +53,33 @@ jobs:
           name: playwright-report
           path: playwright-report
           retention-days: 7
+
+  # The Android app (docs/mobile-apps-plan.md): the site built in the app mode and copied into android/, then compiled
+  # by Gradle into an unsigned debug app, so a change that breaks the app shows up here rather than at a release.
+  # Nothing is signed, kept or uploaded.
+  android:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: lts/*
+          cache: npm
+      # Capacitor 9's Android project needs Java 21. The runner has the Android SDK; Gradle downloads the platform it
+      # compiles against (android/variables.gradle) if the runner's is older.
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 21
+          cache: gradle
+          cache-dependency-path: |
+            android/**/*.gradle*
+            android/gradle/wrapper/gradle-wrapper.properties
+      - run: npm ci
+      # Type check, the version into both projects, the app build, and its copy into android/ and ios/.
+      - run: npm run build:app
+        env:
+          CAP_TELEMETRY_DISABLED: 1
+      - run: ./gradlew assembleDebug --no-daemon
+        working-directory: android
