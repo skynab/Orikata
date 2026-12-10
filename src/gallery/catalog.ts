@@ -183,8 +183,7 @@ export const MODELS: ModelInfo[] = [
   { id: 'fast-glider', title: 'Fast glider', blurb: 'A glider with its wings and tailplane apart, like a real aircraft, from one sheet with a notch cut out.', difficulty: 2, category: 'plane', form: '3d', steps: 19, minutes: 8, sheets: 1, paper: 1.3, needs: ['scissors'], added: '2026-11-25' },
   { id: 'crab', title: 'Crab', blurb: 'A red crab with six legs and two claws, its shell cut and folded at the shoulders, from one square.', difficulty: 3, category: 'animal', steps: 53, minutes: 25, sheets: 1, needs: ['scissors'], added: '2026-11-26' },
   { id: 'lily', title: 'Lily', blurb: 'Four curled petals from the frog base.', difficulty: 5, category: 'flower', form: '3d', steps: 42, minutes: 20, sheets: 1, added: '2026-10-17' },
-  // Coming soon: listed, with no steps yet.
-  { id: 'iris', title: 'Iris', blurb: 'Three petals up, three down, from the frog base.', difficulty: 4, category: 'flower', form: '3d', minutes: 20, sheets: 1 },
+  { id: 'iris', title: 'Iris', blurb: 'Four curled petals from the frog base, their sides swivelled out to show white.', difficulty: 4, category: 'flower', form: '3d', steps: 55, minutes: 20, sheets: 1, added: '2026-12-09' },
   // A lesson rather than a model, kept last: geometry by folding.
   { id: 'folding-geometry', title: 'Geometry by folding', blurb: 'Folding’s own rules of geometry: an angle split in three, and any triangle a compass can draw.', difficulty: 1, category: 'lesson', steps: 44, minutes: 20, sheets: 1, added: '2026-10-18' },
 ];

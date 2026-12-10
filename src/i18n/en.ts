@@ -128,7 +128,7 @@ export const en = {
     crow: { title: 'Crow', blurb: 'A traditional crow with a sharp beak.' },
     butterfly: { title: 'Butterfly', blurb: 'Wings folded out from a squashed square, lifted for flight.' },
     pajarita: { title: 'Pajarita (little bird)', blurb: 'The little paper bird of Spain, from a square with its corners folded in.' },
-    iris: { title: 'Iris', blurb: 'Three petals up, three down, from the frog base.' },
+    iris: { title: 'Iris', blurb: 'Four curled petals from the frog base, their sides swivelled out to show white.' },
     pinwheel: { title: 'Pinwheel', blurb: 'A windmill with four sails. Pin it to a stick and blow.' },
     fan: { title: 'Fan', blurb: 'Pleat a sheet back and forth, fold it in half and lock the middle, then spread it into a half circle.' },
     'masu-box': { title: 'Masu box', blurb: 'A square box from one sheet, its corners locked in by the ends.' },

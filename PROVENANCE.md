@@ -81,7 +81,7 @@ noted when it was written, and the model was folded from the common traditional 
 | `crow` | Traditional (origami.me: "Traditional") | None needed: nobody owns it | [origami.me/crow](https://origami.me/crow/) | Clear | 21 Oct 2026 |
 | `butterfly` | Traditional (origami.me: "Traditional") | None needed: nobody owns it | [origami.me/butterfly](https://origami.me/butterfly/) | Clear | 21 Oct 2026 |
 | `pajarita` | Traditional (origami.me: "Traditional") | None needed: nobody owns it | [origami.me/pajarita](https://origami.me/pajarita/) | Clear | 22 Oct 2026 |
-| `iris` | Traditional (origami.me: "Traditional") | None needed: nobody owns it | [origami.me/iris](https://origami.me/iris/) | Clear | Coming soon, listed 21 Oct 2026 |
+| `iris` | Traditional (origami.me: "Traditional") | None needed: nobody owns it | [origami.me/iris](https://origami.me/iris/), for the order of folds; its swivel read from origami.me's picture of the result, and its petals opened as the lily's are (see the notes) | Clear | 9 Dec 2026 |
 | `pinwheel` | Traditional (origami.me: "Traditional") | None needed: nobody owns it | [origami.me/pinwheel](https://origami.me/pinwheel/) | Clear | 21 Oct 2026 |
 | `fan` | Traditional (origami.me: "Traditional"; Gilad's database lists the fan as "Traditional" in Kenneway's *Complete Origami*, LaFosse's *Origami Activities* and others, besides many fans by named designers) | None needed: nobody owns it | [origami.me/fan](https://origami.me/fan/), for the order of folds; its flap stays out rather than closed (see the notes) | Clear | 7 Nov 2026 |
 | `masu-box` | Traditional (origami.me: "Traditional") | None needed: nobody owns it | [origami.me/box](https://origami.me/box/) (the box) | Clear | 22 Oct 2026 |
@@ -147,9 +147,13 @@ noted when it was written, and the model was folded from the common traditional 
   diagrams by Kelly Tan, text by Peter Saydak). Gilad's origami database lists 181 designs for "iris"; those it showed
   with designers named are other models (Yoshizawa's, Maekawa's, Gazzera's and others' irises, several from hexagons,
   and rabbit-ear irises), none the frog-base iris with its petals folded down and its sides swivelled out, which is
-  folded and taught everywhere without a credit. Kept as Traditional. Still coming soon: rigid paper can't fold its
-  swivels in any order (`docs/bending-plan.md`, step 8); when it can, Orikata follows origami.me's order of folds
-  only, in its own words.
+  folded and taught everywhere without a credit. Kept as Traditional; origami.me's page still said "Designer:
+  Traditional" when it shipped (9 December 2026). Orikata follows origami.me's order of folds only, in its own words.
+  Its swivel is placed by where origami.me's picture shows each flap ending (its top edge along the petal's lower
+  edge), as the page gives no reference points; read that way, it folds with rigid paper, which the turn tried until
+  then didn't (`docs/bending-plan.md`, step 8). The last step opens the four quarters' corners beyond the petals'
+  tips and curls them, as the lily does, rather than folding them out at the petals' hinge as origami.me draws it:
+  nearer the middle the pages are joined all the way round, which only paper that bends can open.
 - **Advanced models from OrigamiOK** (checked 21 November 2026; the plan is `docs/origamiok-advanced-plan.md`).
   Of the seven asked for, only the unicorn page names a designer (Imai Yudai). The hummingbird page says it's built on
   the bird base, and a reply from the site says OrigamiOK designed that version itself; the others name only their

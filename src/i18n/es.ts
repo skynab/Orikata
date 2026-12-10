@@ -186,7 +186,7 @@ export const es: Messages = {
     crow: { title: 'Cuervo', blurb: 'Un cuervo tradicional de pico afilado.' },
     butterfly: { title: 'Mariposa', blurb: 'Alas desplegadas desde un cuadrado aplastado, levantadas para volar.' },
     pajarita: { title: 'Pajarita', blurb: 'El pajarito de papel de España, desde un cuadrado con las esquinas al centro.' },
-    iris: { title: 'Iris', blurb: 'Tres pétalos arriba y tres abajo, desde la base de rana.' },
+    iris: { title: 'Iris', blurb: 'Cuatro pétalos curvados desde la base de rana, con los lados girados hacia fuera para que asome el blanco.' },
     pinwheel: { title: 'Molinillo', blurb: 'Un molino de cuatro aspas. Clávalo en un palo y sopla.' },
     fan: { title: 'Abanico', blurb: 'Pliega una hoja adelante y atrás, dóblala por la mitad, sujeta el centro y ábrela en un semicírculo.' },
     'masu-box': { title: 'Caja masu', blurb: 'Una caja cuadrada de una sola hoja, con las esquinas sujetas por los extremos.' },

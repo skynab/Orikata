@@ -3303,4 +3303,22 @@ export const fr: Record<string, string> = {
     "Ouvrir les poches",
   "Push a finger or thumb up into each pocket from underneath, so its inner corner comes right out to the bottom of the point and the pocket turns out round it. It’s ready to play!":
     "Glissez un doigt par-dessous dans chaque poche, pour que son coin intérieur ressorte jusqu’au bas de la pointe et que la poche se retourne autour du doigt. Il est prêt à jouer !",
+  "Swivel the sides out":
+    "Pivotez les côtés vers l’extérieur",
+  "Swing the flaps either side of the petal out, each turning about the petal’s corner, until its top edge lies along the petal’s lower edge. White paper shows down the middle.":
+    "Faites pivoter vers l’extérieur les rabats de chaque côté du pétale, chacun autour du coin du pétale, jusqu’à ce que son bord du haut suive le bord inférieur du pétale. Le papier blanc apparaît au milieu.",
+  "Swivel the flaps either side of it out the same way.":
+    "Faites pivoter de la même façon les rabats de chaque côté.",
+  "And swivel its sides out.":
+    "Et faites pivoter ses côtés vers l’extérieur.",
+  "And petal fold the last one.":
+    "Et faites le pli pétale du dernier.",
+  "Fold the last petal down.":
+    "Abaissez le dernier pétale.",
+  "And swivel out the last two sides.":
+    "Et faites pivoter les deux derniers côtés vers l’extérieur.",
+  "Turn one layer on the right over to the left, showing a plain side.":
+    "Rabattez une couche de droite vers la gauche, pour montrer une face lisse.",
+  "Fold the petals out and curl them gently, the front one furthest. Your iris is finished.":
+    "Ouvrez les pétales vers l’extérieur et recourbez-les doucement, celui de devant le plus. Votre iris est terminé.",
 };

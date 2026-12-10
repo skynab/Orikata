@@ -3303,4 +3303,22 @@ export const ja: Record<string, string> = {
     "ポケットを開く",
   "Push a finger or thumb up into each pocket from underneath, so its inner corner comes right out to the bottom of the point and the pocket turns out round it. It’s ready to play!":
     "下から各ポケットに指を一本ずつ差しこみます。ポケットの内側の角が先のいちばん下まで出てきて、ポケットが指のまわりで外にひっくり返ります。これで遊べます！",
+  "Swivel the sides out":
+    "両側を開く",
+  "Swing the flaps either side of the petal out, each turning about the petal’s corner, until its top edge lies along the petal’s lower edge. White paper shows down the middle.":
+    "花びらの両側のフラップを、花びらの角を軸にして外へ回し、上のふちが花びらの下のふちに重なるようにします。まん中に白い紙がのぞきます。",
+  "Swivel the flaps either side of it out the same way.":
+    "その両側のフラップも同じように外へ回します。",
+  "And swivel its sides out.":
+    "その両側も外へ回します。",
+  "And petal fold the last one.":
+    "最後のフラップも花弁折りをします。",
+  "Fold the last petal down.":
+    "最後の花びらを折り下げます。",
+  "And swivel out the last two sides.":
+    "最後の両側も外へ回します。",
+  "Turn one layer on the right over to the left, showing a plain side.":
+    "右の一枚を左へめくり、何も折っていない面を出します。",
+  "Fold the petals out and curl them gently, the front one furthest. Your iris is finished.":
+    "花びらを外へ折り開き、そっと丸めます。手前の一枚がいちばん大きく開きます。あやめのできあがりです。",
 };

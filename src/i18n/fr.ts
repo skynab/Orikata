@@ -186,7 +186,7 @@ export const fr: Messages = {
     crow: { title: 'Corbeau', blurb: 'Un corbeau traditionnel au bec pointu.' },
     butterfly: { title: 'Papillon', blurb: 'Des ailes dépliées d’un carré aplati, relevées pour voler.' },
     pajarita: { title: 'Pajarita (petit oiseau)', blurb: 'Le petit oiseau en papier d’Espagne, d’un carré aux coins rabattus.' },
-    iris: { title: 'Iris', blurb: 'Trois pétales en haut, trois en bas, depuis la base grenouille.' },
+    iris: { title: 'Iris', blurb: 'Quatre pétales recourbés depuis la base grenouille, leurs côtés pivotés vers l’extérieur pour laisser voir le blanc.' },
     pinwheel: { title: 'Moulin à vent', blurb: 'Un moulin à quatre ailes. Pique-le sur un bâton et souffle.' },
     fan: { title: 'Éventail', blurb: 'Plisse une feuille en accordéon, plie-la en deux, bloque le milieu, puis déploie-la en demi-cercle.' },
     'masu-box': { title: 'Boîte masu', blurb: 'Une boîte carrée d’une seule feuille, ses coins tenus par les bouts.' },

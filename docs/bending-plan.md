@@ -7,8 +7,9 @@ creases. That covers every gallery model so far. Three don't fit, because real p
   crease has one angle along its whole length, so flat panels can't do that; real paper twists the panels.
 - **The boat** (`wip/boat`). Pulling the small diamond's points apart opens the paper into a hull. The halves are
   hinged to the layers behind along their outer edges, a closed loop, and no flat or rigid 3D state was found.
-- **The iris** (`wip/iris`). The third flap's swivel needs paper to give where the next flap is already narrowed
-  (see `docs/origami-me-plan.md`). Unlike the other two, the paper has to lie flat again afterwards.
+- **The iris** (`wip/iris`; folded without bending after all, 9 December 2026: see step 8). The third flap's swivel
+  seemed to need paper to give where the next flap is already narrowed (see `docs/origami-me-plan.md`). Unlike the
+  other two, the paper has to lie flat again afterwards.
 
 This plan adds bending as an **opt-in for the few steps that need it**. Every other step, model and tool keeps
 working exactly as it does now, and existing `.fold` files don't change.
@@ -599,8 +600,9 @@ is behind its guides stage by stage, how deep paper goes through paper, and its 
      by the cube's map (now `src/models/recipes/balloon-cube.ts`, the lab keeping its other end shapes), folded
      along the cube's edges, in 16 stages, it blows up into the cube without snapping. See below for how it does.
 
-8. **The iris, later.** It needs paper that bends and then lies flat again (a "relax to flat" mode, or using the
-   solver to find the crease pattern real paper takes). Revisit once 1–7 are done.
+8. **The iris, in the gallery** (9 December 2026, without bending: see the last entry). It was thought to need paper
+   that bends and then lies flat again (a "relax to flat" mode, or using the solver to find the crease pattern real
+   paper takes). Revisit once 1–7 are done.
    - **Tried again** (9 November 2026, with 1–7 done). `wip/iris` still applies to `dev` (`frog-base.ts` hasn't
      changed since) and folds to step 32, the third flap's petal folded down. Both of that flap's sides then
      fail: on each, its quarter-mate (the first or second flap's half) is already narrowed, so there's no paper
@@ -648,6 +650,18 @@ is behind its guides stage by stage, how deep paper goes through paper, and its 
      model's whole lower half across (the pleat reaching every layer), and the next petal then can't fold down.
      Creases that form in the bend solver (row 10) wouldn't be enough alone either: bent paper can't be folded further,
      and the iris folds on for seven more steps after its swivels. Still coming soon.
+   - **Folded, without bending** (9 December 2026). The swivel had been read wrong. Every try above turned each kite
+     flap rigidly about the petal's corner, so the paper it's joined to had to pleat to let it, and that pleat is what
+     landed in the neighbour's half. origami.me's picture of the result (its step 13) puts each flap somewhere a turn
+     can't reach: its top edge along the petal's lower edge, its outer edge nearly straight down, and between them a
+     third edge exactly as long as the sheet's edge from the squash line's end to 0.365 along it. That's the kite flap
+     folded on a new line from the corner, 11.25° (on the sheet) into the flap from the kite crease, with the sliver
+     between the two lines opened back out flat, white side up, and the triangle under the petal (folded across by
+     the petal coming down) creased 11.25° the other way to follow. Only the flap's own paper changes; every crease
+     at the corner balances (112.5 + 67.5 = 33.75 + 146.25 = 180). All four flaps fold in origami.me's order, then the
+     narrowing as the lily's; the petals open beyond their tips as the lily's do, the pages being joined all the way
+     round nearer the middle. No paper through paper while it plays (under `GRAZE`), none at rest, nothing apart. In
+     the gallery (`src/models/recipes/iris.ts`, 55 steps).
 
 9. **The cup, opened** (October 2026). Squeezed at its sides, the cup's walls bow apart into a mouth; it's stood up on
    its bottom crease as it opens. In the gallery.
@@ -784,7 +798,7 @@ folded flat in a stack), a rolled fold. In order:
 | 11 | Paper that crumples for a while: regions where it may draw in, never stretch, exact again by the end | Small–medium | ✅ November 2026: `crumple` (below) |
 | 12 | Bending paper posed in 3D (popped up), only some of it bending | Medium | ✅ December 2026, for the fortune teller's pockets, turned out (below) |
 
-The balloon's snapping wants 3, 4 and 5; crossings (the cup, the 3D tulip, the balloon) 7; the iris 10.
+The balloon's snapping wants 3, 4 and 5; crossings (the cup, the 3D tulip, the balloon) 7. The iris was thought to want 10, but folds without it (step 8).
 
 **Row 12, bending posed paper** (December 2026, for the fortune teller's last step: its pockets' inner corners pulled
 out once it's popped open). Every bend until then started from paper lying flat, and the mesh and solver took that for

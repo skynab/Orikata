@@ -186,7 +186,7 @@ export const ja: Messages = {
     crow: { title: 'カラス', blurb: 'くちばしのとがった伝承のカラス。' },
     butterfly: { title: 'ちょう', blurb: 'つぶし折りした正方形から羽を広げ、飛ぶように持ち上げます。' },
     pajarita: { title: 'パハリータ（小鳥）', blurb: 'スペインの小さな紙の鳥。角を中心に折った正方形から。' },
-    iris: { title: 'あやめ', blurb: 'かえるの基本形から、上と下に花びら。' },
+    iris: { title: 'あやめ', blurb: 'かえるの基本形から、側面を外へ開いて白をのぞかせた、そり返る四枚の花びら。' },
     pinwheel: { title: 'かざぐるま', blurb: '4枚羽根の風車。棒にとめて吹いてみよう。' },
     fan: { title: 'せんす', blurb: 'じゃばらに折って半分にたたみ、真ん中をとめたら、半円に広げるだけ。' },
     'masu-box': { title: 'ます', blurb: '1枚の紙で折る四角い箱。角は両端で留めます。' },

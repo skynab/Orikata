@@ -92,7 +92,9 @@ describe('catalog', () => {
     const newest = sortModels(MODELS, 'newest');
     const dates = newest.map((m) => m.added ?? '');
     expect(dates).toEqual([...dates].sort().reverse());
-    // Models still to come have no date, so they go last.
-    expect(newest.at(-1)!.steps).toBeUndefined();
+    // Models still to come have no date, so they go last (none since the iris shipped, 9 December 2026).
+    const soon = newest.filter((m) => !m.steps);
+    expect(newest.slice(newest.length - soon.length)).toEqual(soon);
+    expect(sortModels([...MODELS, { ...MODELS[0], id: 'soon', steps: undefined, added: undefined }], 'newest').at(-1)!.id).toBe('soon');
   });
 });
