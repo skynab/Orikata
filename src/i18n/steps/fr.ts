@@ -2895,12 +2895,14 @@ export const fr: Record<string, string> = {
     "Rouvrez-le, en gardant les plis marqués.",
   "Blunt the top point":
     "Émousser la pointe du haut",
-  "Draw a fierce eye and a row of sharp teeth on the head.":
-    "Dessinez un œil féroce et une rangée de dents pointues sur la tête.",
-  "Draw the other side of the face":
-    "Dessiner l’autre côté du visage",
-  "And an eye and teeth on this side.":
-    "Et un œil et des dents de ce côté.",
+  "Draw a face and colour it":
+    "Dessiner un visage et le colorier",
+  "Draw a pale eye with a dark pupil and a scowling brow, and a row of sharp teeth, on the head. Colour the plates pale and the chest light green.":
+    "Dessinez sur la tête un œil pâle à la pupille sombre sous un sourcil froncé, et une rangée de dents pointues. Coloriez les plaques en pâle et le poitrail en vert clair.",
+  "Do the same on this side":
+    "Faire de même de ce côté",
+  "And the eye, teeth, plates and chest on this side.":
+    "Et l’œil, les dents, les plaques et le poitrail de ce côté.",
   "Outside-reverse-fold the neck":
     "Faire un pli inversé extérieur pour le cou",
   "Open the left point a little and wrap it round the outside of the body, so it points up and forwards. This is the neck.":

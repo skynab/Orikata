@@ -2895,12 +2895,14 @@ export const es: Record<string, string> = {
     "Vuelve a abrirlo, dejando los pliegues marcados.",
   "Blunt the top point":
     "Achata la punta de arriba",
-  "Draw a fierce eye and a row of sharp teeth on the head.":
-    "Dibuja un ojo feroz y una fila de dientes afilados en la cabeza.",
-  "Draw the other side of the face":
-    "Dibuja el otro lado de la cara",
-  "And an eye and teeth on this side.":
-    "Y un ojo y dientes en este lado.",
+  "Draw a face and colour it":
+    "Dibuja una cara y coloréala",
+  "Draw a pale eye with a dark pupil and a scowling brow, and a row of sharp teeth, on the head. Colour the plates pale and the chest light green.":
+    "Dibuja en la cabeza un ojo claro con la pupila oscura y una ceja fruncida, y una fila de dientes afilados. Colorea las placas de un tono claro y el pecho de verde claro.",
+  "Do the same on this side":
+    "Haz lo mismo en este lado",
+  "And the eye, teeth, plates and chest on this side.":
+    "Y el ojo, los dientes, las placas y el pecho en este lado.",
   "Outside-reverse-fold the neck":
     "Haz un pliegue invertido exterior para el cuello",
   "Open the left point a little and wrap it round the outside of the body, so it points up and forwards. This is the neck.":

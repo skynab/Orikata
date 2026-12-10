@@ -7,8 +7,12 @@ import type { FoldFrame, Vec2, Vec3 } from '../../fold/types';
 const SNOUT = 0.13;
 /** How far down the back from the blunt top the head turns out, pointing straight forwards. */
 const HEAD = 0.26;
-/** Where on the head the eye goes: along it from where it turns, and up from its lower edge. */
-const EYE: Vec2 = [0.08, 0.06];
+/**
+ * The eye: where on the head it goes (along it from where it turns, and up from its lower edge) and its size. Nearer the
+ * back of the head it runs over the edge of the head's outer layer, and half of it is drawn on the paper underneath.
+ */
+const EYE: Vec2 = [0.16, 0.05];
+const EYE_SIZE = 0.02;
 /**
  * The snip across the chest: where it starts at the front, below the middle, and where it ends near the back, how far in
  * front of the back and below the middle. It runs just below the flaps' lower creases (from the chest's front corner to
@@ -23,9 +27,9 @@ const SNIP_END: Vec2 = [0.015, 0.28];
  * The arms' snip: from the front edge this far above the middle, to the shoulder, this far in front of the back and
  * above the middle. Each arm swings on the line from the shoulder rising this far (degrees) towards the front.
  */
-const ARM_TOP = 0.38;
-const SHOULDER: Vec2 = [0.15, 0.24];
-const ARM_HINGE = 25;
+const ARM_TOP = 0.4;
+const SHOULDER: Vec2 = [0.1, 0.25];
+const ARM_HINGE = 30;
 /**
  * The plates: each one's top on the back (above the middle) and how far down the back it reaches; each is snipped from
  * its top down and forwards to `PLATE_REACH` beyond its bottom, at `PLATE_SLANT` degrees from the back, and turned out
@@ -33,14 +37,24 @@ const ARM_HINGE = 25;
  * joined to the body, and a plate's crease can't fold flat across them.
  */
 const PLATES: [number, number][] = [
-  [0.31, 0.1],
-  [0.205, 0.08],
+  [0.32, 0.11],
+  [0.205, 0.09],
 ];
-const PLATE_REACH = 0.08;
+const PLATE_REACH = 0.12;
 const PLATE_SLANT = 32;
 /** How far each leg turns out to its side as it stands (degrees), below the knee, this far below the middle. */
-const SPLAY = 12;
+const SPLAY = 20;
 const KNEE = 0.06;
+
+/**
+ * The pens: pale for the plates and the eye, as the plates were bone-white squares until 9 December 2026, and light green
+ * (the paper's other side) for the chest. The chest's strip runs along the front edge from below the arms (this far
+ * above the middle) down to the legs' tops, this wide at its bottom and top.
+ */
+const BONE = '#ece4ca';
+const CHEST = '#8fae94';
+const CHEST_TOP = 0.2;
+const CHEST_WIDE: [number, number] = [0.11, 0.07];
 
 const rad = (a: number) => (a * Math.PI) / 180;
 
@@ -51,13 +65,14 @@ const rad = (a: number) => (a * Math.PI) / 180;
  * back between the layers for a thick tail, sloping a little up behind; a snip down into the shoulder frees a strip of the
  * neck's front edge each side to swing forwards for an arm; the top point, its tip folded behind for a blunt snout, turns
  * out round the outside for the head, an eye and a row of teeth drawn each side; and two snips into the back free tabs
- * that reverse-fold out between the layers to stand behind it as plates. It stands on its legs and the tail's root.
+ * that reverse-fold out between the layers to stand behind it as plates. With pens the plates are coloured pale, the eye
+ * pale with a pupil and a scowling brow, and the chest light green. It stands on its legs and the tail's root.
  *
  * Until 9 December 2026 it was eight squares put together in 3D (the same body standing on feet turned out of the
  * bottom point; a tail, arms and five plates each a square of its own), and until 6 December six squares, the body a
  * kite folded in half: a tall wedge with no legs and a sliver of a head.
  *
- * What the folds' order and kinds come from: each step plays through no more than 2.6 layers of paper, where most
+ * What the folds' order and kinds come from: each step plays through no more than 2.5 layers of paper, where most
  * other ways went 5 to 50. The legs fold straight down: turned any way forwards, the head's last turn grazes 5.2 layers
  * of the neck. The tail and plates tuck in between the layers: wrapped round the outside, the tail passes 10 layers and
  * the plates 12. The tail turns out before the legs fold down, or it swings 38 layers under them; the head turns out
@@ -268,6 +283,7 @@ export function kaiju() {
     return (c: Vec2) => patches.some((poly) => inside(poly, c));
   };
   const tabCreases = tabs.map((tab) => ({ through: [T(...tab.C), T(...tab.B)] as [At, At], kind: 'inside' as const, only: tabFaces(tab) }));
+  const beforePlates = r.current;
   tabCreases.forEach((c, i) =>
     r.collapse(
       i
@@ -281,20 +297,90 @@ export function kaiju() {
       r.sheetAt([-0.1, -0.1]),
     ),
   );
+  const isPlate = movedSince(beforePlates);
 
   // The face, each side: an eye, and a row of teeth just above the head's lower edge from the snout back. The head's
   // lower edge runs forwards (the table's −x) from where it turns; up the head is up the table.
   const onHead = (a: number, b: number): Vec2 => [root[0] - a, root[1] - b];
-  const ring = ([x, z]: Vec2, radius: number): Vec2[] => Array.from({ length: 12 }, (_, i) => [x + radius * Math.cos((i * Math.PI) / 6), z + radius * Math.sin((i * Math.PI) / 6)]);
+  // A ring of points round a centre, starting on the snout's side: a mark goes on the paper at its first point.
+  const ring = ([x, z]: Vec2, radius: number): Vec2[] => Array.from({ length: 12 }, (_, i) => [x - radius * Math.cos((i * Math.PI) / 6), z + radius * Math.sin((i * Math.PI) / 6)]);
   const eye = onHead(...EYE);
+  // The pupil a little towards the snout, under a brow slanting down to the front, drawn from its front end.
+  const pupil: Vec2 = [eye[0] - EYE_SIZE * 0.2, eye[1]];
+  const brow: Vec2[] = [onHead(EYE[0] + EYE_SIZE * 1.6, EYE[1] + EYE_SIZE * 1.1), onHead(EYE[0] - EYE_SIZE * 1.1, EYE[1] + EYE_SIZE * 1.7)];
   const teeth = Array.from({ length: 7 }, (_, i) => onHead(HEAD - 0.012 - i * 0.022, i % 2 ? 0.026 : 0.007));
-  const eyePaper = r.sheetAt(eye);
+  const [eyePaper, pupilPaper] = [r.sheetAt(eye), r.sheetAt(pupil)];
+  const browPaper = brow.map((p) => r.sheetAt(p));
   const teethPaper = teeth.map((p) => r.sheetAt(p));
-  r.draw({ title: 'Draw a face', text: 'Draw a fierce eye and a row of sharp teeth on the head.' }, [{ fill: ring(eye, 0.016) }, { line: teeth }]);
+  const face = (at: (p: Vec2) => Vec2) => [
+    { fill: ring(at(eye), EYE_SIZE), colour: BONE },
+    { fill: ring(at(pupil), EYE_SIZE * 0.5) },
+    { line: brow.map(at) },
+    { line: teeth.map(at) },
+  ];
+
+  // The colours, on the side facing up. A fill goes on the paper of the face at its first point, so each is cut to a face
+  // and starts just inside one of its edges where that face lies on top: the plates' faces whole, and the chest's strip
+  // along the front edge as it crosses each face.
+  const clipTo = (subject: Vec2[], by: Vec2[]): Vec2[] => {
+    const sense = Math.sign(by.reduce((t, p, n) => t + p[0] * by[(n + 1) % by.length][1] - by[(n + 1) % by.length][0] * p[1], 0));
+    let out = subject;
+    for (let n = 0; n < by.length && out.length; n++) {
+      const [a, b] = [by[n], by[(n + 1) % by.length]];
+      const side = (p: Vec2) => sense * ((b[0] - a[0]) * (p[1] - a[1]) - (b[1] - a[1]) * (p[0] - a[0]));
+      const next: Vec2[] = [];
+      out.forEach((p, m) => {
+        const q2 = out[(m + 1) % out.length];
+        const [sp, sq] = [side(p), side(q2)];
+        if (sp >= 0) next.push(p);
+        if (sp >= 0 !== sq >= 0) {
+          const t = sp / (sp - sq);
+          next.push([p[0] + t * (q2[0] - p[0]), p[1] + t * (q2[1] - p[1])]);
+        }
+      });
+      out = next;
+    }
+    return out;
+  };
+  const fills = (pick: (c: Vec2) => boolean, area: Vec2[] | null, colour: string) => {
+    const faces = toFlat(r.current).sort((a, b) => b.layer - a.layer);
+    return faces.flatMap((f) => {
+      if (!pick(centre(f.paper))) return [];
+      const piece = area ? clipTo(area, f.world) : f.world;
+      if (piece.length < 3) return [];
+      const c = centre(piece);
+      for (let n = 0; n < piece.length; n++) {
+        const [a, b] = [piece[n], piece[(n + 1) % piece.length]];
+        const m: Vec2 = [(a[0] + b[0]) / 2 + (c[0] - (a[0] + b[0]) / 2) * 1e-3, (a[1] + b[1]) / 2 + (c[1] - (a[1] + b[1]) / 2) * 1e-3];
+        if (faces.find((g) => inside(g.world, m)) === f) return [{ fill: [m, ...piece.slice(n + 1), ...piece.slice(0, n + 1)], colour }];
+      }
+      return [];
+    });
+  };
+  const frontEdge = (z: number) => (-q * (k + z)) / k;
+  const chest: Vec2[] = [
+    [frontEdge(-CHEST_TOP) - 0.02, -CHEST_TOP],
+    [frontEdge(-0.005) - 0.02, -0.005],
+    [frontEdge(-0.005) + CHEST_WIDE[0], -0.005],
+    [frontEdge(-CHEST_TOP) + CHEST_WIDE[1], -CHEST_TOP],
+  ];
+  const colours = (strip: Vec2[]) => [...fills((c) => !isPlate(c) && !isLeg(c), strip, CHEST), ...fills(isPlate, null, BONE)];
+  r.draw(
+    { title: 'Draw a face and colour it', text: 'Draw a pale eye with a dark pupil and a scowling brow, and a row of sharp teeth, on the head. Colour the plates pale and the chest light green.' },
+    [...colours(chest), ...face((p) => p)],
+  );
   r.move({ title: 'Turn the kaiju over', text: 'Turn the kaiju over, left to right.' }, () => true, { flip: true });
-  r.draw({ title: 'Draw the other side of the face', text: 'And an eye and teeth on this side.' }, [
-    { fill: ring(r.where(eyePaper), 0.016) },
-    { line: teethPaper.map((p) => r.where(p)) },
+  // Turned over left to right, the chest's strip lies mirrored about the line halfway between the eye and where it went.
+  const mirror = eye[0] + r.where(eyePaper)[0];
+  const turned = new Map<Vec2, Vec2>([
+    [eye, r.where(eyePaper)],
+    [pupil, r.where(pupilPaper)],
+    ...brow.map((p, n): [Vec2, Vec2] => [p, r.where(browPaper[n])]),
+    ...teeth.map((p, n): [Vec2, Vec2] => [p, r.where(teethPaper[n])]),
+  ]);
+  r.draw({ title: 'Do the same on this side', text: 'And the eye, teeth, plates and chest on this side.' }, [
+    ...colours(chest.map(([x, z]): Vec2 => [mirror - x, z])),
+    ...face((p) => turned.get(p)!),
   ]);
   r.move({ title: 'Turn it back', text: 'Turn the kaiju back over.' }, () => true, { flip: true });
 

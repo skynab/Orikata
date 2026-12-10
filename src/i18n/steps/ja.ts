@@ -2895,12 +2895,14 @@ export const ja: Record<string, string> = {
     "開いて、折り筋を残します。",
   "Blunt the top point":
     "上の角を平らにする",
-  "Draw a fierce eye and a row of sharp teeth on the head.":
-    "頭にこわい目と、とがった歯をかきます。",
-  "Draw the other side of the face":
-    "反対側の顔をかく",
-  "And an eye and teeth on this side.":
-    "こちら側にも目と歯をかきます。",
+  "Draw a face and colour it":
+    "顔をかいて色をぬる",
+  "Draw a pale eye with a dark pupil and a scowling brow, and a row of sharp teeth, on the head. Colour the plates pale and the chest light green.":
+    "頭に、黒いひとみの白っぽい目と、しかめたまゆ、とがった歯をかきます。背びれを白っぽく、胸をうすい緑にぬります。",
+  "Do the same on this side":
+    "こちら側も同じように",
+  "And the eye, teeth, plates and chest on this side.":
+    "こちら側にも目、歯、背びれ、胸をかきます。",
   "Outside-reverse-fold the neck":
     "首を外側に中割り折りする",
   "Open the left point a little and wrap it round the outside of the body, so it points up and forwards. This is the neck.":
