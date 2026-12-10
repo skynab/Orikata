@@ -1,4 +1,5 @@
-import { locate, paper, Recipe, table, type At } from '../../fold/recipe';
+import { lineThrough, sideOf } from '../../fold/geometry2d';
+import { locate, paper, Recipe, table } from '../../fold/recipe';
 import type { Vec2 } from '../../fold/types';
 import { fishBase } from './fish-base';
 
@@ -6,8 +7,7 @@ import { fishBase } from './fish-base';
  * The traditional dolphin, following the order of folds at origami.me/dolphin: a fish base with its flaps
  * turned to one end, that end pleated into a snout, a short cut splitting the other end into the tail's two
  * flukes, then folded in half, a fluke folded up and a fin down, turned over, the other fluke folded down and the
- * other flap lifted out. (origami.me raises that flap above the back as a dorsal fin with a swivel fold, which opens
- * the layer under it into a white triangle; its creases aren't found yet, so here it's lifted out from the side.)
+ * other flap swivelled up over the back as the dorsal fin, and turned over to finish.
  */
 export function dolphin() {
   const r = new Recipe({ id: 'dolphin', title: 'Dolphin', sheet: { size: [1, 1], front: '#f6f3ec', back: '#5b7f9e' } });
@@ -61,19 +61,52 @@ export function dolphin() {
   r.turnOver('Turn it over.');
   fluke(-1, false, { title: 'Fold down the other fluke', text: 'Fold the other half of the tail down on a slant, inside the cut.' });
 
-  // The other flap, lifted out from the body. origami.me raises it above the back with a swivel fold: lifted on a
-  // line from the belly, 0.13 behind its crease, up across it, its tip comes to 0.38 above the belly, over the back
-  // (0.29), white side out. But the layer under it is joined to the body along its crease, part of which lies on the
-  // side that moves, so that layer has to squash open into the white triangle origami.me draws, on creases not yet
-  // found (a plain fold on the line, of the top layer or both, can't fold flat). Lifted out from the side for now.
-  const d = (h - k) / 2;
-  r.shape({ title: 'Lift the other fin', text: 'Lift the flap on this side out from the body, for the other fin. Your dolphin is done!' }, [
+  // The dorsal fin, origami.me's swivel fold. On this side the flap is two layers: the edge folded in below it (the
+  // body's outer layer from the tail on, its lower half beyond the flap's crease) and, under that, the flap's upper
+  // half, hinged along the crease (from P down to the belly at R) to the edge folded in above it, which is held to the
+  // body along the back and at the snout. Both top layers fold up on a line from the belly 0.132 behind R, slanted so
+  // the flap's tip lands straight above R, over the back. That line crosses the crease at X. The flap's upper half,
+  // below the line, is joined both to what moves (along the flap's folded edge) and, along the crease below X, to what
+  // stays, which takes an odd number of creases between: here the line itself, one more crease from X down to the
+  // belly halfway between the line (upwards) and straight down, and that same crease through the layer under it, the
+  // crease from X to R opening out. Around X the two pieces by R swing up together, and the paper they leave shows as
+  // the white triangle origami.me draws. (Lifted out from the side in 3D until December 2026, on the belief that the
+  // swivel couldn't be made with rigid paper: a plain fold on the line, of one layer or two, can't fold flat.)
+  const T = (p: Vec2) => table(...p);
+  const P2 = r.where(paper(...sheet(-k, 0)));
+  const tip2 = r.where(paper(...sheet(-h, 0)));
+  const R: Vec2 = [P2[0], tip2[1]];
+  const behind = Math.sign(R[0] - tip2[0]);
+  const B: Vec2 = [R[0] + behind * 0.132, R[1]];
+  const top: Vec2 = [R[0], R[1] - Math.sqrt((tip2[0] - B[0]) ** 2 + (tip2[1] - B[1]) ** 2 - 0.132 ** 2)];
+  const line = lineThrough(B, [(tip2[0] + top[0]) / 2, (tip2[1] + top[1]) / 2]);
+  const meet = (p: Vec2, q: Vec2): Vec2 => {
+    const t = sideOf(line, p) / (sideOf(line, p) - sideOf(line, q));
+    return [p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t];
+  };
+  const X = meet(R, P2);
+  const H = meet(P2, tip2);
+  const slant = (Math.atan2(H[1] - X[1], H[0] - X[0]) + Math.PI / 2) / 2;
+  const toBelly: Vec2 = [X[0] + Math.cos(slant), X[1] + Math.sin(slant)];
+  const across = lineThrough(X, toBelly);
+  const onFlap = (c: Vec2) => -onDiamond(c)[0];
+  const edgeBelow = (c: Vec2) => { const [x, z] = [onFlap(c), onDiamond(c)[1]]; return x > 0 && z > 0 && x / k + z / h > 1 - 1e-9; };
+  const flapHalf = (c: Vec2) => flap(c, -1) && onDiamond(c)[1] < 0;
+  const edgeAbove = (c: Vec2) => { const [x, z] = [onFlap(c), onDiamond(c)[1]]; return x > k - 1e-9 && z < 0 && z < -(x - k); };
+  const byR = (c: Vec2) => { const w = r.where(paper(...c)); return sideOf(across, w) * sideOf(across, R) > 0 && w[1] > X[1]; };
+  r.collapse(
     {
-      through: [paper(...sheet(-k, 0)), paper(...sheet(-(k + d), -d))] as [At, At],
-      moving: paper(...sheet(-h, 0)),
-      degrees: 60,
-      only: (c: Vec2) => flap(c, -1),
+      title: 'Swivel the dorsal fin up',
+      text: 'Lift the flap on this side up over the back, folding it on a slant from the belly a little behind its crease, and press the paper underneath flat into a white triangle. The flap stands up as the dorsal fin.',
     },
-  ]);
+    [
+      { through: [T(B), T(H)], kind: 'valley', only: (c) => edgeBelow(c) || flapHalf(c) },
+      { through: [T(X), T(toBelly)], kind: 'mountain', only: flapHalf },
+      { through: [T(X), T(toBelly)], kind: 'valley', only: edgeAbove },
+      { through: [T(R), T(P2)], kind: 'flat', only: (c) => (flapHalf(c) || edgeAbove(c)) && byR(c) },
+    ],
+    paper(...sheet(0.05, 0.55)),
+  );
+  r.turnOver('Turn it over. Your dolphin is done!');
   return r.build();
 }

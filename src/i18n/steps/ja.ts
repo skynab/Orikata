@@ -956,8 +956,8 @@ export const ja: Record<string, string> = {
     "しっぽを上げる",
   "Open the thin end a little and turn it up round the outside, for the tail.":
     "細い方のはしを少し開いて、外側にかぶせるように折り上げ、しっぽにします。",
-  "Lift the other fin":
-    "もう一方のひれを起こす",
+  "Swivel the dorsal fin up":
+    "背びれを起こす",
   "Fold a fin down":
     "ひれを折り下げる",
   "Fold the flap on this side down, on a line from the top of its crease, so its tip hangs below the belly: a fin.":
@@ -1112,8 +1112,10 @@ export const ja: Record<string, string> = {
     "もう一つの尾びれを折り下げる",
   "Fold the other half of the tail down on a slant, inside the cut.":
     "しっぽのもう半分を、切れ目の中でななめに折り下げます。",
-  "Lift the flap on this side out from the body, for the other fin. Your dolphin is done!":
-    "こちら側のひだを胴から外へ起こして、もう一方のひれにします。イルカのできあがり！",
+  "Lift the flap on this side up over the back, folding it on a slant from the belly a little behind its crease, and press the paper underneath flat into a white triangle. The flap stands up as the dorsal fin.":
+    "こちら側のひだを背の上へ起こします。折り目より少し後ろのおなかから斜めに折り、下の紙を平らにつぶして白い三角にします。ひだが背びれとして立ちます。",
+  "Turn it over. Your dolphin is done!":
+    "裏返します。イルカのできあがり！",
   "Turn it a quarter turn, so the flaps point to the left.":
     "直角に回して、ひだを左に向けます。",
   "Raise the neck":

@@ -956,8 +956,8 @@ export const es: Record<string, string> = {
     "Levanta la cola",
   "Open the thin end a little and turn it up round the outside, for the tail.":
     "Abre un poco el extremo fino y súbelo por fuera, para hacer la cola.",
-  "Lift the other fin":
-    "Levanta la otra aleta",
+  "Swivel the dorsal fin up":
+    "Gira la aleta dorsal hacia arriba",
   "Fold a fin down":
     "Dobla una aleta hacia abajo",
   "Fold the flap on this side down, on a line from the top of its crease, so its tip hangs below the belly: a fin.":
@@ -1112,8 +1112,10 @@ export const es: Record<string, string> = {
     "Baja la otra aleta de la cola",
   "Fold the other half of the tail down on a slant, inside the cut.":
     "Dobla hacia abajo en diagonal la otra mitad de la cola, dentro del corte.",
-  "Lift the flap on this side out from the body, for the other fin. Your dolphin is done!":
-    "Levanta la solapa de este lado, separándola del cuerpo, para la otra aleta. ¡Tu delfín está listo!",
+  "Lift the flap on this side up over the back, folding it on a slant from the belly a little behind its crease, and press the paper underneath flat into a white triangle. The flap stands up as the dorsal fin.":
+    "Levanta la solapa de este lado por encima del lomo, doblándola en diagonal desde la barriga, un poco por detrás de su pliegue, y aplana el papel de debajo en un triángulo blanco. La solapa queda de pie como aleta dorsal.",
+  "Turn it over. Your dolphin is done!":
+    "Dale la vuelta. ¡Tu delfín está listo!",
   "Turn it a quarter turn, so the flaps point to the left.":
     "Gíralo un cuarto de vuelta, para que las solapas apunten a la izquierda.",
   "Raise the neck":
