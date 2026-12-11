@@ -132,7 +132,7 @@ export function iris() {
     title: 'Petal fold',
     text: 'Lift the bottom edge of the coloured layer up along the line between the creases’ tops, pushing its sides in to meet at the centre.',
   });
-  petalDownAndSwivel(r, [-1, 0], { title: 'Fold the petal down', text: 'Fold the petal you just made down.' }, swivel);
+  petalDownAndSwivel(r, [-1, 0], { title: 'Fold the petal down', text: 'Fold the new petal down.' }, swivel);
   r.turnOver('Turn over.');
   petal(r, [1, 0], kites, { title: 'Petal fold this side', text: 'Make the same petal fold on this side.' });
   petalDownAndSwivel(r, [1, 0], { title: 'Fold the petal down', text: 'Fold the petal down again.' }, { title: 'Swivel the sides out', text: 'Swivel the flaps either side of it out the same way.' });

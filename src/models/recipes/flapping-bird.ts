@@ -67,7 +67,7 @@ export function flappingBird() {
   ];
   const lowest = Math.max(...flat.vertices_coords.map((p) => p[2]));
   return r
-    .assemble({ title: 'Spread the wings', text: 'Lift the wings apart into a V and stand the bird on its body. Hold the base of the neck and pull the tail gently: the wings flap!' }, [
+    .assemble({ title: 'Spread the wings', text: 'Lift the wings apart into a V and stand the bird on its body. Pinch it where the neck meets the body and tug the tail to and fro: the wings beat.' }, [
       { only: () => true, bends: wings, pose: { from: table(top[0], hinge), to: [0, lowest - hinge + 0.003, 0], x: [1, 0, 0], up: [0, 0, 1] } },
     ])
     .build();

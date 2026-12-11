@@ -56,7 +56,7 @@ export function chicken() {
   };
   r.edgeOnto([table(...L), table(...T)], [table(...L), table(...R)], {
     title: 'Pinch the right edge',
-    text: 'Fold the left edge down onto the bottom edge, but press the fold flat only where it meets the right edge, and unfold. The pinch marks a point.',
+    text: 'Bring the left edge down onto the bottom edge without creasing it all the way: press only where the paper meets the right edge, then open it again. That small pinch marks a point.',
   }).unfold({ pinch: pinchAt(P3, L) });
   // The right corner's fold runs square to the right edge from P4, into the triangle (towards its middle).
   const square: Vec2 = [P4[0] - (P3[1] - R[1]), P4[1] + (P3[0] - R[0])];
@@ -66,14 +66,14 @@ export function chicken() {
   const inward = far(square) < far(other) ? square : other;
   r.onto(table(...R), table(...P3), {
     title: 'Pinch it again',
-    text: 'Fold the right corner up to the pinch, pressing only at the right edge again, and unfold.',
+    text: 'Bring the right corner up to the pinch, again pressing only along the right edge, then open it out.',
   }).unfold({ pinch: pinchAt(P4, inward) });
-  r.together({ title: 'Fold the corners up', text: 'Fold the left and right corners up to the top corner.' }, (q) => {
+  r.together({ title: 'Fold the corners up', text: 'Take both side corners up to meet the top corner.' }, (q) => {
     q.onto(table(...L), table(...T), { title: '' }).onto(table(...R), table(...T), { title: '' });
   });
   // P4 now lies on the right flap, reflected across its fold (z = −x).
   const P4f: Vec2 = [-P4[1], -P4[0]];
-  r.onto(table(...B), table(...P4f), { title: 'Crease the bottom corner', text: 'Fold the bottom corner up to the second pinch on the right flap’s edge, and unfold.' }).unfold();
+  r.onto(table(...B), table(...P4f), { title: 'Crease the bottom corner', text: 'Lift the bottom corner to the second pinch, on the right flap’s edge, crease, and let it back down.' }).unfold();
   // That crease meets the middle at Q and the lower right edge at C.
   const d6 = across(B, P4f);
   const m6 = mid(B, P4f);
@@ -86,7 +86,7 @@ export function chicken() {
   const len = Math.hypot(...dQC);
   const bis: Vec2 = [dQC[0] / len, 1 + dQC[1] / len];
   const F = meet(Q, bis, [0, 0], [1, -1]);
-  r.edgeOnto([table(...Q), table(...B)], [table(...Q), table(...C)], { title: 'Crease the feet', text: 'Fold the bottom of the left edge up onto that crease, and unfold.' }).unfold();
+  r.edgeOnto([table(...Q), table(...B)], [table(...Q), table(...C)], { title: 'Crease the feet', text: 'Lay the lower part of the left edge along that crease, crease, and open it again.' }).unfold();
   const anchor = () => r.sheetAt([0.15, -0.35]);
   r.collapse(
     { title: 'Make the feet', text: 'Turn the bottom corner up round the outside, on that crease, for the feet.', kind: 'reverse' },
@@ -100,7 +100,7 @@ export function chicken() {
   const topSide = Math.sign(sideOfBeak(T));
   const inBeak = r.lying((p) => sideOfBeak(p) * topSide > 0);
   r.collapse(
-    { title: 'Make the beak', text: 'Push the top corner down between the layers, for the beak.', kind: 'reverse' },
+    { title: 'Make the beak', text: 'Reverse-fold the top corner down inside itself to make the beak.', kind: 'reverse' },
     [{ through: beakLine, kind: 'inside' }],
     anchor(),
   );

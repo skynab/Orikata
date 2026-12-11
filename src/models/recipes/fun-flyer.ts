@@ -92,7 +92,7 @@ export function funFlyer() {
     (c) => !right(c),
     {
       tail: 0.15,
-      flyText: 'Turn the plane over, so it stands on its keel with its wings level on top, and the little point sticking out in front. It’s ready to fly!',
+      flyText: 'Turn the plane over, so it stands on its keel with its wings level on top and the little point poking forward at the nose. It’s ready to fly!',
     },
   );
 }

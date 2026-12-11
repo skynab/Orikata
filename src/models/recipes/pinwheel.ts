@@ -26,7 +26,7 @@ export function pinwheel() {
   // the samples the checks looked at until 27 November 2026 (0.0033 now).
   squashEnd(r, 1, 'end', 'side', {
     title: 'Squash the bottom',
-    text: 'The same at the bottom, the other way round: the bottom right corner out to the side and the bottom left one down. Pin the middle to a stick and blow: it spins!',
+    text: 'The same at the bottom, the other way round: the bottom right corner out to the side and the bottom left one down. Fix its centre loosely to the end of a straw or pencil with a pin, then blow: it spins!',
   }, { mesh: 0.04 });
   return r.build();
 }

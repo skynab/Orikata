@@ -77,7 +77,7 @@ export function sprinter() {
     wing(first),
     {
       fin: true,
-      flyText: 'Turn the plane over, so it stands on its keel with the fin up between its wings. A few staples in the nose help it fly straight and keep the body shut.',
+      flyText: 'Turn the plane over, so it stands on its keel with the fin up between its wings. Staple the nose two or three times to hold the body closed and keep it flying true.',
     },
   );
 }

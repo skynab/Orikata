@@ -59,7 +59,7 @@ export function butterfly() {
     text: 'Fold the top half back to the left, on a slant just beside the body. The wings spread out on both sides.',
     only: ([u]) => u < 0,
   });
-  r.shape({ title: 'Lift the wings', text: 'Lift the wings a little, folding the butterfly gently in half along its body. Done!' }, [
+  r.shape({ title: 'Lift the wings', text: 'Raise the wings a little so they make a shallow V along the body. Done!' }, [
     { through: [table(0, -1), table(0, 1)], moving: table(-0.3, 0.1), degrees: 35, only: ([u]) => u < 0 },
   ]);
   return r.build();

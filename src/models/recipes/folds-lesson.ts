@@ -31,7 +31,7 @@ export function foldsLesson() {
   const valley = r.section('Valley and mountain folds').mark();
   r.onto(paper(0, 0.5), paper(0, -0.5), {
     title: 'Valley fold',
-    text: 'Nearly every fold is a valley fold or a mountain fold. For a valley fold, fold the paper towards you: bring the bottom edge up to the top edge.',
+    text: 'Two folds do most of the work in origami: the valley and the mountain. A valley fold comes towards you: bring the bottom edge up to the top edge.',
   })
     .unfold({ title: 'Unfold', text: 'Open it. The crease dips down into the paper, like a valley.' })
     .along(table(0, -1), table(0, 1), table(-0.3, 0), {
@@ -70,7 +70,7 @@ export function foldsLesson() {
   const outside = start(
     'Outside reverse fold',
     'Outside reverse fold',
-    'An outside reverse fold also turns a point back, but this time the paper wraps round the outside of the point instead of going inside it. It often makes heads that hang down.',
+    'An outside reverse fold turns a point back too, but its layers wrap round the outside of the point rather than tucking in between. It often makes heads that hang down.',
   );
   triangle();
   // Leaning back over the triangle, so the point swings down round its folded bottom edge.
@@ -296,7 +296,7 @@ export function foldsLesson() {
       },
       { kind: 'sink', picks: [tip, sunk] },
     );
-  openUp(sink, 'Open it out: the sink left a small square of creases round the middle of the sheet.');
+  openUp(sink, 'Open it out: four short creases frame the centre of the sheet, where the tip sank.');
 
   return r.build();
 }

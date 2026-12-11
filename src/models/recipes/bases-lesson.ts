@@ -33,7 +33,7 @@ export function basesLesson() {
       const [top, bottom] = [table(0, -h), table(0, h)];
       r.rotate(45, {
         title: 'Make a diamond',
-        text: 'A base is a simple shape that many models start from. The kite base is the simplest: two edges folded to a diagonal. The swan and the fox start from it. Begin by turning the square so a corner points at you.',
+        text: 'A base is a starting shape shared by a whole family of models. The kite base takes only two folds: two edges laid along a diagonal. The swan and the fox grow from it. First turn the square so a corner points at you.',
       })
         .crease(table(-h, 0), table(h, 0), { title: 'Crease down the middle', text: 'Fold the left corner to the right corner, and unfold.' })
         .edgeOnto([bottom, table(-h, 0)], [bottom, top], { title: 'Fold a kite', text: 'Fold the lower left edge to the centre crease.' })
