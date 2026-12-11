@@ -4,8 +4,8 @@ import { paperPlane } from '../models/recipes/paper-plane';
 import { fromFoldFile, toFoldFile } from './fold-format';
 import { applyOp, isKeyPoint, lastFold, OpError, opKind, OPS_VERSION, parseOp, reopened, replay, toolsNeeded, type Op } from './ops';
 import { butterfly } from '../models/recipes/butterfly';
-import { crane } from '../models/recipes/crane';
 import { crow } from '../models/recipes/crow';
+import { shipped } from '../models/shipped';
 import { unfoldStep } from './fold';
 import { paper, Recipe, table } from './recipe';
 import type { FoldFrame, OrigamiModel, Vec2 } from './types';
@@ -323,13 +323,12 @@ describe('key points', () => {
 
   it('are the complex folds, where several creases fold at once', () => {
     // Collapsing into the square base, then the two petal folds of the bird base.
-    expect(keyPoints(crane())).toEqual([9, 15, 21]);
+    expect(keyPoints(shipped('crane'))).toEqual([9, 15, 21]);
     expect(keyPoints(crow())).toEqual([9, 15, 21]);
     // The two squashes.
     expect(keyPoints(butterfly())).toEqual([21, 22]);
     expect(keyPoints(paperPlane())).toEqual([]);
-    // Making the crane solves its three reverse folds' bent frames: well over a minute with the other tests running.
-  }, 300_000);
+  });
 
   it('count parts of a step made together, and go by the label without an operation', () => {
     const line = { line: { p: [0, 0] as Vec2, d: [1, 0] as Vec2 } };

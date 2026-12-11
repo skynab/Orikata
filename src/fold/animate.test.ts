@@ -1,20 +1,14 @@
-import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { basics } from '../models/basics';
-import { crane } from '../models/recipes/crane';
 import { envelope } from '../models/recipes/envelope';
-import { fox } from '../models/recipes/fox';
 import { lily } from '../models/recipes/lily';
 import { masuBox } from '../models/recipes/masu-box';
+import { shipped } from '../models/shipped';
 import { poseAt, stepTransition, transition } from './animate';
 import { crossingAt, crossings } from './collisions';
-import { fromFoldFile } from './fold-format';
 import { facePositions, framesOf, LAYER_GAP } from './frames';
 import { sharedSegment } from './geometry2d';
 import type { OrigamiModel, Vec2, Vec3 } from './types';
-
-/** A built-in model as the viewer reads it, from its file in public/models. */
-const shipped = (id: string): OrigamiModel => fromFoldFile(JSON.parse(readFileSync(new URL(`../../public/models/${id}.fold`, import.meta.url), 'utf8')));
 
 const frames = framesOf(basics);
 const steps = frames.slice(1).map((to, i) => transition(frames[i], to));
@@ -121,11 +115,10 @@ describe('compound folds', () => {
   };
 
   it('keeps the paper joined while several creases fold at once', () => {
-    const model = crane();
+    const model = shipped('crane');
     // The square base's collapse and both petal folds, which each face once played its own way, coming apart.
     for (const k of [9, 15, 21]) expect(torn(model, k), `crane step ${k}`).toBeLessThan(0.01);
-    // Making the crane solves its three reverse folds' bent frames: well over a minute with the other tests running.
-  }, 300_000);
+  });
 
   it('keeps the paper joined through petal folds, if grazing a little', () => {
     // The lily's squash-and-petal folds came apart by 0.4 of the sheet, and the frog base's petal folds by
@@ -160,9 +153,8 @@ describe('compound folds', () => {
       expect(torn(model, k), `step ${k}`).toBeLessThan(0.01);
     }
     expect(crossings(model).filter((c) => c.depth > 2 * LAYER_GAP)).toEqual([]);
-    expect(torn(fox(), 13)).toBeLessThan(0.01);
-    // Making the fox solves its tail's bent frames: most of a minute with the other tests running.
-  }, 300_000);
+    expect(torn(shipped('fox'), 13)).toBeLessThan(0.01);
+  });
 });
 
 describe('half turns about one line', () => {

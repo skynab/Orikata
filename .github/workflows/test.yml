@@ -18,11 +18,20 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  # The unit tests, split between two machines: on one, building and checking every model took 25 to 38 minutes
+  # (December 2026). scripts/test-sequencer.ts gives each machine its share and starts the slowest files first, and
+  # src/models/model-checks.ts deals the models into shards by how long each takes. Each machine runs its share to the
+  # end, so one failing doesn't hide the other's failures.
   unit:
+    name: unit (${{ matrix.part }} of ${{ strategy.job-total }})
     runs-on: ubuntu-latest
-    # Working out every model's motions takes about 25 minutes here (5 December 2026), and each fold bent on the way
-    # adds to it; 60 leaves room, and still stops a run that hangs.
-    timeout-minutes: 60
+    # The frog takes about 13 minutes to build and check on its own, which sets the pace (December 2026); 30 leaves
+    # room, and still stops a run that hangs.
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [1, 2]
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -31,7 +40,8 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run typecheck
-      - run: npm test
+        if: matrix.part == 1
+      - run: npm test -- --shard=${{ matrix.part }}/${{ strategy.job-total }}
 
   e2e:
     runs-on: ubuntu-latest
