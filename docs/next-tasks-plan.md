@@ -1,6 +1,6 @@
 # Plan: what's next (November 2026)
 
-Where Orikata stands on 7 November 2026 (brought up to date 23 November and 5 December): the housekeeping done, what's waiting on a decision or on something
+Where Orikata stands on 7 November 2026 (brought up to date 23 November, 5 December and 11 December): the housekeeping done, what's waiting on a decision or on something
 only the owner can see, and the order of work after that. Each area keeps its detail in its own plan; this
 one points to them and is kept up to date as items close.
 
@@ -19,7 +19,7 @@ request.
 | CI's first run (`Tests`, 7 November, on `dev` at `933b887`) | **Failed in the end-to-end job**: found and fixed 8 November (see "Waiting" below), confirmed on CI 3 December. The type check and unit tests passed. The e2e job's report was never uploaded, as Playwright wasn't writing one; on CI it now writes an HTML report, with a trace of each test that fails once and is run again, which the workflow uploads as `playwright-report`. |
 | Finished sessions' worktrees | Done: "Lesson: common origami folds", "Lesson: origami bases" and "Standardise fold vocabulary and unfold logic" are archived and their worktrees removed. Their work is all in `dev` (the third's commit, `5dbf414`, landed in another form: `CREASE_KINDS`, `FOLD_KINDS`, `lastFold`). |
 | Old branches, and the `fold-grazes` worktree | The branches are gone (checked 23 November: only `dev` and `main` here and on GitHub). The `fold-grazes` worktree and its branch were removed 26 November. |
-| Release `dev` to `main` | Done 5 December: `dev-to-main-2` (#15) merged, so `main` is level with `dev` as of `b99ff6e` (see "Waiting"). |
+| Release `dev` to `main` | Done 7 December: `dev-to-main-3` (#16) merged, so `main` is level with `dev` as of `fd46853` (see "Waiting"). |
 
 ## Waiting
 
@@ -43,9 +43,12 @@ Things that can't be settled from the code alone.
 - ✅ **The `paper-breaking-bug` branch**: gone, here and on GitHub (checked 23 November). "Creases round a point
   fold in step" and "Paper joined up sooner, and to the end" took on its problem.
 - ✅ **Releasing `dev` to `main`.** `dev-to-main-12` (#13) went out 26 November, then the numbering started again:
-  `dev-to-main-1` (#14) on 3 December and `dev-to-main-2` (#15) on 5 December, which left `main` level with `dev` as
-  of `b99ff6e`. Between them they carried the origami.me batch's last models (horse, crab), five planes, cuts that
-  throw a piece away and everything since. The submissions migration (below) matters once the site has accounts,
+  `dev-to-main-1` (#14) on 3 December, `dev-to-main-2` (#15) on 5 December and `dev-to-main-3` (#16) on 7 December,
+  which left `main` level with `dev` as of `fd46853`. Between them they carried the origami.me batch's last models
+  (horse, crab), five planes, cuts that throw a piece away, the Android and iOS apps' first code
+  (`docs/mobile-apps-plan.md`), privacy policy 1.1 and everything since. Not released yet (11 December): the iris,
+  the kaiju from one square, the dolphin's fins, the chicken's wings, the steps reworded (`docs/launch-legal.md`), the
+  apps built in CI and the store listings (`store/`). The submissions migration (below) matters once the site has accounts,
   which it doesn't yet (next item).
 - **The site's variables on GitHub.** None are set on the repository (checked 5 December), so the site on Pages
   builds without them. `VITE_CONTACT_EMAIL`: the deploy workflow passes it since 5 December; set it before launch,
@@ -67,9 +70,10 @@ Things that can't be settled from the code alone.
 
 ## Branches to delete by hand
 
-5 December: `dev-to-main-1` and `dev-to-main-2` here, and `dev-to-main-2` on GitHub, both merged (#14 and #15).
-Earlier (26 November) the `fold-grazes` worktree, merged into `dev` at `933b887` with only scratch files of its own,
-and its branch were removed.
+None (11 December): `dev-to-main-1`, `dev-to-main-2` and `dev-to-main-3`, all merged (#14 to #16), are deleted
+here, and GitHub no longer has them. Only `dev` and `main` are left, here and on GitHub. Earlier (26 November) the
+`fold-grazes` worktree, merged into `dev` at `933b887` with only scratch files of its own, and its branch were
+removed.
 
 ## Order of work
 
@@ -95,9 +99,10 @@ the boat are in the gallery, and the iris since 9 December, without bending afte
 20 November). Each one taken off is a small, tested win; the test fails once a model no longer needs its entry, so
 the list can't go stale. Since 27 November the entries are by step.
 
-Still listed on 5 December, ten models: the lily (steps 22, 25, 28, 31; 0.011 at most), swan (13, 0.014), whale (21,
-its tail turning up), frog (44 to 50), shallow masu lid (30), rainbow chain (14, 15), boat (8, 13, 14), horse (30,
-31), heart (12) and folds lesson (65, 66). Off since the table below: the crane, fox, penguin, pinwheel and swallow
+Still listed on 11 December, eleven models: the lily (steps 22, 25, 28, 31; 0.011 at most), swan (13, 0.014), whale
+(21, its tail turning up), frog (44 to 50), shallow masu lid (30), rainbow chain (14, 15), boat (8, 13, 14), horse
+(30, 31), heart (12), folds lesson (65, 66) and, since it was folded from a square on 6 December, the jumping frog
+(13, 16). Off since the table below: the crane, fox, penguin, pinwheel and swallow
 (folds bent on the way, 26 November to 4 December), the dolphin and the whale's fins (turned down, 28 November) and
 the seal (2 December, after it had come back on). The other lists: `RESTS` (through paper at rest) keeps the rainbow
 chain and shallow lid, `TEARS` (coming apart as it plays) the lily, and `BREAKS` (apart at rest) the fast glider and
@@ -290,6 +295,21 @@ The frog now grazes a little deeper, 0.0106 at most (step 45) against 0.0094, st
   They've grown back since, with every fold bent on the way: on 5 December CI's unit job took 24 min 55 s of its
   30-minute limit, so the limit went to 60 (`.github/workflows/test.yml`; the end-to-end job, about 3 minutes, keeps
   its 30). More shards, or the bent models' checks spread across them, would bring it down.
+
+  11 December, both done. It took 25 to 38 minutes on CI. Most of that wait was the models' shard files: four lines
+  each, so Vitest, which starts the files it has no timings for largest first, started them last. And five of the
+  slowest models (frog, rainbow chain, chrysanthemum, boat, heart) had fallen in one shard by their place in
+  `RECIPES`, which ran 12 minutes after the rest. Now:
+  - CI runs the unit tests on two machines (`.github/workflows/test.yml`). `scripts/test-sequencer.ts` splits the
+    files between them by roughly how long each takes and starts the slowest first.
+  - The models are dealt into eight shards by how long each takes to build and check (`SLOW` in
+    `src/models/model-checks.ts`, timed one model to a file that day). The frog alone takes about 13 minutes, most of
+    it solving its legs' bent frames, so it has a shard to itself and sets the pace. The other seven shards take
+    about 5½ minutes each.
+  - Four tests built the crane or the fox from its recipe, solving its bent folds again: four minutes each on CI for
+    the crane. They read the model from its file instead (`src/models/shipped.ts`).
+  Run locally as CI's two parts, everything passed: 12 minutes for the frog's part, 8½ for the other. Not yet run on
+  CI. Below that the frog sets the floor: it would take a faster solve of its legs' bends.
 - ✅ **The fold engine's messages in every language** (13 November; milestone 9 had left them English only). The
   62 things the engine says when a fold can't be made (a squash with no flap there, a cut that misses the paper,
   folds that can't lie flat) are kept by code in `src/fold/messages.ts`, in English, which `en.ts` takes as its
@@ -341,16 +361,20 @@ Also: ✅ the chicken stood up with `assemble` (10 December 2026, with its wings
 Planned 6 December 2026: Capacitor wraps the built site into the two store apps. That plan lists what the code still
 needs (safe areas, the status bar, icons, version numbers, saving on the phone), what only the owner can do (the
 D-U-N-S number, the developer accounts, a Mac for iOS) and the store listings. The same day: Capacitor and
-`npm run build:app`, safe areas, the status bar and splash screen, the icons and the version numbers.
+`npm run build:app`, safe areas, the status bar and splash screen, the icons and the version numbers. Since then:
+Android's Back button and saving on the phone (6 December); the Android app built in CI on every push (10 December,
+first passed that day) and the iOS app, unsigned, on `main` and release pull requests (not yet run); and the store
+listings in `store/` (10 December): the text in four languages, Google Play's icon and feature graphic, and Android's
+themed icon. The screenshots wait for the phones.
 
 ## Progress
 
 | Item | Status |
 |---|---|
-| Housekeeping | Done (the `fold-grazes` worktree removed 26 November). 12 November: settled questions taken off "Waiting", CI's actions moved to Node 24 (see Smaller). 23 November: branches checked, the New cutoff moved, the content batches added (5), `docs/origami-me-candidates.md` brought up to date. 5 December: CI's e2e fix and Node 24 actions confirmed, `dev` released to `main` (#15), the contact email passed to the Pages build, the merged release branches listed for deleting, and the graze lists brought up to date (see 2). |
+| Housekeeping | Done (the `fold-grazes` worktree removed 26 November). 12 November: settled questions taken off "Waiting", CI's actions moved to Node 24 (see Smaller). 23 November: branches checked, the New cutoff moved, the content batches added (5), `docs/origami-me-candidates.md` brought up to date. 5 December: CI's e2e fix and Node 24 actions confirmed, `dev` released to `main` (#15), the contact email passed to the Pages build, the merged release branches listed for deleting, and the graze lists brought up to date (see 2). 11 December: the 7 December release (#16) recorded and the three merged release branches deleted, the graze list brought up to date (see 2), and the apps' progress noted (see 6). |
 | Models | 21–22 November: OrigamiOK's advanced batch done, origami.me's eight paused at five (see 5). 23 November: coloured pen marks, and the chicken's comb, kimono's obi and parrot's beak drawn with them. 24 November: Orikata's own swallow, and pinches (the chicken's landmarks). 25 November: the chicken's comb folded as origami.me folds it, and the horse, both worked out from origami.me's diagrams looked at as pictures. |
 | Studio, rows 6 and the open questions | Done 11 November: bend with crease goals, share links, a first-visit tour, a note on phones, Submit hidden (`docs/studio-plan.md`). |
-| Unit tests' speed | Done 11 November: 444 s to 217 s, the model checks in four shards (see Smaller). |
+| Unit tests' speed | Done 11 November: 444 s to 217 s, the model checks in four shards (see Smaller). 11 December: CI's 25 to 38 minutes down to 12 here, run as CI's two machines will run it, with the models dealt into eight shards by how long each takes (see Smaller). |
 | Clipping | 15 November: paper through paper checked where steps come to rest, `npm run clip-report`, and the squirrel, T-rex, chrysanthemum and kusudama fixed. 20 November: the 3D fox and butterfly fixed at rest; the motion check compares faces meeting at a point, near steps' ends too. What's next is in `docs/clipping-plan.md`. |
 | Grazes | 11 November: the seal off the list (landing in order over up to 0.8 of a step), the frog's entry tightened, every depth measured again (see 2). |
 | Studio, row 5 | Done 8 November: swivel and open sink in the Studio's Named fold (`src/fold/presets.ts`); see `docs/studio-plan.md`. In the common-folds lesson since 11 November (two sections, 66 steps), the sink made with `Recipe.preset`. |
