@@ -135,9 +135,7 @@ swings up clear of the bases of those already out (0.0075 to 0.0035), and the th
 flaps overlap a little at the middle and swapped layers there (0.0035 to 0.0032, under `GRAZE`). The **horse stays**: its tail
 and head are reverse folds whose point swings over the flap and lands in the middle of its stack, through the layers above
 (0.0066 to 0.008 for every tail angle and head height tried); it waits on reverse folds that bend (`docs/clipping-plan.md`,
-row 3), as the crane's and fox's do. Found 5 December, making the one-sheet unicorn on its body: turned out round the
-outside rather than tucked in, the horse's tail and head pass nothing through anything. Kept inside, as origami.me's
-diagrams tuck them; changing them is the owner's call.
+row 3), as the crane's and fox's do.
 
 The crab's cause, two folds starting from one point, also took the **flapping bird** (its neck from 0.38 up rather than the
 tail's 0.4: 0.0041 to clean) and the **crow** (its second foot from 0.12 up: 0.0043 to 0.00349) off the list. The swallow,
