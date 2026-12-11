@@ -20,7 +20,8 @@
     "break-report": "tsx scripts/break-report.ts",
     "clip-report": "tsx scripts/clip-report.ts",
     "changed-report": "tsx scripts/changed-report.ts",
-    "icons": "tsx scripts/build-icons.ts"
+    "icons": "tsx scripts/build-icons.ts",
+    "feature-graphic": "tsx scripts/build-feature-graphic.ts"
   },
   "dependencies": {
     "@capacitor/android": "^9.1.0",
