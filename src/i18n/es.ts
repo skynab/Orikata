@@ -253,7 +253,7 @@ export const es: Messages = {
     'kimono': { title: 'Kimono', blurb: 'Un kimono con el cuello blanco, un obi dorado y las mangas saliendo de los hombros, de un solo cuadrado.' },
     'wallet': { title: 'Cartera', blurb: 'Una carterita que se cierra como un libro, con un bolsillo a cada lado, de un solo cuadrado. La tapa es mitad lisa, mitad de color.' },
     'parrot': { title: 'Loro', blurb: 'Un loro verde posado erguido, con el pico curvo de color claro y una cola larga plegada, de un solo cuadrado.' },
-    'chicken': { title: 'Gallina', blurb: 'Una gallina rojiza con la cresta roja y las patas recogidas bajo el cuerpo, de un solo cuadrado.' },
+    'chicken': { title: 'Gallina', blurb: 'Una gallina rojiza de pie sobre sus patas, con las alas alzadas detrás y la cresta roja, de un solo cuadrado.' },
     'swallow': { title: 'Golondrina', blurb: 'Una golondrina en vuelo vista desde arriba, con las alas hacia atrás y la cola en horquilla, de un solo cuadrado.' },
     'horse': { title: 'Caballo', blurb: 'Un caballo de pie sobre sus cuatro patas, con el cuello erguido y la cola hacia atrás, de un solo cuadrado con dos cortes.' },
     'crab': { title: 'Cangrejo', blurb: 'Un cangrejo rojo con seis patas y dos pinzas, y el caparazón cortado y doblado en los hombros, de un solo cuadrado.' },

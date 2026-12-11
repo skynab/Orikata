@@ -253,7 +253,7 @@ export const fr: Messages = {
     'kimono': { title: 'Kimono', blurb: 'Un kimono au col blanc et à l’obi doré, avec les manches qui sortent aux épaules, dans un seul carré.' },
     'wallet': { title: 'Portefeuille', blurb: 'Un petit portefeuille qui se ferme comme un livre, avec une poche de chaque côté, dans un seul carré. Sa couverture est moitié unie, moitié en couleur.' },
     'parrot': { title: 'Perroquet', blurb: 'Un perroquet vert perché bien droit, au bec crochu pâle et à la longue queue plissée, dans un seul carré.' },
-    'chicken': { title: 'Poule', blurb: 'Une poule rousse à la crête rouge, les pattes repliées sous elle, dans un seul carré.' },
+    'chicken': { title: 'Poule', blurb: 'Une poule rousse debout sur ses pattes, les ailes levées derrière elle et la crête rouge, dans un seul carré.' },
     'swallow': { title: 'Hirondelle', blurb: 'Une hirondelle en vol vue d’en haut, aux ailes rejetées en arrière et à la queue fourchue, dans un seul carré.' },
     'horse': { title: 'Cheval', blurb: 'Un cheval debout sur ses quatre pattes, l’encolure dressée et la queue tendue en arrière, dans un seul carré avec deux coups de ciseaux.' },
     'crab': { title: 'Crabe', blurb: 'Un crabe rouge à six pattes et deux pinces, la carapace coupée et pliée aux épaules, dans un seul carré.' },

@@ -195,7 +195,7 @@ export const en = {
     'kimono': { title: 'Kimono', blurb: 'A kimono with a white collar, a gold obi and its sleeves out at the shoulders, from one square.' },
     'wallet': { title: 'Wallet', blurb: 'A little wallet that closes like a book, with a pocket each side, from one square. Its cover is half plain, half coloured.' },
     'parrot': { title: 'Parrot', blurb: 'A green parrot perched upright, with a pale hooked beak and a long pleated tail, from one square.' },
-    'chicken': { title: 'Chicken', blurb: 'A russet hen with a red comb and her feet tucked under her, from one square.' },
+    'chicken': { title: 'Chicken', blurb: 'A russet hen standing on her feet, her wings raised behind her and a red comb on her head, from one square.' },
     'swallow': { title: 'Swallow', blurb: 'A swallow in flight, seen from above, with swept-back wings and a forked tail, from one square.' },
     'horse': { title: 'Horse', blurb: 'A horse standing on four legs, its neck up and its tail out behind, from one square with two snips.' },
     'crab': { title: 'Crab', blurb: 'A red crab with six legs and two claws, its shell cut and folded at the shoulders, from one square.' },

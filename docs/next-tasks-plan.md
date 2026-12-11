@@ -334,7 +334,7 @@ What the five left out, and the engine features that would bring it back (detail
 | ✅ Pinches (24 November: `unfold({ pinch })`, only the pinched part of the line creases) | The chicken's landmarks, drawn as origami.me draws them. The Studio's Pinch tool (24 November) makes them too | Small to medium |
 | ✅ Opening one layer of a fold (25 November: no engine change; a `fold` with `only` opens the beak's whole outer point, both halves) | The chicken's comb as folded, from origami.me's diagram 15 | Small |
 
-Also: the chicken stood up with `assemble`, and the wallet opened part way with a `bend`.
+Also: ✅ the chicken stood up with `assemble` (10 December 2026, with its wings), and the wallet opened part way with a `bend`.
 
 ### 6. The Android and iOS apps (`docs/mobile-apps-plan.md`)
 

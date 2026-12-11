@@ -3001,22 +3001,26 @@ export const fr: Record<string, string> = {
     "Marquer les pattes",
   "Lay the lower part of the left edge along that crease, crease, and open it again.":
     "Posez le bas du bord gauche le long de ce pli, marquez, puis rouvrez.",
-  "Turn the bottom corner up round the outside, on that crease, for the feet.":
-    "Rabattez le coin du bas vers le haut par l’extérieur, le long de ce pli, pour les pattes.",
-  "Reverse-fold the top corner down inside itself to make the beak.":
-    "Faites un pli inversé du coin du haut vers le bas, à l’intérieur de lui-même, pour former le bec.",
+  "Push the bottom corner up inside the body on that crease, between its two halves, for the feet.":
+    "Poussez le coin du bas vers le haut à l’intérieur du corps, le long de ce pli, entre ses deux moitiés, pour les pattes.",
+  "Squash a wing":
+    "Aplatir une aile",
+  "Swing the top of the front flap down and to the left until the second pinch on its edge sits at the foot of the left edge, opening its corner as you go, and press it all flat. The part that sticks out past the edge is a wing.":
+    "Faites pivoter le haut du rabat de devant vers le bas et vers la gauche jusqu’à ce que la deuxième marque de son bord arrive au pied du bord gauche, en ouvrant son coin au passage, et aplatissez le tout. La partie qui dépasse du bord est une aile.",
+  "Squash the other wing":
+    "Aplatir l’autre aile",
+  "Do the same to the flap at the back, behind, so the two wings match. (Turn the hen over in your hands for this if that’s easier.)":
+    "Faites de même avec le rabat de derrière, par l’arrière, pour que les deux ailes se correspondent. (Retournez la poule dans vos mains si c’est plus facile.)",
+  "Reverse-fold the top corner in between the layers, pushing from the back edge, so it points up and out on the open side: the beak.":
+    "Faites un pli inversé du coin du haut entre les couches, en poussant depuis le bord arrière, pour qu’il ressorte vers le haut du côté ouvert : le bec.",
   "Open the comb":
     "Ouvrir la crête",
   "Pull the beak’s outer point back up, undoing the reverse fold for it alone, so it stands up behind the beak. This is the comb.":
     "Remontez la pointe extérieure du bec en défaisant le pli inversé pour elle seule, afin qu’elle se dresse derrière le bec. C’est la crête.",
-  "Crease the comb":
-    "Marquer la crête",
-  "Fold the top of the comb straight down a little, keeping its left edge on the chest edge, and unfold.":
-    "Rabattez un peu le haut de la crête bien droit vers le bas, son bord gauche sur le bord de la poitrine, puis dépliez.",
   "Shape the comb":
     "Former la crête",
-  "Turn the top of the comb down round the outside, on that crease, so a little of its inside shows.":
-    "Rabattez le haut de la crête vers le bas par l’extérieur, sur ce pli, pour qu’un peu de son intérieur apparaisse.",
+  "Fold just the tip of the comb straight down in front, its left edge running down the back of the head, so a little of its inside shows.":
+    "Rabattez juste la pointe de la crête bien droit vers le bas, par-devant, son bord gauche le long du bord arrière de la tête, pour qu’un peu de son intérieur se voie.",
   "Draw the comb":
     "Dessiner la crête",
   "With a red pen, colour in the comb’s turned-down tip, and draw a wattle under the beak. Give her an eye too.":
@@ -3027,8 +3031,12 @@ export const fr: Record<string, string> = {
     "Dessiner l’autre côté",
   "Draw the comb, wattle and eye on this side too.":
     "Dessinez aussi la crête, le barbillon et l’œil de ce côté.",
-  "Turn her back over. Your hen is ready.":
-    "Retournez-la de nouveau. Votre poule est prête !",
+  "Turn her back over.":
+    "Retournez-la de nouveau.",
+  "Stand her up":
+    "La mettre debout",
+  "Stand her up on her feet, leaning forward a little so her wings rise behind her. Your hen is ready!":
+    "Mettez-la debout sur ses pattes, un peu penchée en avant, pour que ses ailes se dressent derrière elle. Votre poule est prête !",
   "Push the top point forward and down between its layers, so it hooks out over the chest: the beak.":
     "Poussez la pointe du haut vers l’avant et vers le bas entre ses épaisseurs, pour qu’elle ressorte en crochet sur la poitrine : le bec.",
   "Colour the beak":

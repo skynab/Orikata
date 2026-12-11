@@ -97,13 +97,17 @@ Since 23 November marks can take a pen of any colour (`Mark.colour`; the Studio'
 three of these are drawn on: the chicken's red comb and wattle (with an eye, both sides), the kimono's gold obi and
 the parrot's pale yellow beak (both sides). What's below is what folding them would still need.
 
-- **Chicken: wings** (its comb folded since 25 November, see below). origami.me squashes the front flap into a wing after the feet are folded, makes
-  the comb by unfolding one layer of the beak's reverse fold, and shapes the head with an outside reverse fold. The
-  squash couldn't be placed from the text. The comb needs one layer of a reverse fold opened while the layer it's
-  joined to along the fold stays, which the engine can't make; turning the head over outside or folding a front layer
-  down couldn't reach the red inside without tearing. Also its feet are reverse-folded round the outside, not inside:
-  inside, its many layers pass through each other as the step plays (8.9 layers against a limit of 5). And it lies
-  flat; origami.me's stands on its feet (stand it up with `assemble`, as the T-rex is).
+- ✅ **Chicken: wings, feet and standing** (10 December 2026; its comb folded since 25 November, see below). Each
+  flap squashed down past the back for a wing, on origami.me's two lines (worked out from its diagrams 10 and 11):
+  they can't lie flat as drawn, as paper can't take creases ending on a hinge (the flap's runs straight through
+  where they meet), so the flap's corner lets go of its hinge and folds in with the two body layers under it, on
+  origami.me's mountain line. The Origami Resource Center's diagrams say to "release tension" there before pressing
+  flat. The back wing is folded behind, bent on the way: turned over and folded like the first, it played through
+  12.5 layers of its own flap. The feet are reverse-folded inside, bent on the way with their edges kept apart
+  (3.4 layers; rigid, 10.5). The head faces the open edges, as origami.me's does (it had faced the folded edge, which
+  put the wings in front of the chest), the beak pushed in from the back of the head; the comb's tip folds down in
+  front rather than round the outside (see the recipe). The hen stands on her feet's bottom edge, leaning forward
+  22.5°, unopened: her back bends at the feet, so its halves can't open without tearing.
 - **Kimono: a longer robe and an obi.** The body can only be as tall as it's wide, as the sleeves use the whole bottom
   half, and the sleeves are pointed, as folding them out square would tear the flaps from the body. An obi (a band of
   the plain side across the waist) needs a flap that turns over once; a pleat shows the same side.

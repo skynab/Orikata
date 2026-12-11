@@ -3001,22 +3001,26 @@ export const es: Record<string, string> = {
     "Marca las patas",
   "Lay the lower part of the left edge along that crease, crease, and open it again.":
     "Coloca la parte de abajo del borde izquierdo a lo largo de esa marca, marca el doblez y vuelve a abrir.",
-  "Turn the bottom corner up round the outside, on that crease, for the feet.":
-    "Dobla la esquina de abajo hacia arriba por fuera, por esa marca, para las patas.",
-  "Reverse-fold the top corner down inside itself to make the beak.":
-    "Haz un pliegue invertido con la esquina de arriba hacia abajo, dentro de sí misma, para formar el pico.",
+  "Push the bottom corner up inside the body on that crease, between its two halves, for the feet.":
+    "Empuja la esquina de abajo hacia arriba por dentro del cuerpo, por esa marca, entre sus dos mitades, para las patas.",
+  "Squash a wing":
+    "Aplasta un ala",
+  "Swing the top of the front flap down and to the left until the second pinch on its edge sits at the foot of the left edge, opening its corner as you go, and press it all flat. The part that sticks out past the edge is a wing.":
+    "Gira la parte de arriba de la solapa delantera hacia abajo y a la izquierda hasta que la segunda marca de su borde quede al pie del borde izquierdo, abriendo su esquina a la vez, y aplánalo todo. La parte que sobresale del borde es un ala.",
+  "Squash the other wing":
+    "Aplasta la otra ala",
+  "Do the same to the flap at the back, behind, so the two wings match. (Turn the hen over in your hands for this if that’s easier.)":
+    "Haz lo mismo con la solapa de atrás, por detrás, para que las dos alas coincidan. (Si te resulta más fácil, dale la vuelta a la gallina en la mano.)",
+  "Reverse-fold the top corner in between the layers, pushing from the back edge, so it points up and out on the open side: the beak.":
+    "Haz un pliegue invertido con la esquina de arriba entre las capas, empujando desde el borde de atrás, para que salga hacia arriba por el lado abierto: el pico.",
   "Open the comb":
     "Abre la cresta",
   "Pull the beak’s outer point back up, undoing the reverse fold for it alone, so it stands up behind the beak. This is the comb.":
     "Sube de nuevo la punta exterior del pico, deshaciendo el pliegue invertido solo en ella, para que quede de pie detrás del pico. Es la cresta.",
-  "Crease the comb":
-    "Marca la cresta",
-  "Fold the top of the comb straight down a little, keeping its left edge on the chest edge, and unfold.":
-    "Dobla un poco hacia abajo la parte de arriba de la cresta, en recto, con su borde izquierdo sobre el borde del pecho, y desdobla.",
   "Shape the comb":
     "Da forma a la cresta",
-  "Turn the top of the comb down round the outside, on that crease, so a little of its inside shows.":
-    "Dobla la parte de arriba de la cresta hacia abajo por fuera, por esa marca, para que se vea un poco de su interior.",
+  "Fold just the tip of the comb straight down in front, its left edge running down the back of the head, so a little of its inside shows.":
+    "Dobla solo la punta de la cresta recto hacia abajo por delante, con su borde izquierdo siguiendo el borde de atrás de la cabeza, para que se vea un poco de su interior.",
   "Draw the comb":
     "Dibuja la cresta",
   "With a red pen, colour in the comb’s turned-down tip, and draw a wattle under the beak. Give her an eye too.":
@@ -3027,8 +3031,12 @@ export const es: Record<string, string> = {
     "Dibuja el otro lado",
   "Draw the comb, wattle and eye on this side too.":
     "Dibuja también la cresta, la barbilla y el ojo de este lado.",
-  "Turn her back over. Your hen is ready.":
-    "Vuelve a darle la vuelta. ¡Tu gallina está lista!",
+  "Turn her back over.":
+    "Vuelve a darle la vuelta.",
+  "Stand her up":
+    "Ponla de pie",
+  "Stand her up on her feet, leaning forward a little so her wings rise behind her. Your hen is ready!":
+    "Ponla de pie sobre sus patas, un poco inclinada hacia delante, para que las alas se alcen detrás. ¡Tu gallina está lista!",
   "Push the top point forward and down between its layers, so it hooks out over the chest: the beak.":
     "Empuja la punta de arriba hacia delante y hacia abajo entre sus capas, para que salga curvada sobre el pecho: el pico.",
   "Colour the beak":

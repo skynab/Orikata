@@ -214,11 +214,15 @@ noted when it was written, and the model was folded from the common traditional 
   way: the kite folded in half coloured side out, the top point reverse-folded for the beak, so it's Orikata's. The
   chicken is traditional: Gilad's database lists three Chickens credited Traditional (Saydak's *Everyone Can Learn
   Origami*, NOA 156 folded by Saydak, Der Falter 61) among dozens by named designers, and Saydak wrote origami.me's
-  page. Orikata follows its order of folds, with its landmarks pinched (since 24 November) and the feet reverse-folded
-  round the outside rather than inside (inside, the layers pass through each other in the engine), and leaves out its
-  wings, a squash of the front flap either side. Since 25 November its comb is folded as origami.me folds it (the
-  beak's outer point opened back up and its tip turned down round the outside), worked out from its diagrams; before
-  that it was drawn on. The comb's turned-over tip is coloured red, with a wattle and an eye drawn on, on both sides; the kimono's obi is drawn on in gold and the parrot's beak coloured pale yellow, where
+  page. Orikata follows its order of folds, with its landmarks pinched (since 24 November). Since 25 November its comb is
+  folded as origami.me folds it (the beak's outer point opened back up), worked out from its diagrams; before that it
+  was drawn on. Since 10 December 2026 it has origami.me's wings, a squash of each flap down past the back (its corner
+  let go of its hinge and tucked in, which real paper does loosely as it's pressed flat), its feet reverse-folded
+  inside as origami.me's are, its head facing the open edges as origami.me's does (until then it faced the folded
+  edge), and it stands on its feet. Two things differ: the back wing is folded behind rather than after turning the
+  hen over (turned over, it played through its own layers), and the comb's tip folds down in front, both layers,
+  where origami.me turns it down round the outside (the engine can't stack that on the comb as it's opened). The
+  comb's turned-over tip is coloured red, with a wattle and an eye drawn on, on both sides; the kimono's obi is drawn on in gold and the parrot's beak coloured pale yellow, where
   the paper can't show those colours.
   The swallow is Orikata's: Gilad's database lists five Swallows credited Traditional (Saydak's *Everyone Can Learn
   Origami*, Cunliffe, LaFosse, Takahama, Sakade) and two Unknown, but origami.me's step text leans on its diagrams

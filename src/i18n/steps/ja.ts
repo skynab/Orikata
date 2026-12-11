@@ -3001,22 +3001,26 @@ export const ja: Record<string, string> = {
     "足の折りすじをつける",
   "Lay the lower part of the left edge along that crease, crease, and open it again.":
     "左の辺の下の部分をその折りすじにそろえ、折り目をつけて、また開きます。",
-  "Turn the bottom corner up round the outside, on that crease, for the feet.":
-    "その折りすじで、下の角を外側にかぶせるように折り上げます。これが足です。",
-  "Reverse-fold the top corner down inside itself to make the beak.":
-    "上の角を中割り折りで下に折りこみ、くちばしにします。",
+  "Push the bottom corner up inside the body on that crease, between its two halves, for the feet.":
+    "その折りすじで、下の角を体の内側、二枚のあいだに押しこんで折り上げます。これが足です。",
+  "Squash a wing":
+    "羽をつぶし折りする",
+  "Swing the top of the front flap down and to the left until the second pinch on its edge sits at the foot of the left edge, opening its corner as you go, and press it all flat. The part that sticks out past the edge is a wing.":
+    "手前のひだの上の部分を左下へ回し、ふちの二つ目の印が左のふちのいちばん下に来るようにします。角を開きながら、全体を平らにおさえます。ふちからはみ出した部分が羽です。",
+  "Squash the other wing":
+    "もう一方の羽をつぶし折りする",
+  "Do the same to the flap at the back, behind, so the two wings match. (Turn the hen over in your hands for this if that’s easier.)":
+    "うしろのひだも、うしろ側で同じように折り、二つの羽をそろえます。（やりやすければ、にわとりを手の中で裏返して折りましょう。）",
+  "Reverse-fold the top corner in between the layers, pushing from the back edge, so it points up and out on the open side: the beak.":
+    "上の角を、うしろのふちから押して中わり折りにし、紙のあいだに入れて、開いている側に上向きに出します。これがくちばしです。",
   "Open the comb":
     "とさかを開く",
   "Pull the beak’s outer point back up, undoing the reverse fold for it alone, so it stands up behind the beak. This is the comb.":
     "くちばしのいちばん外側の先だけ中わり折りをもどして上に引き上げ、くちばしのうしろに立てます。これがとさかです。",
-  "Crease the comb":
-    "とさかに折りすじをつける",
-  "Fold the top of the comb straight down a little, keeping its left edge on the chest edge, and unfold.":
-    "とさかの上を少しまっすぐ下に折り、左のふちを胸のふちにそろえて、もどします。",
   "Shape the comb":
     "とさかの形を作る",
-  "Turn the top of the comb down round the outside, on that crease, so a little of its inside shows.":
-    "その折りすじで、とさかの上を外側にかぶせるように下に折り（かぶせ折り）、内側が少し見えるようにします。",
+  "Fold just the tip of the comb straight down in front, its left edge running down the back of the head, so a little of its inside shows.":
+    "とさかの先だけを、左のふちが頭のうしろのふちにそろうように、手前にまっすぐ折り下げ、内側が少し見えるようにします。",
   "Draw the comb":
     "とさかを描く",
   "With a red pen, colour in the comb’s turned-down tip, and draw a wattle under the beak. Give her an eye too.":
@@ -3027,8 +3031,12 @@ export const ja: Record<string, string> = {
     "反対側を描く",
   "Draw the comb, wattle and eye on this side too.":
     "こちら側にも、とさか、肉垂れ、目を描きます。",
-  "Turn her back over. Your hen is ready.":
-    "もう一度裏返して、元にもどします。にわとりのできあがり！",
+  "Turn her back over.":
+    "もう一度裏返して、元にもどします。",
+  "Stand her up":
+    "立たせる",
+  "Stand her up on her feet, leaning forward a little so her wings rise behind her. Your hen is ready!":
+    "少し前にかたむけて足で立たせ、羽がうしろに上がるようにします。にわとりのできあがり！",
   "Push the top point forward and down between its layers, so it hooks out over the chest: the beak.":
     "上の先を紙のあいだに前へ下へと押しこんで、胸の上に曲がって出るようにします。これがくちばしです。",
   "Colour the beak":
