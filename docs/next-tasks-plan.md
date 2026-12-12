@@ -308,6 +308,10 @@ The frog now grazes a little deeper, 0.0106 at most (step 45) against 0.0094, st
     the crane. They read the model from its file instead (`src/models/shipped.ts`).
   Run locally as CI's two parts, everything passed: 12 minutes for the frog's part, 8½ for the other. Not yet run on
   CI. Below that the frog sets the floor: it would take a faster solve of its legs' bends.
+
+  11 December, later: the bend solver's hot loops in plain numbers (`docs/bending-plan.md`, "Speed"), the same paper
+  to the last digit: the frog's step 45 solves in 112 s rather than 239 s, run side by side with the old solver, and
+  every model's files come out unchanged.
 - ✅ **The fold engine's messages in every language** (13 November; milestone 9 had left them English only). The
   62 things the engine says when a fold can't be made (a squash with no flap there, a cut that misses the paper,
   folds that can't lie flat) are kept by code in `src/fold/messages.ts`, in English, which `en.ts` takes as its
@@ -373,7 +377,7 @@ themed icon. The screenshots wait for the phones.
 | Models | 21–22 November: OrigamiOK's advanced batch done, origami.me's eight paused at five (see 5). 23 November: coloured pen marks, and the chicken's comb, kimono's obi and parrot's beak drawn with them. 24 November: Orikata's own swallow, and pinches (the chicken's landmarks). 25 November: the chicken's comb folded as origami.me folds it, and the horse, both worked out from origami.me's diagrams looked at as pictures. |
 | Studio, rows 6 and the open questions | Done 11 November: bend with crease goals, share links, a first-visit tour, a note on phones, Submit hidden (`docs/studio-plan.md`). |
 | Grazes, the open sink | 11 December: the folds lesson's open sink bent on the way, and opened out again playing the bent paper backwards: 5.9 layers to 2.6, the lesson off `GRAZES` (`docs/clipping-plan.md`, Progress). |
-| Unit tests' speed | Done 11 November: 444 s to 217 s, the model checks in four shards (see Smaller). 11 December: CI's 25 to 38 minutes down to 12 here, run as CI's two machines will run it, with the models dealt into eight shards by how long each takes (see Smaller). |
+| Unit tests' speed | Done 11 November: 444 s to 217 s, the model checks in four shards (see Smaller). 11 December: CI's 25 to 38 minutes down to 12 here, run as CI's two machines will run it, with the models dealt into eight shards by how long each takes (see Smaller); later the same day, the bend solver twice as fast on the frog's legs, every model's files unchanged. |
 | Clipping | 15 November: paper through paper checked where steps come to rest, `npm run clip-report`, and the squirrel, T-rex, chrysanthemum and kusudama fixed. 20 November: the 3D fox and butterfly fixed at rest; the motion check compares faces meeting at a point, near steps' ends too. What's next is in `docs/clipping-plan.md`. |
 | Grazes | 11 November: the seal off the list (landing in order over up to 0.8 of a step), the frog's entry tightened, every depth measured again (see 2). |
 | Studio, row 5 | Done 8 November: swivel and open sink in the Studio's Named fold (`src/fold/presets.ts`); see `docs/studio-plan.md`. In the common-folds lesson since 11 November (two sections, 66 steps), the sink made with `Recipe.preset`. |

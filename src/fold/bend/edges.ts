@@ -36,30 +36,40 @@ export interface EdgeContact {
 /** Edges more nearly parallel than this (the sine of the angle between them, squared) are left to the corners. */
 const PARALLEL = 0.01;
 
-const sub = (p: Vec3, q: Vec3): Vec3 => [p[0] - q[0], p[1] - q[1], p[2] - q[2]];
-const dot = (p: Vec3, q: Vec3) => p[0] * q[0] + p[1] * q[1] + p[2] * q[2];
-const cross = (p: Vec3, q: Vec3): Vec3 => [p[1] * q[2] - p[2] * q[1], p[2] * q[0] - p[0] * q[2], p[0] * q[1] - p[1] * q[0]];
-
 /**
  * Two edges' closest points, as shares along each (each within its edge, give or take `slack`, or null), and the
- * direction across from the second to the first, turned to lie with `towards` (if given).
+ * direction across from the second to the first, turned to lie with `towards` (if given). In plain numbers, as it's
+ * worked out for every pair of edges near each other at every step of the solver: the frog's legs spent a fifth of
+ * their time making little arrays here (December 2026). Each sum is taken in the order the vector helpers took it.
  */
 function across(p: Vec3[], a: number, b: number, c: number, d: number, towards?: Vec3, slack = 0) {
-  const e1 = sub(p[b], p[a]);
-  const e2 = sub(p[d], p[c]);
-  const r = sub(p[a], p[c]);
-  const [A, B, C, D, E] = [dot(e1, e1), dot(e1, e2), dot(e2, e2), dot(e1, r), dot(e2, r)];
+  const [pa, pb, pc, pd] = [p[a], p[b], p[c], p[d]];
+  const e10 = pb[0] - pa[0];
+  const e11 = pb[1] - pa[1];
+  const e12 = pb[2] - pa[2];
+  const e20 = pd[0] - pc[0];
+  const e21 = pd[1] - pc[1];
+  const e22 = pd[2] - pc[2];
+  const r0 = pa[0] - pc[0];
+  const r1 = pa[1] - pc[1];
+  const r2 = pa[2] - pc[2];
+  const A = e10 * e10 + e11 * e11 + e12 * e12;
+  const B = e10 * e20 + e11 * e21 + e12 * e22;
+  const C = e20 * e20 + e21 * e21 + e22 * e22;
+  const D = e10 * r0 + e11 * r1 + e12 * r2;
+  const E = e20 * r0 + e21 * r1 + e22 * r2;
   const den = A * C - B * B;
   if (den <= PARALLEL * A * C) return null;
   const s = (B * E - C * D) / den;
   const u = (A * E - B * D) / den;
   if (s < -slack || s > 1 + slack || u < -slack || u > 1 + slack) return null;
-  const m = cross(e1, e2);
-  const k = (towards && dot(m, towards) < 0 ? -1 : 1) / Math.sqrt(dot(m, m));
-  const n: Vec3 = [m[0] * k, m[1] * k, m[2] * k];
-  const P1 = [0, 1, 2].map((i) => p[a][i] + s * e1[i]) as Vec3;
-  const P2 = [0, 1, 2].map((i) => p[c][i] + u * e2[i]) as Vec3;
-  return { s, u, n, dist: dot(sub(P1, P2), n) };
+  const m0 = e11 * e22 - e12 * e21;
+  const m1 = e12 * e20 - e10 * e22;
+  const m2 = e10 * e21 - e11 * e20;
+  const k = (towards && m0 * towards[0] + m1 * towards[1] + m2 * towards[2] < 0 ? -1 : 1) / Math.sqrt(m0 * m0 + m1 * m1 + m2 * m2);
+  const n: Vec3 = [m0 * k, m1 * k, m2 * k];
+  const dist = (pa[0] + s * e10 - (pc[0] + u * e20)) * n[0] + (pa[1] + s * e11 - (pc[1] + u * e21)) * n[1] + (pa[2] + s * e12 - (pc[2] + u * e22)) * n[2];
+  return { s, u, n, dist };
 }
 
 /** An edge pair as it is now (see `EdgeContact`), or null if it no longer counts. */
@@ -89,43 +99,61 @@ export class EdgeContacts {
   }
 
   near(p: Vec3[]): EdgePair[] {
-    const { edges, thickness } = this;
+    const { edges, thickness, next } = this;
     const reach = 4 * thickness;
-    // Edges by cell of a grid, each in every cell its box (grown by the reach) touches.
-    const boxes = edges.map(([a, b]) => [0, 1, 2].map((i) => [Math.min(p[a][i], p[b][i]) - reach / 2, Math.max(p[a][i], p[b][i]) + reach / 2]));
-    const lengths = edges.map(([a, b]) => Math.sqrt(dot(sub(p[b], p[a]), sub(p[b], p[a])))).sort((x, y) => x - y);
-    const cell = Math.max(2 * reach, lengths[Math.floor(lengths.length / 2)] ?? 1);
-    const grid = new Map<string, number[]>();
-    boxes.forEach((bx, k) => {
-      const [lo, hi] = [bx.map((r) => Math.floor(r[0] / cell)), bx.map((r) => Math.floor(r[1] / cell))];
-      for (let i = lo[0]; i <= hi[0]; i++)
-        for (let j = lo[1]; j <= hi[1]; j++)
-          for (let l = lo[2]; l <= hi[2]; l++) {
-            const key = `${i},${j},${l}`;
-            const list = grid.get(key);
-            if (list) list.push(k);
-            else grid.set(key, [k]);
-          }
-    });
     const E = edges.length;
-    const tried = new Set<number>();
+    // Each edge's box, grown by the reach: lowest and highest x, y and z in turn.
+    const boxes = new Float64Array(6 * E);
+    const lengths = new Float64Array(E);
+    for (let k = 0; k < E; k++) {
+      const [qa, qb] = [p[edges[k][0]], p[edges[k][1]]];
+      for (let i = 0; i < 3; i++) {
+        boxes[6 * k + 2 * i] = Math.min(qa[i], qb[i]) - reach / 2;
+        boxes[6 * k + 2 * i + 1] = Math.max(qa[i], qb[i]) + reach / 2;
+      }
+      const [x, y, z] = [qb[0] - qa[0], qb[1] - qa[1], qb[2] - qa[2]];
+      lengths[k] = Math.sqrt(x * x + y * y + z * z);
+    }
+    lengths.sort();
+    const cell = Math.max(2 * reach, lengths[Math.floor(lengths.length / 2)] ?? 1);
+    // Edges by cell of a grid, each in every cell its box touches, the cells kept in the order they were first
+    // filled.
+    const grid = new Map<number | string, number[]>();
+    const add = (key: number | string, k: number) => {
+      const list = grid.get(key);
+      if (list) list.push(k);
+      else grid.set(key, [k]);
+    };
+    for (let k = 0; k < E; k++) {
+      const [x0, x1] = [Math.floor(boxes[6 * k] / cell), Math.floor(boxes[6 * k + 1] / cell)];
+      const [y0, y1] = [Math.floor(boxes[6 * k + 2] / cell), Math.floor(boxes[6 * k + 3] / cell)];
+      const [z0, z1] = [Math.floor(boxes[6 * k + 4] / cell), Math.floor(boxes[6 * k + 5] / cell)];
+      for (let i = x0; i <= x1; i++)
+        for (let j = y0; j <= y1; j++)
+          for (let l = z0; l <= z1; l++) add(cellKey(i, j, l), k);
+    }
+    const tried = new PairSet(E);
     const kept = new Map<number, { n: Vec3; gap: number }>();
     const out: EdgePair[] = [];
-    // Cell by cell, in the order they were first filled, so the same paper finds the same pairs in turn.
+    // Cell by cell, in the order they were first filled, so the same paper finds the same pairs in turn. Whether two
+    // edges' boxes meet, and whether they're next to each other, doesn't depend on the cell they're met in, so a pair
+    // is looked up among those tried only once it's passed both, as most don't.
     for (const list of grid.values()) {
-      for (let x = 0; x < list.length; x++)
+      for (let x = 0; x < list.length; x++) {
+        const bx = 6 * list[x];
+        const [x0, x1, y0, y1, z0, z1] = [boxes[bx], boxes[bx + 1], boxes[bx + 2], boxes[bx + 3], boxes[bx + 4], boxes[bx + 5]];
         for (let y = x + 1; y < list.length; y++) {
-          const [i, j] = list[x] < list[y] ? [list[x], list[y]] : [list[y], list[x]];
-          const id = i * E + j;
-          if (tried.has(id)) continue;
-          tried.add(id);
-          const [bi, bj] = [boxes[i], boxes[j]];
-          if (bi[0][1] < bj[0][0] || bj[0][1] < bi[0][0] || bi[1][1] < bj[1][0] || bj[1][1] < bi[1][0] || bi[2][1] < bj[2][0] || bj[2][1] < bi[2][0]) continue;
+          const by = 6 * list[y];
+          if (x1 < boxes[by] || boxes[by + 1] < x0 || y1 < boxes[by + 2] || boxes[by + 3] < y0 || z1 < boxes[by + 4] || boxes[by + 5] < z0) continue;
+          let [i, j] = [list[x], list[y]];
+          if (j < i) [i, j] = [j, i];
           const [a, b] = edges[i];
           const [c, d] = edges[j];
           // Edges meeting, or next to each other: across a fold lying flat, that's the fold.
-          if ([a, b].some((v) => v === c || v === d || this.next[v].has(c) || this.next[v].has(d))) continue;
+          if (a === c || a === d || next[a].has(c) || next[a].has(d) || b === c || b === d || next[b].has(c) || next[b].has(d)) continue;
           if (this.skip?.(i, j)) continue;
+          if (!tried.add(i, j)) continue;
+          const id = i * E + j;
           const before = this.seen.get(id);
           const hit = across(p, a, b, c, d, before?.n);
           if (!hit || Math.abs(hit.dist) > reach) continue;
@@ -139,11 +167,68 @@ export class EdgeContacts {
           kept.set(id, seen);
           out.push({ a, b, c, d, seen, gap: seen.gap });
         }
+      }
     }
     this.seen = kept;
     return out;
   }
 }
+
+/**
+ * Pairs of edges (i < j, of `n`) looked at already in one search: a hash set of i·n + j in plain numbers, where a
+ * `Set` of them took as long as the looking (the frog's legs meet a few million pairs in a cell together).
+ */
+class PairSet {
+  private keys: Float64Array;
+  private size = 0;
+  constructor(private n: number) {
+    this.keys = new Float64Array(1024).fill(-1);
+  }
+
+  /** Adds a pair, and whether it's new. */
+  add(i: number, j: number): boolean {
+    if (2 * (this.size + 1) > this.keys.length) this.grow();
+    const id = i * this.n + j;
+    const mask = this.keys.length - 1;
+    for (let h = hash(id) & mask; ; h = (h + 1) & mask) {
+      const at = this.keys[h];
+      if (at === id) return false;
+      if (at < 0) {
+        this.keys[h] = id;
+        this.size++;
+        return true;
+      }
+    }
+  }
+
+  private grow() {
+    const old = this.keys;
+    this.keys = new Float64Array(2 * old.length).fill(-1);
+    const mask = this.keys.length - 1;
+    for (const id of old) {
+      if (id < 0) continue;
+      let h = hash(id) & mask;
+      while (this.keys[h] >= 0) h = (h + 1) & mask;
+      this.keys[h] = id;
+    }
+  }
+}
+
+/** Spreads a pair's number over the table's slots. */
+function hash(id: number): number {
+  const lo = id >>> 0;
+  const hi = (id / 4294967296) >>> 0;
+  return Math.imul(lo ^ Math.imul(hi, 0x9e3779b1), 0x85ebca6b) ^ (lo >>> 15);
+}
+
+/**
+ * A grid cell's key, by its places: a number while they're all small enough for three to fit in a double exactly
+ * (built and looked up at every search, text keys took a good share of a bend's time), else text.
+ */
+export function cellKey(i: number, j: number, k: number): number | string {
+  return Math.abs(i) < CELLS && Math.abs(j) < CELLS && Math.abs(k) < CELLS ? (i * 2 * CELLS + j) * 2 * CELLS + k : `${i},${j},${k}`;
+}
+const CELLS = 131072;
 
 /** Keeps two edges at least their gap apart, on their side, moving both (as solver.ts's `separate`). */
 export function separateEdge(p: Vec3[], w: number[], pair: EdgePair) {

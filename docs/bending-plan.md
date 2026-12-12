@@ -84,6 +84,15 @@ animates along the way the paper actually went.
 paper every time on the same JavaScript engine. Replays in other browsers may differ in the last digits; the
 viewer always uses the baked frames, so only the Studio's replay could notice (see open questions).
 
+**Speed** (December 2026). The frog's legs, bent on the way, took most of its 13 minutes of checks (solved once as its
+recipe is made and again folding it from its file), nearly all of it in three places: edges searched for edges near
+them (40%, much of it making little arrays and looking up pairs already tried), the Hessian's products in each Newton
+step's conjugate gradients (25%, closures and little arrays), and text keys for the grids' cells. Now in plain numbers,
+each sum taken in the order it was before, so every bend comes out the same to the last digit (checked on twelve bent
+steps and bends at full precision, and every model's files made again unchanged): the frog's step 45 solves in 112 s
+rather than 239 s, run side by side, the crane's neck in 38 s rather than 59 s, the pinwheel's squash in 44 s rather
+than 74 s.
+
 **Collisions.** Stacked layers (the fan is sixteen deep) start a layer's gap apart and must stay apart. A spatial
 hash finds vertex–triangle pairs nearby. This is the riskiest part (see risks).
 

@@ -142,6 +142,16 @@ export function minimize(
     next[b].add(a);
   }
   const beside = (v: number, t: number) => triangles[t].some((c) => c === v || next[c].has(v));
+  // The terms' points in plain arrays, for the Hessian's products below (up to 200 a step): made of closures and
+  // little arrays, they were a quarter of the frog's legs' time (December 2026).
+  const E = edges.length;
+  const H = hinges.length;
+  const ends = Int32Array.from(edges.flat());
+  const hingePoints = Int32Array.from(hinges.flatMap((h) => [h.a, h.b, h.c, h.d]));
+  const guideStart = new Int32Array(guides.length + 1);
+  guides.forEach((g, k) => (guideStart[k + 1] = guideStart[k] + g.ids.length));
+  const guidePoints = Int32Array.from(guides.flatMap((g) => g.ids));
+  const guideWeights = Float64Array.from(guides.flatMap((g) => g.weights));
   let used = 0;
   let round = 0;
   /** An edge's strain as its spring sees it: a crumpling edge's only when it's longer than the paper. */
@@ -187,6 +197,12 @@ export function minimize(
         addDiag(b, u, k2);
         return { u, k2 };
       });
+      const along = new Float64Array(3 * E);
+      const edgeStiff = new Float64Array(E);
+      edgeDir.forEach(({ u, k2 }, k) => {
+        along.set(u, 3 * k);
+        edgeStiff[k] = k2;
+      });
       const hingeGrad = hinges.map((h, k) => {
         if (!stiffness[k]) return null;
         const g = angleGradient(p, h);
@@ -197,6 +213,8 @@ export function minimize(
         });
         return g;
       });
+      const hingeGrads = new Float64Array(12 * H);
+      hingeGrad.forEach((g, k) => g?.forEach((x, i) => hingeGrads.set(x, 12 * k + 3 * i)));
       guides.forEach(({ ids, weights, to }) => {
         const at: Vec3 = [0, 0, 0];
         ids.forEach((v, i) => {
@@ -255,48 +273,74 @@ export function minimize(
       }
       for (let v = 0; v < n; v++) if (!w[v]) for (let c = 0; c < 3; c++) grad[3 * v + c] = 0;
 
+      // The contacts touching now, in plain arrays too.
+      const T = touching.length;
+      const touchStart = new Int32Array(T + 1);
+      touching.forEach((t, q) => (touchStart[q + 1] = touchStart[q] + t.ids.length));
+      const touchPoints = Int32Array.from(touching.flatMap((t) => t.ids));
+      const touchCoef = Float64Array.from(touching.flatMap((t) => t.coef));
+      const touchNormal = Float64Array.from(touching.flatMap((t) => t.n));
+      const touchStiff = Float64Array.from(touching.map((t) => t.h));
+      // A little of each point's own block, so a part held by nothing (paper that can turn freely) still solves.
+      const own = new Float64Array(n);
+      for (let v = 0; v < n; v++) own[v] = 1e-6 * (diag[9 * v] + diag[9 * v + 4] + diag[9 * v + 8] + 1e-9);
+
       // The Gauss–Newton Hessian times x, without making it.
       const times = (x: Float64Array, out: Float64Array) => {
         out.fill(0);
-        edges.forEach(([a, b], k) => {
-          const { u, k2 } = edgeDir[k];
-          const j = k2 * (u[0] * (x[3 * b] - x[3 * a]) + u[1] * (x[3 * b + 1] - x[3 * a + 1]) + u[2] * (x[3 * b + 2] - x[3 * a + 2]));
-          for (let i = 0; i < 3; i++) {
-            out[3 * b + i] += j * u[i];
-            out[3 * a + i] -= j * u[i];
-          }
-        });
-        hinges.forEach((h, k) => {
-          const g = hingeGrad[k];
-          if (!g) return;
-          const ids = [h.a, h.b, h.c, h.d];
+        for (let k = 0; k < E; k++) {
+          const a = ends[2 * k];
+          const b = ends[2 * k + 1];
+          const u0 = along[3 * k];
+          const u1 = along[3 * k + 1];
+          const u2 = along[3 * k + 2];
+          const j = edgeStiff[k] * (u0 * (x[3 * b] - x[3 * a]) + u1 * (x[3 * b + 1] - x[3 * a + 1]) + u2 * (x[3 * b + 2] - x[3 * a + 2]));
+          out[3 * b] += j * u0;
+          out[3 * a] -= j * u0;
+          out[3 * b + 1] += j * u1;
+          out[3 * a + 1] -= j * u1;
+          out[3 * b + 2] += j * u2;
+          out[3 * a + 2] -= j * u2;
+        }
+        for (let k = 0; k < H; k++) {
+          if (!hingeGrad[k]) continue;
           let j = 0;
-          ids.forEach((v, i) => (j += g[i][0] * x[3 * v] + g[i][1] * x[3 * v + 1] + g[i][2] * x[3 * v + 2]));
+          for (let i = 0; i < 4; i++) {
+            const [v, g] = [hingePoints[4 * k + i], 12 * k + 3 * i];
+            j += hingeGrads[g] * x[3 * v] + hingeGrads[g + 1] * x[3 * v + 1] + hingeGrads[g + 2] * x[3 * v + 2];
+          }
           j *= stiffness[k];
-          ids.forEach((v, i) => {
-            for (let c = 0; c < 3; c++) out[3 * v + c] += j * g[i][c];
-          });
-        });
-        guides.forEach(({ ids, weights }) => {
+          for (let i = 0; i < 4; i++) {
+            const [v, g] = [hingePoints[4 * k + i], 12 * k + 3 * i];
+            for (let c = 0; c < 3; c++) out[3 * v + c] += j * hingeGrads[g + c];
+          }
+        }
+        for (let q = 0; q < guides.length; q++) {
           for (let c = 0; c < 3; c++) {
             let j = 0;
-            ids.forEach((v, i) => (j += weights[i] * x[3 * v + c]));
-            ids.forEach((v, i) => (out[3 * v + c] += guide * weights[i] * j));
+            for (let i = guideStart[q]; i < guideStart[q + 1]; i++) j += guideWeights[i] * x[3 * guidePoints[i] + c];
+            for (let i = guideStart[q]; i < guideStart[q + 1]; i++) out[3 * guidePoints[i] + c] += guide * guideWeights[i] * j;
           }
-        });
+        }
         for (const { vertex: v } of goals) for (let c = 0; c < 3; c++) out[3 * v + c] += goal * x[3 * v + c];
-        for (const { ids, coef, n: nn, h } of touching) {
+        for (let q = 0; q < T; q++) {
+          const [n0, n1, n2, h] = [touchNormal[3 * q], touchNormal[3 * q + 1], touchNormal[3 * q + 2], touchStiff[q]];
           let j = 0;
-          ids.forEach((v, i) => (j += coef[i] * (nn[0] * x[3 * v] + nn[1] * x[3 * v + 1] + nn[2] * x[3 * v + 2])));
-          ids.forEach((v, i) => {
-            for (let c = 0; c < 3; c++) out[3 * v + c] += h * coef[i] * j * nn[c];
-          });
+          for (let i = touchStart[q]; i < touchStart[q + 1]; i++) {
+            const v = touchPoints[i];
+            j += touchCoef[i] * (n0 * x[3 * v] + n1 * x[3 * v + 1] + n2 * x[3 * v + 2]);
+          }
+          for (let i = touchStart[q]; i < touchStart[q + 1]; i++) {
+            const v = touchPoints[i];
+            out[3 * v] += h * touchCoef[i] * j * n0;
+            out[3 * v + 1] += h * touchCoef[i] * j * n1;
+            out[3 * v + 2] += h * touchCoef[i] * j * n2;
+          }
         }
         for (const v of below) out[3 * v + 1] += contact * x[3 * v + 1];
         for (let v = 0; v < n; v++) {
           if (!w[v]) out[3 * v] = out[3 * v + 1] = out[3 * v + 2] = 0;
-          // A little of each point's own block, so a part held by nothing (paper that can turn freely) still solves.
-          else for (let c = 0; c < 3; c++) out[3 * v + c] += 1e-6 * (diag[9 * v] + diag[9 * v + 4] + diag[9 * v + 8] + 1e-9) * x[3 * v + c];
+          else for (let c = 0; c < 3; c++) out[3 * v + c] += own[v] * x[3 * v + c];
         }
       };
       // Each point's block, inverted, as the preconditioner.
@@ -326,12 +370,17 @@ export function minimize(
       precondition(r, z);
       const d = Float64Array.from(z);
       const hd = new Float64Array(3 * n);
-      let rz = r.reduce((s, x, i) => s + x * z[i], 0);
+      const inner = (a: Float64Array, b: Float64Array) => {
+        let sum = 0;
+        for (let i = 0; i < a.length; i++) sum = sum + a[i] * b[i];
+        return sum;
+      };
+      let rz = inner(r, z);
       // Only as closely as a step of Newton's needs (the next step corrects it).
       const stop = rz * 1e-6;
       for (let it = 0; it < 200 && rz > stop; it++) {
         times(d, hd);
-        const dhd = d.reduce((s, x, i) => s + x * hd[i], 0);
+        const dhd = inner(d, hd);
         if (dhd <= 0) break;
         const a = rz / dhd;
         for (let i = 0; i < 3 * n; i++) {
@@ -339,8 +388,9 @@ export function minimize(
           r[i] -= a * hd[i];
         }
         precondition(r, z);
-        const next = r.reduce((s, x, i) => s + x * z[i], 0);
-        for (let i = 0; i < 3 * n; i++) d[i] = z[i] + (next / rz) * d[i];
+        const next = inner(r, z);
+        const beta = next / rz;
+        for (let i = 0; i < 3 * n; i++) d[i] = z[i] + beta * d[i];
         rz = next;
       }
 
