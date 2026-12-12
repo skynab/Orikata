@@ -312,7 +312,10 @@ The frog now grazes a little deeper, 0.0106 at most (step 45) against 0.0094, st
 
   11 December, later: the bend solver's hot loops in plain numbers (`docs/bending-plan.md`, "Speed"), the same paper
   to the last digit: the frog's step 45 solves in 112 s rather than 239 s, run side by side with the old solver, and
-  every model's files come out unchanged.
+  every model's files come out unchanged. The frog's shard takes 5½ minutes on its own (its estimate in `SLOW` from
+  800 s to 500). CI's first run on two machines, the same day before this, took 9 min 51 s (from 22 to 38). Run all at
+  once here, every test passed in 18 minutes but one: the rainbow chain's first check (animating every step, 70 s on
+  its own) went over its 90 s with every worker busy, as it had been close to doing all along, and has 150 s now.
 - ✅ **The fold engine's messages in every language** (13 November; milestone 9 had left them English only). The
   62 things the engine says when a fold can't be made (a squash with no flap there, a cut that misses the paper,
   folds that can't lie flat) are kept by code in `src/fold/messages.ts`, in English, which `en.ts` takes as its

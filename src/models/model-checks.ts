@@ -30,7 +30,8 @@ export const SHARDS = 8;
  * slower; a name that's no longer a recipe's fails models.test.ts.
  */
 export const SLOW: Record<string, number> = {
-  frog: 800,
+  // 800 until the bend solver came to solve its legs twice as fast (11 December 2026): 5½ minutes on its own now.
+  frog: 500,
   pinwheel: 230,
   kusudama: 210,
   crane: 210,
@@ -88,9 +89,11 @@ function checks(id: string, built: ReturnType<(typeof RECIPES)[number]>) {
   // checks of the files themselves, and of folding again from them, look at the model as built.
   const model = fromFoldFile(JSON.parse(JSON.stringify(toFoldFile(built))));
   // Animating every step of the biggest models (the kusudama's 61 sheets) takes up to 20 s; the later tests reuse it.
+  // The rainbow chain's 448 faces pressed and curled take 70 s on their own, and timed out at 90 s with every worker
+  // busy (98 s, 11 December 2026).
   it('folds without stretching, tearing or tangling', () => {
     expect(problems(model)).toEqual([]);
-  }, 90_000);
+  }, 150_000);
 
   it('passes paper through paper no deeper than a few layers, or than it’s known to', () => {
     // Faces meeting at a point compared too, so a flap's point tucked through what it meets there is found. Step
