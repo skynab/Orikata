@@ -1,7 +1,7 @@
 import { framesOf } from '../frames';
 import { applyOp, bentOnTheWay, lastFold, reopened } from '../ops';
 import type { FoldFrame, OrigamiModel } from '../types';
-import { comingIn, copies, foldedLikeTheFirst, pressed, transition, transitionBetween } from './transition';
+import { comingIn, copies, foldedLikeTheFirst, pressed, transition, transitionBetween, within } from './transition';
 import type { Transition } from './types';
 
 /**
@@ -16,13 +16,11 @@ export function stepTransition(model: OrigamiModel, k: number): Transition {
   if (op && copies(op)) return foldedLikeTheFirst(model, k, op);
   if (op?.op === 'assemble' && !op.straight && op.pieces.some((p) => p.pose)) return comingIn(model, k, op);
   if (op?.op === 'settle') return pressed(frames[k - 1], frames[k]);
-  const over = tuckedOver(model, k);
-  if (over) return transitionVia([frames[k - 1], over, { ...frames[k], faces_parent: sameFaces(over, frames[k]) }]);
-  if (!model.steps[k - 1].via?.length) return transitionBetween(frames[k - 1], frames[k]);
   // A fold bent on the way (bend/reverse.ts) plays through its bent frames to the last, the paper as it lands: played
   // on into its flat frame, each face would move as one of the triangles it came from, unbent. It rests on the flat
-  // frame, the next step starting from there.
-  if (bentOnTheWay(op)) {
+  // frame, the next step starting from there. A tuck bent on the way too: its bent frames follow the way it's tucked
+  // in (`tuckPath`), so they're how it plays.
+  if (bentOnTheWay(op) && model.steps[k - 1].via?.length) {
     const t = transitionVia([frames[k - 1], ...model.steps[k - 1].via!]);
     // Each triangle moves on its own from frame to frame, its corners not drawn together with its neighbours'. Into
     // the first, they start where their faces lay, a layer's gap apart for each layer between them, and drawn
@@ -36,6 +34,9 @@ export function stepTransition(model: OrigamiModel, k: number): Transition {
     });
     return t;
   }
+  const over = tuckedOver(model, k);
+  if (over) return tuckPath(frames[k - 1], over, frames[k])!;
+  if (!model.steps[k - 1].via?.length) return transitionBetween(frames[k - 1], frames[k]);
   const t = transitionVia([frames[k - 1], ...(model.steps[k - 1].via ?? []), frames[k]]);
   return t.path ? unfoldingBackwards(model, k, t) : t;
 }
@@ -63,11 +64,14 @@ function unfoldingBackwards(model: OrigamiModel, k: number, t: Transition): Tran
     // the paper lies before step a as it does at b. Each face here is a piece of one of step a's faces.
     const a = passes[j];
     if (a < 1) return part;
-    // A fold bent on the way plays through its bent frames' triangles, not the faces this part has: followed as
-    // though they were, the paper went to triangles numbered as its faces were, anywhere on the sheet (an open sink
-    // bent on the way, opened out again, 0.042 through itself). It unfolds straight instead.
-    if (bentOnTheWay(model.steps[a - 1].op) && model.steps[a - 1].via?.length) return part;
+    // A fold bent on the way plays through its bent frames' triangles, finer than the faces this part has: each face
+    // is set rigidly where the triangles its corners lie in put them, so the paper unbends as it bent. Followed as
+    // though the triangles were its faces, the paper went to triangles numbered as its faces were, anywhere on the
+    // sheet (0.042 through itself); unfolded straight, it takes the way rigid paper folds: the folds lesson's open
+    // sink opened 6.0 layers through itself, against 2.6 (its faces within 0.0006 of their triangles, December 2026).
     const forward = stepTransition(model, a);
+    if (bentOnTheWay(model.steps[a - 1].op) && model.steps[a - 1].via?.length)
+      return { ...part, backwards: { t: forward, corners: part.faces.map((f) => f.paper.map((p) => within(forward.faces, p))) } };
     const ancestors = part.faces.map((_, f) => {
       let i = f;
       for (let kk = k - 1; kk > a; kk--) i = frames[kk].faces_parent?.[i] ?? i;
@@ -92,6 +96,15 @@ function tuckedOver(model: OrigamiModel, k: number): FoldFrame | null {
   } catch {
     return null;
   }
+}
+
+/**
+ * A tuck as it plays: from `before`, folded over onto the pocket (`over`, the same folds without the tuck), then
+ * settled in between its layers (`after`); null unless the two have the same faces. A tuck bent on the way follows it.
+ */
+export function tuckPath(before: FoldFrame, over: FoldFrame, after: FoldFrame): Transition | null {
+  const same = sameFaces(over, after);
+  return same ? transitionVia([before, over, { ...after, faces_parent: same }]) : null;
 }
 
 /** Each of `b`'s faces' index in `a`, matched by their corners on the sheet; undefined unless they're the same faces. */

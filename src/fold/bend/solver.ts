@@ -1,7 +1,7 @@
 import type { Vec3 } from '../types';
 import { topology, type Hinge, type Tri } from './mesh';
 import { minimize } from './minimize';
-import { EdgeContacts, edgeThrough, separateEdge, type EdgePair } from './edges';
+import { cellKey, EdgeContacts, edgeThrough, separateEdge, type EdgePair } from './edges';
 import { SweptContacts } from './swept';
 import { cross, dot, length, scale, sub } from '../geometry3d';
 
@@ -757,8 +757,8 @@ function nearPairs(p: Vec3[], triangles: Tri[], thickness: number, sides: Map<nu
   // that counts lies within its triangle's box grown by the reach (by √2 of it, beyond a corner).
   const cell = Math.max(2 * reach, ...triangles.slice(0, 64).map((tri) => Math.max(...[0, 1, 2].map((i) => Math.abs(p[tri[0]][i] - p[tri[1]][i]) + Math.abs(p[tri[1]][i] - p[tri[2]][i])))));
   const index = (x: number) => Math.floor(x / cell);
-  const key = (i: number, j: number, k: number) => `${i},${j},${k}`;
-  const grid = new Map<string, number[]>();
+  const key = cellKey;
+  const grid = new Map<number | string, number[]>();
   p.forEach((q, v) => {
     const at = key(index(q[0]), index(q[1]), index(q[2]));
     const list = grid.get(at);

@@ -318,12 +318,12 @@ export const es: Record<string, string> = {
     "Dobla el cuerpo hacia arriba",
   "Fold the body up along the bottom of the head, so the back legs point up over it.":
     "Dobla el cuerpo hacia arriba por la base de la cabeza, de modo que las patas traseras apunten hacia arriba sobre ella.",
-  "Fold the top half back down again, making a zigzag pleat. This is the spring.":
-    "Vuelve a doblar la mitad de arriba hacia abajo, haciendo un pliegue en zigzag. Es el muelle.",
+  "Fold the top half back down over the fold, so the body is pleated. The pleat is its spring.":
+    "Dobla la mitad de arriba otra vez hacia abajo sobre el doblez, de modo que el cuerpo quede plisado. El plisado es su muelle.",
   "Turn the frog over.":
     "Dale la vuelta a la rana.",
-  "Draw two little black eyes on the head. Press down on its back and slide your finger off behind it, and it jumps!":
-    "Dibuja dos ojitos negros en la cabeza. Presiona su espalda y desliza el dedo hacia atrás hasta soltarla: ¡salta!",
+  "Draw two little black eyes on the head. Then push its rear end down with a fingertip and flick off: it leaps!":
+    "Dibuja dos ojitos negros en la cabeza. Luego empuja su parte trasera hacia abajo con la punta del dedo y suéltala de golpe: ¡da un brinco!",
   "Collapse into a triangle":
     "Pliégalo en un triángulo",
   "Fold the left side in":
@@ -376,8 +376,8 @@ export const es: Record<string, string> = {
     "Dale la vuelta y gírala sobre la mesa, como se ve.",
   "Lay the blue unit across it":
     "Pon la pieza azul encima",
-  "Place the blue unit on top, crossing the yellow one.":
-    "Coloca la pieza azul encima, cruzando la amarilla.",
+  "Set the blue unit down over the yellow one, crossing it.":
+    "Pon la pieza azul sobre la amarilla, cruzándola.",
   "Tuck in a yellow point":
     "Mete una punta amarilla",
   "Fold the top yellow point down along its middle, over the blue unit. Slide its tip into the pocket where the blue triangles meet in the middle: between their layers, not underneath them.":
@@ -582,8 +582,8 @@ export const es: Record<string, string> = {
     "Levanta la solapa de arriba a la derecha, ábrela y aplástala por los pliegues de arriba; luego dobla los lados de abajo hacia dentro por detrás y sube la esquina hasta la punta de arriba.",
   "Fold the petal down":
     "Dobla el pétalo hacia abajo",
-  "Fold the petal you just made down.":
-    "Dobla hacia abajo el pétalo que acabas de hacer.",
+  "Fold the new petal down.":
+    "Dobla hacia abajo el pétalo nuevo.",
   "Turn a page":
     "Pasa una página",
   "Fold the left half of the diamond over to the right, showing the next flap.":
@@ -956,8 +956,8 @@ export const es: Record<string, string> = {
     "Levanta la cola",
   "Open the thin end a little and turn it up round the outside, for the tail.":
     "Abre un poco el extremo fino y súbelo por fuera, para hacer la cola.",
-  "Open the fins":
-    "Abre las aletas",
+  "Swivel the dorsal fin up":
+    "Gira la aleta dorsal hacia arriba",
   "Fold a fin down":
     "Dobla una aleta hacia abajo",
   "Fold the flap on this side down, on a line from the top of its crease, so its tip hangs below the belly: a fin.":
@@ -1048,8 +1048,8 @@ export const es: Record<string, string> = {
     "Baja el borde de arriba hasta el centro, sacando la esquina de arriba a la izquierda hacia el lado y la de arriba a la derecha hacia arriba. Aplánalas en triángulos.",
   "Squash the bottom":
     "Aplasta la parte de abajo",
-  "The same at the bottom, the other way round: the bottom right corner out to the side and the bottom left one down. Pin the middle to a stick and blow: it spins!":
-    "Lo mismo abajo, al revés: la esquina de abajo a la derecha hacia el lado y la de abajo a la izquierda hacia abajo. Clava el centro en un palo y sopla: ¡gira!",
+  "The same at the bottom, the other way round: the bottom right corner out to the side and the bottom left one down. Fix its centre loosely to the end of a straw or pencil with a pin, then blow: it spins!":
+    "Lo mismo abajo, al revés: la esquina de abajo a la derecha hacia el lado y la de abajo a la izquierda hacia abajo. Sujeta el centro sin apretar al extremo de una pajita o un lápiz con un alfiler y sopla: ¡gira!",
   "White side up. Fold in half side to side, then unfold.":
     "Con el lado blanco hacia arriba, dobla por la mitad de lado a lado y desdobla.",
   "And the other corners.":
@@ -1086,8 +1086,8 @@ export const es: Record<string, string> = {
     "Dobla la mitad de arriba otra vez hacia la izquierda, en diagonal justo al lado del cuerpo. Las alas se abren a ambos lados.",
   "Lift the wings":
     "Levanta las alas",
-  "Lift the wings a little, folding the butterfly gently in half along its body. Done!":
-    "Levanta un poco las alas, doblando la mariposa suavemente por la mitad a lo largo del cuerpo. ¡Listo!",
+  "Raise the wings a little so they make a shallow V along the body. Done!":
+    "Levanta un poco las alas para que formen una V abierta a lo largo del cuerpo. ¡Listo!",
   "Turn it a quarter turn, so the two flaps point to the left.":
     "Gíralo un cuarto de vuelta, para que las dos solapas apunten a la izquierda.",
   "Fold the point in":
@@ -1112,8 +1112,10 @@ export const es: Record<string, string> = {
     "Baja la otra aleta de la cola",
   "Fold the other half of the tail down on a slant, inside the cut.":
     "Dobla hacia abajo en diagonal la otra mitad de la cola, dentro del corte.",
-  "Open the two flaps out from the sides, one up and one down, for the fins. Your dolphin is done!":
-    "Separa las dos solapas de los lados, una hacia arriba y otra hacia abajo, para hacer las aletas. ¡Tu delfín está listo!",
+  "Lift the flap on this side up over the back, folding it on a slant from the belly a little behind its crease, and press the paper underneath flat into a white triangle. The flap stands up as the dorsal fin.":
+    "Levanta la solapa de este lado por encima del lomo, doblándola en diagonal desde la barriga, un poco por detrás de su pliegue, y aplana el papel de debajo en un triángulo blanco. La solapa queda de pie como aleta dorsal.",
+  "Turn it over. Your dolphin is done!":
+    "Dale la vuelta. ¡Tu delfín está listo!",
   "Turn it a quarter turn, so the flaps point to the left.":
     "Gíralo un cuarto de vuelta, para que las solapas apunten a la izquierda.",
   "Raise the neck":
@@ -1138,8 +1140,8 @@ export const es: Record<string, string> = {
     "Con el papel en horizontal, lleva el borde izquierdo hasta el derecho y marca un pliegue por el centro.",
   "The corners meet on the centre crease in a wide point.":
     "Las esquinas se juntan en el pliegue central y forman una punta ancha.",
-  "Bring the point down to the bottom of the triangle, leaving a flat top. (On A4 paper, fold it only halfway down.)":
-    "Baja la punta hasta la base del triángulo, dejando la parte de arriba plana. (Con papel A4, dóblala solo hasta la mitad).",
+  "Bring the point down to the bottom of the triangle, leaving a flat top. (With A4, take it just halfway there.)":
+    "Baja la punta hasta la base del triángulo, dejando la parte de arriba plana. (Con A4, llévala solo hasta la mitad del camino).",
   "Fold from the middle of the top edge, so the right half of the top lies along the centre crease.":
     "Dobla desde el centro del borde de arriba, para que la mitad derecha de ese borde quede sobre el pliegue central.",
   "Match the right side. The plane is now a wide triangle.":
@@ -1176,14 +1178,14 @@ export const es: Record<string, string> = {
     "Apunta la esquina gruesa a la izquierda, con el borde doblado largo abajo.",
   "Fold the top layer down along a line about 2 cm (3/4 inch) above the bottom. The layers inside stay up: they’re the tail fin.":
     "Dobla la capa de arriba hacia abajo por una línea a unos 2 cm (3/4 de pulgada) del borde de abajo. Las capas de dentro se quedan arriba: son la aleta de cola.",
-  "Turn the plane over, so it stands on its keel with the fin up between its wings. A few staples in the nose help it fly straight and keep the body shut.":
-    "Da la vuelta al avión para que se apoye en la quilla, con la aleta hacia arriba entre las alas. Unas grapas en la nariz lo ayudan a volar recto y mantienen el cuerpo cerrado.",
+  "Turn the plane over, so it stands on its keel with the fin up between its wings. Staple the nose two or three times to hold the body closed and keep it flying true.":
+    "Da la vuelta al avión para que se apoye en la quilla, con la aleta hacia arriba entre las alas. Grapa la nariz dos o tres veces para mantener el cuerpo cerrado y que vuele derecho.",
   "Fold the triangle’s point down to halfway down it. The tips of the corners you folded up stay where they are, sticking out above the fold.":
     "Dobla la punta del triángulo hacia abajo hasta la mitad de su altura. Las puntas de las esquinas que doblaste hacia arriba se quedan donde están y sobresalen por encima del pliegue.",
   "Fold the top layers down along a line from just above the little point to the back edge, slanting a little further from the bottom towards the back.":
     "Dobla las capas de arriba hacia abajo por una línea que va desde justo encima de la puntita hasta el borde de atrás, alejándose un poco más del borde de abajo hacia atrás.",
-  "Turn the plane over, so it stands on its keel with its wings level on top, and the little point sticking out in front. It’s ready to fly!":
-    "Da la vuelta al avión para que se apoye en la quilla con las alas niveladas arriba y la puntita asomando delante. ¡Ya puede volar!",
+  "Turn the plane over, so it stands on its keel with its wings level on top and the little point poking forward at the nose. It’s ready to fly!":
+    "Da la vuelta al avión para que se apoye en la quilla con las alas niveladas arriba y la puntita asomando hacia delante en el morro. ¡Ya puede volar!",
   "Bring the slanted left edge in to the centre crease. On this wider paper the fold runs nearly to the bottom.":
     "Lleva el borde inclinado de la izquierda hasta el pliegue central. En este papel más ancho, el pliegue llega casi hasta abajo.",
   "Match the left side, for a long, thin point.":
@@ -1254,8 +1256,8 @@ export const es: Record<string, string> = {
     "Dobla solo la solapa de arriba: lleva el borde derecho del triángulo hasta la línea central. Su esquina sobresale por abajo.",
   "And the left edge, top flap only. The two flaps make a kite.":
     "Y el borde izquierdo, solo la solapa de arriba. Las dos solapas forman una cometa.",
-  "Fold the whole top back, so the point meets the bottom edge on the other side. (On A4 paper, stop a little short of the edge.)":
-    "Dobla toda la parte de arriba hacia atrás, para que la punta llegue al borde de abajo por el otro lado. (Con papel A4, para un poco antes del borde).",
+  "Turn the whole top over to the back, so the point reaches the bottom edge behind. (With A4, leave a small gap above that edge.)":
+    "Pasa toda la parte de arriba hacia atrás, para que la punta llegue al borde de abajo por detrás. (Con A4, deja un pequeño hueco antes de ese borde).",
   "Fold the right tip up":
     "Sube la punta derecha",
   "Fold the kite’s right tip up, so its point sticks out past the top edge.":
@@ -1374,12 +1376,12 @@ export const es: Record<string, string> = {
     "Dobla la punta de la cabeza hacia atrás. Tu rana está terminada.",
   "Fold up the wingtips":
     "Dobla hacia arriba las puntas de las alas",
-  "If you like, fold the tip of each wing straight up, on a line parallel to the body.":
-    "Si quieres, dobla la punta de cada ala hacia arriba, recta, por una línea paralela al cuerpo.",
+  "Optional: stand each wingtip straight up, creasing on a line parallel to the body.":
+    "Opcional: pon de pie cada punta de ala, doblando por una línea paralela al cuerpo.",
   "Valley fold":
     "Pliegue valle",
-  "Nearly every fold is a valley fold or a mountain fold. For a valley fold, fold the paper towards you: bring the bottom edge up to the top edge.":
-    "Casi todos los pliegues son pliegues valle o pliegues montaña. Para un pliegue valle, dobla el papel hacia ti: lleva el borde de abajo hasta el de arriba.",
+  "Two folds do most of the work in origami: the valley and the mountain. A valley fold comes towards you: bring the bottom edge up to the top edge.":
+    "Dos pliegues hacen casi todo el trabajo en el origami: el valle y la montaña. Un pliegue valle viene hacia ti: lleva el borde de abajo hasta el de arriba.",
   "Valley and mountain folds":
     "Pliegues valle y montaña",
   "Open it. The crease dips down into the paper, like a valley.":
@@ -1410,8 +1412,8 @@ export const es: Record<string, string> = {
     "Ábrelo para ver los pliegues: el pliegue invertido dejó una pareja de pliegues, simétricos respecto al del centro.",
   "Outside reverse fold":
     "Pliegue invertido exterior",
-  "An outside reverse fold also turns a point back, but this time the paper wraps round the outside of the point instead of going inside it. It often makes heads that hang down.":
-    "Un pliegue invertido exterior también dobla una punta hacia atrás, pero esta vez el papel envuelve la punta por fuera en lugar de meterse dentro. Suele formar cabezas que cuelgan.",
+  "An outside reverse fold turns a point back too, but its layers wrap round the outside of the point rather than tucking in between. It often makes heads that hang down.":
+    "Un pliegue invertido exterior también dobla una punta hacia atrás, pero sus capas envuelven la punta por fuera en vez de meterse entre ellas. Suele formar cabezas que cuelgan.",
   "Fold the right point back over the triangle along a line leaning to the left, through both layers, and crease it well.":
     "Dobla la punta derecha hacia atrás sobre el triángulo por una línea inclinada hacia la izquierda, a través de las dos capas, y marca bien el pliegue.",
   "Fold it back again.":
@@ -1492,8 +1494,8 @@ export const es: Record<string, string> = {
     "Ábrelo para ver los pliegues que ha dejado el pliegue de pétalo.",
   "Kite base":
     "Base de cometa",
-  "A base is a simple shape that many models start from. The kite base is the simplest: two edges folded to a diagonal. The swan and the fox start from it. Begin by turning the square so a corner points at you.":
-    "Una base es una forma sencilla de la que parten muchos modelos. La base de cometa es la más sencilla: dos bordes doblados hasta una diagonal. El cisne y el zorro parten de ella. Empieza girando el cuadrado para que una esquina apunte hacia ti.",
+  "A base is a starting shape shared by a whole family of models. The kite base takes only two folds: two edges laid along a diagonal. The swan and the fox grow from it. First turn the square so a corner points at you.":
+    "Una base es una forma de partida que comparte toda una familia de modelos. La base de cometa solo lleva dos pliegues: dos bordes colocados sobre una diagonal. El cisne y el zorro nacen de ella. Primero gira el cuadrado para que una esquina apunte hacia ti.",
   "Open it out":
     "Ábrelo",
   "Open the paper out flat. Each base leaves its own pattern of creases.":
@@ -1582,26 +1584,26 @@ export const es: Record<string, string> = {
     "Abre las esquinas",
   "Unfold the four corners from underneath, so the whole sheet lies open, coloured side up.":
     "Desdobla las cuatro esquinas de abajo, para que toda la hoja quede abierta con la cara de color hacia arriba.",
-  "Fold the right edge in to the middle crease.":
-    "Lleva el borde derecho hasta el pliegue del centro.",
+  "Bring the right edge over to lie on the middle crease.":
+    "Pasa el borde derecho hasta que quede sobre el pliegue del centro.",
   "Swivel the bottom right":
     "Gira la parte de abajo a la derecha",
-  "Lift the bottom of the folded flap and swing its corner out to the right, as the bottom edge folds up to the middle crease. Flatten it into a triangle.":
-    "Levanta la parte de abajo de la solapa doblada y gira su esquina hacia la derecha, mientras el borde de abajo sube hasta el pliegue del centro. Aplánala en un triángulo.",
+  "Raise the lower end of the flap. As the bottom edge comes up to the middle crease, its corner swings out to the right. Press it flat as a triangle.":
+    "Levanta el extremo de abajo de la solapa. Al subir el borde de abajo hasta el pliegue del centro, su esquina gira hacia la derecha. Aplánala como un triángulo.",
   "Fold the top left corner behind":
     "Dobla la esquina de arriba a la izquierda hacia atrás",
-  "Mountain-fold the top left corner behind, along the crease from the middle of the left edge to the middle of the top.":
-    "Dobla en montaña la esquina de arriba a la izquierda hacia atrás, por el pliegue que va del centro del borde izquierdo al centro del de arriba.",
+  "Tuck the top left corner behind, creasing on the line that joins the middle of the left edge to the middle of the top edge.":
+    "Lleva la esquina de arriba a la izquierda hacia atrás, doblando por la línea que une el centro del borde izquierdo con el centro del borde de arriba.",
   "Swivel the bottom left":
     "Gira la parte de abajo a la izquierda",
-  "Fold the left edge in to the middle crease, letting the bottom left corner swing down into a point below the bottom edge. Flatten it.":
-    "Lleva el borde izquierdo hasta el pliegue del centro, dejando que la esquina de abajo a la izquierda baje y forme una punta por debajo del borde de abajo. Aplánala.",
+  "Bring the left edge to the middle crease. The bottom left corner swings down and pokes out below the bottom edge as a point. Press it flat.":
+    "Lleva el borde izquierdo al pliegue del centro. La esquina de abajo a la izquierda gira hacia abajo y asoma como una punta bajo el borde de abajo. Aplánala.",
   "Swivel the top right":
     "Gira la parte de arriba a la derecha",
-  "Lift the top of the right flap, push its top right corner in and swing it out to the right, as the top edge folds down to the middle crease. Flatten it.":
-    "Levanta la parte de arriba de la solapa derecha, empuja su esquina de arriba a la derecha hacia dentro y gírala hacia la derecha, mientras el borde de arriba baja hasta el pliegue del centro. Aplánala.",
-  "Fold the top left corner down to the bottom right corner, along the diagonal. The coloured square folds in half on top, into the head. Your pajarita is finished.":
-    "Lleva la esquina de arriba a la izquierda hasta la de abajo a la derecha, por la diagonal. El cuadrado de color se dobla por la mitad encima y forma la cabeza. Tu pajarita está terminada.",
+  "Raise the upper end of the right flap and press its corner inwards; as the top edge comes down to the middle crease, the corner swings out to the right. Press it flat.":
+    "Levanta el extremo de arriba de la solapa derecha y empuja su esquina hacia dentro; al bajar el borde de arriba hasta el pliegue del centro, la esquina gira hacia la derecha. Aplánala.",
+  "Fold in half along the diagonal, taking the top left corner to the bottom right one. The coloured square on top halves into the head, and the little bird is done.":
+    "Dobla por la mitad por la diagonal, llevando la esquina de arriba a la izquierda a la de abajo a la derecha. El cuadrado de color de encima se dobla en dos y forma la cabeza, y el pajarito está listo.",
   "Fold the corners to the middle":
     "Dobla las esquinas hacia el centro",
   "Fold each corner of the square to the middle.":
@@ -1657,8 +1659,8 @@ export const es: Record<string, string> = {
     "Dobla la esquina izquierda hacia la derecha para que apunte recto hacia arriba. Esta es la cola.",
   "Fold the tail’s tip to the left":
     "Dobla la punta de la cola a la izquierda",
-  "Fold the top of the tail back over to the left. How far sets the size of the tail.":
-    "Dobla la parte de arriba de la cola hacia la izquierda. Cuánto dobles decide el tamaño de la cola.",
+  "Fold the top of the tail back over to the left. Fold as much of it as you like: that decides how big the tail is.":
+    "Dobla la parte de arriba de la cola hacia la izquierda. Dobla tanto como quieras: eso decide lo grande que será la cola.",
   "Turn the fish over from left to right.":
     "Da la vuelta al pez de izquierda a derecha.",
   "Fold the head down":
@@ -2483,8 +2485,8 @@ export const es: Record<string, string> = {
     "Con esta cara hacia arriba, dobla el papel de un lado a otro en dieciséis franjas iguales, guiándote por los pliegues, y deja abierta la franja de la izquierda como solapa.",
   "Fold the top edge down to the bottom edge.":
     "Dobla el borde de arriba hasta el borde de abajo.",
-  "And the right one. It’s a triangle with a strip underneath.":
-    "Y la esquina derecha. Es un triángulo con una tira debajo.",
+  "And the right one, leaving a strip along the bottom below the triangle.":
+    "Y la derecha, dejando una tira abajo, debajo del triángulo.",
   "Fold the top layer of the strip up over the triangle.":
     "Dobla la capa de arriba de la tira hacia arriba, sobre el triángulo.",
   "Fold the back strip up":
@@ -2493,8 +2495,8 @@ export const es: Record<string, string> = {
     "Dobla la otra capa de la tira hacia arriba, por detrás. Parece un sombrero.",
   "Open it into a diamond":
     "Ábrelo en un rombo",
-  "Open the hat from the bottom and push the two sides together, so it flattens into a diamond. Tuck one end of the strip under the other.":
-    "Abre el sombrero por abajo y junta los dos lados, para que se aplane en un rombo. Mete un extremo de la tira debajo del otro.",
+  "Spread the hat open at the bottom and bring its left and right corners together, so it flattens into a diamond. Tuck one end of the strip under the other.":
+    "Separa el sombrero por abajo y junta sus esquinas izquierda y derecha, para que quede plano en forma de rombo. Mete un extremo de la tira debajo del otro.",
   "Turn the diamond so the closed point is at the top.":
     "Gira el rombo para que la punta cerrada quede arriba.",
   "Fold the front flap’s bottom point up to the top point.":
@@ -2505,8 +2507,8 @@ export const es: Record<string, string> = {
     "Dobla igual la punta de abajo de este lado. Es un sombrero pequeño.",
   "Open it into a diamond again":
     "Ábrelo otra vez en un rombo",
-  "Open the bottom and push the two sides together again, flattening a smaller diamond.":
-    "Abre la parte de abajo y vuelve a juntar los dos lados, aplanando un rombo más pequeño.",
+  "Spread it open at the bottom and bring the corners together again, flattening a smaller diamond.":
+    "Sepáralo por abajo y vuelve a juntar las esquinas, aplanando un rombo más pequeño.",
   "Pull it out into a boat":
     "Estíralo en un barco",
   "Hold the two loose points at the top and pull them apart. The middle rises into a sail, and it flattens into a boat.":
@@ -2539,8 +2541,8 @@ export const es: Record<string, string> = {
     "Vuelve a subirlo. El pliegue marca hasta dónde se hunde el extremo.",
   "Open the point out a little and push its tip down inside along the crease, so the paper turns inside out into the point. Close the layers up again and flatten it.":
     "Abre un poco la punta y empuja su extremo hacia dentro siguiendo el pliegue, para que el papel se dé la vuelta hacia el interior de la punta. Vuelve a cerrar las capas y aplánala.",
-  "Open it out: the sink left a small square of creases round the middle of the sheet.":
-    "Ábrelo: el pliegue hundido ha dejado un pequeño cuadrado de pliegues alrededor del centro de la hoja.",
+  "Open it out: four short creases frame the centre of the sheet, where the tip sank.":
+    "Ábrelo: cuatro pliegues cortos enmarcan el centro de la hoja, donde se hundió la punta.",
   "Fold out a back flipper":
     "Dobla una aleta trasera",
   "Fold the loose point at the top left down and out, so its tip sticks out past the side, low down.":
@@ -2705,8 +2707,8 @@ export const es: Record<string, string> = {
     "Coloca las hojas encima de la fresa, con las puntas entre sus esquinas. ¡Tu fresa está madura!",
   "Push the tip of the neck down between its layers for the head.":
     "Empuja la punta del cuello hacia abajo entre sus capas para hacer la cabeza.",
-  "Lift the wings apart into a V and stand the bird on its body. Hold the base of the neck and pull the tail gently: the wings flap!":
-    "Separa las alas en forma de V y pon el pájaro de pie sobre su cuerpo. Sujeta la base del cuello y tira suavemente de la cola: ¡las alas aletean!",
+  "Lift the wings apart into a V and stand the bird on its body. Pinch it where the neck meets the body and tug the tail to and fro: the wings beat.":
+    "Separa las alas en forma de V y pon el pájaro de pie sobre su cuerpo. Pellízcalo donde el cuello se une al cuerpo y mueve la cola adelante y atrás: las alas baten.",
   "Tuck in the feet":
     "Mete los pies hacia dentro",
   "Push the bottom point up inside, between the layers, so the body sits on a flat edge.":
@@ -2833,82 +2835,76 @@ export const es: Record<string, string> = {
     "Planta las hojas",
   "Stand the three leaves on the soil on their thin points, in a fan: the middle one upright, the others leaning out. Done!":
     "Pon de pie las tres hojas sobre la tierra, apoyadas en sus puntas finas, en abanico: la del medio derecha y las otras inclinadas hacia fuera. ¡Listo!",
-  "Fold the diamonds in half":
-    "Dobla los rombos por la mitad",
-  "Fold each diamond’s left corner over to its right corner.":
-    "Dobla la esquina izquierda de cada rombo sobre su esquina derecha.",
-  "Open them back up, leaving a crease down the middle of each.":
-    "Vuelve a abrirlos; queda un pliegue en el centro de cada uno.",
+  "Start with the square light side up, a corner pointing towards you.":
+    "Empieza con el cuadrado con el lado claro hacia arriba y una esquina apuntando hacia ti.",
+  "Fold the left corner to the right corner.":
+    "Lleva la esquina izquierda hasta la esquina derecha.",
+  "Fold the bottom corner up to the top corner, and unfold. Then fold the lower edges to the middle crease.":
+    "Lleva la esquina de abajo hasta la de arriba y desdobla. Luego dobla los bordes de abajo hasta el pliegue central.",
+  "Now fold the upper edges to the middle crease.":
+    "Ahora dobla los bordes de arriba hasta el pliegue central.",
+  "Fold the tip of the top point behind, a little way down: the end of the snout.":
+    "Dobla hacia atrás la puntita de la esquina de arriba, solo un poco: es la punta del hocico.",
+  "Snip across the chest":
+    "Corta bajo el pecho",
+  "With scissors, snip through every layer from the front, just below the flaps, down almost to the back. Leave a little uncut at the back.":
+    "Con unas tijeras, corta todas las capas desde delante, justo por debajo de las solapas, hasta casi llegar a la espalda. Deja un poco sin cortar en la espalda.",
+  "Push the bottom point back between the layers, on the line carrying the snip on to the back, so it sticks out behind: the tail.":
+    "Empuja la punta de abajo hacia atrás entre las capas, por la línea que prolonga el corte hasta la espalda, para que salga hacia atrás: la cola.",
+  "Reverse-fold a plate":
+    "Haz un pliegue invertido para una placa",
+  "Push the strip behind the upper snip out backwards between the layers, on a line from the end of the snip back up to the back, so it stands up behind: a plate.":
+    "Empuja hacia atrás, entre las capas, la tira que queda detrás del corte de arriba, por una línea desde el final del corte hasta la espalda, para que se quede de pie detrás: una placa.",
+  "Reverse-fold the other plate":
+    "Haz un pliegue invertido para la otra placa",
+  "And the strip behind the lower snip, the same way.":
+    "Y la tira de detrás del corte de abajo, igual.",
+  "Stand the kaiju up on its legs, a little apart, its tail out behind. Roar!":
+    "Pon el kaiju de pie sobre las patas, un poco separadas, con la cola hacia atrás. ¡Grrr!",
+  "Fold the legs down":
+    "Dobla las patas hacia abajo",
+  "Fold the flap on this side down on the line straight across the middle, so it hangs down: a leg. Fold the flap behind down the same way.":
+    "Dobla la solapa de este lado hacia abajo por la línea que cruza el centro, para que cuelgue: una pata. Dobla igual la solapa de detrás.",
+  "Snip the arms":
+    "Corta los brazos",
+  "Snip through every layer from the front edge of the neck down into the shoulder, nearly parallel to the edge.":
+    "Corta todas las capas desde el borde delantero del cuello hasta el hombro, casi en paralelo al borde.",
+  "Fold the arms forward":
+    "Dobla los brazos hacia delante",
+  "Fold the strip in front of the snip forwards and down, on a line from the end of the snip up to the front edge: an arm. Fold the strip behind the same way.":
+    "Dobla la tira que queda delante del corte hacia delante y hacia abajo, por una línea desde el final del corte hasta el borde delantero: un brazo. Dobla igual la tira de detrás.",
+  "Open the blunt top a little and wrap it round the outside, so it points forwards: the head.":
+    "Abre un poco la punta achatada y envuélvela por fuera, para que apunte hacia delante: es la cabeza.",
+  "Snip the plates":
+    "Corta las placas",
+  "Snip through every layer from the back edge below the head down and a little forwards, twice, the second lower down.":
+    "Corta todas las capas desde el borde de la espalda, bajo la cabeza, hacia abajo y un poco hacia delante, dos veces, la segunda más abajo.",
+  "Turn the kaiju over":
+    "Da la vuelta al kaiju",
+  "Turn the kaiju over, left to right.":
+    "Da la vuelta al kaiju, de izquierda a derecha.",
+  "Turn the kaiju back over.":
+    "Vuelve a dar la vuelta al kaiju.",
   "Outside-reverse-fold the head":
     "Haz un pliegue invertido exterior para la cabeza",
   "Draw the other eye":
     "Dibuja el otro ojo",
   "And an eye on this side.":
     "Y un ojo en este lado.",
-  "Take the big square, light side up, the middle-sized one and the little dark one, and turn each so a corner points towards you.":
-    "Toma el cuadrado grande, con el lado claro hacia arriba, el mediano y el pequeño oscuro, y gira cada uno para que una esquina apunte hacia ti.",
-  "Fold them in half":
-    "Dóblalos por la mitad",
-  "Fold the left half of the body, the tail and the arms behind, along their middle creases.":
-    "Dobla hacia atrás la mitad izquierda del cuerpo, de la cola y de los brazos, por sus pliegues centrales.",
   "Draw a fierce eye on the head.":
     "Dibuja un ojo feroz en la cabeza.",
-  "Turn the body over":
-    "Da la vuelta al cuerpo",
-  "Turn the body back over.":
-    "Vuelve a dar la vuelta al cuerpo.",
-  "Start the plates":
-    "Prepara las placas",
-  "Fold the plates in half":
-    "Dobla las placas por la mitad",
-  "Fold each little diamond in half, top corner down to the bottom one, into a triangle.":
-    "Dobla cada rombo pequeño por la mitad, la esquina de arriba sobre la de abajo, en un triángulo.",
-  "Put the arms on":
-    "Pon los brazos",
-  "Put the plates on":
-    "Pon las placas",
-  "Fold the big diamond into a kite":
-    "Dobla el rombo grande en forma de cometa",
-  "Fold the big diamond’s bottom corner up to its top corner, and unfold. Then fold its lower edges to the middle crease.":
-    "Lleva la esquina de abajo del rombo grande hasta la de arriba y desdobla. Luego dobla sus bordes de abajo hasta el pliegue central.",
   "Open it back up, leaving the creases.":
     "Vuelve a abrirlo, dejando los pliegues marcados.",
-  "Fold its upper edges in":
-    "Dobla sus bordes de arriba",
-  "Now fold its upper edges to the middle crease.":
-    "Ahora dobla sus bordes de arriba hasta el pliegue central.",
-  "Push the big diamond’s left and right corners in along the creases, so the edges meet in the middle and each corner pinches up into a little flap. Lay both flaps down.":
-    "Empuja las esquinas izquierda y derecha del rombo grande hacia dentro por los pliegues, para que los bordes se junten en el centro y cada esquina forme una pequeña solapa. Tumba las dos solapas hacia abajo.",
-  "Fold the others into kites":
-    "Dobla los otros en forma de cometa",
-  "Fold the lower edges of the other two diamonds to their middle creases.":
-    "Dobla los bordes de abajo de los otros dos rombos hasta sus pliegues centrales.",
   "Blunt the top point":
     "Achata la punta de arriba",
-  "Fold the tip of the big diamond’s top point behind, a little way down: the end of the snout.":
-    "Dobla hacia atrás la puntita de la esquina de arriba del rombo grande, solo un poco: es la punta del hocico.",
-  "Open the blunt top a little and wrap it round the outside, so it points forwards and a little down: the head.":
-    "Abre un poco la punta achatada y envuélvela por fuera, para que apunte hacia delante y un poco hacia abajo: es la cabeza.",
-  "Outside-reverse-fold the feet":
-    "Haz un pliegue invertido exterior para los pies",
-  "Open the bottom point a little and wrap it round the outside, so it points forwards, its tip level with the corner behind it: the feet.":
-    "Abre un poco la punta de abajo y envuélvela por fuera, para que apunte hacia delante, con la punta a la misma altura que la esquina de detrás: son los pies.",
-  "Draw a fierce eye and a row of sharp teeth on the head.":
-    "Dibuja un ojo feroz y una fila de dientes afilados en la cabeza.",
-  "Draw the other side of the face":
-    "Dibuja el otro lado de la cara",
-  "And an eye and teeth on this side.":
-    "Y un ojo y dientes en este lado.",
-  "Take the five little squares, pale side up, and turn each so a corner points towards you.":
-    "Toma los cinco cuadrados pequeños, con el lado pálido hacia arriba, y gira cada uno para que una esquina apunte hacia ti.",
-  "Stand the body up on its feet, its back upright and the head looking ahead.":
-    "Pon el cuerpo de pie sobre sus pies, con la espalda erguida y la cabeza mirando al frente.",
-  "Lay the tail behind, its fold on top, rising from the table to the back of the body, and open its sides a little.":
-    "Pon la cola detrás, con el doblez arriba, subiendo desde la mesa hasta la espalda del cuerpo, y abre un poco sus lados.",
-  "Set the arms on the front of the chest, pointing forwards and down, and open them out, one to each side.":
-    "Pon los brazos en la parte delantera del pecho, apuntando hacia delante y hacia abajo, y ábrelos, uno a cada lado.",
-  "Stand three plates up the back, their folds against it and their points out behind, the biggest in the middle, and two along the top of the tail. Roar!":
-    "Pon tres placas de pie a lo largo de la espalda, con el doblez contra ella y las puntas hacia atrás, la más grande en el centro, y dos a lo largo de la parte de arriba de la cola. ¡Grrr!",
+  "Draw a face and colour it":
+    "Dibuja una cara y coloréala",
+  "Draw a pale eye with a dark pupil and a scowling brow, and a row of sharp teeth, on the head. Colour the plates pale and the chest light green.":
+    "Dibuja en la cabeza un ojo claro con la pupila oscura y una ceja fruncida, y una fila de dientes afilados. Colorea las placas de un tono claro y el pecho de verde claro.",
+  "Do the same on this side":
+    "Haz lo mismo en este lado",
+  "And the eye, teeth, plates and chest on this side.":
+    "Y el ojo, los dientes, las placas y el pecho en este lado.",
   "Outside-reverse-fold the neck":
     "Haz un pliegue invertido exterior para el cuello",
   "Open the left point a little and wrap it round the outside of the body, so it points up and forwards. This is the neck.":
@@ -2949,6 +2945,8 @@ export const es: Record<string, string> = {
     "Dobla hacia atrás la punta que sobresale por encima del nudo, por el borde de arriba del nudo. ¡Tu corbata está lista!",
   "Start with the plain side up. Fold the left edge to the right edge, and unfold.":
     "Empieza con la cara lisa hacia arriba. Dobla el borde izquierdo sobre el derecho y desdobla.",
+  "Plain side up, crease the sheet in half from side to side, then open it.":
+    "Con la cara lisa hacia arriba, marca la hoja por la mitad de lado a lado y ábrela.",
   "Fold the collar":
     "Dobla el cuello",
   "Fold each edge at the middle back out on a slant, a little way at the top and narrowing to nothing lower down: the white collar.":
@@ -2959,28 +2957,28 @@ export const es: Record<string, string> = {
     "Dobla hacia el lado cada esquina inferior del centro, por una línea que va de la mitad de la altura del centro a la esquina exterior de abajo.",
   "Fold the bottom up behind":
     "Dobla la parte de abajo hacia atrás",
-  "Fold the bottom edge up to the top edge.":
-    "Dobla el borde inferior hasta el borde superior.",
+  "Bring the bottom edge up to meet the top edge, and crease.":
+    "Sube el borde de abajo hasta que toque el de arriba y marca el doblez.",
   "Crease a third":
     "Marca un tercio",
-  "Fold the open edges down a third of the way to the fold, through both layers.":
-    "Dobla los bordes abiertos hacia abajo un tercio de la distancia hasta el pliegue, las dos capas a la vez.",
-  "Unfold the paper completely: there are creases across near the top and the bottom.":
-    "Desdobla el papel del todo: quedan marcas de lado a lado cerca de arriba y de abajo.",
-  "Fold each corner in to the crease across nearest it.":
-    "Dobla cada esquina hasta la marca transversal más cercana.",
+  "Take both loose edges down together, a third of the way towards the folded edge.":
+    "Baja juntos los dos bordes sueltos, un tercio del camino hacia el borde doblado.",
+  "Open the sheet all the way out. It now has a crease across it near the top and another near the bottom.":
+    "Abre la hoja del todo. Ahora tiene una marca de lado a lado cerca de arriba y otra cerca de abajo.",
+  "Take each corner in to the crossways crease nearest to it.":
+    "Lleva cada esquina hasta la marca transversal que tenga más cerca.",
   "Fold the edges in":
     "Dobla los bordes hacia dentro",
-  "Fold the top and bottom edges in along their creases, over the corners.":
-    "Dobla los bordes de arriba y de abajo hacia dentro por sus marcas, sobre las esquinas.",
-  "Turn it a quarter turn, so the strips run up the sides.":
-    "Gíralo un cuarto de vuelta, para que las tiras queden a los lados.",
-  "Fold the bottom edge up a little past the middle crease.":
-    "Dobla el borde inferior hacia arriba, un poco más allá de la marca del centro.",
-  "Fold the top edge down a little past the middle too, and tuck it under the side flaps of the bottom part.":
-    "Dobla también el borde superior hacia abajo, un poco más allá del centro, y mételo bajo las solapas laterales de la parte de abajo.",
-  "Fold it in half from left to right, like a book. Your wallet has a pocket each side when you open it.":
-    "Dóblalo por la mitad de izquierda a derecha, como un libro. ¡Tu cartera tiene un bolsillo a cada lado cuando la abres!",
+  "Turn the strips at the top and bottom in on their creases, covering the folded corners.":
+    "Dobla hacia dentro las tiras de arriba y de abajo por sus marcas, tapando las esquinas dobladas.",
+  "Give it a quarter turn, so the folded strips lie along the left and right sides.":
+    "Dale un cuarto de vuelta, para que las tiras dobladas queden en los lados izquierdo y derecho.",
+  "Lift the lower edge up until it passes the middle crease by a little.":
+    "Sube el borde inferior hasta que pase un poco la marca del centro.",
+  "Bring the upper edge down past the middle as well, and slip it beneath the side flaps of the lower half.":
+    "Baja también el borde superior más allá del centro y deslízalo bajo las solapas laterales de la mitad de abajo.",
+  "Close the left half over the right. Your wallet is done, with a pocket inside each half.":
+    "Cierra la mitad izquierda sobre la derecha. ¡Tu cartera está lista, con un bolsillo dentro de cada mitad!",
   "Fold the lower edges to the middle crease, making a kite with a long point at the bottom.":
     "Dobla los bordes inferiores hasta la marca del centro, para hacer una cometa con una punta larga abajo.",
   "Fold the tail up":
@@ -2993,32 +2991,36 @@ export const es: Record<string, string> = {
     "Dobla la mitad derecha sobre la izquierda, por la marca del centro.",
   "Make the beak":
     "Haz el pico",
-  "Fold the left and right corners up to the top corner.":
-    "Dobla las esquinas izquierda y derecha hasta la esquina de arriba.",
+  "Take both side corners up to meet the top corner.":
+    "Sube las dos esquinas laterales hasta que toquen la de arriba.",
   "Crease the bottom corner":
     "Marca la esquina de abajo",
   "Fold the left half behind, along the middle crease.":
     "Dobla la mitad izquierda hacia atrás, por la marca del centro.",
   "Crease the feet":
     "Marca las patas",
-  "Fold the bottom of the left edge up onto that crease, and unfold.":
-    "Dobla la parte de abajo del borde izquierdo sobre esa marca y desdobla.",
-  "Turn the bottom corner up round the outside, on that crease, for the feet.":
-    "Dobla la esquina de abajo hacia arriba por fuera, por esa marca, para las patas.",
-  "Push the top corner down between the layers, for the beak.":
-    "Empuja la esquina de arriba hacia abajo entre las capas, para el pico.",
+  "Lay the lower part of the left edge along that crease, crease, and open it again.":
+    "Coloca la parte de abajo del borde izquierdo a lo largo de esa marca, marca el doblez y vuelve a abrir.",
+  "Push the bottom corner up inside the body on that crease, between its two halves, for the feet.":
+    "Empuja la esquina de abajo hacia arriba por dentro del cuerpo, por esa marca, entre sus dos mitades, para las patas.",
+  "Squash a wing":
+    "Aplasta un ala",
+  "Swing the top of the front flap down and to the left until the second pinch on its edge sits at the foot of the left edge, opening its corner as you go, and press it all flat. The part that sticks out past the edge is a wing.":
+    "Gira la parte de arriba de la solapa delantera hacia abajo y a la izquierda hasta que la segunda marca de su borde quede al pie del borde izquierdo, abriendo su esquina a la vez, y aplánalo todo. La parte que sobresale del borde es un ala.",
+  "Squash the other wing":
+    "Aplasta la otra ala",
+  "Do the same to the flap at the back, behind, so the two wings match. (Turn the hen over in your hands for this if that’s easier.)":
+    "Haz lo mismo con la solapa de atrás, por detrás, para que las dos alas coincidan. (Si te resulta más fácil, dale la vuelta a la gallina en la mano.)",
+  "Reverse-fold the top corner in between the layers, pushing from the back edge, so it points up and out on the open side: the beak.":
+    "Haz un pliegue invertido con la esquina de arriba entre las capas, empujando desde el borde de atrás, para que salga hacia arriba por el lado abierto: el pico.",
   "Open the comb":
     "Abre la cresta",
   "Pull the beak’s outer point back up, undoing the reverse fold for it alone, so it stands up behind the beak. This is the comb.":
     "Sube de nuevo la punta exterior del pico, deshaciendo el pliegue invertido solo en ella, para que quede de pie detrás del pico. Es la cresta.",
-  "Crease the comb":
-    "Marca la cresta",
-  "Fold the top of the comb straight down a little, keeping its left edge on the chest edge, and unfold.":
-    "Dobla un poco hacia abajo la parte de arriba de la cresta, en recto, con su borde izquierdo sobre el borde del pecho, y desdobla.",
   "Shape the comb":
     "Da forma a la cresta",
-  "Turn the top of the comb down round the outside, on that crease, so a little of its inside shows.":
-    "Dobla la parte de arriba de la cresta hacia abajo por fuera, por esa marca, para que se vea un poco de su interior.",
+  "Fold just the tip of the comb straight down in front, its left edge running down the back of the head, so a little of its inside shows.":
+    "Dobla solo la punta de la cresta recto hacia abajo por delante, con su borde izquierdo siguiendo el borde de atrás de la cabeza, para que se vea un poco de su interior.",
   "Draw the comb":
     "Dibuja la cresta",
   "With a red pen, colour in the comb’s turned-down tip, and draw a wattle under the beak. Give her an eye too.":
@@ -3029,8 +3031,12 @@ export const es: Record<string, string> = {
     "Dibuja el otro lado",
   "Draw the comb, wattle and eye on this side too.":
     "Dibuja también la cresta, la barbilla y el ojo de este lado.",
-  "Turn her back over. Your hen is ready.":
-    "Vuelve a darle la vuelta. ¡Tu gallina está lista!",
+  "Turn her back over.":
+    "Vuelve a darle la vuelta.",
+  "Stand her up":
+    "Ponla de pie",
+  "Stand her up on her feet, leaning forward a little so her wings rise behind her. Your hen is ready!":
+    "Ponla de pie sobre sus patas, un poco inclinada hacia delante, para que las alas se alcen detrás. ¡Tu gallina está lista!",
   "Push the top point forward and down between its layers, so it hooks out over the chest: the beak.":
     "Empuja la punta de arriba hacia delante y hacia abajo entre sus capas, para que salga curvada sobre el pecho: el pico.",
   "Colour the beak":
@@ -3073,28 +3079,28 @@ export const es: Record<string, string> = {
     "Gira la golondrina para que la cabeza apunte hacia arriba. ¡Tu golondrina está lista!",
   "Pinch the right edge":
     "Marca el borde derecho",
-  "Fold the left edge down onto the bottom edge, but press the fold flat only where it meets the right edge, and unfold. The pinch marks a point.":
-    "Dobla el borde izquierdo hacia abajo sobre el borde inferior, pero aplasta el doblez solo donde llega al borde derecho, y desdobla. Esa pequeña marca señala un punto.",
+  "Bring the left edge down onto the bottom edge without creasing it all the way: press only where the paper meets the right edge, then open it again. That small pinch marks a point.":
+    "Baja el borde izquierdo sobre el inferior sin marcar todo el doblez: presiona solo donde el papel llega al borde derecho y vuelve a abrir. Esa pequeña marca señala un punto.",
   "Pinch it again":
     "Vuelve a marcar",
-  "Fold the right corner up to the pinch, pressing only at the right edge again, and unfold.":
-    "Dobla la esquina derecha hacia arriba hasta la marca, aplastando otra vez solo en el borde derecho, y desdobla.",
-  "Fold the bottom corner up to the second pinch on the right flap’s edge, and unfold.":
-    "Dobla la esquina de abajo hacia arriba hasta la segunda marca del borde de la solapa derecha, y desdobla.",
-  "Fold the lower left edge of the top layer in to the middle crease.":
-    "Dobla el borde inferior izquierdo de la capa de arriba hasta la marca del centro.",
+  "Bring the right corner up to the pinch, again pressing only along the right edge, then open it out.":
+    "Sube la esquina derecha hasta la marca, presionando de nuevo solo a lo largo del borde derecho, y ábrelo.",
+  "Lift the bottom corner to the second pinch, on the right flap’s edge, crease, and let it back down.":
+    "Sube la esquina de abajo hasta la segunda marca, en el borde de la solapa derecha, marca el doblez y vuelve a bajarla.",
+  "Bring the top layer’s lower left edge in to lie on the middle crease.":
+    "Lleva el borde inferior izquierdo de la capa de arriba hasta que quede sobre la marca del centro.",
   "Then the lower right edge, making a kite.":
     "Luego el borde inferior derecho, formando una cometa.",
-  "Fold the top triangle down over the kite, along the top edges of its flaps, and crease it hard.":
-    "Dobla el triángulo de arriba hacia abajo sobre la cometa, por los bordes superiores de sus solapas, y marca bien.",
+  "Crease the top triangle down firmly over the kite, on the line where its flaps end.":
+    "Marca bien el triángulo de arriba doblándolo hacia abajo sobre la cometa, por la línea donde terminan sus solapas.",
   "Open the top and the kite flaps back out.":
     "Vuelve a abrir el triángulo de arriba y las solapas de la cometa.",
   "Cut up the middle":
     "Corta por el centro",
-  "With scissors, cut just the top layer along the middle crease, from the bottom corner up to where the crease across meets it.":
-    "Con unas tijeras, corta solo la capa de arriba por la marca del centro, desde la esquina de abajo hasta donde la cruza la marca horizontal.",
-  "As before: the lower left edge of the top layer to the middle crease.":
-    "Como antes: el borde inferior izquierdo de la capa de arriba hasta la marca del centro.",
+  "With scissors, snip the top layer only along the middle crease, starting at the bottom corner and stopping at the crease across.":
+    "Con unas tijeras, corta solo la capa de arriba por la marca del centro, empezando en la esquina de abajo y parando en la marca horizontal.",
+  "As on the front: the top layer’s lower left edge to the middle crease.":
+    "Como en el frente: el borde inferior izquierdo de la capa de arriba hasta la marca del centro.",
   "Lift the front legs":
     "Levanta las patas delanteras",
   "Fold each cut half up, on a line from its side corner to the top of the cut. They stand up as two tall points.":
@@ -3103,8 +3109,8 @@ export const es: Record<string, string> = {
     "Dobla los cascos",
   "Fold the tip of each leg in a little, straight across, for the hooves.":
     "Dobla un poco hacia dentro la punta de cada pata, en recto, para los cascos.",
-  "Fold the left and right sides in to the middle, on the creases from the bottom corner to each leg’s tip.":
-    "Dobla los lados izquierdo y derecho hasta el centro, por las marcas que van de la esquina de abajo a la punta de cada pata.",
+  "Narrow the body: bring both sides to the middle on the creases that run from the bottom corner to each leg’s tip.":
+    "Estrecha el cuerpo: lleva los dos lados al centro por las marcas que van de la esquina de abajo a la punta de cada pata.",
   "Lift the back legs":
     "Levanta las patas traseras",
   "Lift this side’s cut halves the same way.":
@@ -3115,10 +3121,10 @@ export const es: Record<string, string> = {
     "Y dobla los lados hasta el centro también de este lado.",
   "Make the tail":
     "Haz la cola",
-  "Push the bottom right point out to the right between its layers, so it sticks out level: the tail.":
-    "Empuja la punta de abajo a la derecha hacia fuera, entre sus capas, para que salga recta hacia la derecha: la cola.",
-  "Push the tip of the bottom left point out to the left between its layers, for the head. The rest of that point is the neck.":
-    "Empuja la punta de la esquina de abajo a la izquierda hacia fuera, entre sus capas, para la cabeza. El resto de esa punta es el cuello.",
+  "Reverse-fold the lower right point out sideways until it sticks out level. That’s the tail.":
+    "Haz un pliegue invertido con la punta de abajo a la derecha hacia el lado, hasta que salga horizontal. Es la cola.",
+  "Reverse-fold just the tip of the lower left point out to the left for the head; the rest of the point becomes the neck.":
+    "Haz un pliegue invertido solo con la punta de la esquina de abajo a la izquierda, hacia la izquierda, para la cabeza; el resto de la punta será el cuello.",
   "Turn the horse round so it stands on its legs. Done!":
     "Gira el caballo para que se apoye en sus patas. ¡Listo!",
   "Fold the left edge in again":
@@ -3139,8 +3145,8 @@ export const es: Record<string, string> = {
     "Saca la solapa izquierda de la misma manera.",
   "Fold the wing down along a line about 1 cm (3/8 inch) above the bottom, from the nose to the back.":
     "Dobla el ala hacia abajo por una línea a 1 cm (3/8 de pulgada) del borde de abajo, desde el morro hasta atrás.",
-  "Turn the plane over so it stands on its keel. A staple in the body, near the middle, keeps it shut. It flies fast, and may twist as it goes: bend the backs of the wings a little to steady it.":
-    "Da la vuelta al avión para que se apoye en la quilla. Una grapa en el cuerpo, cerca del centro, lo mantiene cerrado. Vuela rápido y puede girar sobre sí mismo: dobla un poco la parte de atrás de las alas para estabilizarlo.",
+  "Turn the plane over so it stands on its keel, and put one staple through the body about halfway along to hold it closed. It’s quick in the air; if it rolls as it goes, give the wings’ back edges a slight bend to even it out.":
+    "Da la vuelta al avión para que se apoye en la quilla y pon una grapa en el cuerpo, más o menos a la mitad, para mantenerlo cerrado. Es rápido en el aire; si se ladea al volar, curva un poco el borde trasero de las alas para equilibrarlo.",
   "Fold the point down to the bottom of the corner flaps, leaving a flat top.":
     "Dobla la punta hacia abajo hasta el borde inferior de las solapas de las esquinas, dejando arriba un borde recto.",
   "Fold the top left in":
@@ -3309,4 +3315,22 @@ export const es: Record<string, string> = {
     "Abre los bolsillos",
   "Push a finger or thumb up into each pocket from underneath, so its inner corner comes right out to the bottom of the point and the pocket turns out round it. It’s ready to play!":
     "Mete un dedo desde abajo en cada bolsillo, de modo que su esquina interior salga del todo hasta la base de la punta y el bolsillo se dé la vuelta alrededor del dedo. ¡Ya puedes jugar!",
+  "Swivel the sides out":
+    "Gira los lados hacia fuera",
+  "Swing the flaps either side of the petal out, each turning about the petal’s corner, until its top edge lies along the petal’s lower edge. White paper shows down the middle.":
+    "Gira hacia fuera las solapas a cada lado del pétalo, cada una alrededor de la esquina del pétalo, hasta que su borde de arriba quede sobre el borde de abajo del pétalo. En el centro asoma el papel blanco.",
+  "Swivel the flaps either side of it out the same way.":
+    "Gira hacia fuera del mismo modo las solapas a cada lado.",
+  "And swivel its sides out.":
+    "Y gira sus lados hacia fuera.",
+  "And petal fold the last one.":
+    "Y haz el pliegue de pétalo en la última.",
+  "Fold the last petal down.":
+    "Dobla el último pétalo hacia abajo.",
+  "And swivel out the last two sides.":
+    "Y gira hacia fuera los dos últimos lados.",
+  "Turn one layer on the right over to the left, showing a plain side.":
+    "Pasa una capa de la derecha hacia la izquierda, para que quede a la vista una cara lisa.",
+  "Fold the petals out and curl them gently, the front one furthest. Your iris is finished.":
+    "Dobla los pétalos hacia fuera y enróllalos con suavidad, el de delante el que más. Tu iris está terminado.",
 };

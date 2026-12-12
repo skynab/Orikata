@@ -1,5 +1,6 @@
 # Checks every push and pull request: types, the unit tests (every fold of every model, the .fold files, the
-# translations, the security rules) and the end-to-end tests in a real browser. Nothing is deployed.
+# translations, the security rules), the end-to-end tests in a real browser, and that the Android app builds; on main
+# and release pull requests, the iOS app too. Nothing is deployed.
 name: Tests
 
 on:
@@ -17,11 +18,20 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  # The unit tests, split between two machines: on one, building and checking every model took 25 to 38 minutes
+  # (December 2026). scripts/test-sequencer.ts gives each machine its share and starts the slowest files first, and
+  # src/models/model-checks.ts deals the models into shards by how long each takes. Each machine runs its share to the
+  # end, so one failing doesn't hide the other's failures.
   unit:
+    name: unit (${{ matrix.part }} of ${{ strategy.job-total }})
     runs-on: ubuntu-latest
-    # Working out every model's motions takes about 25 minutes here (5 December 2026), and each fold bent on the way
-    # adds to it; 60 leaves room, and still stops a run that hangs.
-    timeout-minutes: 60
+    # The frog takes about 13 minutes to build and check on its own, which sets the pace (December 2026); 30 leaves
+    # room, and still stops a run that hangs.
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [1, 2]
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -30,7 +40,8 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run typecheck
-      - run: npm test
+        if: matrix.part == 1
+      - run: npm test -- --shard=${{ matrix.part }}/${{ strategy.job-total }}
 
   e2e:
     runs-on: ubuntu-latest
@@ -52,3 +63,61 @@ jobs:
           name: playwright-report
           path: playwright-report
           retention-days: 7
+
+  # The Android app (docs/mobile-apps-plan.md): the site built in the app mode and copied into android/, then compiled
+  # by Gradle into an unsigned debug app, so a change that breaks the app shows up here rather than at a release.
+  # Nothing is signed, kept or uploaded.
+  android:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: lts/*
+          cache: npm
+      # Capacitor 9's Android project needs Java 21. The runner has the Android SDK; Gradle downloads the platform it
+      # compiles against (android/variables.gradle) if the runner's is older.
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 21
+          cache: gradle
+          cache-dependency-path: |
+            android/**/*.gradle*
+            android/gradle/wrapper/gradle-wrapper.properties
+      - run: npm ci
+      # Type check, the version into both projects, the app build, and its copy into android/ and ios/.
+      - run: npm run build:app
+        env:
+          CAP_TELEMETRY_DISABLED: 1
+      - run: ./gradlew assembleDebug --no-daemon
+        working-directory: android
+
+  # The iOS app: the same build copied into ios/, then compiled by Xcode for an iPhone in its release configuration,
+  # unsigned, so a change that breaks the iOS app shows up here rather than on a Mac at release time. A macOS runner is
+  # slower to start and to run, so this runs only on main, on pull requests into main (the dev-to-main releases) and when
+  # the workflow is started by hand. Nothing is signed, kept or uploaded.
+  ios:
+    if: github.ref == 'refs/heads/main' || github.base_ref == 'main' || github.event_name == 'workflow_dispatch'
+    runs-on: macos-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: lts/*
+          cache: npm
+      - run: npm ci
+      - run: npm run build:app
+        env:
+          CAP_TELEMETRY_DISABLED: 1
+      # The runner's default Xcode. Apple only takes uploads from a recent one, so its version is in the log.
+      - run: xcodebuild -version
+      # Capacitor's packages are in node_modules (ios/App/CapApp-SPM), so Swift Package Manager downloads nothing. The
+      # project has no shared scheme; xcodebuild makes the App target's own. CODE_SIGNING_ALLOWED=NO builds it without
+      # the team and certificate a real upload needs (mobile-apps-plan.md item 10).
+      - run: >-
+          xcodebuild build -project App.xcodeproj -scheme App -configuration Release
+          -destination generic/platform=iOS CODE_SIGNING_ALLOWED=NO
+        working-directory: ios/App

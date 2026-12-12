@@ -484,7 +484,7 @@ const MOMENTS = 40;
  * Paper (a flat face, on the sheet) set rigidly as near to `at` (where each of its corners should be) as it goes: about
  * their middle, in the plane they lie closest to (by Newell's normal), turned to fit best, and not mirrored.
  */
-function fitted(paper: Vec2[], at: Vec3[]): Vec3[] {
+export function fitted(paper: Vec2[], at: Vec3[]): Vec3[] {
   const n = paper.length;
   const P = [0, 1].map((d) => paper.reduce((a, q) => a + q[d], 0) / n);
   const C = [0, 1, 2].map((d) => at.reduce((a, q) => a + q[d], 0) / n);
@@ -524,7 +524,7 @@ function fitted(paper: Vec2[], at: Vec3[]): Vec3[] {
 }
 
 /** The face whose paper `p` lies in, or nearest to lying in (on an edge, rounding either way). */
-function within(faces: FaceTrack[], p: Vec2): number {
+export function within(faces: FaceTrack[], p: Vec2): number {
   let best = 0;
   let most = -Infinity;
   faces.forEach((f, n) => {

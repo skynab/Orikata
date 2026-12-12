@@ -13,7 +13,8 @@ Every model is a recipe in `src/models/recipes`: folds described the way a diagr
 that point"), with the geometry, pictures and animation worked out by the fold engine. No diagram, photo or
 video is copied, and step text is written in Orikata's own words. Where a recipe follows a published tutorial,
 it follows the *sequence of folds*; the wording was spot-checked against the source (heart and fox, October
-2026) and doesn't reuse it.
+2026), then every other model's against its source (10 and 11 December 2026, rewording the lines that came close;
+see `docs/launch-legal.md`, "Open before launch", item 4), and doesn't reuse it.
 
 That covers the instructions themselves. Whether a design (the folding sequence and finished form) can be
 protected separately is unsettled, so the rule is to stick to designs nobody owns, or whose owner has let
@@ -81,7 +82,7 @@ noted when it was written, and the model was folded from the common traditional 
 | `crow` | Traditional (origami.me: "Traditional") | None needed: nobody owns it | [origami.me/crow](https://origami.me/crow/) | Clear | 21 Oct 2026 |
 | `butterfly` | Traditional (origami.me: "Traditional") | None needed: nobody owns it | [origami.me/butterfly](https://origami.me/butterfly/) | Clear | 21 Oct 2026 |
 | `pajarita` | Traditional (origami.me: "Traditional") | None needed: nobody owns it | [origami.me/pajarita](https://origami.me/pajarita/) | Clear | 22 Oct 2026 |
-| `iris` | Traditional (origami.me: "Traditional") | None needed: nobody owns it | [origami.me/iris](https://origami.me/iris/) | Clear | Coming soon, listed 21 Oct 2026 |
+| `iris` | Traditional (origami.me: "Traditional") | None needed: nobody owns it | [origami.me/iris](https://origami.me/iris/), for the order of folds; its swivel read from origami.me's picture of the result, and its petals opened as the lily's are (see the notes) | Clear | 9 Dec 2026 |
 | `pinwheel` | Traditional (origami.me: "Traditional") | None needed: nobody owns it | [origami.me/pinwheel](https://origami.me/pinwheel/) | Clear | 21 Oct 2026 |
 | `fan` | Traditional (origami.me: "Traditional"; Gilad's database lists the fan as "Traditional" in Kenneway's *Complete Origami*, LaFosse's *Origami Activities* and others, besides many fans by named designers) | None needed: nobody owns it | [origami.me/fan](https://origami.me/fan/), for the order of folds; its flap stays out rather than closed (see the notes) | Clear | 7 Nov 2026 |
 | `masu-box` | Traditional (origami.me: "Traditional") | None needed: nobody owns it | [origami.me/box](https://origami.me/box/) (the box) | Clear | 22 Oct 2026 |
@@ -130,7 +131,7 @@ noted when it was written, and the model was folded from the common traditional 
 | `cute-whale` | **Orikata**, licensed CC BY 4.0 (`DESIGNS-LICENSE.md`): a box whale, the traditional masu box worn upside down with one end flap folded out over its wall for a tail, after the look of OrigamiOK's cute whale, which names no designer; Gilad's database lists no Traditional whale in what could be read (see the notes) | CC BY 4.0 (Orikata) | none: designed for Orikata; the box's folds follow `masu-box` ([origami.me/box](https://origami.me/box/)) | Clear | 21 Nov 2026 |
 | `pot-plant` | **Orikata**, licensed CC BY 4.0 (`DESIGNS-LICENSE.md`): a plant standing in a pot, from five squares: the traditional masu box for the pot, a blintzed square for the soil and three leaves folded as the flat tulip's traditional leafy stem starts, after the look of OrigamiOK's pot plant, which names no designer (see the notes) | CC BY 4.0 (Orikata) | none: designed for Orikata; the pot's folds follow `masu-box` ([origami.me/box](https://origami.me/box/)), the stems' `tulip` | Clear | 21 Nov 2026 |
 | `unicorn` | **Orikata**, licensed CC BY 4.0 (`DESIGNS-LICENSE.md`): a unicorn standing in 3D from one square, the traditional horse's body with Orikata's own head, tail and horn, after the look of OrigamiOK's unicorn, whose page credits **Imai Yudai** (see the notes) | CC BY 4.0 (Orikata) | [origami.me/horse](https://origami.me/horse/) (the body's order of folds, shared with `horse`); the rest designed for Orikata | Clear | 21 Nov 2026 |
-| `kaiju` | **Orikata**, licensed CC BY 4.0 (`DESIGNS-LICENSE.md`): a generic monster standing upright in 3D from eight squares, the traditional fish base for its body, in place of OrigamiOK's Godzilla, which is Toho's character (see the notes) | CC BY 4.0 (Orikata) | the body's fish base as `whale` folds it ([origami.me/whale](https://origami.me/whale/)); the rest designed for Orikata. Until 6 December 2026 the body followed the `unicorn`'s neck as the unicorn was then | Clear | 21 Nov 2026 |
+| `kaiju` | **Orikata**, licensed CC BY 4.0 (`DESIGNS-LICENSE.md`): a generic monster standing in 3D from one square with four snips, the traditional fish base, in place of OrigamiOK's Godzilla, which is Toho's character (see the notes) | CC BY 4.0 (Orikata) | the fish base as `whale` folds it ([origami.me/whale](https://origami.me/whale/)), its flaps folded down as the whale's fins are; the rest designed for Orikata. Until 6 December 2026 the body followed the `unicorn`'s neck as the unicorn was then | Clear | 21 Nov 2026 |
 | `dragon` | **Orikata**, licensed CC BY 4.0 (`DESIGNS-LICENSE.md`): a winged dragon in 3D from one square, the traditional bird base, after the look of OrigamiOK's "Easy Origami Dragon", which names no designer; Gilad's database lists no Traditional dragon in what could be read (see the notes) | CC BY 4.0 (Orikata) | none: designed for Orikata; the bird base's folds follow `crane` | Clear | 22 Nov 2026 |
 | `necktie` | **Orikata**, licensed CC BY 4.0 (`DESIGNS-LICENSE.md`): a striped necktie from a kite narrowed at the top, its point folded down and back up for the knot, as Orikata's easy sword makes its crossguard; origami.me credits its necktie as Traditional, but Gilad's database lists only neckties by named designers (see the notes) | CC BY 4.0 (Orikata) | none: designed for Orikata | Clear | 22 Nov 2026 |
 | `kimono` | **Orikata**, licensed CC BY 4.0 (`DESIGNS-LICENSE.md`): a kimono from the sides folded to the middle, their edges turned back for a white collar and their bottom corners folded out and carried up behind for the sleeves, as a dollar-bill shirt's are; Gilad's database lists traditional kimonos, but Orikata's follows neither them nor origami.me's (see the notes) | CC BY 4.0 (Orikata) | none: designed for Orikata | Clear | 22 Nov 2026 |
@@ -147,9 +148,13 @@ noted when it was written, and the model was folded from the common traditional 
   diagrams by Kelly Tan, text by Peter Saydak). Gilad's origami database lists 181 designs for "iris"; those it showed
   with designers named are other models (Yoshizawa's, Maekawa's, Gazzera's and others' irises, several from hexagons,
   and rabbit-ear irises), none the frog-base iris with its petals folded down and its sides swivelled out, which is
-  folded and taught everywhere without a credit. Kept as Traditional. Still coming soon: rigid paper can't fold its
-  swivels in any order (`docs/bending-plan.md`, step 8); when it can, Orikata follows origami.me's order of folds
-  only, in its own words.
+  folded and taught everywhere without a credit. Kept as Traditional; origami.me's page still said "Designer:
+  Traditional" when it shipped (9 December 2026). Orikata follows origami.me's order of folds only, in its own words.
+  Its swivel is placed by where origami.me's picture shows each flap ending (its top edge along the petal's lower
+  edge), as the page gives no reference points; read that way, it folds with rigid paper, which the turn tried until
+  then didn't (`docs/bending-plan.md`, step 8). The last step opens the four quarters' corners beyond the petals'
+  tips and curls them, as the lily does, rather than folding them out at the petals' hinge as origami.me draws it:
+  nearer the middle the pages are joined all the way round, which only paper that bends can open.
 - **Advanced models from OrigamiOK** (checked 21 November 2026; the plan is `docs/origamiok-advanced-plan.md`).
   Of the seven asked for, only the unicorn page names a designer (Imai Yudai). The hummingbird page says it's built on
   the bird base, and a reply from the site says OrigamiOK designed that version itself; the others name only their
@@ -178,12 +183,12 @@ noted when it was written, and the model was folded from the common traditional 
   leaves for the mane and tail).
   Orikata's kaiju is a generic upright monster with plates down its back, named only "Kaiju": nothing in its title,
   blurb or steps names Godzilla, and it takes no detail from Toho's character or from OrigamiOK's model (a crease
-  grid collapsed into a body, with fins glued into a slot). Orikata's is eight squares put together in 3D: the traditional
-  fish base folded in half for the body, its top point blunted and turned out with an outside reverse fold for the
-  head, its bottom point turned out round the outside for the feet; a kite folded in half for the tail and a small one
-  for the arms; five squares folded into triangles for the plates, three up the back and two along the tail. Until 6
-  December 2026 it was six squares, the body a kite with its top folded behind and folded in half, as the unicorn's
-  neck was.
+  grid collapsed into a body, with fins glued into a slot). Orikata's is one square with four snips: the traditional fish
+  base folded in half, its flaps folded down for legs as the whale folds its fins, its bottom point snipped free across
+  the chest and reverse-folded back for the tail, a strip of the neck snipped free each side and swung forwards for
+  the arms, its top point blunted and turned out with an outside reverse fold for the head, and two tabs snipped into
+  the back and reverse-folded out for plates. Until 9 December 2026 it was eight squares put together in 3D, and until
+  6 December six, the body a kite with its top folded behind and folded in half, as the unicorn's neck was.
   Orikata's dragon starts from the traditional bird base and narrows its lower points as the crane does; from there
   it's its own: the points turned out with outside reverse folds for the neck and tail, the neck's top turned out
   again to stand up and its tip pushed in for the head (an S), the head's tip folded back inside it for a horn sweeping
@@ -209,11 +214,15 @@ noted when it was written, and the model was folded from the common traditional 
   way: the kite folded in half coloured side out, the top point reverse-folded for the beak, so it's Orikata's. The
   chicken is traditional: Gilad's database lists three Chickens credited Traditional (Saydak's *Everyone Can Learn
   Origami*, NOA 156 folded by Saydak, Der Falter 61) among dozens by named designers, and Saydak wrote origami.me's
-  page. Orikata follows its order of folds, with its landmarks pinched (since 24 November) and the feet reverse-folded
-  round the outside rather than inside (inside, the layers pass through each other in the engine), and leaves out its
-  wings, a squash of the front flap either side. Since 25 November its comb is folded as origami.me folds it (the
-  beak's outer point opened back up and its tip turned down round the outside), worked out from its diagrams; before
-  that it was drawn on. The comb's turned-over tip is coloured red, with a wattle and an eye drawn on, on both sides; the kimono's obi is drawn on in gold and the parrot's beak coloured pale yellow, where
+  page. Orikata follows its order of folds, with its landmarks pinched (since 24 November). Since 25 November its comb is
+  folded as origami.me folds it (the beak's outer point opened back up), worked out from its diagrams; before that it
+  was drawn on. Since 10 December 2026 it has origami.me's wings, a squash of each flap down past the back (its corner
+  let go of its hinge and tucked in, which real paper does loosely as it's pressed flat), its feet reverse-folded
+  inside as origami.me's are, its head facing the open edges as origami.me's does (until then it faced the folded
+  edge), and it stands on its feet. Two things differ: the back wing is folded behind rather than after turning the
+  hen over (turned over, it played through its own layers), and the comb's tip folds down in front, both layers,
+  where origami.me turns it down round the outside (the engine can't stack that on the comb as it's opened). The
+  comb's turned-over tip is coloured red, with a wattle and an eye drawn on, on both sides; the kimono's obi is drawn on in gold and the parrot's beak coloured pale yellow, where
   the paper can't show those colours.
   The swallow is Orikata's: Gilad's database lists five Swallows credited Traditional (Saydak's *Everyone Can Learn
   Origami*, Cunliffe, LaFosse, Takahama, Sakade) and two Unknown, but origami.me's step text leans on its diagrams

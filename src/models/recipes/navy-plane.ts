@@ -36,7 +36,7 @@ export function navyPlane() {
     })
     .onto(paper(0, top), table(0, corner), {
       title: 'Fold the point down',
-      text: 'Bring the point down to the bottom of the triangle, leaving a flat top. (On A4 paper, fold it only halfway down.)',
+      text: 'Bring the point down to the bottom of the triangle, leaving a flat top. (With A4, take it just halfway there.)',
     })
     .along(table(0, flat), table(1, flat + 1), table(w / 3, flat + 0.05), {
       title: 'Fold the right corner down',

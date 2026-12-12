@@ -35,7 +35,7 @@ export function horse() {
   const leftHalf = onLeft();
   const tailDir: Vec2 = [Math.SQRT1_2, Math.SQRT1_2];
   r.collapse(
-    { title: 'Make the tail', text: 'Push the bottom right point out to the right between its layers, so it sticks out level: the tail.', kind: 'reverse' },
+    { title: 'Make the tail', text: 'Reverse-fold the lower right point out sideways until it sticks out level. That’s the tail.', kind: 'reverse' },
     [{ through: [table(...Pc), table(Pc[0] + tailDir[0], Pc[1] + tailDir[1])], kind: 'inside', only: rightHalf }],
     r.sheetAt([B[0] - 0.18, Pc[1] - 0.1]),
   );
@@ -47,7 +47,7 @@ export function horse() {
   const goal: Vec2 = [-Math.cos(tilt), -Math.sin(tilt)];
   const bis: Vec2 = [goal[0], goal[1] + 1];
   r.collapse(
-    { title: 'Make the head', text: 'Push the tip of the bottom left point out to the left between its layers, for the head. The rest of that point is the neck.', kind: 'reverse' },
+    { title: 'Make the head', text: 'Reverse-fold just the tip of the lower left point out to the left for the head; the rest of the point becomes the neck.', kind: 'reverse' },
     [{ through: [table(...H), table(H[0] + bis[0], H[1] + bis[1])], kind: 'inside', only: leftHalf }],
     r.sheetAt([B[0] + 0.18, Pc[1] - 0.1]),
   );
@@ -77,20 +77,20 @@ export function horseBody(r: Recipe) {
     const before = r.mark();
     r.onto(table(...left), table(...P), {
       title: 'Fold the left edge to the middle',
-      text: second ? 'As before: the lower left edge of the top layer to the middle crease.' : 'Fold the lower left edge of the top layer in to the middle crease.',
+      text: second ? 'As on the front: the top layer’s lower left edge to the middle crease.' : 'Bring the top layer’s lower left edge in to lie on the middle crease.',
       layers: 2,
     })
       .onto(table(...right), table(...P), { title: 'Fold the right edge to the middle', text: 'Then the lower right edge, making a kite.', layers: 2 })
       .along(table(-2, P[1]), table(2, P[1]), table(...T), {
         title: 'Fold the top down',
-        text: 'Fold the top triangle down over the kite, along the top edges of its flaps, and crease it hard.',
+        text: 'Crease the top triangle down firmly over the kite, on the line where its flaps end.',
       })
       .unfold({ title: 'Unfold', text: 'Open the top and the kite flaps back out.', to: before });
   };
   const cut = (only: (c: Vec2) => boolean) =>
     r.cut(table(...B), table(...Pc), {
       title: 'Cut up the middle',
-      text: 'With scissors, cut just the top layer along the middle crease, from the bottom corner up to where the crease across meets it.',
+      text: 'With scissors, snip the top layer only along the middle crease, starting at the bottom corner and stopping at the crease across.',
       only,
     });
 
@@ -139,7 +139,7 @@ export function horseBody(r: Recipe) {
       q.along(table(...tipR), table(...B), table(...right), { title: '', only: (c) => top(c) && !leftHalf(c) });
     });
   };
-  sides((c) => b.front(c) || b.innerFront(c), 'Fold the sides in', 'Fold the left and right sides in to the middle, on the creases from the bottom corner to each leg’s tip.');
+  sides((c) => b.front(c) || b.innerFront(c), 'Fold the sides in', 'Narrow the body: bring both sides to the middle on the creases that run from the bottom corner to each leg’s tip.');
 
   r.turnOver('Turn the paper over.');
   legs(b.back, 'Lift the back legs', 'Lift this side’s cut halves the same way.');

@@ -62,11 +62,11 @@ export function pajarita() {
   });
   const plain = (through: [Vec2, Vec2], kind: CreaseKind, only: (c: Vec2) => boolean) => onSquare({ through, kind, only });
 
-  r.onto(table(0.5, 0), table(0, 0), { title: 'Fold the right edge to the middle', text: 'Fold the right edge in to the middle crease.' });
+  r.onto(table(0.5, 0), table(0, 0), { title: 'Fold the right edge to the middle', text: 'Bring the right edge over to lie on the middle crease.' });
   r.collapse(
     {
       title: 'Swivel the bottom right',
-      text: 'Lift the bottom of the folded flap and swing its corner out to the right, as the bottom edge folds up to the middle crease. Flatten it into a triangle.',
+      text: 'Raise the lower end of the flap. As the bottom edge comes up to the middle crease, its corner swings out to the right. Press it flat as a triangle.',
     },
     [
       ...cornerCreases(1, 1, 'side').map(onSquare),
@@ -77,7 +77,7 @@ export function pajarita() {
   );
   r.along(table(-0.5, 0), table(0, -0.5), table(-0.45, -0.45), {
     title: 'Fold the top left corner behind',
-    text: 'Mountain-fold the top left corner behind, along the crease from the middle of the left edge to the middle of the top.',
+    text: 'Tuck the top left corner behind, creasing on the line that joins the middle of the left edge to the middle of the top edge.',
     kind: 'mountain',
   });
   // The bottom left: the left quarter folds in over the middle while the band's left end (folded up already, unlike
@@ -89,7 +89,7 @@ export function pajarita() {
   r.collapse(
     {
       title: 'Swivel the bottom left',
-      text: 'Fold the left edge in to the middle crease, letting the bottom left corner swing down into a point below the bottom edge. Flatten it.',
+      text: 'Bring the left edge to the middle crease. The bottom left corner swings down and pokes out below the bottom edge as a point. Press it flat.',
     },
     [
       { through: [T(-0.25, -1), T(-0.25, 1)], kind: 'valley', only: at(([, v]) => v < 0.25 + eps) },
@@ -104,7 +104,7 @@ export function pajarita() {
   r.collapse(
     {
       title: 'Swivel the top right',
-      text: 'Lift the top of the right flap, push its top right corner in and swing it out to the right, as the top edge folds down to the middle crease. Flatten it.',
+      text: 'Raise the upper end of the right flap and press its corner inwards; as the top edge comes down to the middle crease, the corner swings out to the right. Press it flat.',
     },
     [
       ...cornerCreases(1, -1, 'side').map(onSquare),
@@ -118,7 +118,7 @@ export function pajarita() {
   // folds in half with it, into the head.
   r.along(T(0.5, -0.25), T(0, 0.25), T(0.1, -0.1), {
     title: 'Fold in half',
-    text: 'Fold the top left corner down to the bottom right corner, along the diagonal. The coloured square folds in half on top, into the head. Your pajarita is finished.',
+    text: 'Fold in half along the diagonal, taking the top left corner to the bottom right one. The coloured square on top halves into the head, and the little bird is done.',
   });
   return r.build();
 }

@@ -51,7 +51,7 @@ export function smallDiamond() {
     .crease(paper(-0.5, 0), paper(0.5, 0), { title: 'Crease down the middle', text: 'Fold in half side to side, then unfold.' })
     .onto(paper(0, -h), paper(0, h), { title: 'Fold in half', text: 'Fold the top edge down to the bottom edge.' })
     .onto(table(-0.5, 0), table(0, 0.5), { title: 'Fold the left corner down', text: 'Fold the top left corner down to the centre crease.' })
-    .onto(table(0.5, 0), table(0, 0.5), { title: 'Fold the right corner down', text: 'And the right one. It’s a triangle with a strip underneath.' })
+    .onto(table(0.5, 0), table(0, 0.5), { title: 'Fold the right corner down', text: 'And the right one, leaving a strip along the bottom below the triangle.' })
     .along(table(-1, 0.5), table(1, 0.5), table(0, h), {
       title: 'Fold the strip up',
       text: 'Fold the top layer of the strip up over the triangle.',
@@ -72,7 +72,7 @@ export function smallDiamond() {
   r.collapse(
     {
       title: 'Open it into a diamond',
-      text: 'Open the hat from the bottom and push the two sides together, so it flattens into a diamond. Tuck one end of the strip under the other.',
+      text: 'Spread the hat open at the bottom and bring its left and right corners together, so it flattens into a diamond. Tuck one end of the strip under the other.',
       kind: 'squash',
     },
     [
@@ -121,7 +121,7 @@ export function smallDiamond() {
     // and no way of pulling it out into a boat kept paper from passing through paper.
     const joinsFrontToBack = ([u, v]: Vec2) => Math.abs(v) > 0.5 || Math.abs(u) <= Math.min(Math.abs(v), 0.5 - Math.abs(v));
     r.collapse(
-      { title: 'Open it into a diamond again', text: 'Open the bottom and push the two sides together again, flattening a smaller diamond.', kind: 'squash' },
+      { title: 'Open it into a diamond again', text: 'Spread it open at the bottom and bring the corners together again, flattening a smaller diamond.', kind: 'squash' },
       [
         { through: [table(...A), table(...mid)], kind: 'valley', only: ([u]) => u < 0 },
         { through: [table(...A), table(...mid)], kind: 'mountain', only: ([u]) => u > 0 },

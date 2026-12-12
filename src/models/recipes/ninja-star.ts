@@ -78,7 +78,7 @@ export function ninjaStar() {
 
   // Assembly: yellow turned over, blue laid across it.
   r.move({ title: 'Turn the yellow unit over', text: 'Turn it over and turn it on the table, as shown.' }, yellow, { to: table(0, 0), degrees: -45, flip: true })
-    .move({ title: 'Lay the blue unit across it', text: 'Place the blue unit on top, crossing the yellow one.' }, blue, { to: table(0, 0), degrees: 45 });
+    .move({ title: 'Lay the blue unit across it', text: 'Set the blue unit down over the yellow one, crossing it.' }, blue, { to: table(0, 0), degrees: 45 });
 
   // The star's half-width, and where the units' triangles meet, once assembled.
   const q = 0.375 * Math.SQRT1_2;

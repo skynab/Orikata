@@ -299,7 +299,8 @@ export class Recipe {
     under?: (centre: Vec2) => boolean,
     /**
      * Bending on the way, though it ends flat (see bend/reverse.ts): for a point turned in between layers that stay
-     * put on both sides, which rigid paper can only take through them.
+     * put on both sides, which rigid paper can only take through them. A tuck bends along the way it plays, folded
+     * over onto the pocket and then settled in (the jumping frog's sides, tucked in under its front legs).
      */
     bent?: BentWay,
   ): this {
@@ -336,12 +337,18 @@ export class Recipe {
 
   /**
    * A named fold made as the Studio's Named fold makes it (`fold/presets.ts`), from the same picks: points on the
-   * table. Recorded as the collapse it works out, so it replays and opens in the Studio like one.
+   * table. Recorded as the collapse it works out, so it replays and opens in the Studio like one. `bent`: played
+   * bending on the way, as `collapse` can be (see bend/reverse.ts), for an open sink's point turned in between layers.
    */
-  preset(step: { title: string; text?: string; kind?: Step['kind'] }, preset: Preset): this {
+  preset(step: { title: string; text?: string; kind?: Step['kind'] }, preset: Preset, bent?: BentWay): this {
+    bent = labBent(this.info.id, this.steps.length + 1) ?? bent;
     try {
-      const op = presetOp(this.build(), preset);
-      return this.push({ title: step.title, text: step.text, kind: step.kind ?? 'fold' }, applyOp(this.build(), op).frame, op);
+      const op: Op = { ...presetOp(this.build(), preset), ...(bent && { bent }) };
+      // Made as replaying makes it, so the model and its file agree exactly.
+      const made = applyOp(this.build(), op);
+      this.push({ title: step.title, text: step.text, kind: step.kind ?? 'fold' }, made.frame, op);
+      if (bent && made.via) this.steps.at(-1)!.via = made.via;
+      return this;
     } catch (e) {
       if (e instanceof FoldError) e.message = `${this.info.id}, step ${this.steps.length + 1} (${step.title}): ${e.message}`;
       throw e;

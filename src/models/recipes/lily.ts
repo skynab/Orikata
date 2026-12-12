@@ -141,7 +141,7 @@ export function lily() {
     title: 'Squash and petal-fold a flap',
     text: 'Lift the top right flap, open it and squash it along the creases at the top, then fold the bottom sides in behind and the corner up to the top point.',
   }, [0.3, -0.1]);
-  petalDown(first, -1, -1, 'Fold the petal you just made down.');
+  petalDown(first, -1, -1, 'Fold the new petal down.');
 
   pageTurn(r, first.top, true, { title: 'Turn a page', text: 'Fold the left half of the diamond over to the right, showing the next flap.' });
   const second = squashPetal(1, -1, { title: 'Squash and petal-fold the next flap', text: 'Squash and petal-fold it the same way.' }, [-0.3, 0.1]);

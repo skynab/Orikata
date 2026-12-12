@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { basics } from '../models/basics';
 import { squareBase } from '../models/recipes/bird-base';
-import { crane } from '../models/recipes/crane';
 import { foldsLesson } from '../models/recipes/folds-lesson';
+import { shipped } from '../models/shipped';
 import { toFlat, unplaceLike } from './fold';
 import { frontUp } from './geometry2d';
 import { applyOp } from './ops';
@@ -82,13 +82,12 @@ describe('fold presets make the common folds as the lesson does', () => {
 
 describe('fold presets elsewhere', () => {
   it('petal-folds the back of the crane’s square base, turned over, as the crane does', () => {
-    const m = crane();
+    const m = shipped('crane');
     const i = m.steps.findLastIndex((s) => s.title === 'Petal fold' && s.op?.op === 'collapse');
     const before = { ...m, steps: m.steps.slice(0, i) };
     const corner = locate(before.steps.at(-1)!.frame, [0.5, 0.5]);
     expectSame(make(before, { kind: 'petal', picks: [corner] }), m.steps[i].frame);
-    // Making the crane solves its three reverse folds' bent frames: well over a minute with the other tests running.
-  }, 300_000);
+  });
 
   it('swivels a flap as Recipe.swivel does, the paper it swings across pleated', () => {
     // A square's corner folded over on a hinge from the middle of the bottom edge, swung 30° about that end.

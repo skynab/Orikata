@@ -46,8 +46,20 @@ designs, CC BY 4.0), `docs/name-choice.md` (the name), `docs/privacy-policy-hist
 3. **Age ratings.** For Apple's age rating and Google's IARC questionnaire: no violence, no user content, no chat,
    no ads, no purchases inside the app, no data collected. Expect 4+ on Apple and Everyone on Google. The FAQ
    page says it's made for all ages.
-4. **Step wording.** Each recipe's step text should be Orikata's own words, not the tutorial's it followed. Only
-   the heart and fox have been compared, out of about 57 recipes that follow a published tutorial.
+4. **Step wording.** Each recipe's step text should be Orikata's own words, not the tutorial's it followed. The
+   heart and fox were compared in October 2026, and on 10 December 2026 every other recipe that follows a
+   published tutorial was compared with its page, line by line: 42 models from origami.me, Fold'N Fly, OrigamiOK
+   and the Origami Resource Center (the unicorn, kaiju, cute whale and pot plant share the lines of the horse,
+   whale and box they're built on). None copied a tutorial's text. Where a line came close (a short sentence, a tip
+   or an aside in nearly the tutorial's words), it was reworded: 58 steps in 20 models, the wallet, chicken, horse
+   and pajarita throughout, single lines elsewhere (the lessons' openers, the pinwheel's stick, the planes' A4 notes
+   and staple tips among them), each translated again. Stock folding words ("fold the bottom corner up to the top
+   corner") were left, as any instructions use them. The last three were compared on 11 December 2026, read in a
+   browser: the balloon and jumping frog against Kids Web Japan's pages, and the bases lesson's bird, fish and frog
+   bases against the second half of origami.me's beginner's guide. The balloon and the bases were already in
+   Orikata's own words (the frog base's "turn the top right flap over to the left" is stock, and the frog and iris
+   share it). Two of the jumping frog's lines came close and were reworded and translated again: the pleat that makes
+   the spring, and how to make it jump. Every recipe that follows a tutorial has now been compared.
 5. **A lawyer's read** of the privacy policy, the fox decision and the ORIGATA question before charging money.
 
 ## The name (Orikata)

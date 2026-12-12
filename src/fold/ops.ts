@@ -11,7 +11,7 @@ import { curl, radial, reparent, shape, type Bend, type Ray } from './shape';
 import { sheetOf } from './sheets';
 import { bendFrame } from './bend/frame';
 import { bentWay, type BentWay } from './bend/reverse';
-import { transitionBetween } from './animate';
+import { transitionBetween, tuckPath } from './animate';
 import { isPenColour } from './marks';
 import { pinchedUnfold } from './pinch';
 import { keepIn, tape } from './tape';
@@ -741,8 +741,11 @@ function runOp(op: Op, ctx: Context): { frame: FoldFrame; via?: FoldFrame[]; fla
         anchor = found;
       }
       const folded = collapse(frame, { creases, anchor, under: test(op.under) });
-      // Bent on the way: the frames it passes through, guided along the way rigid paper goes (see bend/reverse.ts).
-      return op.bent ? { frame: folded, via: bentWay(folded, transitionBetween(frame, folded, { check: false }), op.bent) } : { frame: folded };
+      if (!op.bent) return { frame: folded };
+      // Bent on the way: the frames it passes through, guided along the way rigid paper goes (see bend/reverse.ts). A
+      // tuck goes the way it plays: folded over onto the pocket, then settled in between its layers.
+      const tucked = op.under && tuckPath(frame, collapse(frame, { creases, anchor }), folded);
+      return { frame: folded, via: bentWay(folded, tucked || transitionBetween(frame, folded, { check: false }), op.bent) };
     }
     case 'unfold': {
       let to = op.to;

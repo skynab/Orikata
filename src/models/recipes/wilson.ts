@@ -47,6 +47,6 @@ export function wilson() {
     })
     .along(table(0, top), table(-out, bottom), table(-0.001, bottom), { title: 'Fold the left flap out', text: 'Fold the left flap out the same way.', only: outerL });
   return finishPlane(plane, 0.036, 'Fold the wing down along a line about 1 cm (3/8 inch) above the bottom, from the nose to the back.', {
-    flyText: 'Turn the plane over so it stands on its keel. A staple in the body, near the middle, keeps it shut. It flies fast, and may twist as it goes: bend the backs of the wings a little to steady it.',
+    flyText: 'Turn the plane over so it stands on its keel, and put one staple through the body about halfway along to hold it closed. It’s quick in the air; if it rolls as it goes, give the wings’ back edges a slight bend to even it out.',
   });
 }

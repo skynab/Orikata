@@ -1,7 +1,8 @@
 /**
  * Draws Orikata's icon everywhere it's needed: public/*.png for the website (the web app manifest and iOS home
- * screen), and the Android and iOS apps' icons and splash screens (android/app/src/main/res and
- * ios/App/App/Assets.xcassets, see docs/mobile-apps-plan.md). The icon is simple shapes, so it's drawn directly with 4×
+ * screen), the Android and iOS apps' icons and splash screens (android/app/src/main/res and
+ * ios/App/App/Assets.xcassets, see docs/mobile-apps-plan.md), and Google Play's listing icon (store/, see
+ * store/README.md). The icon is simple shapes, so it's drawn directly with 4×
  * supersampling and written as PNG with node's zlib; no image libraries needed. Run with `npm run icons` after
  * changing the design (and match public/favicon.svg).
  */
@@ -20,21 +21,23 @@ const PAGE_DARK: RGB = [0x16, 0x17, 0x1a];
 
 /**
  * What the mark sits on: an indigo square filling the image (for platforms that crop it to their own shape), a rounded
- * square, a circle, or nothing (Android's adaptive icon foreground, which the phone lays over indigo itself).
+ * square, a circle, or nothing (Android's adaptive icon foreground, which the phone lays over indigo itself). 'mono' is
+ * the mark alone in one colour, its faint half see-through rather than pale: Android 13's themed icon, which the phone
+ * tints to match the wallpaper, keeping only how opaque each pixel is.
  */
-type Shape = 'square' | 'rounded' | 'circle' | 'none';
+type Shape = 'square' | 'rounded' | 'circle' | 'none' | 'mono';
 
 /** Colour at a point of the 32 × 32 design, as [r, g, b, a] (0–255, 0–1). Matches public/favicon.svg. */
 function design(x: number, y: number, shape: Shape, scale: number): RGBA {
   const onShape =
     shape === 'square' || (shape === 'rounded' && insideRounded(x, y, 7)) || (shape === 'circle' && (x - 16) ** 2 + (y - 16) ** 2 <= 16 ** 2);
-  if (!onShape && shape !== 'none') return [0, 0, 0, 0];
+  if (!onShape && shape !== 'none' && shape !== 'mono') return [0, 0, 0, 0];
   // Shrink the folded-corner mark towards the centre for icons that get cropped.
   const mx = 16 + (x - 16) * scale;
   const my = 16 + (y - 16) * scale;
   const inSquare = mx >= 8 && mx <= 24 && my >= 8 && my <= 24;
   if (inSquare && my <= mx) return [...WHITE, 1]; // the triangle 8,8 → 24,8 → 24,24
-  if (inSquare) return [...FAINT, 1]; // the faint triangle below the diagonal
+  if (inSquare) return shape === 'mono' ? [...WHITE, 0.45] : [...FAINT, 1]; // the faint triangle below the diagonal
   return onShape ? [...INDIGO, 1] : [0, 0, 0, 0];
 }
 
@@ -159,6 +162,8 @@ for (const [density, scale] of Object.entries(DENSITIES)) {
   // 108 dp across, of which every phone shows at least the middle 66 dp circle: the mark is 40 dp, so its corners
   // stay inside that.
   write(new URL(`mipmap-${density}/ic_launcher_foreground.png`, res), icon(108 * scale, 'none', 1.35));
+  // Android 13's themed icon (the <monochrome> layer): the same mark, the same size, in one colour.
+  write(new URL(`mipmap-${density}/ic_launcher_monochrome.png`, res), icon(108 * scale, 'mono', 1.35));
 }
 
 // The Android app's splash images, at the sizes in Capacitor's template, light and dark. Used only where Android's
@@ -188,4 +193,8 @@ write(new URL('AppIcon.appiconset/AppIcon-512@2x.png', assets), icon(1024, 'squa
 for (const [name, bg] of [['splash-2732x2732', PAGE_LIGHT], ['splash-2732x2732-dark', PAGE_DARK]] as const) {
   write(new URL(`Splash.imageset/${name}.png`, assets), png(2732, 2732, onBackground(2732, 2732, bg, 384, 'rounded'), false));
 }
+// Google Play's listing icon: 512 px, a full square (Play rounds the corners itself), the mark at the App Store icon's
+// size.
+const play = new URL('../store/google-play/en-US/images/', import.meta.url);
+write(new URL('icon.png', play), icon(512, 'square', 1.2));
 console.log('icons written');

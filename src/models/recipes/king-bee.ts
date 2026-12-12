@@ -69,7 +69,7 @@ export function kingBee() {
   const behind = moved(plane, () =>
     plane.along(table(-1, back), table(1, back), table(0, mid + 0.02), {
       title: 'Fold the point behind',
-      text: 'Fold the whole top back, so the point meets the bottom edge on the other side. (On A4 paper, stop a little short of the edge.)',
+      text: 'Turn the whole top over to the back, so the point reaches the bottom edge behind. (With A4, leave a small gap above that edge.)',
       kind: 'mountain',
     }),
   );
@@ -97,7 +97,7 @@ export function kingBee() {
     afterOpen(p, wings) {
       // The wing underneath stays on the table and the other turns right over, so the same turn up in flight is a
       // turn down for one and up for the other here, before the plane is turned over.
-      p.shape({ title: 'Fold up the wingtips', text: 'If you like, fold the tip of each wing straight up, on a line parallel to the body.' }, [
+      p.shape({ title: 'Fold up the wingtips', text: 'Optional: stand each wingtip straight up, creasing on a line parallel to the body.' }, [
         { through: [table(-1, tipLine), table(1, tipLine)], moving: table(0.1, tip - 0.01), degrees: -90, only: wings.firstWing },
         { through: [table(-1, tipLine), table(1, tipLine)], moving: table(0.1, tip - 0.01), degrees: 90, only: wings.secondWing },
       ]);

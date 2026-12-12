@@ -6,7 +6,7 @@ import { hingedPose, landed } from './in-step';
 import { applyFix, cornerGroups, JOIN_SAMPLES, spreads } from './joined';
 import { wayMadePose } from './make-way';
 import { affine, move } from './motion';
-import { blendedPose } from './transition';
+import { blendedPose, fitted } from './transition';
 import type { FaceTrack, Transition } from './types';
 
 /**
@@ -51,9 +51,17 @@ export function rawPose(t: Transition, s: number): Vec3[][] {
   if (s >= 1) return t.faces.map((f) => f.after);
   if (t.replay) return t.replay(s);
   if (t.backwards) {
-    const { t: forward, ancestors } = t.backwards;
+    const back = t.backwards;
+    const forward = back.t;
     const pose = poseAt(forward, 1 - s);
-    return t.faces.map((f, i) => f.paper.map(affine(forward.faces[ancestors[i]].paper, pose[ancestors[i]])));
+    if ('corners' in back)
+      return t.faces.map((f, i) =>
+        fitted(
+          f.paper,
+          f.paper.map((p, c) => affine(forward.faces[back.corners[i][c]].paper, pose[back.corners[i][c]])(p)),
+        ),
+      );
+    return t.faces.map((f, i) => f.paper.map(affine(forward.faces[back.ancestors[i]].paper, pose[back.ancestors[i]])));
   }
   if (t.makeWay) return wayMadePose(t, s);
   if (t.path) {

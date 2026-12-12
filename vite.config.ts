@@ -3,6 +3,7 @@ import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 import { VitePWA } from 'vite-plugin-pwa';
 import { thirdPartyLicences } from './scripts/third-party-licences.ts';
+import { TestSequencer } from './scripts/test-sequencer.ts';
 import pkg from './package.json' with { type: 'json' };
 
 export default defineConfig(({ mode }) => {
@@ -63,6 +64,8 @@ export default defineConfig(({ mode }) => {
       exclude: ['e2e/**', 'node_modules/**', '.claude/**', 'android/**', 'ios/**'],
       // CI's machines are slower than a desktop, and some tests take a few seconds even here.
       testTimeout: process.env.CI ? 30_000 : 5_000,
+      // The slowest files first, and on CI split between machines by how long they take (scripts/test-sequencer.ts).
+      sequence: { sequencer: TestSequencer },
     },
   };
 });

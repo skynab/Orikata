@@ -1,296 +1,401 @@
 import { toFlat } from '../../fold/fold';
-import { paper, Recipe, table, type At, type ShapeBend } from '../../fold/recipe';
-import type { Vec2, Vec3 } from '../../fold/types';
+import { locate, paper, Recipe, table, type At, type ShapeBend } from '../../fold/recipe';
+import { inside } from '../../fold/select';
+import type { FoldFrame, Vec2, Vec3 } from '../../fold/types';
 
-/** How much of the body's top point folds behind, blunting the snout. */
-const SNOUT = 0.1;
-/** How far down the back from the blunt top the head turns out, and how far below level it points (degrees). */
-const HEAD = 0.3;
-const HEAD_DOWN = 10;
-/** How far up the back from the bottom point the feet turn out. */
-const FOOT = 0.36;
+/** How much of the top point folds behind, blunting the snout. */
+const SNOUT = 0.13;
+/** How far down the back from the blunt top the head turns out, pointing straight forwards. */
+const HEAD = 0.26;
 /**
- * The feet's crease, from the back, turns this far (degrees) from straight down: so the feet's tip and the corner
- * behind them, where the crease meets the chest's edge, stand level on the table. The chest's lower edge closes on
- * the back at 22.5°, and the crease makes its angle with the back's turned end 67.5°, so both reach the table.
+ * The eye: where on the head it goes (along it from where it turns, and up from its lower edge) and its size. Nearer the
+ * back of the head it runs over the edge of the head's outer layer, and half of it is drawn on the paper underneath.
  */
-const FOOT_TURN = 33.75;
-/** Where on the head the eye goes: along it from where it turns, and up from its lower edge. */
-const EYE: Vec2 = [0.08, 0.06];
+const EYE: Vec2 = [0.16, 0.05];
+const EYE_SIZE = 0.02;
 /**
- * The arms: half the diagonal of their square, how far below level they point (degrees), how far in front of the
- * chest's corner their wide end sits, and how far each half opens to its side (degrees).
+ * The snip across the chest: where it starts at the front, below the middle, and where it ends near the back, how far in
+ * front of the back and below the middle. It runs just below the flaps' lower creases (from the chest's front corner to
+ * the back 0.12 below the middle), so the legs stay joined to the body; it ends well below them, as the tail turns on the
+ * crease carrying it on to the back, and that crease's paper, tucked in, would lie over the flaps where they're joined
+ * (each leg swung 12 layers through it). There the tail's root on the back stands level with the legs' tips, its own
+ * tip a little above: ending at 0.27 or 0.22 below the middle, the head's last turn grazes the neck 7.9 layers deep.
  */
-const ARM = 0.1;
-const ARM_DOWN = 40;
-const ARM_OFF = 0.008;
-const ARM_OPEN = 35;
-/** The tail: half the diagonal of its square, and how far each half opens either side of its fold (degrees). */
-const TAIL = 0.36;
-const TAIL_OPEN = 12;
-/** The back plates: each square's side, from the lowest up; they stand in a row up the back below the head. */
-const BACK_PLATES = [0.11, 0.13, 0.1];
-const PLATE_GAP = 0.006;
-/** The tail's plates: each square's side, and how far along the tail's fold from the back it stands. */
-const TAIL_PLATES: [number, number][] = [
-  [0.1, 0.14],
-  [0.08, 0.34],
+const SNIP_FRONT = 0.02;
+const SNIP_END: Vec2 = [0.015, 0.28];
+/**
+ * The arms' snip: from the front edge this far above the middle, to the shoulder, this far in front of the back and
+ * above the middle. Each arm swings on the line from the shoulder rising this far (degrees) towards the front.
+ */
+const ARM_TOP = 0.4;
+const SHOULDER: Vec2 = [0.1, 0.25];
+const ARM_HINGE = 30;
+/**
+ * The plates: each one's top on the back (above the middle) and how far down the back it reaches; each is snipped from
+ * its top down and forwards to `PLATE_REACH` beyond its bottom, at `PLATE_SLANT` degrees from the back, and turned out
+ * on the crease from there back up to its bottom. Below 0.13 above the middle the flaps' upper parts lie at the back,
+ * joined to the body, and a plate's crease can't fold flat across them.
+ */
+const PLATES: [number, number][] = [
+  [0.32, 0.11],
+  [0.205, 0.09],
 ];
-const PLATES = [...BACK_PLATES, ...TAIL_PLATES.map(([s]) => s)];
+const PLATE_REACH = 0.12;
+const PLATE_SLANT = 32;
+/** How far each leg turns out to its side as it stands (degrees), below the knee, this far below the middle. */
+const SPLAY = 20;
+const KNEE = 0.06;
+
+/**
+ * The pens: pale for the plates and the eye, as the plates were bone-white squares until 9 December 2026, and light green
+ * (the paper's other side) for the chest. The chest's strip runs along the front edge from below the arms (this far
+ * above the middle) down to the legs' tops, this wide at its bottom and top.
+ */
+const BONE = '#ece4ca';
+const CHEST = '#8fae94';
+const CHEST_TOP = 0.2;
+const CHEST_WIDE: [number, number] = [0.11, 0.07];
 
 const rad = (a: number) => (a * Math.PI) / 180;
 
 /**
- * A kaiju, Orikata's own generic monster, standing upright in 3D. The body is a fish base folded in half, its back
- * the fold: a column wide at the chest, where the fish base's side corners are, narrowing to the neck and the legs.
- * Its top point, blunted by folding the tip behind, is turned out forwards with an outside reverse fold for a
- * squared-off head, an eye and a row of teeth drawn each side. Its bottom point is turned out forwards round the
- * outside for the feet, at the angle that sets their tip and the corner behind them level, so it stands on them.
- * The fish base's two flaps lie down inside the body.
+ * A kaiju, Orikata's own generic monster, from one square with four snips: the traditional fish base, as the whale folds
+ * it, folded in half with its back the fold. The fish base's two flaps fold down below the chest for the legs, as the
+ * whale's fins fold below its belly; a snip across the chest frees the bottom point but at the back, so it reverse-folds
+ * back between the layers for a thick tail, sloping a little up behind; a snip down into the shoulder frees a strip of the
+ * neck's front edge each side to swing forwards for an arm; the top point, its tip folded behind for a blunt snout, turns
+ * out round the outside for the head, an eye and a row of teeth drawn each side; and two snips into the back free tabs
+ * that reverse-fold out between the layers to stand behind it as plates. With pens the plates are coloured pale, the eye
+ * pale with a pupil and a scowling brow, and the chest light green. It stands on its legs and the tail's root.
  *
- * The tail is a kite folded in half lying behind, its side corner and tip on the table and its fold rising 22.5° to
- * the back, its halves opened a little either side of the fold. The arms are a small kite folded in half, its wide
- * end at the chest's corner, pointing forwards and down, its halves opened out one to each side. The plates are
- * small squares folded in half into triangles: three standing up the back, the biggest in the middle, and two along
- * the top of the tail.
+ * Until 9 December 2026 it was eight squares put together in 3D (the same body standing on feet turned out of the
+ * bottom point; a tail, arms and five plates each a square of its own), and until 6 December six squares, the body a
+ * kite folded in half: a tall wedge with no legs and a sliver of a head.
  *
- * Until 6 December 2026 the body was a kite with its top corner folded behind, so it stood on that edge, folded in half,
- * its long point turned out for the head: a tall wedge, widest at the floor, with no legs, and the kite's 22.5° point
- * for a head, a sliver. The arms from the fish base's flaps were tried: each is held along two creases from the
- * chest's corner, so no fold swings one out in front.
+ * What the folds' order and kinds come from: each step plays through no more than 2.5 layers of paper, where most
+ * other ways went 5 to 50. The legs fold straight down: turned any way forwards, the head's last turn grazes 5.2 layers
+ * of the neck. The tail and plates tuck in between the layers: wrapped round the outside, the tail passes 10 layers and
+ * the plates 12. The tail turns out before the legs fold down, or it swings 38 layers under them; the head turns out
+ * before the plates, or it wraps 18 layers through the first one. Bent on the way (fold/bend/reverse.ts) the legs went
+ * deeper. The flaps can't be the arms: swung forwards they reach only to the chest's front corner, and the body would
+ * need narrowing to show them; the legs would then have to come from the bottom point, split in two by a snip into
+ * slivers too thin for legs or tail.
  */
 export function kaiju() {
-  // Half the diagonal of each square: the body; and where an edge folded to the middle crease from the top or bottom
-  // corner crosses the side-to-side diagonal, which is where the fish base's side corners end up.
+  // Half the diagonal of the square, and where an edge folded to the middle crease from the top or bottom corner
+  // crosses the side-to-side diagonal: where the fish base's side corners end up.
   const k = Math.SQRT1_2;
   const q = k * (Math.SQRT2 - 1);
-  const t = TAIL;
-  const hide = { front: '#8fae94', back: '#3d5c4c' };
-  // The tail's top shows its front once it's a kite, so it's dark on both sides.
-  const tailColours = { front: '#4a6b5b', back: '#3d5c4c' };
-  const bone = { front: '#ece4ca', back: '#d4c8a2' };
   const r = new Recipe({
     id: 'kaiju',
     title: 'Kaiju',
-    // Its card shows it finished, standing, as a sheet's flat state is only its pieces laid out.
+    // Its card shows it finished, standing.
     card: 'finished',
-    sheets: [
-      { size: [1, 1], ...hide, origin: [0, 0], at: [0, 0] },
-      { size: [t * Math.SQRT2, t * Math.SQRT2], ...tailColours, origin: [10, 0], at: [1.05, -0.2] },
-      ...PLATES.map((s, i) => ({ size: [s, s] as Vec2, ...bone, origin: [20 + 10 * i, 0] as Vec2, at: [0.75 + 0.18 * i, 0.55] as Vec2 })),
-      { size: [ARM * Math.SQRT2, ARM * Math.SQRT2], ...tailColours, origin: [90, 0], at: [1.55, -0.45] },
-    ],
+    sheet: { size: [1, 1], front: '#8fae94', back: '#3d5c4c' },
   });
-  const body = ([u]: Vec2) => u < 5;
-  const tail = ([u]: Vec2) => u > 5 && u < 15;
-  const plates = PLATES.map((_, i) => ([u]: Vec2) => u > 15 + 10 * i && u < 25 + 10 * i);
-  const arms = ([u]: Vec2) => u > 85;
-
-  // The body, tail and arms: turned to diamonds and creased down the middle.
-  const kites = [body, tail, arms];
-  r.together({ title: 'Start with three diamonds', text: 'Take the big square, light side up, the middle-sized one and the little dark one, and turn each so a corner points towards you.' }, (s) => {
-    for (const only of kites) s.move({ title: '' }, only, { degrees: 45 });
-  });
-  const centres = [0, 10, 90].map((u) => r.where(paper(u, 0)));
-  const [bx, bz] = centres[0];
-  // Where a point of the body's sheet lay on the table as a diamond, from its middle: x across, z down the table.
-  const [o, ou, ov] = [paper(0, 0), paper(0.4, 0), paper(0, 0.4)].map((p) => r.where(p));
-  const D = ([u, v]: Vec2): Vec2 => [((ou[0] - o[0]) * u + (ov[0] - o[0]) * v) / 0.4, ((ou[1] - o[1]) * u + (ov[1] - o[1]) * v) / 0.4];
-  const T = (x: number, z: number): At => table(bx + x, bz + z);
-  const halves = [k, t, ARM];
-  r.together({ title: 'Fold the diamonds in half', text: 'Fold each diamond’s left corner over to its right corner.' }, (s) => {
-    kites.forEach((only, i) => {
-      const [x, z] = centres[i];
-      s.onto(table(x - halves[i], z), table(x + halves[i], z), { title: '', only });
-    });
-  });
-  r.unfold({ title: 'Unfold', text: 'Open them back up, leaving a crease down the middle of each.' });
-
-  // The body: the fish base, as the whale folds it (`fishBase`), here for one sheet of several. Creased across and its
-  // edges to the middle first: the collapse picks the faces each crease folds by their centres, and an uncreased half
-  // of the diamond has its centre on the line across (creased along its edges but not across, it can't fold flat).
-  // The crease across is made in turn with the lower edges' fold, so the step ends folded and shows how it goes.
-  const edges = (s: Recipe, ez: number) => {
-    for (const sx of [-1, 1]) s.edgeOnto([T(0, ez), T(sx * k, 0)], [T(0, ez), T(0, -ez)], { title: '', only: body });
+  const T = (x: number, z: number): At => table(x, z);
+  // A point on the sheet given as (x, z) on the diamond before anything is folded, and back.
+  const sheet = (x: number, z: number): Vec2 => [(x - z) / Math.SQRT2, (x + z) / Math.SQRT2];
+  const D = ([u, v]: Vec2): Vec2 => [(u + v) / Math.SQRT2, (v - u) / Math.SQRT2];
+  const centre = (poly: Vec2[]): Vec2 => [poly.reduce((t, p) => t + p[0], 0) / poly.length, poly.reduce((t, p) => t + p[1], 0) / poly.length];
+  // The paper a step moved, as a test on a face's centre on the sheet.
+  const movedSince = (before: FoldFrame) => {
+    const patches = toFlat(r.current)
+      .filter((f) => {
+        const c = centre(f.paper);
+        const [a, b] = [locate(before, c), locate(r.current, c)];
+        return Math.hypot(a[0] - b[0], a[1] - b[1]) > 1e-6;
+      })
+      .map((f) => f.paper);
+    return (c: Vec2) => patches.some((poly) => inside(poly, c));
   };
+  // Which side of the line from `a` to `b` a point is on, as a sign.
+  const sideOf = (a: Vec2, b: Vec2, p: Vec2) => Math.sign((p[0] - a[0]) * (b[1] - a[1]) - (p[1] - a[1]) * (b[0] - a[0]));
+
+  // The fish base, as the whale folds it (`fishBase`): creased down the middle and across, its edges to the middle
+  // crease, then collapsed with its flaps laid upwards. The crease across is made in turn with the lower edges' fold, so
+  // the step ends folded and shows how it goes.
+  r.rotate(45, { title: 'Start with a diamond', text: 'Start with the square light side up, a corner pointing towards you.' });
+  r.crease(T(-k, 0), T(k, 0), { title: 'Crease down the middle', text: 'Fold the left corner to the right corner.' });
   r.together(
-    {
-      title: 'Fold the big diamond into a kite',
-      text: 'Fold the big diamond’s bottom corner up to its top corner, and unfold. Then fold its lower edges to the middle crease.',
-    },
+    { title: 'Fold a kite', text: 'Fold the bottom corner up to the top corner, and unfold. Then fold the lower edges to the middle crease.' },
     (s) => {
-      s.crease(T(0, k), T(0, -k), { title: '', only: body });
-      edges(s, k);
+      s.crease(T(0, k), T(0, -k), { title: '' });
+      for (const sx of [-1, 1]) s.edgeOnto([T(0, k), T(sx * k, 0)], [T(0, k), T(0, -k)], { title: '' });
     },
     { inTurn: true },
   );
   r.unfold({ title: 'Unfold', text: 'Open it back up, leaving the creases.' });
-  r.together({ title: 'Fold its upper edges in', text: 'Now fold its upper edges to the middle crease.' }, (s) => edges(s, -k));
+  r.together({ title: 'Fold the upper edges in', text: 'Now fold the upper edges to the middle crease.' }, (s) => {
+    for (const sx of [-1, 1]) s.edgeOnto([T(0, -k), T(sx * k, 0)], [T(0, -k), T(0, k)], { title: '' });
+  });
   r.unfold({ title: 'Unfold', text: 'Open it back up, leaving the creases.' });
-  // Then each side corner's edges come in along those creases, the corner pinching up into a flap, laid down.
   const creases: { through: [At, At]; kind: 'valley' | 'mountain'; only: (c: Vec2) => boolean }[] = [];
   for (const s of [-1, 1]) {
-    const side = (c: Vec2) => body(c) && s * D(c)[0] > 0;
-    const outer = (c: Vec2) => body(c) && s * D(c)[0] > q - 1e-9;
+    const side = (c: Vec2) => s * D(c)[0] > 0;
+    const outer = (c: Vec2) => s * D(c)[0] > q - 1e-9;
     const P = T(s * q, 0);
     creases.push(
       { through: [T(0, -k), P], kind: 'valley', only: (c) => side(c) && D(c)[1] < 0 },
       { through: [T(0, k), P], kind: 'valley', only: (c) => side(c) && D(c)[1] > 0 },
       { through: [P, T(s * k, 0)], kind: 'mountain', only: outer },
-      { through: [P, T(s * (q + 1), 1)], kind: 'valley', only: (c) => outer(c) && D(c)[1] > 0 },
+      { through: [P, T(s * (q + 0.1), -0.1)], kind: 'valley', only: (c) => outer(c) && D(c)[1] < 0 },
     );
   }
   r.collapse(
     {
       title: 'Collapse into a fish base',
-      text: 'Push the big diamond’s left and right corners in along the creases, so the edges meet in the middle and each corner pinches up into a little flap. Lay both flaps down.',
+      text: 'Push the left and right corners in along the creases, so the edges meet in the middle and each corner pinches up into a little flap. Lay both flaps upwards.',
     },
     creases,
     paper(0, 0),
   );
-  r.together({ title: 'Fold the others into kites', text: 'Fold the lower edges of the other two diamonds to their middle creases.' }, (s) => {
-    [1, 2].forEach((i) => {
-      const [x, z] = centres[i];
-      const d = halves[i];
-      for (const sx of [-1, 1]) s.edgeOnto([table(x, z + d), table(x + sx * d, z)], [table(x, z + d), table(x, z - d)], { title: '', only: kites[i] });
-    });
-  });
-
-  // The snout: the body's top point blunted, its tip folded behind. Then all three folded in half, the body's flaps
-  // going inside.
   const top = -k + SNOUT;
   r.along(T(-1, top), T(1, top), T(0, -k), {
     title: 'Blunt the top point',
-    text: 'Fold the tip of the big diamond’s top point behind, a little way down: the end of the snout.',
+    text: 'Fold the tip of the top point behind, a little way down: the end of the snout.',
     kind: 'mountain',
-    only: body,
   });
-  r.together({ title: 'Fold them in half', text: 'Fold the left half of the body, the tail and the arms behind, along their middle creases.' }, (s) => {
-    kites.forEach((only, i) => {
-      const [x, z] = centres[i];
-      s.along(table(x, z - 2), table(x, z + 2), table(x - 0.1, z), { title: '', kind: 'mountain', only });
-    });
-  });
+  r.turnOver('Turn the paper over.');
+  // Folded in half, the flaps outside, its back (the fold) on the right and its front on the left until it stands.
+  r.along(T(0, -1), T(0, 1), T(0.1, 0), { title: 'Fold in half', text: 'Fold the right half over onto the left.' });
 
-  // The head: the blunt top turned out round the outside, along the line halving straight up the back (up the table,
-  // once it stands) and where the head points: forwards and a little down.
-  const root: Vec2 = [bx, bz + top + HEAD];
-  const headDir: Vec2 = [Math.cos(rad(HEAD_DOWN)), Math.sin(rad(HEAD_DOWN))];
-  const along = Math.hypot(headDir[0], headDir[1] - 1);
-  const crease: Vec2 = [headDir[0] / along, (headDir[1] - 1) / along];
+  // The tail: the bottom point, freed by the snip but at the back, pushed back in between the layers on the crease from
+  // the snip's end up to the back, so it sticks out behind. The crease takes everything on the body's side of its
+  // line, and past it only what's below the snip: a compound fold creases where the pieces it cuts on both sides of its
+  // line pass its test, so the line, carried on past the snip's end, creases nothing.
+  const start: Vec2 = [-q - 0.01, SNIP_FRONT];
+  const end: Vec2 = [-SNIP_END[0], SNIP_END[1]];
+  r.cut(T(...start), T(...end), {
+    title: 'Snip across the chest',
+    text: 'With scissors, snip through every layer from the front, just below the flaps, down almost to the back. Leave a little uncut at the back.',
+  });
+  // The snip's own line, carried on to the back: any other line from its end leaves a sliver of paper between the two
+  // that doesn't fold again the same way from the file.
+  const tailRoot: Vec2 = [0, end[1] - (end[0] * (end[1] - start[1])) / (end[0] - start[0])];
+  const below = (p: Vec2) => sideOf(start, end, p) < 0;
+  const bodySide = sideOf(tailRoot, end, [-0.2, -0.3]);
+  const tailCrease = r.lying((p) => sideOf(tailRoot, end, p) === bodySide || below(p));
   r.collapse(
     {
-      title: 'Outside-reverse-fold the head',
-      text: 'Open the blunt top a little and wrap it round the outside, so it points forwards and a little down: the head.',
+      title: 'Reverse-fold the tail',
+      text: 'Push the bottom point back between the layers, on the line carrying the snip on to the back, so it sticks out behind: the tail.',
       kind: 'reverse',
     },
-    [{ through: [table(...root), table(root[0] + crease[0], root[1] + crease[1])], kind: 'outside', only: body }],
-    r.sheetAt([bx + 0.05, bz], body),
-  );
-  // The feet: the bottom point turned out round the outside, pointing forwards and down.
-  const heel: Vec2 = [bx, bz + k - FOOT];
-  const turn = rad(FOOT_TURN);
-  r.collapse(
-    {
-      title: 'Outside-reverse-fold the feet',
-      text: 'Open the bottom point a little and wrap it round the outside, so it points forwards, its tip level with the corner behind it: the feet.',
-      kind: 'reverse',
-    },
-    [{ through: [table(...heel), table(heel[0] + Math.sin(turn), heel[1] + Math.cos(turn))], kind: 'outside', only: body }],
-    r.sheetAt([bx + 0.05, bz], body),
+    [{ through: [T(...tailRoot), T(...end)], kind: 'inside', only: tailCrease }],
+    r.sheetAt([-0.05, -0.1]),
   );
 
-  // The face, each side: an eye, and a row of teeth zigzagging just above the head's lower edge from the snout back.
-  // The head's lower edge runs from where it turns along `headDir`; up the head is square to it.
-  const up: Vec2 = [headDir[1], -headDir[0]];
-  const onHead = (a: number, b: number): Vec2 => [root[0] + a * headDir[0] + b * up[0], root[1] + a * headDir[1] + b * up[1]];
-  const ring = ([x, z]: Vec2, radius: number): Vec2[] => Array.from({ length: 12 }, (_, i) => [x + radius * Math.cos((i * Math.PI) / 6), z + radius * Math.sin((i * Math.PI) / 6)]);
+  // The legs: the flaps folded down as the whale folds its fins, but on the line straight across the middle, so each
+  // hangs straight down along the back. The flaps are the side corners' halves below the line from the side corners up
+  // and out at 45°, as the whale picks them; the one on the right half lies on top.
+  const flap = (s: number) => (c: Vec2) => {
+    const [x0, z] = D(c);
+    const x = s * x0;
+    return x > q - 1e-9 && z > -(x - q) - 1e-9;
+  };
+  const beforeLegs = r.current;
+  r.together(
+    { title: 'Fold the legs down', text: 'Fold the flap on this side down on the line straight across the middle, so it hangs down: a leg. Fold the flap behind down the same way.' },
+    (s) => {
+      s.along(T(0, 0), T(1, 0), paper(...sheet(-k, 0)), { title: '', only: flap(-1) });
+      s.along(T(0, 0), T(1, 0), paper(...sheet(k, 0)), { title: '', kind: 'mountain', only: flap(1) });
+    },
+  );
+  const isLeg = movedSince(beforeLegs);
+
+  // The arms: a snip down from the neck's front edge into the shoulder, and the strip in front of it (a leaf each side)
+  // swung forwards and down on the line from the snip's end rising to the front edge. Everything in front of the snip's
+  // line is picked; the fold moves only what's past the line it folds on.
+  const E1: Vec2 = [(-q * (k - ARM_TOP)) / k - 0.01, -ARM_TOP];
+  const S0: Vec2 = [-SHOULDER[0], -SHOULDER[1]];
+  r.cut(T(...E1), T(...S0), {
+    title: 'Snip the arms',
+    text: 'Snip through every layer from the front edge of the neck down into the shoulder, nearly parallel to the edge.',
+    only: (c) => !isLeg(c),
+  });
+  const hinge: Vec2 = [S0[0] - Math.cos(rad(ARM_HINGE)), S0[1] - Math.sin(rad(ARM_HINGE))];
+  const front = sideOf(S0, E1, [-0.3, -0.2]);
+  const armSide = r.lying((p) => sideOf(S0, E1, p) === front);
+  // A point in the middle of an arm: halfway between the snip and the front edge, a third of the way up.
+  const zm = S0[1] + 0.35 * (E1[1] - S0[1]);
+  const xCut = S0[0] + ((zm - S0[1]) * (E1[0] - S0[0])) / (E1[1] - S0[1]);
+  const mid: Vec2 = [(xCut + (-q * (k + zm)) / k) / 2, zm];
+  const leaf = (s: number) => (c: Vec2) => armSide(c) && !isLeg(c) && s * D(c)[0] > 0;
+  const armAt = [1, -1].map((s) => r.sheetAt(mid, leaf(s)));
+  r.together(
+    { title: 'Fold the arms forward', text: 'Fold the strip in front of the snip forwards and down, on a line from the end of the snip up to the front edge: an arm. Fold the strip behind the same way.' },
+    (s) => {
+      s.along(T(...S0), T(...hinge), armAt[0], { title: '', only: leaf(1) });
+      s.along(T(...S0), T(...hinge), armAt[1], { title: '', kind: 'mountain', only: leaf(-1) });
+    },
+  );
+
+  // The head: the blunt top turned out round the outside on the line halving straight up and straight forwards.
+  const root: Vec2 = [0, top + HEAD];
+  r.collapse(
+    { title: 'Outside-reverse-fold the head', text: 'Open the blunt top a little and wrap it round the outside, so it points forwards: the head.', kind: 'reverse' },
+    [{ through: [T(...root), T(root[0] - 1, root[1] - 1)], kind: 'outside' }],
+    r.sheetAt([-0.05, -0.1]),
+  );
+
+  // The plates: each a tab of the back, snipped from the back down and forwards, pushed out backwards between the
+  // layers on the crease from the snip's end back up to the back, so it stands up and back behind it. Each crease takes
+  // everything on the body's side of its line, and past it only the tab behind the snip.
+  const tabs = PLATES.map(([high, long]) => {
+    const A: Vec2 = [0.01, -high];
+    const C: Vec2 = [0, -high + long];
+    const B: Vec2 = [C[0] - PLATE_REACH * Math.sin(rad(PLATE_SLANT)), C[1] + PLATE_REACH * Math.cos(rad(PLATE_SLANT))];
+    return { A, B, C };
+  });
+  r.together({ title: 'Snip the plates', text: 'Snip through every layer from the back edge below the head down and a little forwards, twice, the second lower down.' }, (s) => {
+    for (const { A, B } of tabs) s.cut(T(...A), T(...B), { title: '', only: (c) => !isLeg(c) });
+  });
+  // Each crease picks whole faces, as the paper lies now: those wholly on the body's side of its line, and those behind
+  // the snip that its line crosses (between the back and the snip's end, as the line runs behind the snip there) or that
+  // lie wholly on the tab's side of it. Picked by
+  // their pieces instead, as the fold cuts them, the faces it records don't fold again the same way from the file.
+  const tabFaces = ({ A, B, C }: { A: Vec2; B: Vec2; C: Vec2 }) => {
+    const behind = sideOf(A, B, [0.05, (A[1] + B[1]) / 2]);
+    const tabSide = sideOf(C, B, A);
+    const len = Math.hypot(B[0] - C[0], B[1] - C[1]);
+    const along = (p: Vec2) => ((p[0] - C[0]) * (B[0] - C[0]) + (p[1] - C[1]) * (B[1] - C[1])) / len;
+    const cross = (a: Vec2, b: Vec2, p: Vec2) => (p[0] - a[0]) * (b[1] - a[1]) - (p[1] - a[1]) * (b[0] - a[0]);
+    const patches = toFlat(r.current)
+      .filter((f) => {
+        if (isLeg(centre(f.paper))) return false;
+        const sides = f.world.map((p) => sideOf(C, B, p));
+        // Wholly on the body's side: held, with the paper the fold is anchored on.
+        if (sides.every((v) => v !== tabSide)) return true;
+        if (sideOf(A, B, centre(f.world)) !== behind) return false;
+        if (sides.every((v) => v === tabSide)) return centre(f.world)[1] < B[1];
+        // Crossed by the line: only between the back and the snip's end, wherever its edges cross it.
+        const crossings = f.world.flatMap((p, i) => {
+          const q2 = f.world[(i + 1) % f.world.length];
+          const [dp, dq] = [cross(C, B, p), cross(C, B, q2)];
+          if ((dp > 0) === (dq > 0) || dp === dq) return [];
+          const t = dp / (dp - dq);
+          return [along([p[0] + t * (q2[0] - p[0]), p[1] + t * (q2[1] - p[1])])];
+        });
+        return crossings.every((x) => x > -1e-6 && x < len + 1e-6);
+      })
+      .map((f) => f.paper);
+    return (c: Vec2) => patches.some((poly) => inside(poly, c));
+  };
+  const tabCreases = tabs.map((tab) => ({ through: [T(...tab.C), T(...tab.B)] as [At, At], kind: 'inside' as const, only: tabFaces(tab) }));
+  const beforePlates = r.current;
+  tabCreases.forEach((c, i) =>
+    r.collapse(
+      i
+        ? { title: 'Reverse-fold the other plate', text: 'And the strip behind the lower snip, the same way.', kind: 'reverse' }
+        : {
+            title: 'Reverse-fold a plate',
+            text: 'Push the strip behind the upper snip out backwards between the layers, on a line from the end of the snip back up to the back, so it stands up behind: a plate.',
+            kind: 'reverse',
+          },
+      [c],
+      r.sheetAt([-0.1, -0.1]),
+    ),
+  );
+  const isPlate = movedSince(beforePlates);
+
+  // The face, each side: an eye, and a row of teeth just above the head's lower edge from the snout back. The head's
+  // lower edge runs forwards (the table's −x) from where it turns; up the head is up the table.
+  const onHead = (a: number, b: number): Vec2 => [root[0] - a, root[1] - b];
+  // A ring of points round a centre, starting on the snout's side: a mark goes on the paper at its first point.
+  const ring = ([x, z]: Vec2, radius: number): Vec2[] => Array.from({ length: 12 }, (_, i) => [x - radius * Math.cos((i * Math.PI) / 6), z + radius * Math.sin((i * Math.PI) / 6)]);
   const eye = onHead(...EYE);
+  // The pupil a little towards the snout, under a brow slanting down to the front, drawn from its front end.
+  const pupil: Vec2 = [eye[0] - EYE_SIZE * 0.2, eye[1]];
+  const brow: Vec2[] = [onHead(EYE[0] + EYE_SIZE * 1.6, EYE[1] + EYE_SIZE * 1.1), onHead(EYE[0] - EYE_SIZE * 1.1, EYE[1] + EYE_SIZE * 1.7)];
   const teeth = Array.from({ length: 7 }, (_, i) => onHead(HEAD - 0.012 - i * 0.022, i % 2 ? 0.026 : 0.007));
-  const eyePaper = r.sheetAt(eye, body);
-  const teethPaper = teeth.map((p) => r.sheetAt(p, body));
-  r.draw({ title: 'Draw a face', text: 'Draw a fierce eye and a row of sharp teeth on the head.' }, [{ fill: ring(eye, 0.016) }, { line: teeth }]);
-  r.move({ title: 'Turn the body over', text: 'Turn the body over, left to right.' }, body, { flip: true });
-  r.draw({ title: 'Draw the other side of the face', text: 'And an eye and teeth on this side.' }, [
-    { fill: ring(r.where(eyePaper), 0.016) },
-    { line: teethPaper.map((p) => r.where(p)) },
-  ]);
-  r.move({ title: 'Turn it back', text: 'Turn the body back over.' }, body, { flip: true });
+  const [eyePaper, pupilPaper] = [r.sheetAt(eye), r.sheetAt(pupil)];
+  const browPaper = brow.map((p) => r.sheetAt(p));
+  const teethPaper = teeth.map((p) => r.sheetAt(p));
+  const face = (at: (p: Vec2) => Vec2) => [
+    { fill: ring(at(eye), EYE_SIZE), colour: BONE },
+    { fill: ring(at(pupil), EYE_SIZE * 0.5) },
+    { line: brow.map(at) },
+    { line: teeth.map(at) },
+  ];
 
-  // The plates: five small squares, as diamonds, folded in half top to bottom into triangles.
-  r.together({ title: 'Start the plates', text: 'Take the five little squares, pale side up, and turn each so a corner points towards you.' }, (s) => {
-    for (const only of plates) s.move({ title: '' }, only, { degrees: 45 });
-  });
-  const plateCentres = PLATES.map((_, i) => r.where(paper(20 + 10 * i, 0)));
-  r.together({ title: 'Fold the plates in half', text: 'Fold each little diamond in half, top corner down to the bottom one, into a triangle.' }, (s) => {
-    plates.forEach((only, i) => {
-      const [x, z] = plateCentres[i];
-      const h = PLATES[i] * Math.SQRT1_2;
-      s.onto(table(x, z - h), table(x, z + h), { title: '', only });
+  // The colours, on the side facing up. A fill goes on the paper of the face at its first point, so each is cut to a face
+  // and starts just inside one of its edges where that face lies on top: the plates' faces whole, and the chest's strip
+  // along the front edge as it crosses each face.
+  const clipTo = (subject: Vec2[], by: Vec2[]): Vec2[] => {
+    const sense = Math.sign(by.reduce((t, p, n) => t + p[0] * by[(n + 1) % by.length][1] - by[(n + 1) % by.length][0] * p[1], 0));
+    let out = subject;
+    for (let n = 0; n < by.length && out.length; n++) {
+      const [a, b] = [by[n], by[(n + 1) % by.length]];
+      const side = (p: Vec2) => sense * ((b[0] - a[0]) * (p[1] - a[1]) - (b[1] - a[1]) * (p[0] - a[0]));
+      const next: Vec2[] = [];
+      out.forEach((p, m) => {
+        const q2 = out[(m + 1) % out.length];
+        const [sp, sq] = [side(p), side(q2)];
+        if (sp >= 0) next.push(p);
+        if (sp >= 0 !== sq >= 0) {
+          const t = sp / (sp - sq);
+          next.push([p[0] + t * (q2[0] - p[0]), p[1] + t * (q2[1] - p[1])]);
+        }
+      });
+      out = next;
+    }
+    return out;
+  };
+  const fills = (pick: (c: Vec2) => boolean, area: Vec2[] | null, colour: string) => {
+    const faces = toFlat(r.current).sort((a, b) => b.layer - a.layer);
+    return faces.flatMap((f) => {
+      if (!pick(centre(f.paper))) return [];
+      const piece = area ? clipTo(area, f.world) : f.world;
+      if (piece.length < 3) return [];
+      const c = centre(piece);
+      for (let n = 0; n < piece.length; n++) {
+        const [a, b] = [piece[n], piece[(n + 1) % piece.length]];
+        const m: Vec2 = [(a[0] + b[0]) / 2 + (c[0] - (a[0] + b[0]) / 2) * 1e-3, (a[1] + b[1]) / 2 + (c[1] - (a[1] + b[1]) / 2) * 1e-3];
+        if (faces.find((g) => inside(g.world, m)) === f) return [{ fill: [m, ...piece.slice(n + 1), ...piece.slice(0, n + 1)], colour }];
+      }
+      return [];
     });
-  });
+  };
+  const frontEdge = (z: number) => (-q * (k + z)) / k;
+  const chest: Vec2[] = [
+    [frontEdge(-CHEST_TOP) - 0.02, -CHEST_TOP],
+    [frontEdge(-0.005) - 0.02, -0.005],
+    [frontEdge(-0.005) + CHEST_WIDE[0], -0.005],
+    [frontEdge(-CHEST_TOP) + CHEST_WIDE[1], -CHEST_TOP],
+  ];
+  const colours = (strip: Vec2[]) => [...fills((c) => !isPlate(c) && !isLeg(c), strip, CHEST), ...fills(isPlate, null, BONE)];
+  r.draw(
+    { title: 'Draw a face and colour it', text: 'Draw a pale eye with a dark pupil and a scowling brow, and a row of sharp teeth, on the head. Colour the plates pale and the chest light green.' },
+    [...colours(chest), ...face((p) => p)],
+  );
+  r.move({ title: 'Turn the kaiju over', text: 'Turn the kaiju over, left to right.' }, () => true, { flip: true });
+  // Turned over left to right, the chest's strip lies mirrored about the line halfway between the eye and where it went.
+  const mirror = eye[0] + r.where(eyePaper)[0];
+  const turned = new Map<Vec2, Vec2>([
+    [eye, r.where(eyePaper)],
+    [pupil, r.where(pupilPaper)],
+    ...brow.map((p, n): [Vec2, Vec2] => [p, r.where(browPaper[n])]),
+    ...teeth.map((p, n): [Vec2, Vec2] => [p, r.where(teethPaper[n])]),
+  ]);
+  r.draw({ title: 'Do the same on this side', text: 'And the eye, teeth, plates and chest on this side.' }, [
+    ...colours(chest.map(([x, z]): Vec2 => [mirror - x, z])),
+    ...face((p) => turned.get(p)!),
+  ]);
+  r.move({ title: 'Turn it back', text: 'Turn the kaiju back over.' }, () => true, { flip: true });
 
-  // Standing up: the body on its feet, the table's −z going up and x forwards (x × up is −z).
-  const floor = Math.max(...toFlat(r.current).filter((f) => body(f.paper[0])).flatMap((f) => f.world.map((p) => p[1])));
-  const world = ([x, z]: Vec2): Vec3 => [x - bx, floor - z + 0.003, 0];
-  // The tail: its kite's half, wide end against the back, tilted so its side corner and its tip rest on the table: its
-  // fold rises 22.5° to the back. The table's z (down the fold) goes back and down, its x (out to the side corner)
-  // forwards and down.
-  const [tx, tz] = centres[1];
-  const rise = Math.PI / 8;
-  const tHigh = 2 * t * Math.sin(rise) + 0.003;
-  // The arms: their kite's half, wide end just in front of the chest's corner, its fold (the table's z) pointing
-  // forwards and down, its side corner (the table's x) below, in front of the chest's lower edge.
-  const [ax, az] = centres[2];
-  const armA = rad(ARM_DOWN);
-  const chest = world([bx + q, bz]);
-  // A kite folded in half with its halves opened `open` degrees each side of its fold: its sheet's halves either side
-  // of the diagonal from its wide end to its point.
-  const opened = (only: (c: Vec2) => boolean, u0: number, [x, z]: Vec2, open: number): ShapeBend[] =>
-    [1, -1].map((s) => ({
-      through: [table(x, z - 1), table(x, z + 1)],
-      moving: table(x + 0.02, z),
-      degrees: s * open,
-      only: (c: Vec2) => only(c) && c[0] - u0 + c[1] > 0 === s > 0,
-    }));
-  // The back plates: each one's fold up the back (the table's x going up), its point out behind (z going back), in a
-  // row from just below where the head turns.
-  const plateRow = BACK_PLATES.reduce((sum, s) => sum + s * Math.SQRT2 + PLATE_GAP, 0);
-  const neck = world(root)[1] - 0.01;
+  // Standing up in the body's plane, its front (the table's −x) forwards and the table's −z up. It rests on the legs' tips
+  // and the tail's root, level, the tail's tip a little above; each leg turns out to its own side below the knee.
+  const floor = Math.max(...toFlat(r.current).flatMap((f) => f.world.map((p) => p[1])));
+  const splay: ShapeBend[] = [1, -1].map((s) => ({
+    through: [T(-1, KNEE), T(1, KNEE)],
+    moving: T(-0.05, KNEE + 0.05),
+    degrees: s * SPLAY,
+    only: (c: Vec2) => isLeg(c) && s * D(c)[0] > 0,
+  }));
   return r
-    .assemble({ title: 'Stand it up', text: 'Stand the body up on its feet, its back upright and the head looking ahead.' }, [
-      { only: body, pose: { from: table(bx, floor), to: [0, 0.003, 0], x: [1, 0, 0], up: [0, 0, 1] } },
+    .assemble({ title: 'Stand it up', text: 'Stand the kaiju up on its legs, a little apart, its tail out behind. Roar!' }, [
+      { only: () => true, bends: splay, pose: { from: T(0, floor), to: [0, 0.003, 0] as Vec3, x: [-1, 0, 0], up: [0, 0, -1] } },
     ])
-    .assemble({ title: 'Put the tail on', text: 'Lay the tail behind, its fold on top, rising from the table to the back of the body, and open its sides a little.' }, [
-      { only: tail, bends: opened(tail, 10, centres[1], TAIL_OPEN), pose: { from: table(tx, tz - t), to: [-0.004, tHigh, 0], x: [Math.sin(rise), -Math.cos(rise), 0], up: [0, 0, 1] } },
-    ])
-    .assemble({ title: 'Put the arms on', text: 'Set the arms on the front of the chest, pointing forwards and down, and open them out, one to each side.' }, [
-      {
-        only: arms,
-        bends: opened(arms, 90, centres[2], ARM_OPEN),
-        pose: { from: table(ax, az - ARM), to: [chest[0] + ARM_OFF, chest[1], 0], x: [-Math.sin(armA), -Math.cos(armA), 0], up: [0, 0, -1] },
-      },
-    ])
-    .assemble(
-      {
-        title: 'Put the plates on',
-        text: 'Stand three plates up the back, their folds against it and their points out behind, the biggest in the middle, and two along the top of the tail. Roar!',
-      },
-      [
-        ...BACK_PLATES.map((size, i) => {
-          const below = BACK_PLATES.slice(0, i).reduce((sum, s) => sum + s * Math.SQRT2 + PLATE_GAP, 0);
-          const y = neck - plateRow + below + (size * Math.SQRT2) / 2;
-          return { only: plates[i], pose: { from: table(...plateCentres[i]), to: [-0.003, y, 0] as Vec3, x: [0, 1, 0] as Vec3, up: [0, 0, -1] as Vec3 } };
-        }),
-        // Along the tail's fold, which falls back from the body at `rise`: each plate's fold along it, its point
-        // standing up square to it.
-        ...TAIL_PLATES.map(([, from], j) => {
-          const [c, s] = [Math.cos(rise), Math.sin(rise)];
-          const to: Vec3 = [-0.004 - from * c - 0.003 * s, tHigh - from * s + 0.003 * c, 0];
-          const i = BACK_PLATES.length + j;
-          return { only: plates[i], pose: { from: table(...plateCentres[i]), to, x: [c, s, 0] as Vec3, up: [0, 0, -1] as Vec3 } };
-        }),
-      ],
-    )
     .build();
 }

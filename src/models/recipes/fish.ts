@@ -69,7 +69,7 @@ export function fish() {
   const tip: Vec2 = [P[0], P[1] - 0.4];
   r.along(table(...edge), table(P[0], (P[1] + tip[1]) / 2), table(tip[0], tip[1] + 0.02), {
     title: 'Fold the tail’s tip to the left',
-    text: 'Fold the top of the tail back over to the left. How far sets the size of the tail.',
+    text: 'Fold the top of the tail back over to the left. Fold as much of it as you like: that decides how big the tail is.',
     only: tail,
   })
     .turnOver('Turn the fish over from left to right.');
