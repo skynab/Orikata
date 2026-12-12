@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { poseAt, stepTransition } from '../animate';
+import { affine } from '../animate/motion';
+import { within } from '../animate/transition';
 import { guidesFor } from '../guides';
 import { paper, Recipe } from '../recipe';
 import { thumbnailSvg } from '../thumbnail';
@@ -75,5 +77,32 @@ describe('playing a bend', () => {
     expect(svg.match(/<polygon/g)!.length).toBe(step.frame.faces_vertices.length);
     expect(lines).toBeLessThan(step.frame.faces_vertices.length);
     expect(lines).toBeGreaterThan(0);
+  });
+});
+
+describe('opening a fold bent on the way', () => {
+  // Folded in half, then in half again bent on the way, then both opened at once: the second fold opens first.
+  const opened = new Recipe({ id: 'unbend', title: 'Unbend', sheet })
+    .onto(paper(0, -0.5), paper(0, 0.5), { title: 'Fold in half' })
+    .onto(paper(0.5, 0.5), paper(-0.5, 0.5), { title: 'And in half again', bent: { mesh: 0.125 } })
+    .unfold({ title: 'Open it up', to: 0 })
+    .build();
+
+  it('plays the bent paper backwards, each face where its corners’ triangles put them', () => {
+    const forward = stepTransition(opened, 2);
+    const part = stepTransition(opened, 3).path!.parts[0];
+    expect(part.backwards && 'corners' in part.backwards).toBe(true);
+    let off = 0;
+    for (const s of [0.25, 0.5, 0.75]) {
+      const [pose, bent] = [poseAt(part, s), poseAt(forward, 1 - s)];
+      part.faces.forEach((f, i) =>
+        f.paper.forEach((p, c) => {
+          const n = within(forward.faces, p);
+          off = Math.max(off, dist(pose[i][c], affine(forward.faces[n].paper, bent[n])(p)));
+        }),
+      );
+    }
+    // Rigid, the faces can't bend as the triangles do, but they stay within a layer of them.
+    expect(off).toBeLessThan(0.0007);
   });
 });

@@ -74,9 +74,8 @@ export const GRAZES: Record<string, Record<number, number>> = {
   heart: { 12: 0.0055 },
   // (The seal came off on 2 December 2026: folded in half behind, its flaps outside the body as origami.me's diagrams
   // have them, and its neck and tail bent on the way.)
-  // The open sink, as it closes up, and opening it out (the crimp, 0.025 until 26 November 2026, now plays its
-  // two reverse folds in turn).
-  'folds-lesson': { 65: 0.0045, 66: 0.0045 },
+  // (The folds lesson came off on 11 December 2026: its open sink bent on the way, and opened out again unbending, 2.6
+  // layers each, from 5.9. Its crimp, 0.025 until 26 November 2026, plays its two reverse folds in turn.)
   // Folded from a square since 6 December 2026, as Kids Web Japan folds it. Folding the sides in: the front legs stand
   // out from the head at 30°, as its diagrams show them, so their outer corners reach past the folds, and the head's
   // corners turning in must tuck in under them, paper starting under a flap's edge (docs/lift-aside-plan.md). Rigid,

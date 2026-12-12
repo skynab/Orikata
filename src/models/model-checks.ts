@@ -48,6 +48,7 @@ export const SLOW: Record<string, number> = {
   tulipBloom: 70,
   pirateHat: 65,
   cup: 60,
+  foldsLesson: 60,
   heart: 50,
   penguin: 30,
   fan: 20,

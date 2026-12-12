@@ -79,8 +79,12 @@ export interface Transition {
   blend?: { moves: Motion[]; vertices: number[][] };
   /** Poses worked out some other way than by motions, as each copy of a unit folding as the first one did. */
   replay?: (s: number) => Vec3[][];
-  /** A step played from its end back to its start (see `unfoldingBackwards`), and each face's face in it. */
-  backwards?: { t: Transition; ancestors: number[] };
+  /**
+   * A step played from its end back to its start (see `unfoldingBackwards`), and each face's face in it; or, for a
+   * fold bent on the way (its faces the triangles of bent paper, finer than these), for each corner of each face the
+   * triangle its paper lies in, the face set rigidly where they put its corners.
+   */
+  backwards?: { t: Transition; ancestors: number[] } | { t: Transition; corners: number[][] };
   /** Faces of separate paper that stay on the table while the rest lifts off it (see Motion.lift). */
   grounded?: boolean[];
   /**
