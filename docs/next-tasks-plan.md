@@ -106,8 +106,9 @@ way, 26 November to 4 December), the dolphin and the whale's fins (turned down, 
 after it had come back on), the folds lesson (its open sink bent on the way, and opened out again unbending, 11
 December) and the jumping frog (its tuck and its squash bent on the way, 11 December: a tuck bent on the way now
 follows the way it's tucked in). The other lists: `RESTS` (through paper at rest) keeps the rainbow
-chain and shallow lid, `TEARS` (coming apart as it plays) the lily, and `BREAKS` (apart at rest) the fast glider and
-navy plane. The clipping plan's Progress (`docs/clipping-plan.md`) has every step tried since. The table is as
+chain and shallow lid, `TEARS` (coming apart as it plays) the lily, and `BREAKS` (apart at rest) the navy plane
+(20.0 layers; the fast glider off on 12 December, its body's tail no longer stood at the far side of the body as the
+wings open). The clipping plan's Progress (`docs/clipping-plan.md`) has every step tried since. The table is as
 measured on 11 November, each entry allowing a little more (the frog's tightened from 0.013 to 0.011):
 
 | Model | Depth | Where |
@@ -381,6 +382,7 @@ themed icon. The screenshots wait for the phones.
 | Models | 21–22 November: OrigamiOK's advanced batch done, origami.me's eight paused at five (see 5). 23 November: coloured pen marks, and the chicken's comb, kimono's obi and parrot's beak drawn with them. 24 November: Orikata's own swallow, and pinches (the chicken's landmarks). 25 November: the chicken's comb folded as origami.me folds it, and the horse, both worked out from origami.me's diagrams looked at as pictures. |
 | Studio, rows 6 and the open questions | Done 11 November: bend with crease goals, share links, a first-visit tour, a note on phones, Submit hidden (`docs/studio-plan.md`). |
 | Grazes, the open sink | 11 December: the folds lesson's open sink bent on the way, and opened out again playing the bent paper backwards: 5.9 layers to 2.6, the lesson off `GRAZES` (`docs/clipping-plan.md`, Progress). |
+| Breaks, the fast glider | 12 December: off `BREAKS`. Opening the wings, the body's layers now stand on the side of the wing each is joined to, packed out from the hinge (`standing` in `src/fold/shape.ts`), so its tail, one layer a side, stands beside the hinge as the sheet next to it does, not 10.5 and 11.5 layers out on one side: 14.6 layers apart to 11.7. The navy plane's two such layers moved too (20.7 to 20.0, its entry tightened), the crane's body as its wings spread 2 layers across (its widest gap there 8.1 to 6.3) and one face of the kusudama's loop half a layer; no other model's files changed (`docs/clipping-plan.md`, Progress). |
 | Grazes, the jumping frog | 11 December: both its steps bent on the way, the tuck along the way it plays (new: a tuck bent on the way had played rigidly, its bent frames unused): 6.0 and 5.3 layers to 4.9 and 4.8, off `GRAZES`. The other steps still listed were bent again with still paper judged loosely, which took the tuck off: none better (`docs/clipping-plan.md`, Progress). |
 | Unit tests' speed | Done 11 November: 444 s to 217 s, the model checks in four shards (see Smaller). 11 December: CI's 25 to 38 minutes down to 12 here, run as CI's two machines will run it, with the models dealt into eight shards by how long each takes (see Smaller); later the same day, the bend solver twice as fast on the frog's legs, every model's files unchanged. |
 | Clipping | 15 November: paper through paper checked where steps come to rest, `npm run clip-report`, and the squirrel, T-rex, chrysanthemum and kusudama fixed. 20 November: the 3D fox and butterfly fixed at rest; the motion check compares faces meeting at a point, near steps' ends too. What's next is in `docs/clipping-plan.md`. |

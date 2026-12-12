@@ -132,9 +132,12 @@ export const BREAKS: Record<string, number> = {
   // Opening the wings: the body stands on its wings, as thick as the thicker, its layers either side of the hinge,
   // but the wings are many layers thick there, and their bottom layers are joined to the body's foot. (The wing
   // turned over once counted the body's own layers too, which it wrapped round flat: the fast glider 4.1 mm apart,
-  // and the kestrel 1.6 mm, off the list since, both on 28 November 2026.)
-  'fast-glider': 0.0105,
-  'navy-plane': 0.015,
+  // and the kestrel 1.6 mm, off the list since, both on 28 November 2026. The fast glider came off on 12 December
+  // 2026: at its tail, one layer a side, the body's two layers stood 10.5 and 11.5 layers out on one side of the
+  // hinge, packed from the stack's bottom, 14.6 layers off the tailplane; each side is packed out from the hinge now,
+  // so they stand beside it, as the plain sheet next to them does: see `standing` in fold/shape.ts. The navy plane's two
+  // layers that had sunk that way came 8 layers nearer the hinge the same day, its widest gap 20.7 layers to 20.0.)
+  'navy-plane': 0.0145,
   // (The seal's upper flipper, 1.7 mm off, came off on 2 December 2026: it lay inside the body, under its outer layer,
   // and stood on that layer to turn up. Folded in half behind, as origami.me's diagrams have it, its flaps lie
   // outside. The dolphin's and whale's lower fins turned up through the body until 28 November 2026.)

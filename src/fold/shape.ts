@@ -206,7 +206,7 @@ export function shape(
   };
   const nearest = (i: number) => lineOf(order.findLast((k) => moves[k][i]) ?? -1);
   const turnedBy = (i: number) => moves.filter((m) => m[i]).length;
-  const base = new Map<string, { bottom: number; top: number; lifted: boolean; rest: number; beyond: Vec3 | null; between: number | null; level: Map<number, number>; depth: number }>();
+  const base = new Map<string, { bottom: number; top: number; lifted: boolean; rest: number; beyond: Vec3 | null; between: number | null; level: Map<number, number> }>();
   pieces.forEach((_, i) => {
     const k = nearest(i);
     if (!ups[i] || over(i) || cornerOf[i] || turnedBy(i) !== 1 || base.has(k)) return;
@@ -238,14 +238,23 @@ export function shape(
     // the stack, and so is paper turned further on it (a wingtip turned up). Not with a fin, which hangs down
     // through the table at the line until the plane turns over: the paper turned over lies beyond the stack, out
     // of its way, as before (the sprinter's).
-    const flipped = pieces.filter((_, j) => over(j) && nearest(j) === k).map((p) => p.layer);
+    const turnedOver = pieces.filter((_, j) => over(j) && nearest(j) === k);
+    const flipped = turnedOver.map((p) => p.layer);
     const between = flipped.length && lifted ? Math.max(rest, 1 + upside(Math.min(...flipped))) : null;
     // Standing, its layers no longer have the paper either side between them: stacked again by themselves, as thin
     // as their own overlaps allow (the navy plane's body, 45 layers in the whole stack, came half a millimetre nearer
-    // its wings).
-    const packed = between === null ? [] : compact(stack.map((j) => pieces[j]));
-    const level = new Map(stack.map((j, n) => [j, packed[n] ?? 0]));
-    base.set(k, { bottom, top: Math.max(...layers), lifted, rest, beyond: Math.abs(uy) < 0.5 ? [ux * width, 0, uz * width] : null, between, level, depth: Math.max(0, ...packed) });
+    // its wings), each on its own side of the line (see `standing`).
+    const across =
+      between === null
+        ? []
+        : standing(
+            stack.map((j) => pieces[j]),
+            pieces.filter((_, j) => !ups[j]),
+            turnedOver,
+            frame.cuts,
+          );
+    const level = new Map(stack.map((j, n) => [j, across[n] ?? 0]));
+    base.set(k, { bottom, top: Math.max(...layers), lifted, rest, beyond: Math.abs(uy) < 0.5 ? [ux * width, 0, uz * width] : null, between, level });
   });
   // For paper turned on paper turned right over, by the bend its own (the furthest out), the layer on the fold's
   // inside: the top of its stack where that turns it up, the bottom where down.
@@ -281,7 +290,7 @@ export function shape(
             // back (the king bee's second wingtip, November 2026).
             up.map((c, n) => c * (p.layer - overInside.get(ownLine(i))!) * LAYER_GAP + (n === 1 ? upside(p.layer) * LAYER_GAP : 0))
         : stack && b.between !== null
-          ? up.map((c, n) => c * (b.level.get(i)! - b.depth / 2) * LAYER_GAP + (n === 1 ? b.between! * LAYER_GAP : 0))
+          ? up.map((c, n) => c * b.level.get(i)! * LAYER_GAP + (n === 1 ? b.between! * LAYER_GAP : 0))
         : (stack || ribbed) && b.lifted
           ? // Lifted, the fold's inside is the stack's top: it turns about that, its lower layers swinging out round
             // it. Turned about its bottom layer, its upper layers' edges swung in past the crease, through any
@@ -321,6 +330,55 @@ function turn([x, y, z]: Vec3, { line, angle }: Bend): Vec3 {
   const a2 = across * c - y * s;
   const y2 = across * s + y * c;
   return [line.p[0] + along * dx + a2 * nx, y2, line.p[1] + along * dz + a2 * nz];
+}
+
+/**
+ * Where each layer of a stack standing between paper lying still and paper turned right over about the same line (a
+ * plane's body between its wings) stands across that line, in layers: on the still paper's side below 0, on the other
+ * side above. A layer joined to the still paper stands on its side, one joined to the paper turned over on the other,
+ * and one joined to neither on the side of the layers it lies between. Each side is packed out from the line, as thin
+ * as its own overlaps allow, so wherever the stack is thin its layers stand near the line, as paper does. Packed from
+ * the stack's bottom instead, centred on the line, the thin parts sank to the bottom layer's side, all of their layers
+ * far out on it: the fast glider's body at its tail, one layer a side there, stood 10.5 and 11.5 layers out on one
+ * side, 9 layers up, apart from the tailplane it's folded from by 14.6 layers (until 12 December 2026).
+ */
+function standing(stack: FlatFace[], still: FlatFace[], turned: FlatFace[], cuts: Cut[] | undefined): number[] {
+  const overlaps = (a: FlatFace, b: FlatFace) => overlapArea(a.world, b.world) > 1e-7;
+  const joined = (p: FlatFace, to: FlatFace[]) => to.some((q) => joinedSegment(p.paper, q.paper, cuts) !== null);
+  // -1 on the still paper's side, 1 on the other, 0 not known yet.
+  const side = stack.map((p) => (joined(p, still) ? -1 : joined(p, turned) ? 1 : 0));
+  for (let changed = true; changed; ) {
+    changed = false;
+    stack.forEach((p, i) => {
+      if (side[i]) return;
+      const under = stack.some((q, j) => side[j] === -1 && q.layer > p.layer && overlaps(p, q));
+      const over = stack.some((q, j) => side[j] === 1 && q.layer < p.layer && overlaps(p, q));
+      if (under === over) return;
+      side[i] = under ? -1 : 1;
+      changed = true;
+    });
+  }
+  // Any left: the side packing from the bottom puts them on.
+  const packed = compact(stack);
+  const depth = Math.max(0, ...packed);
+  stack.forEach((_, i) => {
+    if (!side[i]) side[i] = packed[i] < depth / 2 ? -1 : 1;
+  });
+  const out = stack.map(() => 0);
+  for (const s of [-1, 1]) {
+    const mine = stack
+      .map((_, i) => i)
+      .filter((i) => side[i] === s)
+      .sort((a, b) => s * (stack[a].layer - stack[b].layer) || a - b);
+    const level = new Map<number, number>();
+    for (const i of mine) {
+      let l = 0;
+      for (const [j, m] of level) if (m + 1 > l && overlaps(stack[i], stack[j])) l = m + 1;
+      level.set(i, l);
+      out[i] = s * (l + 0.5);
+    }
+  }
+  return out;
 }
 
 /**
