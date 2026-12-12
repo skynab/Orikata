@@ -13,8 +13,8 @@ Every model is a recipe in `src/models/recipes`: folds described the way a diagr
 that point"), with the geometry, pictures and animation worked out by the fold engine. No diagram, photo or
 video is copied, and step text is written in Orikata's own words. Where a recipe follows a published tutorial,
 it follows the *sequence of folds*; the wording was spot-checked against the source (heart and fox, October
-2026), then every other model's against its source (10 December 2026, rewording the lines that came close; see
-`docs/launch-legal.md`, "Open before launch", item 4), and doesn't reuse it.
+2026), then every other model's against its source (10 and 11 December 2026, rewording the lines that came close;
+see `docs/launch-legal.md`, "Open before launch", item 4), and doesn't reuse it.
 
 That covers the instructions themselves. Whether a design (the folding sequence and finished form) can be
 protected separately is unsettled, so the rule is to stick to designs nobody owns, or whose owner has let

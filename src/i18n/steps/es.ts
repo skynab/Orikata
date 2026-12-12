@@ -318,12 +318,12 @@ export const es: Record<string, string> = {
     "Dobla el cuerpo hacia arriba",
   "Fold the body up along the bottom of the head, so the back legs point up over it.":
     "Dobla el cuerpo hacia arriba por la base de la cabeza, de modo que las patas traseras apunten hacia arriba sobre ella.",
-  "Fold the top half back down again, making a zigzag pleat. This is the spring.":
-    "Vuelve a doblar la mitad de arriba hacia abajo, haciendo un pliegue en zigzag. Es el muelle.",
+  "Fold the top half back down over the fold, so the body is pleated. The pleat is its spring.":
+    "Dobla la mitad de arriba otra vez hacia abajo sobre el doblez, de modo que el cuerpo quede plisado. El plisado es su muelle.",
   "Turn the frog over.":
     "Dale la vuelta a la rana.",
-  "Draw two little black eyes on the head. Press down on its back and slide your finger off behind it, and it jumps!":
-    "Dibuja dos ojitos negros en la cabeza. Presiona su espalda y desliza el dedo hacia atrás hasta soltarla: ¡salta!",
+  "Draw two little black eyes on the head. Then push its rear end down with a fingertip and flick off: it leaps!":
+    "Dibuja dos ojitos negros en la cabeza. Luego empuja su parte trasera hacia abajo con la punta del dedo y suéltala de golpe: ¡da un brinco!",
   "Collapse into a triangle":
     "Pliégalo en un triángulo",
   "Fold the left side in":

@@ -5,7 +5,7 @@ import type { Vec2 } from '../../fold/types';
  * The jumping frog, from a square folded in half (as Web Japan's Kids Web Japan folds it): a waterbomb base at the
  * top of the strip makes the head, its bottom corners folded up the front legs; the bottom folded up and the sides
  * folded in make the body, whose lower half opens out and folds up into points for the back legs; a pleat across
- * the body is the spring. Press down on its back and slide your finger off to make it jump.
+ * the body is the spring. Push its rear end down with a fingertip and flick off to make it leap.
  */
 export function jumpingFrog() {
   // Folded in half, the sheet is a strip w wide, its middle at x = c: the left half of the sheet lies where it was
@@ -145,13 +145,13 @@ export function jumpingFrog() {
     })
     .along(table(-1, base - q / 2), table(1, base - q / 2), table(c, base - q / 2 - 0.01), {
       title: 'Fold it back down',
-      text: 'Fold the top half back down again, making a zigzag pleat. This is the spring.',
+      text: 'Fold the top half back down over the fold, so the body is pleated. The pleat is its spring.',
       only: ([, v]) => v > 0,
     })
     .turnOver('Turn the frog over.')
     // Its head points away from you, its tip where the waterbomb's middle was: two little black eyes a little way
     // back from the tip, either side of the middle.
-    .draw({ title: 'Draw the eyes', text: 'Draw two little black eyes on the head. Press down on its back and slide your finger off behind it, and it jumps!' }, [
+    .draw({ title: 'Draw the eyes', text: 'Draw two little black eyes on the head. Then push its rear end down with a fingertip and flick off: it leaps!' }, [
       { fill: round([c - 0.045, centre + 0.095], 0.014) },
       { fill: round([c + 0.045, centre + 0.095], 0.014) },
     ])

@@ -54,9 +54,12 @@ designs, CC BY 4.0), `docs/name-choice.md` (the name), `docs/privacy-policy-hist
    or an aside in nearly the tutorial's words), it was reworded: 58 steps in 20 models, the wallet, chicken, horse
    and pajarita throughout, single lines elsewhere (the lessons' openers, the pinwheel's stick, the planes' A4 notes
    and staple tips among them), each translated again. Stock folding words ("fold the bottom corner up to the top
-   corner") were left, as any instructions use them. **Still to compare:** the balloon and jumping frog, whose Kids
-   Web Japan pages refuse automated reading, and the second half of origami.me's beginner's guide (the bird, fish
-   and frog bases in the bases lesson), which was cut short when read.
+   corner") were left, as any instructions use them. The last three were compared on 11 December 2026, read in a
+   browser: the balloon and jumping frog against Kids Web Japan's pages, and the bases lesson's bird, fish and frog
+   bases against the second half of origami.me's beginner's guide. The balloon and the bases were already in
+   Orikata's own words (the frog base's "turn the top right flap over to the left" is stock, and the frog and iris
+   share it). Two of the jumping frog's lines came close and were reworded and translated again: the pleat that makes
+   the spring, and how to make it jump. Every recipe that follows a tutorial has now been compared.
 5. **A lawyer's read** of the privacy policy, the fox decision and the ORIGATA question before charging money.
 
 ## The name (Orikata)

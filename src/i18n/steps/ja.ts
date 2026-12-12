@@ -318,12 +318,12 @@ export const ja: Record<string, string> = {
     "胴を折り上げる",
   "Fold the body up along the bottom of the head, so the back legs point up over it.":
     "頭の下の線で胴を折り上げ、後ろ足が上を向くようにします。",
-  "Fold the top half back down again, making a zigzag pleat. This is the spring.":
-    "上半分をもう一度折り返して、段折りにします。これがばねです。",
+  "Fold the top half back down over the fold, so the body is pleated. The pleat is its spring.":
+    "上半分を折り目のところでまた下へ折り返し、胴を段にします。この段がばねになります。",
   "Turn the frog over.":
     "カエルを裏返します。",
-  "Draw two little black eyes on the head. Press down on its back and slide your finger off behind it, and it jumps!":
-    "頭に小さな黒い目を二つかきます。背中を押して、指を後ろへすべらせて離すと、跳びます！",
+  "Draw two little black eyes on the head. Then push its rear end down with a fingertip and flick off: it leaps!":
+    "頭に小さな黒い目を二つかきます。おしりを指先で押し下げて、ぱっと指を外すと、はねます！",
   "Collapse into a triangle":
     "たたんで三角形にする",
   "Fold the left side in":
