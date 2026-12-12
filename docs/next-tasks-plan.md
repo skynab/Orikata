@@ -99,12 +99,13 @@ the boat are in the gallery, and the iris since 9 December, without bending afte
 20 November). Each one taken off is a small, tested win; the test fails once a model no longer needs its entry, so
 the list can't go stale. Since 27 November the entries are by step.
 
-Still listed on 11 December, ten models: the lily (steps 22, 25, 28, 31; 0.011 at most), swan (13, 0.014), whale
+Still listed on 11 December, nine models: the lily (steps 22, 25, 28, 31; 0.011 at most), swan (13, 0.014), whale
 (21, its tail turning up), frog (44 to 50), shallow masu lid (30), rainbow chain (14, 15), boat (8, 13, 14), horse
-(30, 31), heart (12) and, since it was folded from a square on 6 December, the jumping frog (13, 16). Off since the
-table below: the crane, fox, penguin, pinwheel and swallow (folds bent on the way, 26 November to 4 December), the
-dolphin and the whale's fins (turned down, 28 November), the seal (2 December, after it had come back on) and the
-folds lesson (its open sink bent on the way, and opened out again unbending, 11 December). The other lists: `RESTS` (through paper at rest) keeps the rainbow
+(30, 31) and heart (12). Off since the table below: the crane, fox, penguin, pinwheel and swallow (folds bent on the
+way, 26 November to 4 December), the dolphin and the whale's fins (turned down, 28 November), the seal (2 December,
+after it had come back on), the folds lesson (its open sink bent on the way, and opened out again unbending, 11
+December) and the jumping frog (its tuck and its squash bent on the way, 11 December: a tuck bent on the way now
+follows the way it's tucked in). The other lists: `RESTS` (through paper at rest) keeps the rainbow
 chain and shallow lid, `TEARS` (coming apart as it plays) the lily, and `BREAKS` (apart at rest) the fast glider and
 navy plane. The clipping plan's Progress (`docs/clipping-plan.md`) has every step tried since. The table is as
 measured on 11 November, each entry allowing a little more (the frog's tightened from 0.013 to 0.011):
@@ -377,6 +378,7 @@ themed icon. The screenshots wait for the phones.
 | Models | 21–22 November: OrigamiOK's advanced batch done, origami.me's eight paused at five (see 5). 23 November: coloured pen marks, and the chicken's comb, kimono's obi and parrot's beak drawn with them. 24 November: Orikata's own swallow, and pinches (the chicken's landmarks). 25 November: the chicken's comb folded as origami.me folds it, and the horse, both worked out from origami.me's diagrams looked at as pictures. |
 | Studio, rows 6 and the open questions | Done 11 November: bend with crease goals, share links, a first-visit tour, a note on phones, Submit hidden (`docs/studio-plan.md`). |
 | Grazes, the open sink | 11 December: the folds lesson's open sink bent on the way, and opened out again playing the bent paper backwards: 5.9 layers to 2.6, the lesson off `GRAZES` (`docs/clipping-plan.md`, Progress). |
+| Grazes, the jumping frog | 11 December: both its steps bent on the way, the tuck along the way it plays (new: a tuck bent on the way had played rigidly, its bent frames unused): 6.0 and 5.3 layers to 4.9 and 4.8, off `GRAZES`. The other steps still listed were bent again with still paper judged loosely, which took the tuck off: none better (`docs/clipping-plan.md`, Progress). |
 | Unit tests' speed | Done 11 November: 444 s to 217 s, the model checks in four shards (see Smaller). 11 December: CI's 25 to 38 minutes down to 12 here, run as CI's two machines will run it, with the models dealt into eight shards by how long each takes (see Smaller); later the same day, the bend solver twice as fast on the frog's legs, every model's files unchanged. |
 | Clipping | 15 November: paper through paper checked where steps come to rest, `npm run clip-report`, and the squirrel, T-rex, chrysanthemum and kusudama fixed. 20 November: the 3D fox and butterfly fixed at rest; the motion check compares faces meeting at a point, near steps' ends too. What's next is in `docs/clipping-plan.md`. |
 | Grazes | 11 November: the seal off the list (landing in order over up to 0.8 of a step), the frog's entry tightened, every depth measured again (see 2). |

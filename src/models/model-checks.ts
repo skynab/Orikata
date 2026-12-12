@@ -34,6 +34,8 @@ export const SLOW: Record<string, number> = {
   pinwheel: 230,
   kusudama: 210,
   crane: 210,
+  // Two steps bent on the way since 11 December 2026 (15 s before).
+  jumpingFrog: 200,
   boat: 170,
   rainbowChain: 150,
   chrysanthemum: 140,
@@ -54,7 +56,6 @@ export const SLOW: Record<string, number> = {
   fan: 20,
   lily: 20,
   masuShallowLid: 15,
-  jumpingFrog: 15,
   crab: 10,
   iris: 10,
 };

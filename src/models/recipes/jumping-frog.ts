@@ -81,6 +81,10 @@ export function jumpingFrog() {
       [-1, 1].map((side) => ({ through: line([c + side * q, -1], [c + side * q, 1]), kind: 'valley' as const, only: (p: Vec2) => !flap(p) })),
       paper(-0.25, 0.1),
       flap,
+      // Bent on the way, still paper judged loosely: rigid, the sides fold up through the legs' corners, which lie on
+      // them, and then settle in under them, 6.0 layers through. Bent along the same way, the legs' corners give way:
+      // 4.8 layers, stretching 0.1% (December 2026). Judged exactly, 5.6; with edges kept apart too, 5.7.
+      { still: 'loose' },
     )
     .crease(paper(-0.25, base + w / 2), table(c, base), {
       title: 'Crease the body',
@@ -110,6 +114,11 @@ export function jumpingFrog() {
       }),
     ],
     paper(-0.25, 0.05),
+    undefined,
+    // Bent on the way: rigid, the side flaps' layers either side of the bottom fold meet at its outer corner, through
+    // 5.3 layers for a moment as they open out. Bent, they give way there: 4.6 layers, stretching 0.2% (December
+    // 2026). With edges kept apart too it goes deeper, 5.2.
+    {},
   );
 
   // The paper that came up in front: the middle's lower half, and the parts of the side flaps that opened out

@@ -17,6 +17,6 @@
 
 export type { FaceTrack, Motion, Transition } from './types';
 export { transition, transitionBetween } from './transition';
-export { playedTo, stepTransition, transitionVia } from './steps';
+export { playedTo, stepTransition, transitionVia, tuckPath } from './steps';
 export { fixedPose, partedBy, poseAt, together } from './pose';
 export { affine, move, stepBound } from './motion';

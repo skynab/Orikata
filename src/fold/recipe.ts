@@ -299,7 +299,8 @@ export class Recipe {
     under?: (centre: Vec2) => boolean,
     /**
      * Bending on the way, though it ends flat (see bend/reverse.ts): for a point turned in between layers that stay
-     * put on both sides, which rigid paper can only take through them.
+     * put on both sides, which rigid paper can only take through them. A tuck bends along the way it plays, folded
+     * over onto the pocket and then settled in (the jumping frog's sides, tucked in under its front legs).
      */
     bent?: BentWay,
   ): this {

@@ -76,15 +76,10 @@ export const GRAZES: Record<string, Record<number, number>> = {
   // have them, and its neck and tail bent on the way.)
   // (The folds lesson came off on 11 December 2026: its open sink bent on the way, and opened out again unbending, 2.6
   // layers each, from 5.9. Its crimp, 0.025 until 26 November 2026, plays its two reverse folds in turn.)
-  // Folded from a square since 6 December 2026, as Kids Web Japan folds it. Folding the sides in: the front legs stand
-  // out from the head at 30°, as its diagrams show them, so their outer corners reach past the folds, and the head's
-  // corners turning in must tuck in under them, paper starting under a flap's edge (docs/lift-aside-plan.md). Rigid,
-  // they turn up through the legs' corners (15 layers); the frog lifted out of their way as it plays, 6, at any angle
-  // of the legs (only legs folded up to the top point miss the folds, and those hide under the head once it's turned
-  // over). Bending on the way didn't help. Opening out the bottom, a squash: the side flaps' layers either side of the
-  // bottom fold meet at its outer corner, through five layers for a moment, whatever the legs (played in two parts,
-  // folded up and then opened, 22 layers).
-  'jumping-frog': { 13: 0.0045, 16: 0.004 },
+  // (The jumping frog came off on 11 December 2026, both its steps bent on the way. Folding the sides in, a tuck: the
+  // front legs stand out from the head at 30°, so the sides fold up through the legs' corners, which lie on them, and
+  // then settle in under them (6.0 layers); bent along the same way, the legs' corners give way (4.9). Opening out the
+  // bottom, a squash: the side flaps' layers either side of the bottom fold met at its outer corner (5.3); bent, 4.8.)
   // (The chrysanthemum's pinwheel unit's squashes came off on 2 December 2026, bent on the way as the pinwheel's are,
   // its five copies replaying the bent paper triangle by triangle: followed face by face, they came apart by half a
   // sheet.)
